@@ -1,0 +1,9 @@
+{
+  // Hanya berkas statis hasil `npm run build`; tidak ada kode Worker.
+  "name": "kelas-arab",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

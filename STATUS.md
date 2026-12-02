@@ -11,32 +11,38 @@ Acuan produk: `docs/rencana-produk.md`. Aturan kerja: `CLAUDE.md`.
 ## Status per fase
 | Fase | Status | Lokasi |
 |---|---|---|
-| 0 | Server & rekam dibuat, uji HP BELUM dilakukan (ditunda) | `fase0/` |
-| 1 | Selesai di data dummy. Supabase belum dipasang | `fase1/` |
-| 2 | Layar Hari ini dibuat (dummy) | `app/`, `fase1/repo-lokal.mjs` |
-| 3 | Layar Ustadz + Admin dibuat (dummy) | `app/app.mjs` |
-| 4 | Papan + aturan pulih dibuat (`papan.mjs`) | `fase1/papan.mjs` |
-| 5 | Pengingat Web Push dibuat (dummy). Belum diuji di HP; kunci VAPID belum dibuat (jalankan `node fase5/buat-kunci.mjs`) | `fase5/`, `app/sw.js`, `app/manifest.webmanifest` |
-| 6 | Simulasi 2 minggu (data buatan) memeriksa alur dan perhitungan ukuran. Uji sungguhan tetap butuh orang selama 2 minggu | `fase6/` |
-| 7 | Selesai (dummy): jadwal tahap 2 + tema + target, rekam ta'bir, balas pasangan, koreksi | `app/app.mjs` |
-| UI | Desain ulang tampilan (2 Des 2026): menu bawah Latihan / Kelas / Koreksi / Atur (= Hari ini / Papan / Ustadz / Admin di rencana), langkah bernomor di Latihan, tanpa onboarding. Sudah dicek di browser 390px (Latihan tahap 1 + ta'bir akhwat, Kelas, Koreksi, Atur, rekam-kirim-gabungan dengan mikrofon palsu). Belum di HP asli | `app/` |
+| 0 | Server & rekam dibuat, uji HP BELUM dilakukan (ditunda) | `scripts/fase0/` |
+| 1 | Selesai di data dummy. Supabase belum dipasang | `src/lib/`, `supabase/` |
+| 2 | Layar Hari ini dibuat (dummy) | `src/layar/Latihan.jsx`, `src/lib/repo-lokal.js` |
+| 3 | Layar Ustadz + Admin dibuat (dummy) | `src/layar/Koreksi.jsx`, `src/layar/Atur.jsx` |
+| 4 | Papan + aturan pulih dibuat (`papan.js`) | `src/lib/papan.js` |
+| 5 | Pengingat Web Push dibuat (dummy). Belum diuji di HP; kunci VAPID belum dibuat (jalankan `node scripts/buat-kunci.js`) | `server/pengingat.js`, `public/sw.js`, `public/manifest.webmanifest` |
+| 6 | Simulasi 2 minggu (data buatan) memeriksa alur dan perhitungan ukuran. Uji sungguhan tetap butuh orang selama 2 minggu | `scripts/simulasi.js` |
+| 7 | Selesai (dummy): jadwal tahap 2 + tema + target, rekam ta'bir, balas mitra, koreksi | `src/layar/Tabir.jsx`, `src/layar/Koreksi.jsx` |
+| UI | Desain ulang tampilan (2 Des 2026): menu bawah Latihan / Kelas / Koreksi / Atur (= Hari ini / Papan / Ustadz / Admin di rencana), langkah bernomor di Latihan, tanpa onboarding. Sudah dicek di browser 390px (Latihan tahap 1 + ta'bir akhwat, Kelas, Koreksi, Atur, rekam-kirim-gabungan dengan mikrofon palsu). Belum di HP asli | `src/` |
 
-Uji otomatis: `node --test fase1/test.mjs fase1/test-fitur.mjs` (17 lulus); pengingat: `node --test fase5/test.mjs` (4 lulus lagi, total 24 dengan fase6).
+Uji otomatis: `npm test` (Vitest, 24 lulus: akses/repo/papan, pengingat, simulasi). Uji Fase 0 terpisah: `node scripts/fase0/test.mjs` (butuh ffmpeg).
 Uji browser (Chromium headless, mikrofon palsu, layar 390px) lulus untuk alur tahap 1 dan tahap 2; tangkapan layar di `output/demo/`. Belum diuji di HP asli (Fase 0).
 
-## Cara menjalankan
-- Uji: `node --test fase1/test.mjs fase1/test-fitur.mjs`
-- Demo akses: `node fase1/demo.mjs`
-- Aplikasi: dari root proyek, `python3 -m http.server 8000`, lalu buka `http://localhost:8000/app/`
-- Tampilan: Tailwind + daisyUI (tema `emerald`, terang saja, ganti di `app/input.css`). Setelah mengubah markup di `app/app.mjs`: `npm install` lalu `npm run css` (atau `npm run css:watch`). `app/style.css` hasil build, ikut disimpan.
+## Stack dan cara menjalankan
+- Vite + React, dirender sepenuhnya di browser (tanpa SSR). Dipasang sebagai berkas statis di Cloudflare (Workers static assets, `wrangler.jsonc`), data di Supabase nanti. Alasan: gratis dengan batas keras (tidak ada tagihan kejutan) dan proyek akan open source. Ditolak: Fly.io (menagih setelah $5), Render (tidur, restart acak), Netlify (berhenti di 300 kredit).
+- Pasang: `npm install`. Jalankan: `npm run dev` lalu buka `http://localhost:5173/`. Bangun: `npm run build` (hasil di `dist/`, tidak disimpan di git). Coba hasil bangun: `npm run preview`.
+- Uji: `npm test`. Demo akses: `node scripts/demo.js`. Simulasi 2 minggu: `node scripts/simulasi.js`. Kunci VAPID: `node scripts/buat-kunci.js`.
+- Tampilan: Tailwind + daisyUI (tema `emerald`, terang saja, ganti di `src/index.css`). CSS dibuat oleh Vite; tidak ada langkah `npm run css` lagi.
+- Pasang di Cloudflare: dashboard Workers, "Import a repository", build `npm run build`, deploy `npx wrangler deploy`. Alamat `*.workers.dev` memakai HTTPS, jadi bisa dipakai untuk uji mikrofon Fase 0 di HP.
+- Tata letak: `src/` aplikasi dan aturan (`src/lib/`), `server/` pengiriman push, `scripts/` alat sekali pakai, `public/` service worker + manifest + ikon, `supabase/` draf RLS.
 
 ## Pertanyaan terbuka
+- Open source: lisensi apa (MIT atau AGPL), dan apakah nama dummy di `src/lib/seed.js` boleh publik?
+- Format audio tanpa ffmpeg di server: kalau iPhone tidak bisa memutar rekaman Android (atau sebaliknya), pilihan gratis: rekam sebagai `audio/mp4` jika didukung, atau ubah di browser dengan ffmpeg.wasm (±25 MB, dimuat saat pertama merekam). Uji HP Fase 0 yang memutuskan.
+- Penjadwal push: pg_cron + Edge Function Supabase atau Cloudflare Cron Trigger (keduanya gratis; cek `web-push` berjalan di runtime itu).
+- Supabase gratis: proyek berhenti sendiri setelah ±1 minggu tanpa aktivitas; penyimpanan 1 GB (±5 MB per hari audio 64 kbps, sekitar 6 bulan). Mungkin perlu aturan hapus audio lama.
 - Fase 5: penjadwal produksi (cron tiap 5 menit) memilih setelah Supabase terpasang. Pilihan: pg_cron + Edge Function, GitHub Actions, atau Cloudflare Cron.
 - Fase 5: iPhone hanya menerima push dari aplikasi yang ditambahkan ke Layar Utama, dan data aplikasi itu terpisah dari Safari. Bagaimana token tautan sampai ke aplikasi terpasang?
-- Peran A/B: sekarang pasangan selalu berlawanan (id lebih besar dapat kebalikan), bergantian tiap hari. Setuju? Zona waktu berbeda masih memakai tanggal masing-masing.
-- Tahap 2: akhwat hanya merekam ta'bir (pasangannya ustadz, tidak ada balasan). Setuju?
+- Peran A/B: sekarang mitra selalu berlawanan (id lebih besar dapat kebalikan), bergantian tiap hari. Setuju? Zona waktu berbeda masih memakai tanggal masing-masing.
+- Tahap 2: akhwat hanya merekam ta'bir (mitranya ustadz, tidak ada balasan). Setuju?
 - Gabungan: putar per baris (butuh audio dipotong) atau per rekaman utuh (sekarang)?
-- Pemetaan token tautan ke login Supabase (`fase1/README.md`).
+- Pemetaan token tautan ke login Supabase (`supabase/README.md`).
 - Penyimpanan dan aturan bucket audio.
 
 ## Cara melanjutkan di sesi baru

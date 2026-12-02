@@ -2,14 +2,14 @@
   "name": "nafahat",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "css": "tailwindcss -i app/input.css -o app/style.css --minify",
-    "css:watch": "tailwindcss -i app/input.css -o app/style.css --watch"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "keywords": [],
   "author": "",
@@ -17,11 +17,16 @@
   "type": "module",
   "private": "true",
   "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "web-push": "^4.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
     "daisyui": "^5.8.3",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }

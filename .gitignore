@@ -10,3 +10,4 @@ output/
 *.wav
 node_modules/
 docs/
+dist/
