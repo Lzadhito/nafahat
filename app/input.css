@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@source "./";
+@plugin "daisyui" {
+  themes: emerald --default;
+}
+
+/* Hanya aturan khusus teks Arab; selebihnya dari tema daisyUI. */
+.arab { font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif; font-size: 1.5rem; direction: rtl; line-height: 2.1; margin: 6px 0; }
+.milik { border-inline-start: 4px solid var(--color-primary); padding-inline-start: 8px; }
+.samar .arab { filter: blur(6px); user-select: none; }
+
+/* Langkah latihan: yang belum giliran dipudarkan. */
+.langkah-tunggu { opacity: .5; }
+.dock { padding-bottom: env(safe-area-inset-bottom); }

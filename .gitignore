@@ -1,0 +1,12 @@
+assets/
+output/
+.env
+*.pdf
+*.mp3
+*.m4a
+*.mp4
+*.webm
+*.ogg
+*.wav
+node_modules/
+docs/

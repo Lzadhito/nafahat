@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Uji Rekam">
+<title>Uji Rekam</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.45 system-ui, sans-serif; margin: 0 auto; max-width: 34rem; padding: 1rem; }
+  h1 { font-size: 1.3rem; } h2 { font-size: 1.05rem; margin-top: 1.6rem; }
+  button, select, input { font: inherit; min-height: 44px; }
+  button { padding: 0 1rem; margin: .25rem .25rem .25rem 0; }
+  select, input, audio { width: 100%; box-sizing: border-box; }
+  pre { font-size: .75rem; white-space: pre-wrap; word-break: break-word; border: 1px solid #888; padding: .5rem; }
+  .peringatan { border: 2px solid #c60; padding: .6rem; }
+  li { border-top: 1px solid #888; padding: .6rem 0; list-style: none; } ul { padding: 0; }
+</style>
+</head>
+<body>
+<h1>Uji Rekam Suara (Fase 0)</h1>
+<p class="peringatan">Halaman uji. Semua orang yang memegang tautan ini bisa mendengar semua rekaman. <b>Akhwat jangan merekam di sini.</b> Cukup ucapkan kalimat percobaan.</p>
+
+<p><label>Nama HP (mis. "iPhone Dito")<input id="label" maxlength="60"></label></p>
+<p><label>Halaman ini dibuka lewat
+  <select id="jalur">
+    <option value="">— pilih —</option>
+    <option>Tautan di WhatsApp</option>
+    <option>Ikon di layar utama</option>
+    <option>Browser langsung (Safari/Chrome)</option>
+  </select></label></p>
+
+<h2>1. Info perangkat</h2>
+<pre id="info">Memuat…</pre>
+
+<h2>2. Rekam</h2>
+<button id="mulai">Mulai rekam</button>
+<button id="berhenti" disabled>Berhenti</button>
+<p id="status" role="status">Belum merekam. Maksimal 90 detik.</p>
+<p><label>Tadi muncul dialog izin mikrofon?
+  <select id="dialog"><option value="">— pilih setelah menekan Mulai —</option><option>Ya, muncul</option><option>Tidak muncul</option></select></label></p>
+
+<h2>3. Putar ulang di HP ini</h2>
+<audio id="lokal" controls playsinline></audio>
+
+<h2>4. Unggah</h2>
+<button id="unggah" disabled>Unggah rekaman</button>
+
+<h2>5. Putar rekaman dari server (termasuk dari HP lain)</h2>
+<p>Untuk tiap rekaman, putar <b>Asli</b> lalu <b>Konversi</b>, kemudian jawab apakah suaranya terdengar.</p>
+<button id="muat">Muat ulang daftar</button>
+<ul id="daftar"></ul>
+
+<h2>Laporan</h2>
+<button id="salin">Salin laporan</button>
+<pre id="log"></pre>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const CANDIDATES = ['audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'];
+
+function log(text) { $('log').textContent += `[${new Date().toLocaleTimeString('id-ID')}] ${text}\n`; }
+const store = (() => { try { localStorage.setItem('_', '1'); return localStorage; } catch { return null; } })();
+
+const supported = window.MediaRecorder ? CANDIDATES.filter((t) => MediaRecorder.isTypeSupported(t)) : [];
+const chosen = supported[0] || '';
+
+async function micState() {
+  try { return (await navigator.permissions.query({ name: 'microphone' })).state; }
+  catch { return 'tidak bisa dicek'; }
+}
+
+async function showInfo() {
+  const visits = Number(store?.getItem('kunjungan') || 0) + 1;
+  store?.setItem('kunjungan', visits);
+  const probe = document.createElement('audio');
+  $('info').textContent = [
+    `Browser: ${navigator.userAgent}`,
+    `Mode layar utama: ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'ya' : 'tidak'}`,
+    `HTTPS: ${isSecureContext ? 'ya' : 'TIDAK'}`,
+    `Mikrofon didukung: ${navigator.mediaDevices?.getUserMedia ? 'ya' : 'TIDAK'}`,
+    `Status izin saat dibuka: ${await micState()}`,
+    `Kunjungan ke-${visits} di penyimpanan ini${store ? '' : ' (penyimpanan diblokir)'}`,
+    `Zona waktu: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
+    `Format bisa direkam: ${supported.join(', ') || 'tidak ada yang cocok'}`,
+    `Format dipakai: ${chosen || 'bawaan browser'}`,
+    `Bisa memutar AAC: ${probe.canPlayType('audio/mp4;codecs=mp4a.40.2') || 'tidak'}`,
+    `Bisa memutar WebM Opus: ${probe.canPlayType('audio/webm;codecs=opus') || 'tidak'}`,
+  ].join('\n');
+}
+
+let recorder, stream, blob, timer;
+
+$('mulai').onclick = async () => {
+  $('mulai').disabled = true;
+  $('unggah').disabled = true;
+  try {
+    const before = await micState();
+    const t0 = performance.now();
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // Jeda panjang biasanya berarti dialog izin muncul; jawaban manual di bawah tetap acuan.
+    log(`Izin mikrofon diberikan. Status sebelumnya: ${before}. Menunggu ${Math.round(performance.now() - t0)} ms.`);
+    recorder = new MediaRecorder(stream, chosen ? { mimeType: chosen } : {});
+    const chunks = [];
+    recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    recorder.onerror = (e) => log(`Galat perekam: ${e.error?.name || 'tidak diketahui'}`);
+    const started = performance.now();
+    recorder.onstop = () => {
+      clearTimeout(timer);
+      stream.getTracks().forEach((t) => t.stop());
+      blob = new Blob(chunks, { type: recorder.mimeType || chunks[0]?.type || '' });
+      $('mulai').disabled = false;
+      $('berhenti').disabled = true;
+      $('unggah').disabled = !blob.size;
+      URL.revokeObjectURL($('lokal').src);
+      $('lokal').src = URL.createObjectURL(blob);
+      const seconds = ((performance.now() - started) / 1000).toFixed(1);
+      $('status').textContent = blob.size ? `Selesai: ${seconds} detik.` : 'Rekaman kosong, coba lagi.';
+      log(`Rekaman selesai: ${seconds} dtk, ${blob.size} byte, tipe ${blob.type || '?'}`);
+    };
+    recorder.start();
+    timer = setTimeout(() => recorder.state === 'recording' && recorder.stop(), 90000);
+    $('berhenti').disabled = false;
+    $('status').textContent = 'Sedang merekam…';
+  } catch (err) {
+    stream?.getTracks().forEach((t) => t.stop());
+    $('mulai').disabled = false;
+    $('status').textContent = 'Gagal merekam. Lihat laporan di bawah.';
+    log(`GAGAL merekam: ${err.name}: ${err.message}`);
+  }
+};
+$('berhenti').onclick = () => recorder?.state === 'recording' && recorder.stop();
+
+$('lokal').onplaying = () => log('Putar lokal: mulai berjalan');
+$('lokal').onerror = () => log(`Putar lokal GAGAL (kode ${$('lokal').error?.code})`);
+
+$('unggah').onclick = async () => {
+  $('unggah').disabled = true;
+  try {
+    const res = await fetch(`rekaman?label=${encodeURIComponent($('label').value)}`, { method: 'POST', headers: { 'content-type': blob.type || 'application/octet-stream' }, body: blob });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    log(`Unggah berhasil: ${data.original}, codec ${data.codec || '?'}, konversi ${data.konversi ? 'berhasil' : 'GAGAL'}`);
+    await loadList();
+  } catch (err) {
+    $('unggah').disabled = false;
+    log(`Unggah GAGAL: ${err.message}`);
+  }
+};
+
+function player(item, file, kind) {
+  const wrap = document.createElement('div');
+  const name = `${item.label || 'tanpa nama'} / ${item.codec || '?'} / ${kind}`;
+  const audio = Object.assign(document.createElement('audio'), { controls: true, preload: 'none', src: `file/${file}` });
+  audio.onplaying = () => log(`Putar server [${name}]: mulai berjalan`);
+  audio.onerror = () => log(`Putar server [${name}] GAGAL (kode ${audio.error?.code})`);
+  wrap.append(`${kind}:`, audio);
+  for (const answer of ['Terdengar', 'Tidak terdengar']) {
+    const b = Object.assign(document.createElement('button'), { textContent: answer });
+    b.onclick = () => log(`Jawaban [${name}] ${item.id}: ${answer}`);
+    wrap.append(b);
+  }
+  return wrap;
+}
+
+async function loadList() {
+  try {
+    const res = await fetch('rekaman');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const items = await res.json();
+    $('daftar').replaceChildren(...items.map((item) => {
+      const li = document.createElement('li');
+      const title = document.createElement('b');
+      title.textContent = `${item.label || 'tanpa nama'} · ${new Date(item.waktu).toLocaleString('id-ID')} · ${item.codec || '?'} · ${Math.round(item.bytes / 1024)} KB`;
+      li.append(title, player(item, item.original, 'Asli'));
+      if (item.konversi) li.append(player(item, item.konversi, 'Konversi'));
+      return li;
+    }));
+    if (!items.length) $('daftar').textContent = 'Belum ada rekaman.';
+  } catch (err) { log(`Gagal memuat daftar: ${err.message}`); }
+}
+$('muat').onclick = loadList;
+
+for (const id of ['label', 'jalur', 'dialog']) {
+  $(id).onchange = () => log(`${{ label: 'Nama HP', jalur: 'Dibuka lewat', dialog: 'Dialog izin' }[id]}: ${$(id).value}`);
+}
+$('label').value = store?.getItem('label') || '';
+$('label').addEventListener('input', () => store?.setItem('label', $('label').value));
+
+$('salin').onclick = async () => {
+  const report = `Nama HP: ${$('label').value}\nDibuka lewat: ${$('jalur').value}\nDialog izin: ${$('dialog').value}\n\n${$('info').textContent}\n\n${$('log').textContent}`;
+  try { await navigator.clipboard.writeText(report); $('salin').textContent = 'Tersalin ✓'; }
+  catch { log('Salin otomatis gagal. Salin teks laporan secara manual (tangkapan layar juga boleh).'); }
+};
+
+showInfo();
+loadList();
+</script>
+</body>
+</html>
