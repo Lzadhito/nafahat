@@ -1,5 +1,10 @@
 schema: spec-driven
 
+context: |
+  Write OpenSpec artifacts in English. All user-facing app text is Indonesian.
+  Hard rule: an akhwat participant's recordings are readable only by her and the ustadz, enforced in the database.
+  Never commit textbook PDFs, text, audio or secrets.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.

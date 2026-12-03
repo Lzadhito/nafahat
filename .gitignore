@@ -9,5 +9,4 @@ output/
 *.ogg
 *.wav
 node_modules/
-docs/
 dist/
