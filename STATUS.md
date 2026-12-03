@@ -14,14 +14,14 @@ Acuan produk: `openspec/specs/`. Aturan kerja: `CLAUDE.md`.
 | 0 | Server & rekam dibuat, uji HP BELUM dilakukan (ditunda) | `scripts/fase0/` |
 | 1 | Selesai di data dummy. Supabase belum dipasang | `src/lib/`, `supabase/` |
 | 2 | Layar Hari ini dibuat (dummy) | `src/layar/Latihan.jsx`, `src/lib/repo-lokal.js` |
-| 3 | Layar Ustadz + Admin dibuat (dummy) | `src/layar/Koreksi.jsx`, `src/layar/Atur.jsx` |
+| 3 | Layar Ustadz + Admin dibuat (dummy). Ustadz: jadwal satu minggu, rekam model bacaan. Admin: tambah dan ubah peserta. Catatan ustadz tampil keesokan harinya (sesuai spec) | `src/layar/Koreksi.jsx`, `src/layar/Atur.jsx`, `src/lib/jadwal.js` |
 | 4 | Papan + aturan pulih dibuat (`papan.js`) | `src/lib/papan.js` |
 | 5 | Pengingat Web Push dibuat (dummy). Belum diuji di HP; kunci VAPID belum dibuat (jalankan `node scripts/buat-kunci.js`) | `server/pengingat.js`, `public/sw.js`, `public/manifest.webmanifest` |
 | 6 | Simulasi 2 minggu (data buatan) memeriksa alur dan perhitungan ukuran. Uji sungguhan tetap butuh orang selama 2 minggu | `scripts/simulasi.js` |
 | 7 | Selesai (dummy): jadwal tahap 2 + tema + target, rekam ta'bir, koreksi | `src/layar/Tabir.jsx`, `src/layar/Koreksi.jsx` |
 | UI | Desain ulang tampilan (2 Des 2026): menu bawah Latihan / Kelas / Koreksi / Atur (= Hari ini / Papan / Ustadz / Admin di rencana), langkah bernomor di Latihan, tanpa onboarding. Sudah dicek di browser 390px (Latihan tahap 1 + ta'bir akhwat, Kelas, Koreksi, Atur, rekam-kirim-gabungan dengan mikrofon palsu). Belum di HP asli | `src/` |
 
-Uji otomatis: `npm test` (Vitest, 24 lulus: akses/repo/papan, pengingat, simulasi). Uji Fase 0 terpisah: `node scripts/fase0/test.mjs` (butuh ffmpeg).
+Uji otomatis: `npm test` (Vitest, 30 lulus: akses/repo/papan/jadwal, pengingat, simulasi). Uji Fase 0 terpisah: `node scripts/fase0/test.mjs` (butuh ffmpeg).
 Uji browser (Chromium headless, mikrofon palsu, layar 390px) lulus untuk alur tahap 1 dan tahap 2; tangkapan layar di `output/demo/`. Belum diuji di HP asli (Fase 0).
 
 ## Stack dan cara menjalankan

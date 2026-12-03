@@ -1,6 +1,8 @@
 // node --test fase1/test-fitur.mjs — papan, jadwal, koreksi, dan batas akses fitur tahap 2.
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
+import { tambahHari } from './akses.js';
+import { rencanaJadwal } from './jadwal.js';
 import { buatRepo, Ditolak } from './repo-lokal.js';
 import { rangkaian } from './papan.js';
 import { dummy } from './seed.js';
@@ -73,4 +75,74 @@ test("ta'bir: direkam sekali per hari, dan tidak terlihat peserta lain", async (
   await assert.rejects(repo.tambahSetoran('i1', { peran: 'T', audio: 'y', waktu: w }), Ditolak);
   assert.equal((await repo.daftarSetoran('i2')).some((s) => s.id === t.id), false);
   assert.equal((await repo.daftarSetoran('ust')).some((s) => s.id === t.id), true);
+});
+
+test('tambah hari: melewati akhir bulan dan tahun, mundur juga', () => {
+  assert.equal(tambahHari('2026-12-31', 1), '2027-01-01');
+  assert.equal(tambahHari('2026-12-01', -1), '2026-11-30');
+  assert.equal(tambahHari('2026-03-01', -1), '2026-02-28');
+});
+
+test('rencana hiwar seminggu: tiap hari dapat potongan berikutnya, hari terakhir terpotong di akhir dialog', () => {
+  const r = rencanaJadwal({ tanggal: '2026-12-28', tahap: 1, hiwarId: 'h', totalBaris: 20, dari: 1, ukuran: 8, jumlahHari: 7 });
+  assert.deepEqual(r, [
+    { tanggal: '2026-12-28', tahap: 1, hiwarId: 'h', dari: 1, sampai: 8 },
+    { tanggal: '2026-12-29', tahap: 1, hiwarId: 'h', dari: 9, sampai: 16 },
+    { tanggal: '2026-12-30', tahap: 1, hiwarId: 'h', dari: 17, sampai: 20 },
+  ]);
+});
+
+test('rencana hiwar: dari baris tengah dan ukuran 3 pasang (6 baris) hanya sampai batas dialog', () => {
+  const r = rencanaJadwal({ tanggal: '2026-12-01', tahap: 1, hiwarId: 'h', totalBaris: 10, dari: 3, ukuran: 3, jumlahHari: 2 });
+  assert.deepEqual(r.map((x) => [x.dari, x.sampai]), [[3, 5], [6, 8]]);
+  assert.equal(r[1].tanggal, '2026-12-02');
+  assert.throws(() => rencanaJadwal({ tanggal: '2026-12-01', tahap: 1, hiwarId: 'h', totalBaris: 10, dari: 11 }));
+  assert.throws(() => rencanaJadwal({ tanggal: '2026-12-01', tahap: 1, hiwarId: 'h', totalBaris: 10, jumlahHari: 8 }));
+});
+
+test("rencana ta'bir: satu tema per baris, jumlah hari mengikuti jumlah tema", () => {
+  const r = rencanaJadwal({ tanggal: '2026-12-31', tahap: 2, tema: ' Perkenalan \n\n Belanja\n', target: "fi'il madhi" });
+  assert.deepEqual(r, [
+    { tanggal: '2026-12-31', tahap: 2, tema: 'Perkenalan', target: "fi'il madhi" },
+    { tanggal: '2027-01-01', tahap: 2, tema: 'Belanja', target: "fi'il madhi" },
+  ]);
+  assert.throws(() => rencanaJadwal({ tanggal: '2026-12-31', tahap: 2, tema: ' \n ' }));
+  assert.throws(() => rencanaJadwal({ tanggal: '2026-12-31', tahap: 2, tema: Array(8).fill('x').join('\n') }));
+});
+
+test('model bacaan: ustadz merekam untuk hari terjadwal, peserta mendengarnya, orang lain tidak bisa menyimpan', async () => {
+  const repo = buatRepo(dummy);
+  const waktu = new Date('2026-12-02T03:00:00Z'); // WIB 2 Des
+  await repo.jadwalSimpan('ust', { tanggal: '2026-12-02', hiwarId: 'h-dummy', dari: 1, sampai: 2 });
+  await assert.rejects(repo.simpanModel('i1', '2026-12-02', 'model.m4a'), Ditolak);
+  await assert.rejects(repo.simpanModel('ust', '2026-12-05', 'model.m4a'), Ditolak); // belum dijadwalkan
+  await repo.simpanModel('ust', '2026-12-02', 'model.m4a');
+  assert.equal((await repo.jadwalHari('i2', waktu)).jadwal.model, 'model.m4a');
+  // Menjadwalkan ulang hari itu membuang model lama.
+  await repo.jadwalSimpan('ust', { tanggal: '2026-12-02', hiwarId: 'h-dummy', dari: 1, sampai: 2 });
+  assert.equal((await repo.jadwalHari('i2', waktu)).jadwal.model, undefined);
+});
+
+test('orang: admin menambah peserta, tautannya langsung berlaku dan muncul di papan', async () => {
+  const repo = buatRepo(dummy);
+  const token = await repo.tambahOrang('adm', { nama: 'Peserta baru', peran: ['peserta'], gender: 'akhwat', zona: 'Asia/Jakarta' });
+  const baru = (await repo.masuk(token)).id;
+  assert.ok(baru);
+  assert.equal((await repo.papan()).at(-1).id, baru); // akhwat selalu di akhir
+  await assert.rejects(repo.tambahOrang('i1', { nama: 'x', peran: ['peserta'], gender: 'ikhwan', zona: 'Asia/Jakarta' }), Ditolak);
+  await assert.rejects(repo.tambahOrang('adm', { nama: ' ', peran: ['peserta'], gender: 'ikhwan', zona: 'Asia/Jakarta' }), Ditolak);
+  await assert.rejects(repo.tambahOrang('adm', { nama: 'x', peran: ['peserta'], gender: null, zona: 'Asia/Jakarta' }), Ditolak);
+  await assert.rejects(repo.tambahOrang('adm', { nama: 'x', peran: ['peserta'], gender: 'ikhwan', zona: 'Asia/Nowhere' }), Ditolak);
+  await assert.rejects(repo.tambahOrang('adm', { nama: 'x', peran: ['ustadz'], gender: null, zona: 'Asia/Jakarta' }), Ditolak);
+});
+
+test('orang: admin mengubah data peserta tanpa mengganti tautan; ustadz dan peran admin sendiri dijaga', async () => {
+  const repo = buatRepo(dummy);
+  await repo.ubahOrang('adm', 'i5', { nama: 'Peserta 5', peran: ['peserta'], gender: 'ikhwan', zona: 'Asia/Jakarta' });
+  const i5 = await repo.masuk('tok-i5');
+  assert.equal(i5.zona, 'Asia/Jakarta');
+  assert.equal(i5.nama, 'Peserta 5');
+  await assert.rejects(repo.ubahOrang('adm', 'ust', { nama: 'x', peran: ['ustadz'], gender: null, zona: 'Asia/Jakarta' }), Ditolak);
+  await assert.rejects(repo.ubahOrang('adm', 'adm', { nama: 'Admin', peran: ['peserta'], gender: 'ikhwan', zona: 'Asia/Jakarta' }), Ditolak);
+  await assert.rejects(repo.ubahOrang('i1', 'i2', { nama: 'x', peran: ['peserta'], gender: 'ikhwan', zona: 'Asia/Jakarta' }), Ditolak);
 });

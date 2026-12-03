@@ -1,4 +1,4 @@
-// Aturan akses dari docs/rencana-produk.md ("Aturan visibilitas", "Zona waktu").
+// Aturan akses dari openspec/specs/access-control dan time-zones.
 // Fungsi murni. Repo lokal memakainya; supabase/rls.sql harus mencerminkan aturan yang sama.
 
 const HARI_MS = 86_400_000;
@@ -7,6 +7,11 @@ const HARI_MS = 86_400_000;
 export function mingguKe(tanggal) {
   const hari = Date.parse(tanggal + 'T00:00:00Z') / HARI_MS;
   return Math.floor((hari - 4) / 7); // 1970-01-01 hari Kamis, Senin = hari ke-4
+}
+
+// Geser tanggal 'YYYY-MM-DD' sebanyak n hari (boleh negatif). Hanya kalender, tanpa zona waktu.
+export function tambahHari(tanggal, n) {
+  return new Date(Date.parse(tanggal + 'T00:00:00Z') + n * HARI_MS).toISOString().slice(0, 10);
 }
 
 // Tanggal lokal orang itu, 'YYYY-MM-DD', dalam zona waktunya sendiri.

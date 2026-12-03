@@ -19,13 +19,14 @@ const tabsFor = (o) => [
 const params = new URL(location.href).searchParams;
 
 export default function App() {
-  const [token, setToken] = useState(params.get('t') ?? 'tok-i1');
+  const [token, setToken] = useState(params.get('t') ?? '');
   const [me, setMe] = useState(null);
   const [galat, setGalat] = useState(null);
   const [tab, setTab] = useState(null);
 
   useEffect(() => {
     let aktif = true;
+    if (!token) { setMe(null); setGalat(new Error('Tautan tidak dikenal.')); return; }
     repo.masuk(token).then((o) => {
       if (!aktif) return;
       if (!o) { setMe(null); setGalat(new Error('Tautan tidak dikenal.')); return; }
@@ -53,6 +54,7 @@ export default function App() {
       <div className="fixed inset-x-0 bottom-16 bg-amber-100 text-xs px-3 py-1 flex items-center justify-center gap-2" style={{ bottom: 'calc(4rem + env(safe-area-inset-bottom))' }}>
         <span>Mode demo · masuk sebagai</span>
         <select className="select select-xs w-auto" aria-label="Masuk sebagai (demo)" value={token} onChange={(e) => setToken(e.target.value)}>
+          <option value="" disabled>Pilih</option>
           {dummy.orang.map((o) => <option key={o.token} value={o.token}>{o.nama}</option>)}
         </select>
       </div>

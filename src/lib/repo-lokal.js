@@ -24,10 +24,6 @@ export function buatRepo(awal) {
   const koreksi = [];
   const langganan = new Map(); // orangId -> Map(endpoint -> langganan push)
   const terkirim = new Set(); // 'orangId|tanggal': pengingat hari itu sudah terkirim
-  const ikhwan = awal.orang
-    .filter((o) => o.gender === 'ikhwan' && o.peran.includes('peserta'))
-    .map((o) => o.id)
-    .sort();
 
   const ambil = (id) => {
     const o = orang.get(id);
@@ -43,6 +39,23 @@ export function buatRepo(awal) {
     return ambil(id);
   };
   const publik = ({ token, ...o }) => o; // token tidak pernah keluar dari repo
+  // Isian orang dari layar Atur. Admin tidak bisa membuat orang tanpa nama, zona, atau gender yang sah.
+  const periksaOrang = ({ nama, peran, gender, zona }) => {
+    if (!nama?.trim()) throw new Ditolak('Nama wajib diisi');
+    if (!Array.isArray(peran) || !peran.length || peran.some((x) => !['peserta', 'admin'].includes(x))) throw new Ditolak('Peran tidak valid');
+    const peserta = peran.includes('peserta');
+    if (peserta && !['ikhwan', 'akhwat'].includes(gender)) throw new Ditolak('Pilih ikhwan atau akhwat');
+    try { new Intl.DateTimeFormat('en', { timeZone: zona }); } catch { throw new Ditolak('Zona waktu tidak valid'); }
+    return { nama: nama.trim(), peran, gender: peserta ? gender : null, zona };
+  };
+  // Peserta untuk papan: ikhwan lebih dulu, lalu akhwat.
+  const pesertaUrut = () => {
+    const peserta = [...orang.values()].filter((o) => o.peran.includes('peserta'));
+    return [
+      ...peserta.filter((o) => o.gender === 'ikhwan').sort((a, b) => a.id.localeCompare(b.id)),
+      ...peserta.filter((o) => o.gender === 'akhwat'),
+    ];
+  };
   const bolehSetoran = (lihat, s) => bolehDengar(lihat, ambil(s.pemilik));
 
   return {
@@ -138,11 +151,10 @@ export function buatRepo(awal) {
 
     // Papan: status setor dan rangkaian tiap peserta. Tanpa audio.
     async papan() {
-      return ikhwan.concat(awal.orang.filter((o) => o.gender === 'akhwat').map((o) => o.id)).map((id) => {
-        const p = ambil(id);
-        const hari = new Set(setoran.filter((s) => s.pemilik === id).map((s) => s.tanggal));
+      return pesertaUrut().map((p) => {
+        const hari = new Set(setoran.filter((s) => s.pemilik === p.id).map((s) => s.tanggal));
         const hariIni = hariLokal(p.zona, new Date());
-        return { id, nama: p.nama, sudahHariIni: hari.has(hariIni), rangkaian: rangkaian(hari, hariIni) };
+        return { id: p.id, nama: p.nama, sudahHariIni: hari.has(hariIni), rangkaian: rangkaian(hari, hariIni) };
       });
     },
 
@@ -151,6 +163,31 @@ export function buatRepo(awal) {
       const h = { id: acak(6), judul, baris };
       hiwar.push(h);
       return h;
+    },
+
+    async tambahOrang(adminId, data) {
+      admin(adminId);
+      const o = { id: acak(6), ...periksaOrang(data), token: acak(12) };
+      orang.set(o.id, o);
+      return o.token; // tautan pribadi baru untuk orang ini
+    },
+
+    async ubahOrang(adminId, orangId, data) {
+      admin(adminId);
+      const o = ambil(orangId);
+      if (o.peran.includes('ustadz')) throw new Ditolak('Ustadz tidak diubah dari sini');
+      const baru = periksaOrang(data);
+      if (orangId === adminId && !baru.peran.includes('admin')) throw new Ditolak('Admin tidak bisa mencabut peran admin sendiri');
+      Object.assign(o, baru);
+    },
+
+    // Model bacaan satu hari (rekaman ustadz). Semua peserta boleh mendengarnya; bukan setoran pribadi.
+    // Menjadwalkan ulang hari itu menghapus model lama, karena potongannya ikut berubah.
+    async simpanModel(ustadzId, tanggal, audio) {
+      ustadz(ustadzId);
+      const j = jadwal.find((x) => x.tanggal === tanggal && x.tahap === 1);
+      if (!j) throw new Ditolak('Hari itu belum dijadwalkan');
+      j.model = audio;
     },
 
     async setJam(adminId, orangId, jam) {

@@ -23,7 +23,7 @@ Two stages: **stage 1** uses prepared dialogues from a textbook to build pattern
 - No textbook pages, text or audio, and no secrets, are ever committed.
 
 ## Specs
-Behavior is specified with [OpenSpec](https://github.com/Fission-AI/OpenSpec) in `openspec/specs/`: `access-control`, `personal-links`, `time-zones`, `pairing`, `daily-practice`, `tabir`, `ustadz-review`, `admin`, `class-board`, `reminders`, `lesson-content`.
+Behavior is specified with [OpenSpec](https://github.com/Fission-AI/OpenSpec) in `openspec/specs/`: `access-control`, `personal-links`, `time-zones`, `app-delivery`, `daily-practice`, `tabir`, `ustadz-review`, `admin`, `class-board`, `reminders`, `lesson-content`.
 
 ## Status
 | Phase | Content | State |

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { peranHari } from '../lib/akses.js';
+import { hariLokal, peranHari, tambahHari } from '../lib/akses.js';
 import { repo } from '../repo.js';
 import { BATAS_DETIK } from '../useRekam.js';
 import { useData } from '../useData.js';
@@ -13,9 +13,21 @@ export default function Latihan() {
   return (
     <>
       <Muat s={s}>{(h) => (!h.jadwal ? <Kosong tgl={h.tanggal} /> : h.jadwal.tahap === 2 ? <Tabir h={h} /> : <Hiwar h={h} />)}</Muat>
+      <CatatanKemarin />
       <Pengingat />
     </>
   );
+}
+
+// Catatan ustadz untuk setoran kemarin. Catatan hari ini belum ditampilkan, sesuai spec.
+function CatatanKemarin() {
+  const { me, versi } = useApp();
+  const s = useData(async () => {
+    const kemarin = tambahHari(hariLokal(me.zona, new Date()), -1);
+    const milik = (await repo.daftarSetoran(me.id)).filter((x) => x.pemilik === me.id && x.tanggal === kemarin);
+    return (await Promise.all(milik.map((x) => repo.daftarKoreksi(me.id, x.id)))).flat();
+  }, [me.id, versi]);
+  return <Muat s={s}>{(koreksi) => <CatatanUstadz koreksi={koreksi} />}</Muat>;
 }
 
 const Kosong = ({ tgl }) => (
@@ -38,12 +50,11 @@ function Hiwar({ h }) {
     const semua = await repo.daftarSetoran(me.id);
     const mine = semua.find((x) => x.pemilik === me.id && x.tanggal === tgl && x.peran === peran);
     const mineAudio = mine ? (await repo.bacaSetoran(me.id, mine.id)).audio : null;
-    const koreksi = mine ? await repo.daftarKoreksi(me.id, mine.id) : [];
-    return { peran, milik, mine, mineAudio, koreksi };
+    return { peran, milik, mine, mineAudio };
   }, [me.id, versi, tgl, h.jadwal]);
 
   return (
-    <Muat s={s}>{({ peran, milik, mine, mineAudio, koreksi }) => {
+    <Muat s={s}>{({ peran, milik, mine, mineAudio }) => {
       const status = mine ? 'Selesai untuk hari ini ✓' : 'Langkah 1 dari 2';
 
       const kirim = async () => {
@@ -71,6 +82,7 @@ function Hiwar({ h }) {
           <Kepala judul="Latihan hari ini" ket={status} />
           <Langkah no={1} judul="Baca & hafalkan bagianmu" status={mine ? 'selesai' : 'aktif'}>
             <p className="text-sm text-base-content/60">{h.judul} · {tgl}</p>
+            {h.jadwal.model && <><p className="text-sm">Dengarkan model dulu:</p><audio className="w-full" controls src={h.jadwal.model} /></>}
             <div className={samar ? 'samar' : ''}>
               {h.baris.map((b, i) => (
                 <p key={i} className={`arab ${b.peran === milik ? 'milik' : ''}`}>
@@ -85,7 +97,6 @@ function Hiwar({ h }) {
           <Langkah no={2} judul="Rekam bagianmu" status={mine ? 'selesai' : 'aktif'}>
             {setor}<div className="text-sm text-error">{rekam.galat}</div>
           </Langkah>
-          <CatatanUstadz koreksi={koreksi} />
         </>
       );
     }}</Muat>

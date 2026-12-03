@@ -3,6 +3,41 @@ import { repo } from '../repo.js';
 import { useData } from '../useData.js';
 import { Kartu, Kepala, Muat, useApp } from '../ui.jsx';
 
+// Isian satu orang, dipakai untuk tambah (tanpa awal) dan ubah (dengan awal).
+function FormOrang({ awal, simpan, label }) {
+  const peran = awal?.peran ?? ['peserta'];
+  const kirim = async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    try {
+      await simpan({ nama: f.get('nama'), peran: f.getAll('peran'), gender: f.get('gender'), zona: f.get('zona') });
+      if (!awal) e.target.reset();
+    } catch (err) { alert(err.message); }
+  };
+  return (
+    <form onSubmit={kirim} className="flex flex-col gap-1">
+      <fieldset className="fieldset"><legend className="fieldset-legend">Nama</legend>
+        <input className="input w-full" name="nama" required defaultValue={awal?.nama ?? ''} /></fieldset>
+      <div className="flex gap-4 text-sm">
+        <label className="flex items-center gap-2"><input type="checkbox" className="checkbox checkbox-sm" name="peran" value="peserta" defaultChecked={peran.includes('peserta')} />Peserta</label>
+        <label className="flex items-center gap-2"><input type="checkbox" className="checkbox checkbox-sm" name="peran" value="admin" defaultChecked={peran.includes('admin')} />Admin</label>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <fieldset className="fieldset"><legend className="fieldset-legend">Ikhwan / akhwat</legend>
+          <select className="select w-full" name="gender" defaultValue={awal?.gender ?? 'ikhwan'}>
+            <option value="ikhwan">Ikhwan</option>
+            <option value="akhwat">Akhwat</option>
+          </select></fieldset>
+        <fieldset className="fieldset"><legend className="fieldset-legend">Zona waktu</legend>
+          <input className="input w-full" name="zona" list="zona-daftar" required defaultValue={awal?.zona ?? 'Asia/Jakarta'} />
+          <datalist id="zona-daftar"><option value="Asia/Jakarta" /><option value="Asia/Makassar" /><option value="Asia/Jayapura" /><option value="Asia/Seoul" /></datalist>
+        </fieldset>
+      </div>
+      <button className="btn btn-primary btn-sm self-start">{label}</button>
+    </form>
+  );
+}
+
 // Admin: tanpa akses audio.
 export default function Atur() {
   const { me, versi, refresh } = useApp();
@@ -15,6 +50,15 @@ export default function Atur() {
   const ulangToken = async (id) => {
     const token = await repo.buatUlangToken(me.id, id);
     setTautan(`Tautan baru: ${location.origin}${location.pathname}?t=${token}`);
+  };
+  const tambahOrang = async (data) => {
+    const token = await repo.tambahOrang(me.id, data);
+    setTautan(`Tautan pribadi ${data.nama}: ${location.origin}${location.pathname}?t=${token}`);
+    refresh();
+  };
+  const ubahOrang = async (id, data) => {
+    await repo.ubahOrang(me.id, id, data);
+    refresh();
   };
   const simpanHiwar = async (e) => {
     e.preventDefault();
@@ -45,10 +89,20 @@ export default function Atur() {
                     <button className="btn btn-ghost btn-sm ml-auto" onClick={() => ulangToken(o.id)}>Tautan baru</button>
                   </div>
                 )}
+                {!o.peran.includes('ustadz') && (
+                  <details className="text-sm">
+                    <summary className="cursor-pointer text-base-content/60">Ubah data</summary>
+                    <div className="pt-2"><FormOrang awal={o} label="Simpan perubahan" simpan={(data) => ubahOrang(o.id, data)} /></div>
+                  </details>
+                )}
               </div>
             ))}
           </div>
           <div className="text-sm text-base-content/60 break-all">{tautan}</div>
+        </Kartu>
+        <Kartu>
+          <h3 className="font-semibold">Tambah peserta</h3>
+          <FormOrang label="Tambah dan buat tautan" simpan={tambahOrang} />
         </Kartu>
         <Kartu>
           <h3 className="font-semibold">Tambah hiwar</h3>

@@ -1,7 +1,7 @@
 import { repo } from '../repo.js';
 import { BATAS_DETIK } from '../useRekam.js';
 import { useData } from '../useData.js';
-import { CatatanUstadz, Kartu, Kepala, Langkah, Muat, fmt, useApp } from '../ui.jsx';
+import { Kartu, Kepala, Langkah, Muat, fmt, useApp } from '../ui.jsx';
 
 // Blok rekam ta'bir: rekam, dengarkan, kirim.
 function BlokRekam({ sudah, audio }) {
@@ -32,12 +32,11 @@ export default function Tabir({ h }) {
     const semua = await repo.daftarSetoran(me.id);
     const mineT = semua.find((x) => x.pemilik === me.id && x.tanggal === tgl && x.peran === 'T');
     const audioT = mineT ? (await repo.bacaSetoran(me.id, mineT.id)).audio : null;
-    const koreksi = mineT ? await repo.daftarKoreksi(me.id, mineT.id) : [];
-    return { mineT, audioT, koreksi };
+    return { mineT, audioT };
   }, [me.id, versi, tgl, j]);
 
   return (
-    <Muat s={s}>{({ mineT, audioT, koreksi }) => (
+    <Muat s={s}>{({ mineT, audioT }) => (
       <>
         <Kepala judul="Latihan hari ini" ket={mineT ? 'Selesai untuk hari ini ✓' : 'Langkah 1 dari 1'} />
         <Kartu>
@@ -50,7 +49,6 @@ export default function Tabir({ h }) {
           <BlokRekam sudah={!!mineT} audio={audioT} />
           <div className="text-sm text-error">{rekam.galat}</div>
         </Langkah>
-        <CatatanUstadz koreksi={koreksi} />
       </>
     )}</Muat>
   );
