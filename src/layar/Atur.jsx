@@ -42,7 +42,7 @@ function FormOrang({ awal, simpan, label }) {
 export default function Atur() {
   const { me, versi, refresh } = useApp();
   const [tautan, setTautan] = useState('');
-  const s = useData(async () => ({ orang: await repo.bacaOrang() }), [me.id, versi]);
+  const s = useData(async () => ({ orang: await repo.bacaOrang(), ukuran: await repo.bacaUkuran() }), [me.id, versi]);
 
   const ubahJam = async (id, jam) => {
     try { await repo.setJam(me.id, id, jam); } catch (e) { alert(e.message); }
@@ -60,6 +60,13 @@ export default function Atur() {
     await repo.ubahOrang(me.id, id, data);
     refresh();
   };
+  const simpanUkuran = async (e) => {
+    e.preventDefault();
+    try {
+      await repo.setUkuran(me.id, Number(new FormData(e.target).get('ukuran')));
+      refresh();
+    } catch (err) { alert(err.message); }
+  };
   const simpanHiwar = async (e) => {
     e.preventDefault();
     const form = e.target;
@@ -74,7 +81,7 @@ export default function Atur() {
   };
 
   return (
-    <Muat s={s}>{({ orang }) => (
+    <Muat s={s}>{({ orang, ukuran }) => (
       <>
         <Kepala judul="Atur" ket="Peserta, jam pengingat, dan teks hiwar." />
         <Kartu>
@@ -103,6 +110,15 @@ export default function Atur() {
         <Kartu>
           <h3 className="font-semibold">Tambah peserta</h3>
           <FormOrang label="Tambah dan buat tautan" simpan={tambahOrang} />
+        </Kartu>
+        <Kartu>
+          <h3 className="font-semibold">Ukuran potongan harian</h3>
+          <form onSubmit={simpanUkuran} className="flex items-end gap-2">
+            <fieldset className="fieldset"><legend className="fieldset-legend">Baris per hari (8 = 4 pasang)</legend>
+              <input key={ukuran} className="input w-full" type="number" name="ukuran" min="1" max="40" defaultValue={ukuran} required /></fieldset>
+            <button className="btn btn-primary btn-sm mb-1">Simpan</button>
+          </form>
+          <p className="text-xs text-base-content/60">Berlaku untuk jadwal yang dibuat sesudahnya.</p>
         </Kartu>
         <Kartu>
           <h3 className="font-semibold">Tambah hiwar</h3>

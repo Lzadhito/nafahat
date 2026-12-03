@@ -14,7 +14,7 @@ Acuan produk: `openspec/specs/`. Aturan kerja: `CLAUDE.md`.
 | 0 | Server & rekam dibuat, uji HP BELUM dilakukan (ditunda) | `scripts/fase0/` |
 | 1 | Selesai di data dummy. Supabase belum dipasang | `src/lib/`, `supabase/` |
 | 2 | Layar Hari ini dibuat (dummy) | `src/layar/Latihan.jsx`, `src/lib/repo-lokal.js` |
-| 3 | Layar Ustadz + Admin dibuat (dummy). Ustadz: jadwal satu minggu, rekam model bacaan. Admin: tambah dan ubah peserta. Catatan ustadz tampil keesokan harinya (sesuai spec) | `src/layar/Koreksi.jsx`, `src/layar/Atur.jsx`, `src/lib/jadwal.js` |
+| 3 | Layar Ustadz + Admin dibuat (dummy). Ustadz: jadwal satu minggu, rekam model bacaan. Admin: tambah dan ubah peserta, atur ukuran potongan harian (default 8 baris = 4 pasang). Catatan ustadz tampil keesokan harinya (sesuai spec) | `src/layar/Koreksi.jsx`, `src/layar/Atur.jsx`, `src/lib/jadwal.js` |
 | 4 | Papan + aturan pulih dibuat (`papan.js`) | `src/lib/papan.js` |
 | 5 | Pengingat Web Push dibuat (dummy). Belum diuji di HP; kunci VAPID belum dibuat (jalankan `node scripts/buat-kunci.js`) | `server/pengingat.js`, `public/sw.js`, `public/manifest.webmanifest` |
 | 6 | Simulasi 2 minggu (data buatan) memeriksa alur dan perhitungan ukuran. Uji sungguhan tetap butuh orang selama 2 minggu | `scripts/simulasi.js` |

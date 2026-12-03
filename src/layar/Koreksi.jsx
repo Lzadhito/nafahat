@@ -23,7 +23,7 @@ function KartuSetoran({ x, selesai }) {
 }
 
 // Jadwal satu minggu: hiwar per hari (potongan berikutnya) atau ta'bir (satu tema per baris).
-function FormJadwal({ hariIni, hiwar, jadwal, simpan }) {
+function FormJadwal({ hariIni, hiwar, jadwal, ukuran, simpan }) {
   const [tahap, setTahap] = useState('1');
   const kirim = async (e) => {
     e.preventDefault();
@@ -31,7 +31,7 @@ function FormJadwal({ hariIni, hiwar, jadwal, simpan }) {
     const f = Object.fromEntries(new FormData(form));
     try {
       const totalBaris = hiwar.find((h) => h.id === f.hiwarId)?.baris.length;
-      await simpan(rencanaJadwal({ tanggal: f.tanggal, tahap: Number(f.tahap), hiwarId: f.hiwarId, totalBaris, dari: Number(f.dari), ukuran: Number(f.ukuran), jumlahHari: Number(f.jumlahHari), tema: f.tema, target: f.target }));
+      await simpan(rencanaJadwal({ tanggal: f.tanggal, tahap: Number(f.tahap), hiwarId: f.hiwarId, totalBaris, dari: Number(f.dari), ukuran, jumlahHari: Number(f.jumlahHari), tema: f.tema, target: f.target }));
       form.reset();
       setTahap('1');
     } catch (err) { alert(err.message); }
@@ -47,12 +47,11 @@ function FormJadwal({ hariIni, hiwar, jadwal, simpan }) {
         <div className={tahap === '1' ? '' : 'hidden'}>
           <fieldset className="fieldset"><legend className="fieldset-legend">Hiwar</legend>
             <select className="select w-full" name="hiwarId">{hiwar.map((h) => <option key={h.id} value={h.id}>{h.judul}</option>)}</select></fieldset>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <fieldset className="fieldset"><legend className="fieldset-legend">Dari baris</legend><input className="input w-full" type="number" name="dari" defaultValue={1} min="1" /></fieldset>
-            <fieldset className="fieldset"><legend className="fieldset-legend">Baris per hari</legend><input className="input w-full" type="number" name="ukuran" defaultValue={8} min="1" /></fieldset>
             <fieldset className="fieldset"><legend className="fieldset-legend">Jumlah hari</legend><input className="input w-full" type="number" name="jumlahHari" defaultValue={1} min="1" max="7" /></fieldset>
           </div>
-          <p className="text-xs text-base-content/60">8 baris = 4 pasang tanya-jawab. Hari berikutnya mengambil potongan setelahnya.</p>
+          <p className="text-xs text-base-content/60">Tiap hari {ukuran} baris (diatur admin di layar Atur). Hari berikutnya mengambil potongan setelahnya.</p>
         </div>
         <div className={tahap === '2' ? '' : 'hidden'}>
           <fieldset className="fieldset"><legend className="fieldset-legend">Tema, satu baris per hari (maks 7)</legend>
@@ -107,10 +106,11 @@ export default function Koreksi() {
     antrean: await repo.antreanUstadz(me.id),
     jadwal: await repo.daftarJadwal(me.id),
     hiwar: await repo.daftarHiwar(),
+    ukuran: await repo.bacaUkuran(),
   }), [me.id, versi]);
 
   return (
-    <Muat s={s}>{({ antrean, jadwal, hiwar }) => {
+    <Muat s={s}>{({ antrean, jadwal, hiwar, ukuran }) => {
       const belum = antrean.filter((x) => !x.sudahDikoreksi);
       const urut = [...belum, ...antrean.filter((x) => x.sudahDikoreksi)];
       return (
@@ -124,7 +124,7 @@ export default function Koreksi() {
           </Kartu>
           <Kartu>
             <h3 className="font-semibold">Atur latihan berikutnya</h3>
-            <FormJadwal hariIni={hariLokal(me.zona, new Date())} hiwar={hiwar} jadwal={jadwal} simpan={async (daftar) => {
+            <FormJadwal hariIni={hariLokal(me.zona, new Date())} hiwar={hiwar} jadwal={jadwal} ukuran={ukuran} simpan={async (daftar) => {
               for (const j of daftar) await repo.jadwalSimpan(me.id, j);
               refresh();
             }} />

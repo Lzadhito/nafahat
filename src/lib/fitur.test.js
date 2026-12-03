@@ -110,6 +110,16 @@ test("rencana ta'bir: satu tema per baris, jumlah hari mengikuti jumlah tema", (
   assert.throws(() => rencanaJadwal({ tanggal: '2026-12-31', tahap: 2, tema: Array(8).fill('x').join('\n') }));
 });
 
+test('ukuran potongan: default 8 baris, hanya admin yang mengubah, nilai tidak sah ditolak', async () => {
+  const repo = buatRepo(dummy);
+  assert.equal(await repo.bacaUkuran(), 8);
+  await assert.rejects(repo.setUkuran('ust', 6), Ditolak);
+  await assert.rejects(repo.setUkuran('i1', 6), Ditolak);
+  for (const n of [0, -2, 2.5, 41, NaN]) await assert.rejects(repo.setUkuran('adm', n), Ditolak, String(n));
+  await repo.setUkuran('adm', 6);
+  assert.equal(await repo.bacaUkuran(), 6);
+});
+
 test('model bacaan: ustadz merekam untuk hari terjadwal, peserta mendengarnya, orang lain tidak bisa menyimpan', async () => {
   const repo = buatRepo(dummy);
   const waktu = new Date('2026-12-02T03:00:00Z'); // WIB 2 Des

@@ -22,6 +22,7 @@ export function buatRepo(awal) {
   const hiwar = structuredClone(awal.hiwar ?? []);
   const jadwal = structuredClone(awal.jadwal ?? []);
   const koreksi = [];
+  let ukuranPotongan = 8; // baris per hari; 8 baris = 4 pasang tanya-jawab. Diatur admin.
   const langganan = new Map(); // orangId -> Map(endpoint -> langganan push)
   const terkirim = new Set(); // 'orangId|tanggal': pengingat hari itu sudah terkirim
 
@@ -188,6 +189,17 @@ export function buatRepo(awal) {
       const j = jadwal.find((x) => x.tanggal === tanggal && x.tahap === 1);
       if (!j) throw new Ditolak('Hari itu belum dijadwalkan');
       j.model = audio;
+    },
+
+    async bacaUkuran() {
+      return ukuranPotongan;
+    },
+
+    // Berlaku untuk jadwal yang dibuat sesudahnya; jadwal yang sudah tersimpan tidak berubah.
+    async setUkuran(adminId, n) {
+      admin(adminId);
+      if (!Number.isInteger(n) || n < 1 || n > 40) throw new Ditolak('Ukuran potongan harus 1 sampai 40 baris');
+      ukuranPotongan = n;
     },
 
     async setJam(adminId, orangId, jam) {
