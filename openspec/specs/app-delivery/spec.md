@@ -37,10 +37,10 @@ The migrated app SHALL keep every screen, rule and Indonesian text of the curren
 
 #### Scenario: Existing tests
 - **WHEN** the automated tests run
-- **THEN** all 24 existing tests pass without changes to what they assert
+- **THEN** all existing tests pass
 
 #### Scenario: Recording flow
-- **WHEN** a participant records, listens, sends and plays the joint conversation on a 390px screen
+- **WHEN** a participant records, sends and plays back their recording on a 390px screen
 - **THEN** it works as before the migration
 
 ### Requirement: Installable with push handling

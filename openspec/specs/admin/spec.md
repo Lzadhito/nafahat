@@ -12,13 +12,6 @@ The admin SHALL manage the participant list: name, roles, ikhwan/akhwat, time zo
 - **WHEN** the admin adds a person
 - **THEN** a personal link is generated for them
 
-### Requirement: Weekly pairs
-The admin SHALL set the weekly pairs. Automatic rotation is out of scope for now.
-
-#### Scenario: Set pairs
-- **WHEN** the admin saves a week's pairs
-- **THEN** participants see their partner for that week
-
 ### Requirement: Enter dialogue text
 The admin SHALL enter dialogue text (see `lesson-content`) and set the daily slice size.
 

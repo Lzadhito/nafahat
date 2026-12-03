@@ -12,12 +12,12 @@ The ustadz SHALL set a theme per day and MAY add a grammar target (for example "
 - **WHEN** the day begins
 - **THEN** participants see the theme and target
 
-### Requirement: Record and reply
-A participant SHALL record their own part and then reply to their partner's recording. Each ta'bir submission is a single audio recording.
+### Requirement: Record own ta'bir
+A participant SHALL record their own ta'bir as a single audio recording. There is no reply step.
 
-#### Scenario: Reply
-- **WHEN** the partner's recording exists
-- **THEN** the participant can listen and record a reply
+#### Scenario: Ta'bir sent
+- **WHEN** the participant sends the recording
+- **THEN** it is visible to the owner and the ustadz only, under `access-control`
 
 ### Requirement: Short correction
 The ustadz SHALL be able to give a short correction on each ta'bir submission.

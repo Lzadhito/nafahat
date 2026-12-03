@@ -19,12 +19,12 @@ The ustadz SHALL give a short correction as text or voice on any submission (mem
 - **WHEN** the ustadz records a correction
 - **THEN** it is attached to that submission
 
-### Requirement: Model and opposite-role audio
-The ustadz SHALL be able to record model audio and the opposite role for akhwat participants.
+### Requirement: Model audio
+The ustadz SHALL be able to record model audio for a slice.
 
-#### Scenario: Record opposite role
-- **WHEN** the ustadz records a role for a slice
-- **THEN** it becomes the partner audio for the akhwat participant
+#### Scenario: Record model audio
+- **WHEN** the ustadz records model audio for a slice
+- **THEN** participants can listen to it as the model for that slice
 
 ### Requirement: Scheduling
 The ustadz SHALL be able to schedule slices (stage 1) or themes with targets (stage 2), including a whole week at once.

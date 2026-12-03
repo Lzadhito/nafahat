@@ -19,9 +19,9 @@ A day SHALL change at 00:00 local time for each person, seven days a week.
 - **WHEN** it is 23:00 for a participant in UTC+7 and already the next day for one in UTC+9
 - **THEN** the second sees the next day's slice while the first still sees today's
 
-### Requirement: Rotation and slices tolerate the offset
-Weekly pairing and daily slice assignment SHALL work correctly across zones.
+### Requirement: Slices tolerate the offset
+Daily slice assignment SHALL work correctly across zones.
 
 #### Scenario: Week boundary
 - **WHEN** a new week starts in one zone before another
-- **THEN** each person's pairing and slice are resolved from their own local date
+- **THEN** each person's slice is resolved from their own local date
