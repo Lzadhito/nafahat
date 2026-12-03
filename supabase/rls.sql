@@ -38,6 +38,18 @@ create function boleh_dengar(p_pemilik uuid) returns boolean language sql stable
   select 'ustadz' = any(peran_saya()) or auth.uid() = p_pemilik
 $$;
 
+-- Pustaka hiwar (teks dari buku, dimuat dari berkas ekstraksi yang TIDAK ada di git). Teks saja, tanpa gambar halaman.
+create table hiwar (
+  id text primary key,                 -- mis. 'aby2a-u1-1'
+  judul text not null,
+  unit int,
+  urutan int,
+  halaman_buku int,
+  status text not null default 'belum diperiksa' check (status in ('belum diperiksa', 'diperiksa')),
+  baris jsonb not null                 -- [{ no, peran, teks, ragu? }]
+);
+
+alter table hiwar enable row level security;
 alter table setoran enable row level security;
 alter table koreksi enable row level security;
 
@@ -51,6 +63,20 @@ create policy koreksi_baca on koreksi for select
   using (exists (select 1 from setoran s where s.id = setoran_id and boleh_dengar(s.pemilik)));
 
 create policy koreksi_tulis on koreksi for insert
+  with check ('ustadz' = any(peran_saya()));
+
+-- Hiwar: semua anggota kelas boleh membaca (seluruh teks, bukan hanya potongan hari ini); ustadz menyunting;
+-- admin hanya memuat hiwar baru dari berkas (insert), tidak menyunting yang ada.
+-- Aturan kunci struktur (jumlah dan urutan baris tidak berubah setelah dijadwalkan) ditegakkan di trigger sebelum update:
+-- tolak update jika jadwal.hiwar_id merujuk hiwar ini dan jumlah/urutan baris berbeda. (Tabel jadwal belum didraf.)
+create policy hiwar_baca on hiwar for select
+  using (auth.uid() is not null);
+
+create policy hiwar_muat on hiwar for insert
+  with check ('admin' = any(peran_saya()));
+
+create policy hiwar_sunting on hiwar for update
+  using ('ustadz' = any(peran_saya()))
   with check ('ustadz' = any(peran_saya()));
 
 -- Storage: bucket audio juga harus memakai aturan yang sama (belum ditulis, perlu keputusan soal pemetaan path).

@@ -156,3 +156,117 @@ test('orang: admin mengubah data peserta tanpa mengganti tautan; ustadz dan pera
   await assert.rejects(repo.ubahOrang('adm', 'adm', { nama: 'Admin', peran: ['peserta'], gender: 'ikhwan', zona: 'Asia/Jakarta' }), Ditolak);
   await assert.rejects(repo.ubahOrang('i1', 'i2', { nama: 'x', peran: ['peserta'], gender: 'ikhwan', zona: 'Asia/Jakarta' }), Ditolak);
 });
+
+// --- pustaka hiwar: muat, ubah, kunci setelah dijadwalkan ---
+const pustaka = () => ({
+  kode: 'aby2a',
+  hiwar: [
+    { unit: 1, urutan: 1, judul: 'Satu', halaman_buku: 2, baris: [
+      { peran: 'حازم', teks: 'أَمَريضٌ أَنْتَ؟' },
+      { peran: 'عامر', teks: 'نَعَمْ.', ragu: 'harakat belum jelas' },
+      { peran: 'حازم', teks: 'هَلْ ذَهَبْتَ؟' },
+      { peran: 'عامر', teks: 'لا.' },
+    ] },
+    { unit: 1, urutan: 2, judul: 'Dua', baris: [{ peran: 'أ', teks: 'سَلامٌ' }, { peran: 'ب', teks: 'وَعَلَيْكُمْ' }] },
+  ],
+});
+const pakai = (b) => b.map((x, i) => ({ ...x, no: i + 1 })); // baris asli dengan nomornya, seperti yang dikirim form
+
+test('muatPustaka: admin saja, hiwar baru "belum diperiksa", muat ulang tidak menimpa suntingan', async () => {
+  const repo = buatRepo(dummy);
+  await assert.rejects(repo.muatPustaka('ust', pustaka()), Ditolak);
+  await assert.rejects(repo.muatPustaka('i1', pustaka()), Ditolak);
+  assert.deepEqual(await repo.muatPustaka('adm', pustaka()), { ditambah: 2, dilewati: 0 });
+  const h = (await repo.daftarHiwar()).find((x) => x.id === 'aby2a-u1-1');
+  assert.equal(h.status, 'belum diperiksa');
+  assert.equal(h.halamanBuku, 2);
+  assert.equal(h.baris[1].ragu, 'harakat belum jelas');
+  assert.deepEqual(h.baris.map((b) => b.no), [1, 2, 3, 4]);
+
+  await repo.ubahHiwar('ust', 'aby2a-u1-1', { judul: 'Satu (diperbaiki)', baris: pakai(h.baris) });
+  assert.deepEqual(await repo.muatPustaka('adm', pustaka()), { ditambah: 0, dilewati: 2 });
+  assert.equal((await repo.daftarHiwar()).find((x) => x.id === 'aby2a-u1-1').judul, 'Satu (diperbaiki)');
+});
+
+test('muatPustaka: berkas rusak tidak memasukkan apa pun', async () => {
+  const repo = buatRepo(dummy);
+  const sebelum = (await repo.daftarHiwar()).length;
+  const rusak = pustaka();
+  rusak.hiwar[1].baris[0].teks = ' '; // hiwar kedua rusak, yang pertama sah
+  await assert.rejects(repo.muatPustaka('adm', rusak), Ditolak);
+  await assert.rejects(repo.muatPustaka('adm', { hiwar: [] }), Ditolak);
+  await assert.rejects(repo.muatPustaka('adm', 'bukan berkas'), Ditolak);
+  const kembar = pustaka();
+  kembar.hiwar[1].urutan = 1;
+  await assert.rejects(repo.muatPustaka('adm', kembar), Ditolak);
+  assert.equal((await repo.daftarHiwar()).length, sebelum);
+});
+
+test('ubahHiwar sebelum dijadwalkan: tambah, hapus, dan pindah baris boleh; nomor dihitung ulang', async () => {
+  const repo = buatRepo(dummy);
+  await repo.muatPustaka('adm', pustaka());
+  const asli = (await repo.daftarHiwar()).find((x) => x.id === 'aby2a-u1-1').baris;
+  // hapus baris 2, tambah baris baru di akhir, lalu tukar dua baris pertama
+  const susunan = [asli[2], asli[0], asli[3], { peran: 'حازم', teks: 'شُكْرًا' }];
+  await repo.ubahHiwar('ust', 'aby2a-u1-1', { baris: susunan });
+  const baru = (await repo.daftarHiwar()).find((x) => x.id === 'aby2a-u1-1').baris;
+  assert.deepEqual(baru.map((b) => [b.no, b.teks]), [[1, asli[2].teks], [2, asli[0].teks], [3, asli[3].teks], [4, 'شُكْرًا']]);
+});
+
+test('ubahHiwar setelah dijadwalkan: struktur terkunci, teks dan peran boleh diubah', async () => {
+  const repo = buatRepo(dummy);
+  await repo.muatPustaka('adm', pustaka());
+  await repo.jadwalSimpan('ust', { tanggal: '2026-12-03', hiwarId: 'aby2a-u1-1', dari: 1, sampai: 2 });
+  await repo.simpanModel('ust', '2026-12-03', 'audio/model.m4a');
+  const asli = pakai((await repo.daftarHiwar()).find((x) => x.id === 'aby2a-u1-1').baris);
+  const jumlah = async () => (await repo.daftarHiwar()).find((x) => x.id === 'aby2a-u1-1').baris.length;
+
+  await assert.rejects(repo.ubahHiwar('ust', 'aby2a-u1-1', { baris: [...asli, { peran: 'x', teks: 'y' }] }), Ditolak); // tambah
+  await assert.rejects(repo.ubahHiwar('ust', 'aby2a-u1-1', { baris: asli.slice(0, 3) }), Ditolak); // hapus
+  await assert.rejects(repo.ubahHiwar('ust', 'aby2a-u1-1', { baris: [asli[1], asli[0], asli[2], asli[3]] }), Ditolak); // pindah
+  await assert.rejects(repo.ubahHiwar('ust', 'aby2a-u1-1', { baris: [...asli.slice(0, 3), { peran: 'x', teks: 'y' }] }), Ditolak); // ganti satu baris dengan baris baru
+  assert.equal(await jumlah(), 4);
+
+  const diperbaiki = asli.map((b) => (b.no === 2 ? { ...b, teks: 'نَعَمْ، أَنا مَريضٌ.', peran: 'عامِر' } : b));
+  await repo.ubahHiwar('ust', 'aby2a-u1-1', { baris: diperbaiki });
+  const hari = await repo.jadwalHari('i1', new Date('2026-12-03T02:00:00Z'));
+  assert.equal(hari.baris[1].teks, 'نَعَمْ، أَنا مَريضٌ.'); // perbaikan tampil di hari yang memakai baris itu
+  assert.equal(hari.jadwal.model, 'audio/model.m4a'); // model bacaan tetap
+});
+
+test('ubahHiwar: hanya ustadz, hiwar harus ada, baris tidak boleh kosong', async () => {
+  const repo = buatRepo(dummy);
+  const baris = [{ peran: 'a', teks: 'b' }];
+  await assert.rejects(repo.ubahHiwar('adm', 'h-dummy', { baris }), Ditolak);
+  await assert.rejects(repo.ubahHiwar('i1', 'h-dummy', { baris }), Ditolak);
+  await assert.rejects(repo.ubahHiwar('ust', 'tidak-ada', { baris }), Ditolak);
+  await assert.rejects(repo.ubahHiwar('ust', 'h-dummy', { baris: [{ peran: 'a', teks: '' }] }), Ditolak);
+  await assert.rejects(repo.ubahHiwar('ust', 'h-dummy', { baris: [] }), Ditolak);
+  await assert.rejects(repo.ubahHiwar('ust', 'h-dummy', { judul: ' ', baris }), Ditolak);
+});
+
+test('status hiwar: "belum diperiksa" sampai jadwal tahap 1 pertama disimpan', async () => {
+  const repo = buatRepo(dummy);
+  await repo.muatPustaka('adm', pustaka());
+  const status = async () => (await repo.daftarHiwar()).find((x) => x.id === 'aby2a-u1-2').status;
+  assert.equal(await status(), 'belum diperiksa');
+  await repo.ubahHiwar('ust', 'aby2a-u1-2', { baris: pakai((await repo.daftarHiwar()).find((x) => x.id === 'aby2a-u1-2').baris) });
+  assert.equal(await status(), 'belum diperiksa'); // menyunting saja belum menandai diperiksa
+  await repo.jadwalSimpan('ust', { tanggal: '2026-12-03', tahap: 2, tema: 'tema' });
+  assert.equal(await status(), 'belum diperiksa'); // jadwal tahap 2 tidak menyentuh hiwar
+  await repo.jadwalSimpan('ust', { tanggal: '2026-12-04', hiwarId: 'aby2a-u1-2', dari: 1, sampai: 2 });
+  assert.equal(await status(), 'diperiksa');
+});
+
+test('jadwalHari: memuat seluruh hiwar di samping potongan hari ini, tanpa data setoran orang lain', async () => {
+  const repo = buatRepo(dummy);
+  await repo.muatPustaka('adm', pustaka());
+  await repo.jadwalSimpan('ust', { tanggal: '2026-12-03', hiwarId: 'aby2a-u1-1', dari: 3, sampai: 4 });
+  const hari = await repo.jadwalHari('a1', new Date('2026-12-03T02:00:00Z'));
+  assert.equal(hari.semua.length, 4);
+  assert.deepEqual(hari.baris.map((b) => b.no), [3, 4]);
+  assert.deepEqual([hari.jadwal.dari, hari.jadwal.sampai], [3, 4]);
+  assert.deepEqual(Object.keys(hari).sort(), ['baris', 'jadwal', 'judul', 'semua', 'tanggal']);
+  hari.semua[0].teks = 'diubah di luar'; // salinan: tidak mengubah isi repo
+  assert.notEqual((await repo.jadwalHari('a1', new Date('2026-12-03T02:00:00Z'))).semua[0].teks, 'diubah di luar');
+});

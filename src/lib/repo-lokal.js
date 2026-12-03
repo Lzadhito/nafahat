@@ -14,6 +14,15 @@ export class Ditolak extends Error {
   }
 }
 
+// Baris hiwar yang sah: peran dan teks terisi. Nomor dihitung ulang dari urutan; `ragu` (catatan keraguan) opsional.
+function periksaBaris(baris) {
+  if (!Array.isArray(baris) || !baris.length) throw new Ditolak('Hiwar butuh minimal satu baris');
+  return baris.map((b, i) => {
+    if (!String(b?.peran ?? '').trim() || !String(b?.teks ?? '').trim()) throw new Ditolak(`Baris ${i + 1}: peran dan teks wajib diisi`);
+    return { no: i + 1, peran: b.peran, teks: b.teks, ...(b.ragu ? { ragu: b.ragu } : {}) };
+  });
+}
+
 const acak = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 export function buatRepo(awal) {
@@ -101,7 +110,8 @@ export function buatRepo(awal) {
       const j = jadwal.find((x) => x.tanggal === tanggal);
       if (!j) return { tanggal, jadwal: null, baris: [] };
       const h = hiwar.find((x) => x.id === j.hiwarId);
-      return { tanggal, jadwal: j, judul: h?.judul ?? '', baris: h ? h.baris.slice(j.dari - 1, j.sampai) : [] };
+      // `semua` = seluruh hiwar untuk tampilan "Lihat seluruh hiwar"; `baris` = potongan hari ini.
+      return { tanggal, jadwal: j, judul: h?.judul ?? '', baris: h ? h.baris.slice(j.dari - 1, j.sampai) : [], semua: h ? structuredClone(h.baris) : [] };
     },
 
     async daftarJadwal(ustadzId) {
@@ -118,11 +128,50 @@ export function buatRepo(awal) {
       const i = jadwal.findIndex((x) => x.tanggal === tanggal);
       if (i >= 0) jadwal[i] = entri;
       else jadwal.push(entri);
+      if (tahap === 1) h.status = 'diperiksa'; // ustadz sudah melihat hiwar ini di pratinjau sebelum menjadwalkan
       return entri;
     },
 
     async daftarHiwar() {
       return structuredClone(hiwar);
+    },
+
+    // Ubah teks, peran, atau susunan baris. Hiwar yang sudah dijadwalkan (dirujuk entri jadwal mana pun)
+    // hanya boleh diubah teks dan perannya: jumlah dan urutan baris tetap, supaya potongan harian
+    // dan model bacaan tetap menunjuk baris yang sama. `no` pada tiap baris masukan = nomor baris aslinya.
+    async ubahHiwar(ustadzId, hiwarId, { judul, baris }) {
+      ustadz(ustadzId);
+      const h = hiwar.find((x) => x.id === hiwarId);
+      if (!h) throw new Ditolak('Hiwar tidak ditemukan');
+      const baru = periksaBaris(baris);
+      if (jadwal.some((j) => j.hiwarId === hiwarId)) {
+        const utuh = baru.length === h.baris.length && baris.every((b, i) => b.no === i + 1);
+        if (!utuh) throw new Ditolak('Hiwar sudah dijadwalkan: baris tidak bisa ditambah, dihapus, atau dipindah');
+      }
+      if (judul !== undefined) {
+        if (!String(judul).trim()) throw new Ditolak('Judul hiwar wajib diisi');
+        h.judul = judul;
+      }
+      h.baris = baru;
+    },
+
+    // Muat pustaka hiwar dari berkas ekstraksi (disimpan di luar git). Hanya menambah hiwar yang belum ada;
+    // yang sudah ada (mungkin sudah diedit ustadz) tidak ditimpa. Semua dicek dulu, salah satu rusak = tidak ada yang masuk.
+    async muatPustaka(adminId, data) {
+      admin(adminId);
+      const kode = data?.kode ?? 'aby2a';
+      if (!/^[a-z0-9]+$/.test(kode) || !Array.isArray(data?.hiwar) || !data.hiwar.length) throw new Ditolak('Berkas pustaka tidak valid');
+      const baru = new Map();
+      for (const x of data.hiwar) {
+        if (!Number.isInteger(x?.unit) || !Number.isInteger(x?.urutan) || !String(x?.judul ?? '').trim()) throw new Ditolak('Berkas pustaka tidak valid: unit, urutan, atau judul hilang');
+        const id = `${kode}-u${x.unit}-${x.urutan}`;
+        if (baru.has(id)) throw new Ditolak(`Berkas pustaka tidak valid: ${id} muncul dua kali`);
+        baru.set(id, { id, judul: x.judul, unit: x.unit, urutan: x.urutan, halamanBuku: x.halaman_buku ?? null, status: 'belum diperiksa', baris: periksaBaris(x.baris) });
+      }
+      const ada = new Set(hiwar.map((h) => h.id));
+      const tambah = [...baru.values()].filter((h) => !ada.has(h.id));
+      hiwar.push(...tambah);
+      return { ditambah: tambah.length, dilewati: baru.size - tambah.length };
     },
 
     // Antrean hari ini untuk ustadz: setoran dengan tanggal lokal ustadz.
