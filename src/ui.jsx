@@ -5,7 +5,6 @@ import { Ditolak } from './lib/repo-lokal.js';
 export const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
 
-export const peranLain = (p) => (p === 'A' ? 'B' : 'A');
 export const fmt = (d) => `${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}`;
 
 const Svg = ({ children }) => (

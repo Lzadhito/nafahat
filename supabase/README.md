@@ -9,7 +9,7 @@ node scripts/demo.js    # lihat siapa bisa melihat apa
 ```
 
 ## Isi
-- `src/lib/akses.js`: aturan murni (siapa boleh mendengar, mitra mingguan, hari lokal, nomor minggu).
+- `src/lib/akses.js`: aturan murni (siapa boleh mendengar, hari lokal, nomor minggu).
 - `src/lib/repo-lokal.js`: repo dummy. Semua method async dan memeriksa akses sebelum mengembalikan audio.
 - `src/lib/seed.js`: data buatan (nama, token, teks). Tidak ada teks ABY di sini.
 - `supabase/rls.sql`: draf skema dan kebijakan RLS. Belum dijalankan.
@@ -21,6 +21,5 @@ node scripts/demo.js    # lihat siapa bisa melihat apa
 
 ## Belum diputuskan
 - Cara tautan token dipetakan ke login Supabase (`auth.uid()`). Pilihan: sesi anonim dengan pertukaran token, atau magic link. Perlu keputusan pemilik sebelum repo Supabase dibuat.
-- Mitra mingguan dihitung dari daftar ikhwan, belum disimpan. Di Supabase tabel `mitra` harus diisi (oleh admin atau otomatis).
 - Penyimpanan audio dan aturan bucket-nya.
 - Token di data dummy masih mentah; di Supabase harus disimpan sebagai hash.

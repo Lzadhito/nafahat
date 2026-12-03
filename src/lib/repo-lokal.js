@@ -1,7 +1,7 @@
 // Repo data dummy di memori. Antarmukanya dibuat sama dengan yang nanti dipasang ke Supabase:
 // semua method async, dan akses audio selalu lewat pemeriksaan bolehDengar (sama seperti RLS).
 // Berjalan di Node dan di browser (tanpa modul Node).
-import { bolehDengar, hariLokal, menitLokal, mingguKe, mitraMinggu } from './akses.js';
+import { bolehDengar, hariLokal, menitLokal } from './akses.js';
 import { rangkaian } from './papan.js';
 
 // Pengingat dikirim paling lambat sekian menit setelah jam pengingat (jika penjadwal sempat mati).
@@ -43,12 +43,7 @@ export function buatRepo(awal) {
     return ambil(id);
   };
   const publik = ({ token, ...o }) => o; // token tidak pernah keluar dari repo
-  const mitraDari = (pemilik, tanggal) =>
-    pemilik.gender === 'ikhwan' ? mitraMinggu(ikhwan, mingguKe(tanggal)).get(pemilik.id) ?? null : null;
-  const bolehSetoran = (lihat, s) => {
-    const pemilik = ambil(s.pemilik);
-    return bolehDengar(lihat, pemilik, mitraDari(pemilik, s.tanggal));
-  };
+  const bolehSetoran = (lihat, s) => bolehDengar(lihat, ambil(s.pemilik));
 
   return {
     async masuk(token) {
@@ -58,19 +53,6 @@ export function buatRepo(awal) {
 
     async bacaOrang() {
       return [...orang.values()].map(publik);
-    },
-
-    async mitraSaya(lihatId, tanggal) {
-      const lihat = ambil(lihatId);
-      const id = mitraDari(lihat, tanggal);
-      return id ? publik(ambil(id)) : null;
-    },
-
-    // Tabel mitra satu minggu. Hanya admin; tidak memuat audio.
-    async mitraTabel(adminId, tanggal) {
-      admin(adminId);
-      const peta = mitraMinggu(ikhwan, mingguKe(tanggal));
-      return [...peta].filter(([a, b]) => a < b).map(([a, b]) => [publik(ambil(a)).nama, publik(ambil(b)).nama]);
     },
 
     // Seperti SELECT dengan RLS: baris yang tidak boleh dilihat tidak pernah dikembalikan. Path audio juga disembunyikan.
@@ -86,18 +68,14 @@ export function buatRepo(awal) {
       return s;
     },
 
-    async tambahSetoran(pemilikId, { peran, audio, untuk = null, waktu = new Date() }) {
+    // Tahap 1: peran 'A' atau 'B'. Tahap 2: 'T' = ta'bir sendiri.
+    async tambahSetoran(pemilikId, { peran, audio, waktu = new Date() }) {
       const p = ambil(pemilikId);
       const tanggal = hariLokal(p.zona, waktu);
       if (setoran.some((s) => s.pemilik === pemilikId && s.tanggal === tanggal && s.peran === peran)) {
         throw new Ditolak('Setoran untuk peran ini sudah terkirim');
       }
-      // Tahap 2: 'T' = ta'bir sendiri, 'R' = balasan. Balasan wajib menunjuk setoran 'T' yang boleh didengar pengirimnya.
-      if (peran === 'R') {
-        const asal = setoran.find((x) => x.id === untuk && x.peran === 'T');
-        if (!asal || !bolehSetoran(p, asal) || asal.pemilik === pemilikId) throw new Ditolak('Balasan harus untuk ta\'bir mitra');
-      }
-      const s = { id: acak(6), pemilik: pemilikId, tanggal, peran, audio, untuk, waktu: waktu.toISOString() };
+      const s = { id: acak(6), pemilik: pemilikId, tanggal, peran, audio, waktu: waktu.toISOString() };
       setoran.push(s);
       return s;
     },
@@ -150,7 +128,7 @@ export function buatRepo(awal) {
       return k;
     },
 
-    // Koreksi ikut aturan setoran induknya (pemilik, mitra minggu itu, ustadz).
+    // Koreksi ikut aturan setoran induknya (pemilik dan ustadz).
     async daftarKoreksi(lihatId, setoranId) {
       const lihat = ambil(lihatId);
       const s = setoran.find((x) => x.id === setoranId);

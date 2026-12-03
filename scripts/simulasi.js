@@ -20,8 +20,7 @@ export async function simulasi() {
       if (acak() > peluang[o.id] * (d >= 7 ? 0.9 : 1)) continue; // sedikit menurun di minggu kedua
       const waktu = new Date(MULAI + d * 86_400_000 + (o.zona === 'Asia/Seoul' ? 0 : 3600_000) + acak() * 3600_000 * 10);
       const t = hariLokal(o.zona, waktu);
-      const pas = await repo.mitraSaya(o.id, t);
-      await repo.tambahSetoran(o.id, { peran: peranHari(t, o.id, pas?.id), audio: 'sim', waktu });
+      await repo.tambahSetoran(o.id, { peran: peranHari(t), audio: 'sim', waktu });
       sesi.push(60 * (3 + acak() * 3)); // detik, tebakan 3-6 menit
     }
   }
@@ -31,20 +30,8 @@ export async function simulasi() {
     const n = semua.filter((s) => s.tanggal >= tgl(dari) && s.tanggal < tgl(sampai)).length;
     return persen(n, peserta.length * (sampai - dari));
   };
-  // Gabungan lengkap: kedua anggota mitra setor hari yang sama (ikhwan saja; akhwat bermitra dengan ustadz).
-  let lengkap = 0, total = 0;
-  for (let d = 0; d < HARI; d++) {
-    const t = tgl(d);
-    for (const o of peserta.filter((x) => x.gender === 'ikhwan')) {
-      const pas = await repo.mitraSaya(o.id, t);
-      if (!pas || o.id > pas.id) continue;
-      total++;
-      if ([o.id, pas.id].every((id) => semua.some((s) => s.pemilik === id && s.tanggal === t))) lengkap++;
-    }
-  }
   return {
     setorPerHariMinggu1: per(0, 7), setorPerHariMinggu2: per(7, 14),
-    gabunganLengkap: persen(lengkap, total),
     rataSesiMenit: +(sesi.reduce((a, b) => a + b, 0) / sesi.length / 60).toFixed(1),
     koreksiPerHari: +(semua.length / HARI).toFixed(1),
   };

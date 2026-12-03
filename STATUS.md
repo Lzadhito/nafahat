@@ -1,6 +1,6 @@
 # Status pengerjaan (baca ini dulu di setiap sesi baru)
 
-Acuan produk: `docs/rencana-produk.md`. Aturan kerja: `CLAUDE.md`.
+Acuan produk: `openspec/specs/`. Aturan kerja: `CLAUDE.md`.
 
 ## Keputusan pemilik (sudah pasti)
 - Backend: Supabase (akses per baris di database). Dibuat dulu sebagai data dummy, Supabase dipasang belakangan.
@@ -18,7 +18,7 @@ Acuan produk: `docs/rencana-produk.md`. Aturan kerja: `CLAUDE.md`.
 | 4 | Papan + aturan pulih dibuat (`papan.js`) | `src/lib/papan.js` |
 | 5 | Pengingat Web Push dibuat (dummy). Belum diuji di HP; kunci VAPID belum dibuat (jalankan `node scripts/buat-kunci.js`) | `server/pengingat.js`, `public/sw.js`, `public/manifest.webmanifest` |
 | 6 | Simulasi 2 minggu (data buatan) memeriksa alur dan perhitungan ukuran. Uji sungguhan tetap butuh orang selama 2 minggu | `scripts/simulasi.js` |
-| 7 | Selesai (dummy): jadwal tahap 2 + tema + target, rekam ta'bir, balas mitra, koreksi | `src/layar/Tabir.jsx`, `src/layar/Koreksi.jsx` |
+| 7 | Selesai (dummy): jadwal tahap 2 + tema + target, rekam ta'bir, koreksi | `src/layar/Tabir.jsx`, `src/layar/Koreksi.jsx` |
 | UI | Desain ulang tampilan (2 Des 2026): menu bawah Latihan / Kelas / Koreksi / Atur (= Hari ini / Papan / Ustadz / Admin di rencana), langkah bernomor di Latihan, tanpa onboarding. Sudah dicek di browser 390px (Latihan tahap 1 + ta'bir akhwat, Kelas, Koreksi, Atur, rekam-kirim-gabungan dengan mikrofon palsu). Belum di HP asli | `src/` |
 
 Uji otomatis: `npm test` (Vitest, 24 lulus: akses/repo/papan, pengingat, simulasi). Uji Fase 0 terpisah: `node scripts/fase0/test.mjs` (butuh ffmpeg).
@@ -39,9 +39,8 @@ Uji browser (Chromium headless, mikrofon palsu, layar 390px) lulus untuk alur ta
 - Supabase gratis: proyek berhenti sendiri setelah ±1 minggu tanpa aktivitas; penyimpanan 1 GB (±5 MB per hari audio 64 kbps, sekitar 6 bulan). Mungkin perlu aturan hapus audio lama.
 - Fase 5: penjadwal produksi (cron tiap 5 menit) memilih setelah Supabase terpasang. Pilihan: pg_cron + Edge Function, GitHub Actions, atau Cloudflare Cron.
 - Fase 5: iPhone hanya menerima push dari aplikasi yang ditambahkan ke Layar Utama, dan data aplikasi itu terpisah dari Safari. Bagaimana token tautan sampai ke aplikasi terpasang?
-- Peran A/B: sekarang mitra selalu berlawanan (id lebih besar dapat kebalikan), bergantian tiap hari. Setuju? Zona waktu berbeda masih memakai tanggal masing-masing.
-- Tahap 2: akhwat hanya merekam ta'bir (mitranya ustadz, tidak ada balasan). Setuju?
-- Gabungan: putar per baris (butuh audio dipotong) atau per rekaman utuh (sekarang)?
+- Peran A/B: sekarang sama untuk semua peserta, bergantian tiap hari (tanpa mitra). Setuju? Zona waktu berbeda masih memakai tanggal masing-masing.
+- Tanpa mitra: langkah "dengar gabungan" dihapus; peserta hanya merekam bagiannya sendiri. Apakah ini final? Spec di `openspec/specs/` sudah disesuaikan (tanpa pasangan).
 - Pemetaan token tautan ke login Supabase (`supabase/README.md`).
 - Penyimpanan dan aturan bucket audio.
 

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { hariLokal } from '../lib/akses.js';
 import { repo } from '../repo.js';
 import { useData } from '../useData.js';
 import { Kartu, Kepala, Muat, useApp } from '../ui.jsx';
@@ -8,10 +7,7 @@ import { Kartu, Kepala, Muat, useApp } from '../ui.jsx';
 export default function Atur() {
   const { me, versi, refresh } = useApp();
   const [tautan, setTautan] = useState('');
-  const s = useData(async () => ({
-    orang: await repo.bacaOrang(),
-    mitra: await repo.mitraTabel(me.id, hariLokal('Asia/Jakarta', new Date())),
-  }), [me.id, versi]);
+  const s = useData(async () => ({ orang: await repo.bacaOrang() }), [me.id, versi]);
 
   const ubahJam = async (id, jam) => {
     try { await repo.setJam(me.id, id, jam); } catch (e) { alert(e.message); }
@@ -34,9 +30,9 @@ export default function Atur() {
   };
 
   return (
-    <Muat s={s}>{({ orang, mitra }) => (
+    <Muat s={s}>{({ orang }) => (
       <>
-        <Kepala judul="Atur" ket="Peserta, jam pengingat, mitra mingguan, dan teks hiwar." />
+        <Kepala judul="Atur" ket="Peserta, jam pengingat, dan teks hiwar." />
         <Kartu>
           <h3 className="font-semibold">Peserta</h3>
           <div className="divide-y divide-base-200">
@@ -53,10 +49,6 @@ export default function Atur() {
             ))}
           </div>
           <div className="text-sm text-base-content/60 break-all">{tautan}</div>
-        </Kartu>
-        <Kartu>
-          <h3 className="font-semibold">Mitra minggu ini</h3>
-          <div className="flex flex-wrap gap-2">{mitra.map(([a, b]) => <span key={`${a}-${b}`} className="badge badge-lg badge-outline">{a} ↔ {b}</span>)}</div>
         </Kartu>
         <Kartu>
           <h3 className="font-semibold">Tambah hiwar</h3>

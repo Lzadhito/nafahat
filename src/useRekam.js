@@ -20,7 +20,7 @@ export function useRekam() {
     }
   }, []);
 
-  async function mulai(peran, milik = '', untuk = null) {
+  async function mulai(peran, milik = '') {
     setGalat('');
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -32,11 +32,11 @@ export function useRekam() {
         stream.getTracks().forEach((t) => t.stop());
         clearInterval(timer.current);
         const blob = new Blob(potongan.current, { type: r.mimeType });
-        setS({ status: 'selesai', peran, milik, untuk, url: URL.createObjectURL(blob), detik: 0 });
+        setS({ status: 'selesai', peran, milik, url: URL.createObjectURL(blob), detik: 0 });
       };
       r.start();
       const t0 = Date.now();
-      setS({ status: 'merekam', peran, milik, untuk, detik: 0 });
+      setS({ status: 'merekam', peran, milik, detik: 0 });
       timer.current = setInterval(() => {
         const d = Math.floor((Date.now() - t0) / 1000);
         setS((x) => (x.status === 'merekam' && x.detik !== d ? { ...x, detik: d } : x));

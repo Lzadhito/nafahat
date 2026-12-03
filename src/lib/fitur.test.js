@@ -32,7 +32,7 @@ test('jadwal: hanya ustadz yang boleh menyimpan', async () => {
   await assert.rejects(repo.jadwalSimpan('i1', { tanggal: '2026-12-02', hiwarId: 'h-dummy' }), Ditolak);
 });
 
-test('koreksi: ustadz menulis, pemilik dan mitra membaca, orang lain tidak', async () => {
+test('koreksi: ustadz menulis, pemilik membaca, orang lain tidak', async () => {
   const repo = buatRepo(dummy);
   const k = await repo.tambahKoreksi('ust', 's-a1', { isi: 'Harakat kata kedua' });
   assert.ok(k.id);
@@ -58,12 +58,6 @@ test('papan: tanpa audio dan memuat status semua peserta', async () => {
   assert.equal(rows.find((r) => r.id === 'i1').rangkaian >= 0, true);
 });
 
-test('mitra tabel: hanya admin', async () => {
-  const repo = buatRepo(dummy);
-  assert.equal((await repo.mitraTabel('adm', '2026-12-01')).length, 3);
-  await assert.rejects(repo.mitraTabel('i1', '2026-12-01'), Ditolak);
-});
-
 test("ta'bir: jadwal tahap 2 tanpa hiwar, tema wajib", async () => {
   const repo = buatRepo(dummy);
   await assert.rejects(repo.jadwalSimpan('ust', { tanggal: '2026-12-02', tahap: 2, tema: ' ' }), Ditolak);
@@ -72,17 +66,11 @@ test("ta'bir: jadwal tahap 2 tanpa hiwar, tema wajib", async () => {
   assert.equal((await repo.jadwalHari('i1', new Date('2026-12-02T03:00:00Z'))).jadwal.tema, 'Perkenalan');
 });
 
-test("ta'bir: balasan hanya untuk ta'bir mitra; akhwat tidak bisa dibalas ikhwan", async () => {
+test("ta'bir: direkam sekali per hari, dan tidak terlihat peserta lain", async () => {
   const repo = buatRepo(dummy);
   const w = new Date('2026-12-02T03:00:00Z');
-  const tgl = '2026-12-02';
-  const pas = await repo.mitraSaya('i1', tgl);
-  const t = await repo.tambahSetoran(pas.id, { peran: 'T', audio: 'x', waktu: w });
-  const r = await repo.tambahSetoran('i1', { peran: 'R', audio: 'y', untuk: t.id, waktu: w });
-  assert.equal(r.untuk, t.id);
-  await assert.rejects(repo.tambahSetoran('i1', { peran: 'R', audio: 'z', untuk: t.id, waktu: w }), Ditolak); // dua kali
-  const ta = await repo.tambahSetoran('a1', { peran: 'T', audio: 'x', waktu: w });
-  const lain = ['i1', 'i2', 'i3', 'i4', 'i5', 'adm'].find((id) => id !== pas.id && id !== 'i1');
-  await assert.rejects(repo.tambahSetoran(lain, { peran: 'R', audio: 'q', untuk: ta.id, waktu: w }), Ditolak);
-  await assert.rejects(repo.tambahSetoran('i1', { peran: 'R', audio: 'q', untuk: 'tidak-ada', waktu: w }), Ditolak);
+  const t = await repo.tambahSetoran('i1', { peran: 'T', audio: 'x', waktu: w });
+  await assert.rejects(repo.tambahSetoran('i1', { peran: 'T', audio: 'y', waktu: w }), Ditolak);
+  assert.equal((await repo.daftarSetoran('i2')).some((s) => s.id === t.id), false);
+  assert.equal((await repo.daftarSetoran('ust')).some((s) => s.id === t.id), true);
 });

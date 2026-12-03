@@ -1,25 +1,11 @@
 // node --test fase1/test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { bolehDengar, hariLokal, mingguKe, mitraMinggu } from './akses.js';
+import { bolehDengar, hariLokal, mingguKe, peranHari } from './akses.js';
 import { buatRepo, Ditolak } from './repo-lokal.js';
 import { dummy } from './seed.js';
 
-const IKHWAN = ['adm', 'i1', 'i2', 'i3', 'i4', 'i5'];
 const orang = (id) => dummy.orang.find((o) => o.id === id);
-
-test('mitra: 5 minggu berbeda, tiap minggu mitra lengkap, semua kombinasi muncul', () => {
-  const semua = new Set();
-  for (let m = 0; m < 5; m++) {
-    const p = mitraMinggu(IKHWAN, m);
-    assert.equal(p.size, 6);
-    for (const [a, b] of p) {
-      assert.equal(p.get(b), a);
-      semua.add([a, b].sort().join('-'));
-    }
-  }
-  assert.equal(semua.size, 15); // 6 orang: 15 kombinasi unik
-});
 
 test('hari lokal: satu saat, dua tanggal berbeda antara WIB dan KST', () => {
   const saat = new Date('2026-12-01T16:30:00Z'); // WIB 23:30 hari ini, KST 01:30 besok
@@ -40,13 +26,15 @@ test('akses setoran akhwat: hanya pemilik dan ustadz, tidak ada pengecualian', (
   for (const id of ['adm', 'i1', 'i5']) assert.equal(boleh(id), false, id);
 });
 
-test('akses setoran ikhwan: pemilik, mitra minggu itu, dan ustadz saja', () => {
-  const pemilik = orang('i1');
-  const mitra = mitraMinggu(IKHWAN, mingguKe('2026-12-01')).get('i1');
-  for (const id of ['i1', mitra, 'ust']) assert.equal(bolehDengar(orang(id), pemilik, mitra), true, id);
-  for (const id of IKHWAN.filter((x) => x !== 'i1' && x !== mitra)) {
-    assert.equal(bolehDengar(orang(id), pemilik, mitra), false, id);
-  }
+test('akses setoran ikhwan: hanya pemilik dan ustadz, sama seperti akhwat', () => {
+  const i1 = orang('i1');
+  for (const id of ['i1', 'ust']) assert.equal(bolehDengar(orang(id), i1), true, id);
+  for (const id of ['adm', 'i2', 'i5', 'a1']) assert.equal(bolehDengar(orang(id), i1), false, id);
+});
+
+test('peran hari ini bergantian tiap hari, sama untuk semua peserta', () => {
+  assert.notEqual(peranHari('2026-12-01'), peranHari('2026-12-02'));
+  assert.equal(peranHari('2026-12-01'), peranHari('2026-12-01'));
 });
 
 test('repo: daftar setoran hanya berisi baris yang boleh dilihat, tanpa path audio', async () => {
