@@ -20,6 +20,6 @@ node scripts/demo.js    # lihat siapa bisa melihat apa
 3. Jalankan `supabase/rls.sql` di proyek Supabase. Kebijakan di sana harus lolos tes yang sama.
 
 ## Belum diputuskan
-- Cara tautan token dipetakan ke login Supabase (`auth.uid()`). Pilihan: sesi anonim dengan pertukaran token, atau magic link. Perlu keputusan pemilik sebelum repo Supabase dibuat.
+- Keputusan pemilik: tautan dipetakan ke login lewat sesi anonim Supabase; server memetakan token ke orang (`auth.uid()`). Rancangan rinci dibuat saat repo Supabase dikerjakan.
 - Penyimpanan audio dan aturan bucket-nya.
 - Token di data dummy masih mentah; di Supabase harus disimpan sebagai hash.

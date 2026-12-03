@@ -7,6 +7,13 @@ Acuan produk: `openspec/specs/`. Aturan kerja: `CLAUDE.md`.
 - Pengingat: Web Push (notifikasi PWA). TIDAK pakai WhatsApp Business API, bot, atau library tidak resmi.
 - Fase 0 (uji HP asli) ditunda sampai semua fase dibangun di data dummy.
 - Buku: ABY Jilid 2A. Teks ABY tidak boleh masuk repo (hak cipta).
+- Ukuran potongan harian diatur admin (default 8 baris = 4 pasang). Catatan ustadz tampil keesokan harinya.
+- Hanya pilihan gratis. Lisensi MIT (berkas `LICENSE`); nama dummy di `src/lib/seed.js` boleh publik (karangan).
+- Tautan ke login Supabase: sesi anonim Supabase, server memetakan token ke orang. Dikerjakan saat Supabase dipasang.
+- Tautan di iPhone: aplikasi terpasang meminta tautan ditempel sekali saat pertama dibuka.
+- Penjadwal push: GitHub Actions tiap 5 menit (gratis selama repo publik; bisa telat beberapa menit).
+- Audio: semua pengolahan di sisi klien, tanpa server. Rekam `audio/mp4` jika didukung; ffmpeg.wasm hanya jika uji HP Fase 0 menunjukkan perlu.
+- Rekaman dihapus setelah 30 hari (menjaga penyimpanan Supabase di bawah 1 GB). Dikerjakan saat Supabase dipasang.
 
 ## Status per fase
 | Fase | Status | Lokasi |
@@ -33,15 +40,10 @@ Uji browser (Chromium headless, mikrofon palsu, layar 390px) lulus untuk alur ta
 - Tata letak: `src/` aplikasi dan aturan (`src/lib/`), `server/` pengiriman push, `scripts/` alat sekali pakai, `public/` service worker + manifest + ikon, `supabase/` draf RLS.
 
 ## Pertanyaan terbuka
-- Open source: lisensi apa (MIT atau AGPL), dan apakah nama dummy di `src/lib/seed.js` boleh publik?
 - Format audio tanpa ffmpeg di server: kalau iPhone tidak bisa memutar rekaman Android (atau sebaliknya), pilihan gratis: rekam sebagai `audio/mp4` jika didukung, atau ubah di browser dengan ffmpeg.wasm (±25 MB, dimuat saat pertama merekam). Uji HP Fase 0 yang memutuskan.
-- Penjadwal push: pg_cron + Edge Function Supabase atau Cloudflare Cron Trigger (keduanya gratis; cek `web-push` berjalan di runtime itu).
-- Supabase gratis: proyek berhenti sendiri setelah ±1 minggu tanpa aktivitas; penyimpanan 1 GB (±5 MB per hari audio 64 kbps, sekitar 6 bulan). Mungkin perlu aturan hapus audio lama.
-- Fase 5: penjadwal produksi (cron tiap 5 menit) memilih setelah Supabase terpasang. Pilihan: pg_cron + Edge Function, GitHub Actions, atau Cloudflare Cron.
-- Fase 5: iPhone hanya menerima push dari aplikasi yang ditambahkan ke Layar Utama, dan data aplikasi itu terpisah dari Safari. Bagaimana token tautan sampai ke aplikasi terpasang?
+- Supabase gratis: proyek berhenti sendiri setelah ±1 minggu tanpa aktivitas (kelas harian jadi aman); penyimpanan 1 GB (±5 MB per hari audio 64 kbps).
 - Peran A/B: sekarang sama untuk semua peserta, bergantian tiap hari (tanpa mitra). Setuju? Zona waktu berbeda masih memakai tanggal masing-masing.
 - Tanpa mitra: langkah "dengar gabungan" dihapus; peserta hanya merekam bagiannya sendiri. Apakah ini final? Spec di `openspec/specs/` sudah disesuaikan (tanpa pasangan).
-- Pemetaan token tautan ke login Supabase (`supabase/README.md`).
 - Penyimpanan dan aturan bucket audio.
 
 ## Cara melanjutkan di sesi baru

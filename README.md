@@ -47,11 +47,14 @@ npm run build
 Stack: Vite + React (client-rendered), Tailwind + daisyUI, static hosting on Cloudflare, Supabase planned for data. Technical decisions are open for discussion.
 
 ## Open questions
-- License (MIT or AGPL).
-- Audio format across iPhone and Android.
-- Production scheduler for push reminders.
-- How long recordings are kept (default idea: delete after ~30 days).
-- How a personal link reaches the installed iPhone app.
+- Audio format across iPhone and Android (decided by the real-phone test).
+
+## Decisions
+- License: MIT.
+- Push reminders: scheduled by GitHub Actions every 5 minutes (free while the repo is public).
+- Recordings are deleted after 30 days.
+- The installed iPhone app asks for the personal link once on first open.
+- A personal link maps to an anonymous Supabase session; the server maps the token to the person.
 
 ## Deferred
 AI conversation partner, vocabulary module, weekly recap, automatic pair rotation, listening-to-lectures exercises.
