@@ -43,18 +43,22 @@ function Hiwar({ h }) {
   const [samar, setSamar] = useState(false);
   const tgl = h.tanggal;
 
+  // Sisi hari ini (A/B) memegang semua tokoh yang ditetapkan ke sisi itu. Kalau potongan hari ini tidak punya
+  // satu baris pun dari sisimu, seluruh potongan menjadi bagianmu.
+  const peran = peranHari(tgl);
+  const adaBagian = h.baris.some((b) => h.sisi[b.peran] === peran);
+  const punyaku = (b) => !adaBagian || h.sisi[b.peran] === peran;
+  const milik = [...new Set(h.baris.filter(punyaku).map((b) => b.peran))].join(' · ');
+
   const s = useData(async () => {
-    const peran = peranHari(tgl);
-    const label = [...new Set(h.baris.map((b) => b.peran))];
-    const milik = label[peran === 'A' ? 0 : 1];
     const semua = await repo.daftarSetoran(me.id);
     const mine = semua.find((x) => x.pemilik === me.id && x.tanggal === tgl && x.peran === peran);
     const mineAudio = mine ? (await repo.bacaSetoran(me.id, mine.id)).audio : null;
-    return { peran, milik, mine, mineAudio };
+    return { mine, mineAudio };
   }, [me.id, versi, tgl, h.jadwal]);
 
   return (
-    <Muat s={s}>{({ peran, milik, mine, mineAudio }) => {
+    <Muat s={s}>{({ mine, mineAudio }) => {
       const status = mine ? 'Selesai untuk hari ini ✓' : 'Langkah 1 dari 2';
 
       const kirim = async () => {
@@ -85,8 +89,8 @@ function Hiwar({ h }) {
             {h.jadwal.model && <><p className="text-sm">Dengarkan model dulu:</p><audio className="w-full" controls src={h.jadwal.model} /></>}
             <div className={samar ? 'samar' : ''}>
               {h.baris.map((b, i) => (
-                <p key={i} className={`arab ${b.peran === milik ? 'milik' : ''}`}>
-                  <span className={`badge ${b.peran === milik ? 'badge-primary' : 'badge-ghost'} badge-sm`}>{b.peran}{b.peran === milik ? ' · bagianmu' : ''}</span><br />{b.teks}
+                <p key={i} className={`arab ${punyaku(b) ? 'milik' : ''}`}>
+                  <span className={`badge ${punyaku(b) ? 'badge-primary' : 'badge-ghost'} badge-sm`}>{b.peran}{punyaku(b) ? ' · bagianmu' : ''}</span><br />{b.teks}
                 </p>
               ))}
             </div>
@@ -97,6 +101,22 @@ function Hiwar({ h }) {
           <Langkah no={2} judul="Rekam bagianmu" status={mine ? 'selesai' : 'aktif'}>
             {setor}<div className="text-sm text-error">{rekam.galat}</div>
           </Langkah>
+          {rekam.status !== 'merekam' && h.semua.length > 0 && (
+            <Kartu>
+              <details>
+                <summary className="cursor-pointer font-semibold">Lihat seluruh hiwar</summary>
+                <p className="text-xs text-base-content/60 mt-2">{h.judul} · baris hari ini ({h.jadwal.dari}–{h.jadwal.sampai}) ditandai.</p>
+                {h.semua.map((b) => {
+                  const hariIni = b.no >= h.jadwal.dari && b.no <= h.jadwal.sampai;
+                  return (
+                    <p key={b.no} className={`arab ${hariIni ? 'milik' : 'opacity-50'}`}>
+                      <span className={`badge ${hariIni ? 'badge-primary' : 'badge-ghost'} badge-sm`}>{b.no}. {b.peran}</span><br />{b.teks}
+                    </p>
+                  );
+                })}
+              </details>
+            </Kartu>
+          )}
         </>
       );
     }}</Muat>

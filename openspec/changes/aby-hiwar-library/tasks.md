@@ -24,17 +24,17 @@
 
 ## 4. Ustadz picker, preview and editing (Koreksi)
 
-- [ ] 4.1 Replace the title-only dropdown in `FormJadwal` (`src/layar/Koreksi.jsx`) with a picker listing unit, title, book page and review status. Verify in the browser that the list shows those fields for the loaded library.
-- [ ] 4.2 Add the preview under the picker: full text with line numbers and role labels, flagged lines highlighted with their note, and date dividers from `rencanaJadwal` using the form's start date, start line and days. Verify in the browser: changing days or start line moves the dividers; a flagged line (page 30, line 6) is highlighted.
-- [ ] 4.2b Show each speaker's side (A/B) in the preview with a switch, saved through `ubahHiwar`'s `sisi`. Verify in the browser with `aby2a-u2-2` (7 speakers): defaults alternate, switching moves a speaker, a change that empties a side shows the error.
-- [ ] 4.3 Make the preview editable using a draft copy in component state: edit text and role per line; add and delete line controls only when the hiwar is unscheduled. "Simpan jadwal" calls `ubahHiwar` and then the schedule save; picking another hiwar discards the draft. Verify in the browser: a corrected line reaches the participant's Latihan; leaving without saving changes nothing; a previously scheduled hiwar shows no add/delete controls.
-- [ ] 4.4 Update existing Koreksi tests or the 2-week simulation only if they break. Verify `npm test` passes.
+- [x] 4.1 Replace the title-only dropdown in `FormJadwal` (`src/layar/Koreksi.jsx`) with a picker listing unit, title, book page and review status. Verify in the browser that the list shows those fields for the loaded library.
+- [x] 4.2 Add the preview under the picker: full text with line numbers and role labels, flagged lines highlighted with their note, and date dividers from `rencanaJadwal` using the form's start date, start line and days. Verify in the browser: changing days or start line moves the dividers; a flagged line (page 30, line 6) is highlighted.
+- [x] 4.2b Show each speaker's side (A/B) in the preview with a switch, saved through `ubahHiwar`'s `sisi`. Verify in the browser with `aby2a-u2-2` (7 speakers): defaults alternate, switching moves a speaker, a change that empties a side shows the error.
+- [x] 4.3 Make the preview editable using a draft copy in component state: edit text and role per line; add and delete line controls only when the hiwar is unscheduled. "Simpan jadwal" calls `ubahHiwar` and then the schedule save; picking another hiwar discards the draft. Verify in the browser: a corrected line reaches the participant's Latihan; leaving without saving changes nothing; a previously scheduled hiwar shows no add/delete controls.
+- [x] 4.4 Update existing Koreksi tests or the 2-week simulation only if they break. Verify `npm test` passes.
 
 ## 5. Full hiwar for participants (Latihan)
 
-- [ ] 5.0 Replace the "first or second label" logic in `src/layar/Latihan.jsx` with the side map: mark every line of today's side as "bagianmu" and list that side's speakers in the recording prompt; when today's side has no line in the slice, treat the whole slice as the participant's part. Verify in the browser with `aby2a-u8-2`: on A and B days different speakers are marked, and all of a side's speakers are marked at once; a slice with none of the side's lines is fully marked.
-- [ ] 5.1 Add a "Lihat seluruh hiwar" collapsible to the hiwar view in `src/layar/Latihan.jsx` with today's lines highlighted, hidden while `rekam.status` is `merekam`. Verify in the browser at 390px: all lines shown with today's highlighted; the control is absent during recording and returns afterwards.
-- [ ] 5.2 Verify the akhwat and ikhwan participant views both show the full hiwar and that nothing in it exposes another participant's recording (`npm test` access tests pass unchanged).
+- [x] 5.0 Replace the "first or second label" logic in `src/layar/Latihan.jsx` with the side map: mark every line of today's side as "bagianmu" and list that side's speakers in the recording prompt; when today's side has no line in the slice, treat the whole slice as the participant's part. Verify in the browser with `aby2a-u8-2`: on A and B days different speakers are marked, and all of a side's speakers are marked at once; a slice with none of the side's lines is fully marked.
+- [x] 5.1 Add a "Lihat seluruh hiwar" collapsible to the hiwar view in `src/layar/Latihan.jsx` with today's lines highlighted, hidden while `rekam.status` is `merekam`. Verify in the browser at 390px: all lines shown with today's highlighted; the control is absent during recording and returns afterwards.
+- [x] 5.2 Verify the akhwat and ikhwan participant views both show the full hiwar and that nothing in it exposes another participant's recording (`npm test` access tests pass unchanged).
 
 ## 6. Wrap-up
 
