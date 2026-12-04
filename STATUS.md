@@ -27,8 +27,9 @@ Acuan produk: `openspec/specs/`. Aturan kerja: `CLAUDE.md`.
 | 6 | Simulasi 2 minggu (data buatan) memeriksa alur dan perhitungan ukuran. Uji sungguhan tetap butuh orang selama 2 minggu | `scripts/simulasi.js` |
 | 7 | Selesai (dummy): jadwal tahap 2 + tema + target, rekam ta'bir, koreksi | `src/layar/Tabir.jsx`, `src/layar/Koreksi.jsx` |
 | UI | Desain ulang tampilan (2 Des 2026): menu bawah Latihan / Kelas / Koreksi / Atur (= Hari ini / Papan / Ustadz / Admin di rencana), langkah bernomor di Latihan, tanpa onboarding. Sudah dicek di browser 390px (Latihan tahap 1 + ta'bir akhwat, Kelas, Koreksi, Atur, rekam-kirim-gabungan dengan mikrofon palsu). Belum di HP asli | `src/` |
+| Pustaka | Pustaka hiwar ABY 2A dibuat (perubahan OpenSpec `aby-hiwar-library`, belum diarsipkan): 16 hiwar hasil ekstraksi, dimuat admin di Atur, diperiksa dan disunting ustadz di pratinjau sebelum dijadwalkan, sisi A/B untuk dialog banyak tokoh, "Lihat seluruh hiwar" untuk peserta. Belum diuji di HP asli | `src/layar/PratinjauHiwar.jsx`, `src/layar/Koreksi.jsx`, `src/lib/repo-lokal.js` |
 
-Uji otomatis: `npm test` (Vitest, 30 lulus: akses/repo/papan/jadwal, pengingat, simulasi). Uji Fase 0 terpisah: `node scripts/fase0/test.mjs` (butuh ffmpeg).
+Uji otomatis: `npm test` (Vitest, 41 lulus: akses/repo/papan/jadwal, pengingat, simulasi). Uji Fase 0 terpisah: `node scripts/fase0/test.mjs` (butuh ffmpeg).
 Uji browser (Chromium headless, mikrofon palsu, layar 390px) lulus untuk alur tahap 1 dan tahap 2; tangkapan layar di `output/demo/`. Belum diuji di HP asli (Fase 0).
 
 ## Stack dan cara menjalankan
@@ -39,12 +40,23 @@ Uji browser (Chromium headless, mikrofon palsu, layar 390px) lulus untuk alur ta
 - Pasang di Cloudflare: dashboard Workers, "Import a repository", build `npm run build`, deploy `npx wrangler deploy`. Alamat `*.workers.dev` memakai HTTPS, jadi bisa dipakai untuk uji mikrofon Fase 0 di HP.
 - Tata letak: `src/` aplikasi dan aturan (`src/lib/`), `server/` pengiriman push, `scripts/` alat sekali pakai, `public/` service worker + manifest + ikon, `supabase/` draf RLS.
 
+## Pustaka hiwar ABY 2A
+- **Berkas pustaka**: `output/hiwar-aby2a.json` (di luar git, bersama `output/hiwar-bagian/u1..u8.json` dan gambar halaman di `output/halaman/`). Isi: 16 hiwar (2 per unit, unit 1-8). Bentuk: `{ kode, hiwar: [{ unit, urutan, judul, halaman_buku, halaman_pdf, baris: [{ no, peran, teks, ragu? }], catatan? }] }`. Jaga salinannya di samping PDF; kalau hilang, ulangi ekstraksi dari PDF.
+- **Cara membuatnya**: PDF tidak punya lapisan teks dan tidak ada OCR. Halaman dialog dirender dengan `pdftoppm -r 300` lalu dibaca dari gambar, satu agen per unit; baris yang harakatnya diragukan diberi `ragu`. 175 dari 228 baris diberi `ragu`, jadi harakat BELUM bisa dipercaya sampai ustadz memeriksa. Untuk buku lain, ulangi cara yang sama dan hasilkan berkas dengan bentuk di atas.
+- **Cara memuat**: `npm run dev`, masuk sebagai admin, layar Atur, "Muat pustaka hiwar", pilih berkas itu. Hiwar yang sudah ada tidak ditimpa. Karena repo masih dummy di memori, pustaka hilang saat halaman dimuat ulang dan harus dimuat lagi (sampai Supabase dipasang; pemuatan lalu cukup sekali).
+- **Alur ustadz**: Koreksi, Atur latihan berikutnya, pilih hiwar (dikelompokkan per unit, tampil halaman buku dan status) lalu periksa pratinjau, perbaiki teks/tokoh, dan Simpan jadwal. Hiwar ditandai "diperiksa" saat jadwal tahap 1 pertamanya disimpan. Suntingan baru tersimpan bersama jadwal.
+- **Kunci struktur**: sebelum dijadwalkan, baris boleh ditambah, dihapus, dan dipindah. Sesudah dijadwalkan hanya teks, tokoh, dan sisi A/B yang boleh diubah (ditegakkan di `ubahHiwar`), supaya potongan harian dan model bacaan tetap menunjuk baris yang sama.
+- **Dialog banyak tokoh**: dipraktikkan sebagai dua sisi A/B (tokoh bergantian menurut kemunculan pertama, bisa diubah ustadz). Satu peserta memerankan semua tokoh pada sisinya. Kalau potongan hari ini tidak punya baris dari sisinya, seluruh potongan menjadi bagiannya.
+- **Hak cipta**: tidak ada teks buku di git atau `dist/` (dicek: 244 potongan teks tidak ditemukan di `dist/`). Aplikasi hanya menampilkan teks, tidak pernah gambar halaman.
+- **Belum**: tidak ada aksi "baris ini sudah benar" untuk menghapus tanda ⚠ setelah diperbaiki; redup baris di luar potongan hari ini di "Lihat seluruh hiwar" masih lemah.
+
 ## Pertanyaan terbuka
 - Format audio tanpa ffmpeg di server: kalau iPhone tidak bisa memutar rekaman Android (atau sebaliknya), pilihan gratis: rekam sebagai `audio/mp4` jika didukung, atau ubah di browser dengan ffmpeg.wasm (±25 MB, dimuat saat pertama merekam). Uji HP Fase 0 yang memutuskan.
 - Supabase gratis: proyek berhenti sendiri setelah ±1 minggu tanpa aktivitas (kelas harian jadi aman); penyimpanan 1 GB (±5 MB per hari audio 64 kbps).
 - Peran A/B: sekarang sama untuk semua peserta, bergantian tiap hari (tanpa mitra). Setuju? Zona waktu berbeda masih memakai tanggal masing-masing.
 - Tanpa mitra: langkah "dengar gabungan" dihapus; peserta hanya merekam bagiannya sendiri. Apakah ini final? Spec di `openspec/specs/` sudah disesuaikan (tanpa pasangan).
 - Penyimpanan dan aturan bucket audio.
+- Pustaka hiwar: unit 4 hiwar 2 (`aby2a-u4-2`) berbentuk latihan perintah-lalu-ulang, bukan percakapan; apakah dihitung hiwar? Teks bacaan (bukan dialog) tidak diekstrak; perlukah? Keterangan panggung bertanda kurung (mis. "(بَعْدَ شَهْرٍ ...)") dibuang dari baris dan hanya ada di `catatan`; perlu ditampilkan? Unit 1 hanya punya 2 hiwar («زَيْنَب ومَرْيَم صَديقتان» ternyata prosa).
 
 ## Cara melanjutkan di sesi baru
 Satu fase per sesi. Mulai sesi dengan pesan:

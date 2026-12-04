@@ -38,8 +38,8 @@
 
 ## 6. Wrap-up
 
-- [ ] 6.1 Update `STATUS.md` (library flow, how to run the extraction and load the file, the lock rule, the refresh-loses-library trade-off, open questions on 3+ speakers and passages) and `CLAUDE.md` only if its PDF rules need a line about the extraction file. Verify the new steps work as written.
-- [ ] 6.2 Run `npm test`, `npm run build` and `openspec validate aby-hiwar-library --strict`; all pass.
+- [x] 6.1 Update `STATUS.md` (library flow, how to run the extraction and load the file, the lock rule, the refresh-loses-library trade-off, open questions on 3+ speakers and passages) and `CLAUDE.md` only if its PDF rules need a line about the extraction file. Verify the new steps work as written.
+- [x] 6.2 Run `npm test`, `npm run build` and `openspec validate aby-hiwar-library --strict`; all pass.
 
 ## Workflow follow-up
 
