@@ -19,8 +19,8 @@
 
 ## 3. Library loading (Atur)
 
-- [ ] 3.1 Add a "Muat pustaka hiwar" file input to `src/layar/Atur.jsx` that reads the JSON in the browser and calls `muatPustaka`, showing how many hiwars were added or an Indonesian error. Verify in the browser at 390px: load `output/hiwar-aby2a.json`, see the count; load it again, see none added; load a wrong file, see the error.
-- [ ] 3.2 Verify a build contains no textbook text: run `npm run build` and search `dist/` for a distinctive line from the extraction; also confirm `git ls-files` lists no PDF, audio or extraction file.
+- [x] 3.1 Add a "Muat pustaka hiwar" file input to `src/layar/Atur.jsx` that reads the JSON in the browser and calls `muatPustaka`, showing how many hiwars were added or an Indonesian error. Verify in the browser at 390px: load `output/hiwar-aby2a.json`, see the count; load it again, see none added; load a wrong file, see the error.
+- [x] 3.2 Verify a build contains no textbook text: run `npm run build` and search `dist/` for a distinctive line from the extraction; also confirm `git ls-files` lists no PDF, audio or extraction file.
 
 ## 4. Ustadz picker, preview and editing (Koreksi)
 

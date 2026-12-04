@@ -42,6 +42,7 @@ function FormOrang({ awal, simpan, label }) {
 export default function Atur() {
   const { me, versi, refresh } = useApp();
   const [tautan, setTautan] = useState('');
+  const [pustaka, setPustaka] = useState(null);
   const s = useData(async () => ({ orang: await repo.bacaOrang(), ukuran: await repo.bacaUkuran() }), [me.id, versi]);
 
   const ubahJam = async (id, jam) => {
@@ -66,6 +67,20 @@ export default function Atur() {
       await repo.setUkuran(me.id, Number(new FormData(e.target).get('ukuran')));
       refresh();
     } catch (err) { alert(err.message); }
+  };
+  // Pustaka hiwar dari berkas ekstraksi (di luar git). Dibaca di browser; tidak pernah masuk build.
+  const muatPustaka = async (e) => {
+    const berkas = e.target.files[0];
+    e.target.value = '';
+    if (!berkas) return;
+    try {
+      const data = JSON.parse(await berkas.text());
+      const { ditambah, dilewati } = await repo.muatPustaka(me.id, data);
+      setPustaka({ ok: true, pesan: `${ditambah} hiwar ditambahkan${dilewati ? `, ${dilewati} sudah ada (tidak diubah)` : ''}.` });
+      refresh();
+    } catch (err) {
+      setPustaka({ ok: false, pesan: err instanceof SyntaxError ? 'Berkas pustaka tidak valid: bukan JSON.' : err.message });
+    }
   };
   const simpanHiwar = async (e) => {
     e.preventDefault();
@@ -119,6 +134,12 @@ export default function Atur() {
             <button className="btn btn-primary btn-sm mb-1">Simpan</button>
           </form>
           <p className="text-xs text-base-content/60">Berlaku untuk jadwal yang dibuat sesudahnya.</p>
+        </Kartu>
+        <Kartu>
+          <h3 className="font-semibold">Muat pustaka hiwar</h3>
+          <p className="text-xs text-base-content/60">Pilih berkas pustaka (JSON) dari perangkatmu. Hiwar yang sudah ada tidak ditimpa.</p>
+          <input type="file" accept="application/json,.json" aria-label="Berkas pustaka hiwar" className="file-input w-full" onChange={muatPustaka} />
+          {pustaka && <div role="status" className={`alert ${pustaka.ok ? 'alert-success' : 'alert-error'} alert-soft text-sm`}>{pustaka.pesan}</div>}
         </Kartu>
         <Kartu>
           <h3 className="font-semibold">Tambah hiwar</h3>
