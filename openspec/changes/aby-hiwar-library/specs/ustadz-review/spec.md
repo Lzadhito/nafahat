@@ -31,3 +31,10 @@ The ustadz SHALL be able to edit the hiwar in the preview, within the limits of 
 #### Scenario: Scheduled hiwar
 - **WHEN** the ustadz previews a hiwar that has been scheduled before
 - **THEN** add, delete and reorder controls are not offered
+
+### Requirement: Sides shown in the preview
+The preview SHALL show which side (A or B) each speaker is on and let the ustadz change it.
+
+#### Scenario: Several speakers
+- **WHEN** the ustadz previews a dialogue with more than two speakers
+- **THEN** each speaker's side is shown next to their lines and can be switched

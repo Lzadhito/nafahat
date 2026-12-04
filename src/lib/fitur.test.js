@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
 import { tambahHari } from './akses.js';
-import { rencanaJadwal } from './jadwal.js';
+import { rencanaJadwal, sisiHiwar } from './jadwal.js';
 import { buatRepo, Ditolak } from './repo-lokal.js';
 import { rangkaian } from './papan.js';
 import { dummy } from './seed.js';
@@ -266,7 +266,47 @@ test('jadwalHari: memuat seluruh hiwar di samping potongan hari ini, tanpa data 
   assert.equal(hari.semua.length, 4);
   assert.deepEqual(hari.baris.map((b) => b.no), [3, 4]);
   assert.deepEqual([hari.jadwal.dari, hari.jadwal.sampai], [3, 4]);
-  assert.deepEqual(Object.keys(hari).sort(), ['baris', 'jadwal', 'judul', 'semua', 'tanggal']);
+  assert.deepEqual(Object.keys(hari).sort(), ['baris', 'jadwal', 'judul', 'semua', 'sisi', 'tanggal']);
   hari.semua[0].teks = 'diubah di luar'; // salinan: tidak mengubah isi repo
   assert.notEqual((await repo.jadwalHari('a1', new Date('2026-12-03T02:00:00Z'))).semua[0].teks, 'diubah di luar');
+});
+
+// --- sisi A/B untuk hiwar dengan lebih dari dua tokoh ---
+const empatTokoh = () => ({ kode: 'aby2a', hiwar: [{ unit: 9, urutan: 1, judul: 'Rapat', baris: [
+  { peran: 'المدير', teks: 'أ' }, { peran: 'المعلم', teks: 'ب' }, { peran: 'المدير', teks: 'ج' },
+  { peran: 'الطالب', teks: 'د' }, { peran: 'الضيف', teks: 'هـ' }, { peran: 'المعلم', teks: 'و' },
+] }] });
+
+test('sisi: tokoh bergantian A, B, A, B menurut kemunculan pertama; satu sisi bisa memegang beberapa tokoh', async () => {
+  assert.deepEqual(sisiHiwar(empatTokoh().hiwar[0].baris), { المدير: 'A', المعلم: 'B', الطالب: 'A', الضيف: 'B' });
+  const repo = buatRepo(dummy);
+  await repo.muatPustaka('adm', empatTokoh());
+  await repo.jadwalSimpan('ust', { tanggal: '2026-12-03', hiwarId: 'aby2a-u9-1', dari: 1, sampai: 6 });
+  const hari = await repo.jadwalHari('i1', new Date('2026-12-03T02:00:00Z'));
+  assert.deepEqual(hari.sisi, { المدير: 'A', المعلم: 'B', الطالب: 'A', الضيف: 'B' });
+});
+
+test('sisi: penetapan ustadz dipakai, bertahan saat tokoh lain diganti nama, dan boleh diubah setelah dijadwalkan', async () => {
+  const repo = buatRepo(dummy);
+  await repo.muatPustaka('adm', empatTokoh());
+  await repo.jadwalSimpan('ust', { tanggal: '2026-12-03', hiwarId: 'aby2a-u9-1', dari: 1, sampai: 6 });
+  const asli = async () => pakai((await repo.daftarHiwar()).find((x) => x.id === 'aby2a-u9-1').baris);
+  await repo.ubahHiwar('ust', 'aby2a-u9-1', { baris: await asli(), sisi: { الطالب: 'B' } }); // sudah dijadwalkan, tetap boleh
+  const lihat = async () => (await repo.jadwalHari('i1', new Date('2026-12-03T02:00:00Z'))).sisi;
+  assert.deepEqual(await lihat(), { المدير: 'A', المعلم: 'B', الطالب: 'B', الضيف: 'B' });
+  // ganti nama tokoh lain tanpa mengirim sisi: penetapan الطالب tetap
+  const ganti = (await asli()).map((b) => (b.peran === 'الضيف' ? { ...b, peran: 'الضيف الكريم' } : b));
+  await repo.ubahHiwar('ust', 'aby2a-u9-1', { baris: ganti });
+  assert.equal((await lihat())['الطالب'], 'B');
+});
+
+test('sisi: sisi tidak boleh kosong atau bernilai selain A/B; hiwar satu tokoh tetap boleh', async () => {
+  const repo = buatRepo(dummy);
+  await repo.muatPustaka('adm', empatTokoh());
+  const asli = pakai((await repo.daftarHiwar()).find((x) => x.id === 'aby2a-u9-1').baris);
+  const semuaA = { المدير: 'A', المعلم: 'A', الطالب: 'A', الضيف: 'A' };
+  await assert.rejects(repo.ubahHiwar('ust', 'aby2a-u9-1', { baris: asli, sisi: semuaA }), Ditolak);
+  await assert.rejects(repo.ubahHiwar('ust', 'aby2a-u9-1', { baris: asli, sisi: { المدير: 'C' } }), Ditolak);
+  await assert.rejects(repo.ubahHiwar('i1', 'aby2a-u9-1', { baris: asli, sisi: { المدير: 'B' } }), Ditolak);
+  await repo.ubahHiwar('ust', 'h-dummy', { baris: [{ peran: 'وحيد', teks: 'نَصٌّ' }] }); // satu tokoh: tidak ada sisi kosong yang dipersoalkan
 });

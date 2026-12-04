@@ -2,6 +2,7 @@
 // semua method async, dan akses audio selalu lewat pemeriksaan bolehDengar (sama seperti RLS).
 // Berjalan di Node dan di browser (tanpa modul Node).
 import { bolehDengar, hariLokal, menitLokal } from './akses.js';
+import { sisiHiwar } from './jadwal.js';
 import { rangkaian } from './papan.js';
 
 // Pengingat dikirim paling lambat sekian menit setelah jam pengingat (jika penjadwal sempat mati).
@@ -21,6 +22,19 @@ function periksaBaris(baris) {
     if (!String(b?.peran ?? '').trim() || !String(b?.teks ?? '').trim()) throw new Ditolak(`Baris ${i + 1}: peran dan teks wajib diisi`);
     return { no: i + 1, peran: b.peran, teks: b.teks, ...(b.ragu ? { ragu: b.ragu } : {}) };
   });
+}
+
+// Penetapan sisi hanya menyimpan tokoh yang masih ada di baris; hasil efektifnya tidak boleh mengosongkan satu sisi.
+function periksaSisi(baris, atur = {}) {
+  const tokoh = new Set(baris.map((b) => b.peran));
+  const simpan = {};
+  for (const [t, v] of Object.entries(atur)) {
+    if (v !== 'A' && v !== 'B') throw new Ditolak('Sisi harus A atau B');
+    if (tokoh.has(t)) simpan[t] = v;
+  }
+  const sisi = Object.values(sisiHiwar(baris, simpan));
+  if (tokoh.size >= 2 && (!sisi.includes('A') || !sisi.includes('B'))) throw new Ditolak('Sisi A dan B masing-masing butuh minimal satu tokoh');
+  return simpan;
 }
 
 const acak = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -111,7 +125,7 @@ export function buatRepo(awal) {
       if (!j) return { tanggal, jadwal: null, baris: [] };
       const h = hiwar.find((x) => x.id === j.hiwarId);
       // `semua` = seluruh hiwar untuk tampilan "Lihat seluruh hiwar"; `baris` = potongan hari ini.
-      return { tanggal, jadwal: j, judul: h?.judul ?? '', baris: h ? h.baris.slice(j.dari - 1, j.sampai) : [], semua: h ? structuredClone(h.baris) : [] };
+      return { tanggal, jadwal: j, judul: h?.judul ?? '', baris: h ? h.baris.slice(j.dari - 1, j.sampai) : [], semua: h ? structuredClone(h.baris) : [], sisi: h ? sisiHiwar(h.baris, h.sisi) : {} };
     },
 
     async daftarJadwal(ustadzId) {
@@ -139,11 +153,13 @@ export function buatRepo(awal) {
     // Ubah teks, peran, atau susunan baris. Hiwar yang sudah dijadwalkan (dirujuk entri jadwal mana pun)
     // hanya boleh diubah teks dan perannya: jumlah dan urutan baris tetap, supaya potongan harian
     // dan model bacaan tetap menunjuk baris yang sama. `no` pada tiap baris masukan = nomor baris aslinya.
-    async ubahHiwar(ustadzId, hiwarId, { judul, baris }) {
+    // `sisi` (opsional) menetapkan tokoh ke sisi A/B; boleh diubah kapan saja, termasuk setelah dijadwalkan.
+    async ubahHiwar(ustadzId, hiwarId, { judul, baris, sisi }) {
       ustadz(ustadzId);
       const h = hiwar.find((x) => x.id === hiwarId);
       if (!h) throw new Ditolak('Hiwar tidak ditemukan');
       const baru = periksaBaris(baris);
+      const sisiBaru = periksaSisi(baru, sisi ?? h.sisi);
       if (jadwal.some((j) => j.hiwarId === hiwarId)) {
         const utuh = baru.length === h.baris.length && baris.every((b, i) => b.no === i + 1);
         if (!utuh) throw new Ditolak('Hiwar sudah dijadwalkan: baris tidak bisa ditambah, dihapus, atau dipindah');
@@ -153,6 +169,7 @@ export function buatRepo(awal) {
         h.judul = judul;
       }
       h.baris = baru;
+      h.sisi = sisiBaru;
     },
 
     // Muat pustaka hiwar dari berkas ekstraksi (disimpan di luar git). Hanya menambah hiwar yang belum ada;

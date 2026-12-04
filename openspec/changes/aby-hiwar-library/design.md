@@ -55,6 +55,17 @@ The preview holds an editable copy of the hiwar in component state. "Simpan jadw
 
 The daily split in the preview calls `rencanaJadwal` with the form values and draws a divider with the date before each day's first line. No new scheduling logic.
 
+### Two sides, not two speakers
+
+A day's role stays "A" or "B" (`peranHari`). Each hiwar has an optional `sisi` map (speaker label -> 'A' | 'B') that overrides the default of alternating by first appearance. The effective map is computed on read, so renaming a speaker or editing lines never leaves a stale entry: labels without an override fall back to the default. `ubahHiwar` accepts `sisi`, drops entries for labels that no longer exist and refuses a map that leaves a side empty (two or more speakers). Changing sides is not a structural edit, so it is allowed after scheduling. `jadwalHari` returns the effective map and Latihan marks every line whose speaker is on today's side as "bagianmu".
+
+- Alternative: pick sides by position in the slice. Rejected: the same speaker could switch sides between days.
+- Alternative: one participant per speaker. Rejected: the class does the hiwar as two roles, so one side voices several speakers.
+
+### Side has no line in today's slice
+
+When none of today's lines belong to the participant's side, Latihan marks the whole slice as theirs and the recording step covers all of it. The day counts as submitted once they send it, as usual. Rare with alternation and 8-line slices.
+
 ### Full hiwar for participants
 
 `jadwalHari` also returns the full line list of the hiwar. Latihan adds a "Lihat seluruh hiwar" collapsible with today's lines highlighted, rendered only when the recorder is not in the `merekam` state. Who may read hiwar text: every class member (participants, ustadz, admin). Who may edit: the ustadz. Who may load the library: the admin. The RLS draft in `supabase/rls.sql` gets matching policies for a `hiwar` table.
@@ -64,7 +75,7 @@ The daily split in the preview calls `rencanaJadwal` with the form values and dr
 - [An unflagged harakat error slips through because the ustadz skims] → Doubt notes highlight the riskiest lines; text stays editable after scheduling; his corrections on recordings catch errors in practice.
 - [The vision model misreads a whole page, e.g. merges two dialogues] → The ustadz can add, delete and fix lines before first scheduling; the dev can fix the JSON and reload (new ids only, so a fixed hiwar that was already loaded needs its id changed or the repo cleared).
 - [Extraction file lost, since it is gitignored] → Keep a copy with the PDF outside the repo; the run can be repeated from the PDF.
-- [A dialogue has more than two speakers] → Today's role logic (`peranHari` picks the first or second label) assumes two roles. The preview shows every role label so the ustadz can see the problem; how to practise such dialogues is an open product question.
+- [A day's slice may contain no line of one side, e.g. a long run by one speaker] → The recording step then has nothing to record for that side; the preview's daily split shows each side's lines per day so the ustadz can adjust the start line or sides. Decided: the participant then records the whole slice (see Decisions).
 
 ## Open Questions
 

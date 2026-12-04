@@ -4,6 +4,13 @@ import { tambahHari } from './akses.js';
 
 export const HARI_MAKS = 7;
 
+// Sisi (A/B) tiap tokoh hiwar: tokoh bergantian A, B, A, ... menurut kemunculan pertama, kecuali ada
+// penetapan ustadz di `atur` ({ nama tokoh: 'A' | 'B' }). Satu sisi bisa memerankan beberapa tokoh.
+export function sisiHiwar(baris, atur = {}) {
+  const tokoh = [...new Set(baris.map((b) => b.peran))];
+  return Object.fromEntries(tokoh.map((t, i) => [t, atur[t] ?? (i % 2 === 0 ? 'A' : 'B')]));
+}
+
 // tahap 1 (hiwar): tiap hari dapat potongan berikutnya, sepanjang `ukuran` baris, mulai dari baris `dari`.
 //   Potongan berhenti saat dialog habis, jadi hari terakhir bisa lebih sedikit.
 // tahap 2 (ta'bir): satu tema per baris pada `tema`; jumlah hari = jumlah tema.

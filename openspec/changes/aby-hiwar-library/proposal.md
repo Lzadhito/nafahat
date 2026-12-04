@@ -12,6 +12,7 @@ The ustadz has to type every hiwar himself, and when scheduling he picks one by 
 - Make the preview **editable**: the ustadz can fix text, vowel marks and role names, and add or delete lines. Saving the schedule saves his edits and marks the hiwar "diperiksa".
 - **Lock rule**: once a hiwar has been scheduled, its line structure (adding, deleting or reordering lines) is locked. Text and role edits stay allowed.
 - Participants can open the **full hiwar** of today's slice, with today's lines highlighted. It is not available during the recording step.
+- Dialogues with more than two speakers are practised as two **sides** (A and B): each speaker is assigned to a side (default: alternating by first appearance, adjustable by the ustadz), so one participant voices several speakers.
 - **BREAKING (product rule)**: the app no longer limits textbook display to the current slice. The ustadz and participants see whole hiwars, as extracted text only, never as page images.
 - **BREAKING (product rule)**: textbook text no longer needs a human check before it enters the app. The ustadz's preview before first use replaces it.
 
@@ -25,7 +26,7 @@ None.
 
 - `lesson-content`: dialogues gain a source page, a per-line doubt flag and a review status; the library can be loaded from an extraction file kept outside the repository; checking moves to the ustadz's preview before first use; whole hiwars may be displayed as text to class members; line structure locks after first scheduling.
 - `ustadz-review`: scheduling shows a hiwar picker with an editable preview of the full text, the daily split and the flags.
-- `daily-practice`: participants can view the full hiwar of today's slice outside the recording step.
+- `daily-practice`: participants can view the full hiwar of today's slice outside the recording step; the daily role is a side that may cover several speakers.
 
 ## Impact
 

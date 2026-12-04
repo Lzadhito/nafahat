@@ -74,3 +74,18 @@ Before a hiwar is first scheduled, its lines SHALL be editable in full: text, ro
 #### Scenario: Text fix after scheduling
 - **WHEN** the ustadz fixes the vowel marks of a line in a scheduled hiwar
 - **THEN** the fix is saved and shown on every day that uses that line
+
+### Requirement: Two sides per dialogue
+Every dialogue SHALL be practised as two sides, A and B, even when it has more than two speakers: each speaker is assigned to one side, so one participant voices every speaker of their side. By default speakers alternate between A and B in order of first appearance. Both sides SHALL have at least one speaker when the dialogue has two or more speakers.
+
+#### Scenario: Default sides
+- **WHEN** a dialogue with four speakers is loaded
+- **THEN** its first and third speakers are on side A and its second and fourth on side B
+
+#### Scenario: Change sides
+- **WHEN** the ustadz moves a speaker to the other side
+- **THEN** the change is saved, including for a dialogue that has already been scheduled
+
+#### Scenario: Empty side
+- **WHEN** a change would leave side A or side B without any speaker in a dialogue with two or more speakers
+- **THEN** the change is refused
