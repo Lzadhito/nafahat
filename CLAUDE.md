@@ -17,7 +17,7 @@ Aplikasi pendukung kelas bahasa Arab harian (7 peserta, 1 ustadz). Acuan produk:
 - `output/` : hasil uji ekstraksi dan keluaran sementara.
 
 ## Menangani PDF ABY
-- `assets/aby.pdf` besar dan hak ciptanya milik penerbit. Jangan memuat seluruhnya ke konteks.
+- `assets/V2-Arabiyah-Baina-Yadaik-2-A.pdf` (ABY Jilid 2A) besar dan hak ciptanya milik penerbit. Jangan memuat seluruhnya ke konteks.
 - Ambil halaman tertentu lewat alat baris perintah. Nomor halaman buku bisa berbeda dari indeks halaman PDF; cari berdasarkan teks (mis. judul "الحوار الثالث").
 - Teks Arab berharakat hasil ekstraksi harus dilaporkan bersama gambar halamannya, dan baris atau harakat yang diragukan ditandai. Jangan menganggap hasil otomatis benar.
 
