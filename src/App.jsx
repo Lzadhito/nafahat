@@ -43,7 +43,7 @@ export default function App() {
     <>
       <header className="bg-base-100 shadow-sm px-4 py-3">
         <div className="max-w-xl mx-auto">
-          <h1 className="text-lg font-bold leading-tight">Kelas Arab</h1>
+          <h1 className="text-lg font-bold leading-tight">Belajar Islam Perlahan</h1>
           <p className="text-sm text-base-content/60">Latihan percakapan Arab, 5 menit sehari.</p>
         </div>
       </header>
