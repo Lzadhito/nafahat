@@ -1,14 +1,20 @@
--- DRAFT, belum dijalankan di mana pun. Mencerminkan src/lib/akses.js (bolehDengar).
+-- DRAFT, diuji pada Postgres sementara (seed-produksi), belum dijalankan di proyek Supabase produksi. Mencerminkan src/lib/akses.js (bolehDengar).
 -- Sebelum dipakai: tentukan cara tautan token dipetakan ke auth.uid() (lihat README).
 
 create table orang (
-  id uuid primary key,
+  id uuid primary key default gen_random_uuid(),
   nama text not null,
   peran text[] not null,               -- 'peserta' | 'ustadz' | 'admin'
   gender text check (gender in ('ikhwan', 'akhwat')),  -- null untuk ustadz
   zona text not null,                  -- zona IANA, mis. 'Asia/Jakarta'
   jam_pengingat time,
-  token_hash text                      -- hash, bukan token mentah
+  token_hash text not null unique      -- SHA-256 (hex) dari token acak 128-bit, bukan token mentah
+);
+
+-- Pengaturan kelas: satu baris saja (kolom id selalu true). Diisi oleh seed produksi.
+create table pengaturan (
+  id boolean primary key default true check (id),
+  ukuran_potongan int not null default 8 check (ukuran_potongan between 1 and 40)  -- baris per hari; 8 = 4 pasang
 );
 
 create table setoran (
@@ -49,9 +55,27 @@ create table hiwar (
   baris jsonb not null                 -- [{ no, peran, teks, ragu? }]
 );
 
+alter table orang enable row level security;
+alter table pengaturan enable row level security;
 alter table hiwar enable row level security;
 alter table setoran enable row level security;
 alter table koreksi enable row level security;
+
+-- Daftar orang: anggota kelas membaca, kecuali token_hash (tidak pernah keluar ke klien).
+-- Penulisan hanya lewat kunci service (seed produksi, admin lewat server); tanpa kebijakan tulis untuk klien.
+revoke all on orang from anon, authenticated;
+grant select (id, nama, peran, gender, zona, jam_pengingat) on orang to authenticated;
+
+create policy orang_baca on orang for select
+  using (auth.uid() is not null);
+
+-- Pengaturan: anggota membaca, admin mengubah. Tidak ada insert/delete untuk klien (barisnya dibuat oleh seed).
+create policy pengaturan_baca on pengaturan for select
+  using (auth.uid() is not null);
+
+create policy pengaturan_ubah on pengaturan for update
+  using ('admin' = any(peran_saya()))
+  with check ('admin' = any(peran_saya()));
 
 create policy setoran_baca on setoran for select
   using (boleh_dengar(pemilik));
