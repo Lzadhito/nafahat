@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Aplikasi satu halaman: semua alamat dilayani index.html (setara not_found_handling di wrangler.jsonc).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
