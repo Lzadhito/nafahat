@@ -2,8 +2,7 @@
 // semua method async, dan akses audio selalu lewat pemeriksaan bolehDengar (sama seperti RLS).
 // Berjalan di Node dan di browser (tanpa modul Node).
 import { bolehDengar, hariLokal, menitLokal } from './akses.js';
-import { sisiHiwar } from './jadwal.js';
-import { rangkaian } from './papan.js';
+import { KELAS_AWAL } from './pekan.js';
 
 // Pengingat dikirim paling lambat sekian menit setelah jam pengingat (jika penjadwal sempat mati).
 const BATAS_TELAT = 120;
@@ -15,37 +14,17 @@ export class Ditolak extends Error {
   }
 }
 
-// Baris hiwar yang sah: peran dan teks terisi. Nomor dihitung ulang dari urutan; `ragu` (catatan keraguan) opsional.
-function periksaBaris(baris) {
-  if (!Array.isArray(baris) || !baris.length) throw new Ditolak('Hiwar butuh minimal satu baris');
-  return baris.map((b, i) => {
-    if (!String(b?.peran ?? '').trim() || !String(b?.teks ?? '').trim()) throw new Ditolak(`Baris ${i + 1}: peran dan teks wajib diisi`);
-    return { no: i + 1, peran: b.peran, teks: b.teks, ...(b.ragu ? { ragu: b.ragu } : {}) };
-  });
-}
-
-// Penetapan sisi hanya menyimpan tokoh yang masih ada di baris; hasil efektifnya tidak boleh mengosongkan satu sisi.
-function periksaSisi(baris, atur = {}) {
-  const tokoh = new Set(baris.map((b) => b.peran));
-  const simpan = {};
-  for (const [t, v] of Object.entries(atur)) {
-    if (v !== 'A' && v !== 'B') throw new Ditolak('Sisi harus A atau B');
-    if (tokoh.has(t)) simpan[t] = v;
-  }
-  const sisi = Object.values(sisiHiwar(baris, simpan));
-  if (tokoh.size >= 2 && (!sisi.includes('A') || !sisi.includes('B'))) throw new Ditolak('Sisi A dan B masing-masing butuh minimal satu tokoh');
-  return simpan;
-}
-
 const acak = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
-export function buatRepo(awal) {
+// `muatSurah(nomor)` (async) memberi data satu surah dari data/quran/surah/ (lihat src/lib/quran.js).
+export function buatRepo(awal, muatSurah) {
   const orang = new Map(awal.orang.map((o) => [o.id, structuredClone(o)]));
   const setoran = structuredClone(awal.setoran);
-  const hiwar = structuredClone(awal.hiwar ?? []);
-  const jadwal = structuredClone(awal.jadwal ?? []);
   const koreksi = [];
-  let ukuranPotongan = 8; // baris per hari; 8 baris = 4 pasang tanya-jawab. Diatur admin.
+  let kelas = { ...KELAS_AWAL, ...awal.kelas }; // jadwal kelas nahwu; diatur admin
+  // Ayat yang sudah diperiksa ustadz: 's:a' -> { arti: { noKata: teks }, oleh, waktu }. Hanya arti yang berbeda
+  // dari arti awal yang disimpan; sumber data tidak pernah diubah, jadi data impor ulang tidak menghapus kerja ustadz.
+  const diperiksa = new Map(Object.entries(structuredClone(awal.ayatDiperiksa ?? {})));
   const langganan = new Map(); // orangId -> Map(endpoint -> langganan push)
   const terkirim = new Set(); // 'orangId|tanggal': pengingat hari itu sudah terkirim
 
@@ -80,6 +59,12 @@ export function buatRepo(awal) {
       ...peserta.filter((o) => o.gender === 'akhwat'),
     ];
   };
+  const ambilAyat = async (surah, ayat) => {
+    const v = Number.isInteger(surah) && surah >= 1 && surah <= 114 && Number.isInteger(ayat)
+      ? (await muatSurah(surah)).find((x) => x.ayat === ayat) : null;
+    if (!v) throw new Ditolak('Ayat tidak ditemukan');
+    return v;
+  };
   const bolehSetoran = (lihat, s) => bolehDengar(lihat, ambil(s.pemilik));
 
   return {
@@ -105,90 +90,16 @@ export function buatRepo(awal) {
       return s;
     },
 
-    // Tahap 1: peran 'A' atau 'B'. Tahap 2: 'T' = ta'bir sendiri.
-    async tambahSetoran(pemilikId, { peran, audio, waktu = new Date() }) {
+    // Satu setoran per orang per hari lokalnya (sementara; diganti rekaman mingguan di tugas 8).
+    async tambahSetoran(pemilikId, { audio, waktu = new Date() }) {
       const p = ambil(pemilikId);
       const tanggal = hariLokal(p.zona, waktu);
-      if (setoran.some((s) => s.pemilik === pemilikId && s.tanggal === tanggal && s.peran === peran)) {
-        throw new Ditolak('Setoran untuk peran ini sudah terkirim');
+      if (setoran.some((s) => s.pemilik === pemilikId && s.tanggal === tanggal)) {
+        throw new Ditolak('Setoran hari ini sudah terkirim');
       }
-      const s = { id: acak(6), pemilik: pemilikId, tanggal, peran, audio, waktu: waktu.toISOString() };
+      const s = { id: acak(6), pemilik: pemilikId, tanggal, audio, waktu: waktu.toISOString() };
       setoran.push(s);
       return s;
-    },
-
-    // Potongan hari ini untuk orang ini, menurut tanggal lokalnya sendiri.
-    async jadwalHari(lihatId, waktu = new Date()) {
-      const lihat = ambil(lihatId);
-      const tanggal = hariLokal(lihat.zona, waktu);
-      const j = jadwal.find((x) => x.tanggal === tanggal);
-      if (!j) return { tanggal, jadwal: null, baris: [] };
-      const h = hiwar.find((x) => x.id === j.hiwarId);
-      // `semua` = seluruh hiwar untuk tampilan "Lihat seluruh hiwar"; `baris` = potongan hari ini.
-      return { tanggal, jadwal: j, judul: h?.judul ?? '', baris: h ? h.baris.slice(j.dari - 1, j.sampai) : [], semua: h ? structuredClone(h.baris) : [], sisi: h ? sisiHiwar(h.baris, h.sisi) : {} };
-    },
-
-    async daftarJadwal(ustadzId) {
-      ustadz(ustadzId);
-      return structuredClone(jadwal);
-    },
-
-    async jadwalSimpan(ustadzId, { tanggal, tahap = 1, hiwarId, dari = 1, sampai, tema = '', target = '' }) {
-      ustadz(ustadzId);
-      const h = hiwar.find((x) => x.id === hiwarId);
-      if (tahap === 1 && !h) throw new Ditolak('Hiwar tidak ditemukan');
-      if (tahap === 2 && !tema.trim()) throw new Ditolak('Tema wajib untuk tahap 2');
-      const entri = tahap === 2 ? { tanggal, tahap, tema, target } : { tanggal, tahap, hiwarId, dari, sampai: sampai ?? h.baris.length, tema };
-      const i = jadwal.findIndex((x) => x.tanggal === tanggal);
-      if (i >= 0) jadwal[i] = entri;
-      else jadwal.push(entri);
-      if (tahap === 1) h.status = 'diperiksa'; // ustadz sudah melihat hiwar ini di pratinjau sebelum menjadwalkan
-      return entri;
-    },
-
-    async daftarHiwar() {
-      return structuredClone(hiwar);
-    },
-
-    // Ubah teks, peran, atau susunan baris. Hiwar yang sudah dijadwalkan (dirujuk entri jadwal mana pun)
-    // hanya boleh diubah teks dan perannya: jumlah dan urutan baris tetap, supaya potongan harian
-    // dan model bacaan tetap menunjuk baris yang sama. `no` pada tiap baris masukan = nomor baris aslinya.
-    // `sisi` (opsional) menetapkan tokoh ke sisi A/B; boleh diubah kapan saja, termasuk setelah dijadwalkan.
-    async ubahHiwar(ustadzId, hiwarId, { judul, baris, sisi }) {
-      ustadz(ustadzId);
-      const h = hiwar.find((x) => x.id === hiwarId);
-      if (!h) throw new Ditolak('Hiwar tidak ditemukan');
-      const baru = periksaBaris(baris);
-      const sisiBaru = periksaSisi(baru, sisi ?? h.sisi);
-      if (jadwal.some((j) => j.hiwarId === hiwarId)) {
-        const utuh = baru.length === h.baris.length && baris.every((b, i) => b.no === i + 1);
-        if (!utuh) throw new Ditolak('Hiwar sudah dijadwalkan: baris tidak bisa ditambah, dihapus, atau dipindah');
-      }
-      if (judul !== undefined) {
-        if (!String(judul).trim()) throw new Ditolak('Judul hiwar wajib diisi');
-        h.judul = judul;
-      }
-      h.baris = baru;
-      h.sisi = sisiBaru;
-    },
-
-    // Muat pustaka hiwar dari berkas ekstraksi (disimpan di luar git). Hanya menambah hiwar yang belum ada;
-    // yang sudah ada (mungkin sudah diedit ustadz) tidak ditimpa. Semua dicek dulu, salah satu rusak = tidak ada yang masuk.
-    async muatPustaka(adminId, data) {
-      admin(adminId);
-      const kode = data?.kode ?? 'aby2a';
-      if (!/^[a-z0-9]+$/.test(kode) || !Array.isArray(data?.hiwar) || !data.hiwar.length) throw new Ditolak('Berkas pustaka tidak valid');
-      const baru = new Map();
-      for (const x of data.hiwar) {
-        if (!Number.isInteger(x?.unit) || !Number.isInteger(x?.urutan) || !String(x?.judul ?? '').trim()) throw new Ditolak('Berkas pustaka tidak valid: unit, urutan, atau judul hilang');
-        const id = `${kode}-u${x.unit}-${x.urutan}`;
-        if (baru.has(id)) throw new Ditolak(`Berkas pustaka tidak valid: ${id} muncul dua kali`);
-        baru.set(id, { id, judul: x.judul, unit: x.unit, urutan: x.urutan, halamanBuku: x.halaman_buku ?? null, status: 'belum diperiksa', baris: periksaBaris(x.baris) });
-      }
-      const ada = new Set(hiwar.map((h) => h.id));
-      const tambah = [...baru.values()].filter((h) => !ada.has(h.id));
-      hiwar.push(...tambah);
-      return { ditambah: tambah.length, dilewati: baru.size - tambah.length };
     },
 
     // Antrean hari ini untuk ustadz: setoran dengan tanggal lokal ustadz.
@@ -216,20 +127,46 @@ export function buatRepo(awal) {
       return koreksi.filter((k) => k.setoran === setoranId).map(({ dari, ...k }) => k);
     },
 
-    // Papan: status setor dan rangkaian tiap peserta. Tanpa audio.
+    // Papan: hanya status setor hari ini tiap peserta. Tanpa audio, tanpa hitungan.
     async papan() {
       return pesertaUrut().map((p) => {
-        const hari = new Set(setoran.filter((s) => s.pemilik === p.id).map((s) => s.tanggal));
         const hariIni = hariLokal(p.zona, new Date());
-        return { id: p.id, nama: p.nama, sudahHariIni: hari.has(hariIni), rangkaian: rangkaian(hari, hariIni) };
+        return { id: p.id, nama: p.nama, sudahHariIni: setoran.some((s) => s.pemilik === p.id && s.tanggal === hariIni) };
       });
     },
 
-    async tambahHiwar(adminId, { judul, baris }) {
-      admin(adminId);
-      const h = { id: acak(6), judul, baris };
-      hiwar.push(h);
-      return h;
+    // Satu ayat dengan arti efektif tiap kata (arti ustadz bila ada, kalau tidak arti awal).
+    // Ayat yang belum diperiksa hanya boleh dibuka ustadz; peserta hanya melihat ayat yang sudah diperiksa.
+    async bacaAyat(lihatId, surah, ayat) {
+      const lihat = ambil(lihatId);
+      const cek = diperiksa.get(`${surah}:${ayat}`);
+      if (!cek && !lihat.peran.includes('ustadz')) throw new Ditolak();
+      const v = await ambilAyat(surah, ayat);
+      return {
+        surah, ayat, diperiksa: !!cek,
+        kata: v.kata.map((k) => ({ ...structuredClone(k), arti: cek && k.no in cek.arti ? cek.arti[k.no] : k.arti })),
+      };
+    },
+
+    async daftarAyatDiperiksa(lihatId) {
+      ambil(lihatId);
+      return [...diperiksa.keys()].map((k) => k.split(':').map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1])
+        .map(([surah, ayat]) => ({ surah, ayat }));
+    },
+
+    // Simpan arti suntingan ustadz dan tandai ayat diperiksa. `arti` = { noKata: teks } untuk kata yang disebut;
+    // kata lain tidak berubah. Mengirim kembali arti awal sebuah kata membatalkan suntingannya.
+    async periksaAyat(ustadzId, surah, ayat, arti = {}) {
+      ustadz(ustadzId);
+      const v = await ambilAyat(surah, ayat);
+      const baru = { ...diperiksa.get(`${surah}:${ayat}`)?.arti };
+      for (const [no, teks] of Object.entries(arti)) {
+        const k = v.kata.find((x) => x.no === Number(no));
+        if (!k || typeof teks !== 'string') throw new Ditolak(`Kata ${no} tidak ada di ayat ini`);
+        if (teks.trim() === k.arti) delete baru[k.no];
+        else baru[k.no] = teks.trim();
+      }
+      diperiksa.set(`${surah}:${ayat}`, { arti: baru, oleh: ustadzId, waktu: new Date().toISOString() });
     },
 
     async tambahOrang(adminId, data) {
@@ -248,24 +185,17 @@ export function buatRepo(awal) {
       Object.assign(o, baru);
     },
 
-    // Model bacaan satu hari (rekaman ustadz). Semua peserta boleh mendengarnya; bukan setoran pribadi.
-    // Menjadwalkan ulang hari itu menghapus model lama, karena potongannya ikut berubah.
-    async simpanModel(ustadzId, tanggal, audio) {
-      ustadz(ustadzId);
-      const j = jadwal.find((x) => x.tanggal === tanggal && x.tahap === 1);
-      if (!j) throw new Ditolak('Hari itu belum dijadwalkan');
-      j.model = audio;
+    async bacaKelas() {
+      return { ...kelas };
     },
 
-    async bacaUkuran() {
-      return ukuranPotongan;
-    },
-
-    // Berlaku untuk jadwal yang dibuat sesudahnya; jadwal yang sudah tersimpan tidak berubah.
-    async setUkuran(adminId, n) {
+    // Hari 0-6 (0 = Minggu), jam 'HH:MM', zona IANA. Menentukan awal minggu kelas untuk semua orang.
+    async setKelas(adminId, { hari, jam, zona }) {
       admin(adminId);
-      if (!Number.isInteger(n) || n < 1 || n > 40) throw new Ditolak('Ukuran potongan harus 1 sampai 40 baris');
-      ukuranPotongan = n;
+      if (!Number.isInteger(hari) || hari < 0 || hari > 6) throw new Ditolak('Hari kelas tidak valid');
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(jam)) throw new Ditolak('Jam kelas tidak valid');
+      try { new Intl.DateTimeFormat('en', { timeZone: zona }); } catch { throw new Ditolak('Zona waktu tidak valid'); }
+      kelas = { hari, jam, zona };
     },
 
     async setJam(adminId, orangId, jam) {
@@ -287,8 +217,7 @@ export function buatRepo(awal) {
     },
 
     // KHUSUS PENJADWAL (di Supabase: kunci service, bukan klien). Siapa yang harus diingatkan sekarang:
-    // peserta, jam pengingat lokalnya sudah lewat (maks BATAS_TELAT menit), ada potongan hari ini,
-    // belum setor, belum diingatkan hari itu, dan punya perangkat berlangganan.
+    // peserta, jam pengingat lokalnya sudah lewat (maks BATAS_TELAT menit), belum setor, belum diingatkan hari itu, dan punya perangkat berlangganan.
     async pengingatSiap(waktu = new Date()) {
       const hasil = [];
       for (const o of orang.values()) {
@@ -299,7 +228,6 @@ export function buatRepo(awal) {
         const lewat = menitLokal(o.zona, waktu) - (+h * 60 + +m);
         if (lewat < 0 || lewat >= BATAS_TELAT) continue;
         if (terkirim.has(`${o.id}|${tanggal}`) || setoran.some((s) => s.pemilik === o.id && s.tanggal === tanggal)) continue;
-        if (!jadwal.some((j) => j.tanggal === tanggal)) continue;
         hasil.push({ orangId: o.id, tanggal, langganan: [...subs.values()] });
       }
       return hasil;

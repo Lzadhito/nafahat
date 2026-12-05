@@ -7,7 +7,7 @@ export function useRekam() {
   const [s, setS] = useState({ status: 'idle', detik: 0 });
   const [galat, setGalat] = useState('');
   const rec = useRef(null);
-  const potongan = useRef([]);
+  const kepingan = useRef([]);
   const timer = useRef(null);
 
   useEffect(() => () => {
@@ -24,14 +24,14 @@ export function useRekam() {
     setGalat('');
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      potongan.current = [];
+      kepingan.current = [];
       const r = new MediaRecorder(stream);
       rec.current = r;
-      r.ondataavailable = (e) => potongan.current.push(e.data);
+      r.ondataavailable = (e) => kepingan.current.push(e.data);
       r.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
         clearInterval(timer.current);
-        const blob = new Blob(potongan.current, { type: r.mimeType });
+        const blob = new Blob(kepingan.current, { type: r.mimeType });
         setS({ status: 'selesai', peran, milik, url: URL.createObjectURL(blob), detik: 0 });
       };
       r.start();

@@ -28,12 +28,7 @@ export function menitLokal(zona, waktu) {
   return +p.hour * 60 + +p.minute;
 }
 
-// Boleh mendengar setoran, koreksi, atau ta'bir milik `pemilik`? Hanya pemilik dan ustadz.
+// Boleh mendengar setoran atau koreksi milik `pemilik`? Hanya pemilik dan ustadz.
 export function bolehDengar(lihat, pemilik) {
   return lihat.peran.includes('ustadz') || lihat.id === pemilik.id;
-}
-
-// Peran hari ini ('A'/'B'): bergantian tiap hari, sama untuk semua peserta.
-export function peranHari(tanggal) {
-  return Math.floor(Date.parse(tanggal + 'T00:00:00Z') / HARI_MS) % 2 ? 'B' : 'A';
 }

@@ -1,7 +1,7 @@
 // node --test fase1/test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { bolehDengar, hariLokal, mingguKe, peranHari } from './akses.js';
+import { bolehDengar, hariLokal, mingguKe } from './akses.js';
 import { buatRepo, Ditolak } from './repo-lokal.js';
 import { dummy } from './seed.js';
 
@@ -32,11 +32,6 @@ test('akses setoran ikhwan: hanya pemilik dan ustadz, sama seperti akhwat', () =
   for (const id of ['adm', 'i2', 'i5', 'a1']) assert.equal(bolehDengar(orang(id), i1), false, id);
 });
 
-test('peran hari ini bergantian tiap hari, sama untuk semua peserta', () => {
-  assert.notEqual(peranHari('2026-12-01'), peranHari('2026-12-02'));
-  assert.equal(peranHari('2026-12-01'), peranHari('2026-12-01'));
-});
-
 test('repo: daftar setoran hanya berisi baris yang boleh dilihat, tanpa path audio', async () => {
   const repo = buatRepo(dummy);
   const daftarI1 = (await repo.daftarSetoran('i1')).map((s) => s.id);
@@ -65,10 +60,8 @@ test('repo: token pribadi, dibuat ulang admin, dan tidak pernah dikembalikan', a
   await assert.rejects(repo.buatUlangToken('i1', 'i2'), Ditolak); // bukan admin
 });
 
-test('repo: hiwar hanya bisa ditambah admin; setoran memakai tanggal lokal pemilik', async () => {
+test('repo: setoran memakai tanggal lokal pemilik', async () => {
   const repo = buatRepo(dummy);
-  await assert.rejects(repo.tambahHiwar('i1', { judul: 'x', baris: [] }), Ditolak);
-  await repo.tambahHiwar('adm', { judul: 'x', baris: [] });
-  const s = await repo.tambahSetoran('i5', { peran: 'A', audio: 'a.m4a', waktu: new Date('2026-12-01T16:30:00Z') });
+  const s = await repo.tambahSetoran('i5', { audio: 'a.m4a', waktu: new Date('2026-12-01T16:30:00Z') });
   assert.equal(s.tanggal, '2026-12-02'); // i5 di KST
 });

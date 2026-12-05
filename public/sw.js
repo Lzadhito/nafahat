@@ -1,7 +1,7 @@
 // Hanya menangani push. Tidak menyimpan cache apa pun.
 self.addEventListener('push', (e) => {
   const d = e.data?.json() ?? {};
-  e.waitUntil(self.registration.showNotification(d.judul ?? 'Setoran Hiwar', {
+  e.waitUntil(self.registration.showNotification(d.judul ?? 'Belajar Islam Perlahan', {
     body: d.isi, icon: 'icon-192.png', tag: 'pengingat', data: { url: d.url ?? './' },
   })); // iOS mewajibkan setiap push menampilkan notifikasi
 });

@@ -2,13 +2,12 @@
 //   node --env-file=.env scripts/seed-produksi.js
 // Butuh di .env (git-ignored): DATABASE_URL_PRODUKSI (string koneksi Postgres Supabase; SSL wajib kecuali ada sslmode= di string) dan APP_URL (alamat aplikasi, untuk tautan).
 // Roster asli (nama, gender, zona) dibaca dari berkas pribadi, bukan dari repo: ROSTER_PATH, default output/roster.json.
-// Tidak pernah memakai src/lib/seed.js (data dummy). Pustaka hiwar tidak dimuat di sini; admin memuatnya lewat layar Atur.
+// Tidak pernah memakai src/lib/seed.js (data dummy).
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const JAM_PENGINGAT = '05:00';
-const UKURAN_POTONGAN = 8; // baris per hari = 4 pasang
 
 export class SeedDitolak extends Error {}
 const tolak = (pesan) => { throw new SeedDitolak(pesan); };
@@ -57,7 +56,7 @@ export async function jalankan(roster, klien, urlDasar) {
       );
       tautan.push({ nama: o.nama, tautan: `${urlDasar}/?t=${token}` });
     }
-    await klien.query('insert into pengaturan (ukuran_potongan) values ($1)', [UKURAN_POTONGAN]);
+    await klien.query('insert into pengaturan default values');
     await klien.query('commit');
   } catch (e) {
     await klien.query('rollback');

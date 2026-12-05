@@ -7,8 +7,10 @@ import Atur from './layar/Atur.jsx';
 import Kelas from './layar/Kelas.jsx';
 import Koreksi from './layar/Koreksi.jsx';
 import Latihan from './layar/Latihan.jsx';
+import Sumber from './layar/Sumber.jsx';
 
-const LAYAR = { hari: Latihan, papan: Kelas, ustadz: Koreksi, admin: Atur };
+// `sumber` tidak ada di menu bawah; dibuka dari tautan di kaki halaman, bisa oleh semua peran.
+const LAYAR = { hari: Latihan, papan: Kelas, ustadz: Koreksi, admin: Atur, sumber: Sumber };
 const tabsFor = (o) => [
   ...(o.peran.includes('peserta') ? [['hari', 'Latihan']] : []),
   ['papan', 'Kelas'],
@@ -44,12 +46,13 @@ export default function App() {
       <header className="bg-base-100 shadow-sm px-4 py-3">
         <div className="max-w-xl mx-auto">
           <h1 className="text-lg font-bold leading-tight">Belajar Islam Perlahan</h1>
-          <p className="text-sm text-base-content/60">Latihan percakapan Arab, 5 menit sehari.</p>
+          <p className="text-sm text-base-content/60">Memahami Al-Qur'an perlahan, kata demi kata.</p>
         </div>
       </header>
       <main className="max-w-xl mx-auto p-4 pb-44">
         {galat && <Galat e={galat} />}
         {me && <Layar key={me.id} me={me} tab={tab} setTab={setTab} />}
+        {me && <p className="text-center text-xs mt-6"><button className="link" onClick={() => setTab('sumber')}>Sumber data dan lisensi</button></p>}
       </main>
       <div className="fixed inset-x-0 bottom-16 bg-amber-100 text-xs px-3 py-1 flex items-center justify-center gap-2" style={{ bottom: 'calc(4rem + env(safe-area-inset-bottom))' }}>
         <span>Mode demo · masuk sebagai</span>

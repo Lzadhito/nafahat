@@ -2,7 +2,7 @@
 // Jalankan `jalankanPengingat` tiap 5 menit dari penjadwal apa pun (cron); aman dipanggil berulang.
 import { fileURLToPath } from 'node:url';
 
-export const ISI = { judul: 'Waktunya setor hiwar', isi: 'Potongan hari ini sudah siap. Ketuk untuk membuka.', url: './' };
+export const ISI = { judul: 'Waktunya belajar', isi: 'Ketuk untuk membuka aplikasi.', url: './' };
 
 // `kirim(langganan, isi)` melempar galat ber-statusCode bila ditolak layanan push (404/410 = perangkat sudah tidak berlangganan).
 export async function jalankanPengingat(repo, kirim, waktu = new Date()) {

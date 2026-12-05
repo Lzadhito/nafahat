@@ -12,18 +12,8 @@ export const dummy = {
     { id: 'a1', nama: 'Peserta 6 (akhwat)', peran: ['peserta'], gender: 'akhwat', zona: 'Asia/Jakarta', jam: '05:00', token: 'tok-a1' },
   ],
   setoran: [
-    { id: 's-a1', pemilik: 'a1', tanggal: '2026-12-01', peran: 'A', audio: 'audio/dummy-a1.m4a', waktu: '2026-12-01T03:00:00Z' },
-    { id: 's-i1', pemilik: 'i1', tanggal: '2026-12-01', peran: 'B', audio: 'audio/dummy-i1.m4a', waktu: '2026-12-01T03:00:00Z' },
-    { id: 's-adm', pemilik: 'adm', tanggal: '2026-12-01', peran: 'A', audio: 'audio/dummy-adm.m4a', waktu: '2026-12-01T03:00:00Z' },
-  ],
-  hiwar: [
-    {
-      id: 'h-dummy',
-      judul: 'Dialog contoh (dummy)',
-      baris: [
-        { no: 1, peran: 'Peran A', teks: 'مَرْحَبًا، كَيْفَ حالُكَ؟' },
-        { no: 2, peran: 'Peran B', teks: 'أَنا بِخَيْرٍ، شُكْرًا.' },
-      ],
-    },
+    { id: 's-a1', pemilik: 'a1', tanggal: '2026-12-01', audio: 'audio/dummy-a1.m4a', waktu: '2026-12-01T03:00:00Z' },
+    { id: 's-i1', pemilik: 'i1', tanggal: '2026-12-01', audio: 'audio/dummy-i1.m4a', waktu: '2026-12-01T03:00:00Z' },
+    { id: 's-adm', pemilik: 'adm', tanggal: '2026-12-01', audio: 'audio/dummy-adm.m4a', waktu: '2026-12-01T03:00:00Z' },
   ],
 };

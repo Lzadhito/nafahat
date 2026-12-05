@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { NAMA_HARI } from '../lib/pekan.js';
 import { repo } from '../repo.js';
 import { useData } from '../useData.js';
 import { Kartu, Kepala, Muat, useApp } from '../ui.jsx';
@@ -42,8 +43,7 @@ function FormOrang({ awal, simpan, label }) {
 export default function Atur() {
   const { me, versi, refresh } = useApp();
   const [tautan, setTautan] = useState('');
-  const [pustaka, setPustaka] = useState(null);
-  const s = useData(async () => ({ orang: await repo.bacaOrang(), ukuran: await repo.bacaUkuran() }), [me.id, versi]);
+  const s = useData(async () => ({ orang: await repo.bacaOrang(), kelas: await repo.bacaKelas() }), [me.id, versi]);
 
   const ubahJam = async (id, jam) => {
     try { await repo.setJam(me.id, id, jam); } catch (e) { alert(e.message); }
@@ -61,44 +61,20 @@ export default function Atur() {
     await repo.ubahOrang(me.id, id, data);
     refresh();
   };
-  const simpanUkuran = async (e) => {
+
+  const simpanKelas = async (e) => {
     e.preventDefault();
+    const f = new FormData(e.target);
     try {
-      await repo.setUkuran(me.id, Number(new FormData(e.target).get('ukuran')));
+      await repo.setKelas(me.id, { hari: Number(f.get('hari')), jam: f.get('jam'), zona: f.get('zona') });
       refresh();
     } catch (err) { alert(err.message); }
   };
-  // Pustaka hiwar dari berkas ekstraksi (di luar git). Dibaca di browser; tidak pernah masuk build.
-  const muatPustaka = async (e) => {
-    const berkas = e.target.files[0];
-    e.target.value = '';
-    if (!berkas) return;
-    try {
-      const data = JSON.parse(await berkas.text());
-      const { ditambah, dilewati } = await repo.muatPustaka(me.id, data);
-      setPustaka({ ok: true, pesan: `${ditambah} hiwar ditambahkan${dilewati ? `, ${dilewati} sudah ada (tidak diubah)` : ''}.` });
-      refresh();
-    } catch (err) {
-      setPustaka({ ok: false, pesan: err instanceof SyntaxError ? 'Berkas pustaka tidak valid: bukan JSON.' : err.message });
-    }
-  };
-  const simpanHiwar = async (e) => {
-    e.preventDefault();
-    const form = e.target;
-    const f = Object.fromEntries(new FormData(form));
-    const baris = f.baris.split('\n').map((x) => x.trim()).filter(Boolean).map((x, i) => {
-      const [peran, ...teks] = x.split('|');
-      return { no: i + 1, peran: peran.trim(), teks: teks.join('|').trim() };
-    });
-    await repo.tambahHiwar(me.id, { judul: f.judul, baris });
-    form.reset();
-    refresh();
-  };
 
   return (
-    <Muat s={s}>{({ orang, ukuran }) => (
+    <Muat s={s}>{({ orang, kelas }) => (
       <>
-        <Kepala judul="Atur" ket="Peserta, jam pengingat, dan teks hiwar." />
+        <Kepala judul="Atur" ket="Peserta, jam pengingat, dan jadwal kelas." />
         <Kartu>
           <h3 className="font-semibold">Peserta</h3>
           <div className="divide-y divide-base-200">
@@ -123,32 +99,25 @@ export default function Atur() {
           <div className="text-sm text-base-content/60 break-all">{tautan}</div>
         </Kartu>
         <Kartu>
+          <h3 className="font-semibold">Jadwal kelas nahwu</h3>
+          <form key={`${kelas.hari}${kelas.jam}${kelas.zona}`} onSubmit={simpanKelas} className="flex flex-col gap-1">
+            <div className="grid grid-cols-2 gap-2">
+              <fieldset className="fieldset"><legend className="fieldset-legend">Hari</legend>
+                <select className="select w-full" name="hari" defaultValue={kelas.hari}>
+                  {NAMA_HARI.map((n, i) => <option key={n} value={i}>{n}</option>)}
+                </select></fieldset>
+              <fieldset className="fieldset"><legend className="fieldset-legend">Jam mulai</legend>
+                <input className="input w-full" type="time" name="jam" required defaultValue={kelas.jam} /></fieldset>
+            </div>
+            <fieldset className="fieldset"><legend className="fieldset-legend">Zona waktu kelas</legend>
+              <input className="input w-full" name="zona" list="zona-daftar" required defaultValue={kelas.zona} /></fieldset>
+            <p className="text-xs text-base-content/60">Minggu tugas rekaman berjalan dari kelas ini sampai kelas berikutnya. Tiap orang melihat jamnya di zona sendiri.</p>
+            <button className="btn btn-primary btn-sm self-start">Simpan jadwal kelas</button>
+          </form>
+        </Kartu>
+        <Kartu>
           <h3 className="font-semibold">Tambah peserta</h3>
           <FormOrang label="Tambah dan buat tautan" simpan={tambahOrang} />
-        </Kartu>
-        <Kartu>
-          <h3 className="font-semibold">Ukuran potongan harian</h3>
-          <form onSubmit={simpanUkuran} className="flex items-end gap-2">
-            <fieldset className="fieldset"><legend className="fieldset-legend">Baris per hari (8 = 4 pasang)</legend>
-              <input key={ukuran} className="input w-full" type="number" name="ukuran" min="1" max="40" defaultValue={ukuran} required /></fieldset>
-            <button className="btn btn-primary btn-sm mb-1">Simpan</button>
-          </form>
-          <p className="text-xs text-base-content/60">Berlaku untuk jadwal yang dibuat sesudahnya.</p>
-        </Kartu>
-        <Kartu>
-          <h3 className="font-semibold">Muat pustaka hiwar</h3>
-          <p className="text-xs text-base-content/60">Pilih berkas pustaka (JSON) dari perangkatmu. Hiwar yang sudah ada tidak ditimpa.</p>
-          <input type="file" accept="application/json,.json" aria-label="Berkas pustaka hiwar" className="file-input w-full" onChange={muatPustaka} />
-          {pustaka && <div role="status" className={`alert ${pustaka.ok ? 'alert-success' : 'alert-error'} alert-soft text-sm`}>{pustaka.pesan}</div>}
-        </Kartu>
-        <Kartu>
-          <h3 className="font-semibold">Tambah hiwar</h3>
-          <form onSubmit={simpanHiwar}>
-            <fieldset className="fieldset"><legend className="fieldset-legend">Judul</legend><input className="input w-full" name="judul" required /></fieldset>
-            <fieldset className="fieldset"><legend className="fieldset-legend">Isi: satu baris per ucapan, format <code>nama tokoh | teks</code></legend>
-              <textarea className="textarea w-full" name="baris" rows={6} required placeholder="الرجل | السلام عليكم" /></fieldset>
-            <button className="btn btn-primary">Simpan hiwar</button>
-          </form>
         </Kartu>
       </>
     )}</Muat>
