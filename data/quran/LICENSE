@@ -1,0 +1,94 @@
+Sumber data Qur'an dalam folder ini
+===================================
+
+Kode aplikasi berlisensi GPL-3.0-atau-lebih-baru (lihat LICENSE di akar repo).
+Data di folder ini berasal dari pihak ketiga dan tetap membawa pemberitahuannya.
+
+1. Quranic Arabic Corpus (QAC) v0.4, morfologi per kata
+-------------------------------------------------------
+Pemilik   : Kais Dukes, Language Research Group, University of Leeds
+Sumber    : https://corpus.quran.com  (unduhan: https://corpus.quran.com/download)
+Lisensi   : GNU General Public License (https://corpus.quran.com/license.jsp)
+Berkas    : sumber/quranic-corpus-morphology-0.4.txt, salinan persis tanpa ubahan.
+Berkas surah/*.json dibuat oleh scripts/quran-data.js dari berkas itu dan memuat
+bagian yang substansial darinya, sehingga pemberitahuan di bawah ikut dicantumkan.
+Aplikasi menampilkan sumber ini dan tautan ke http://corpus.quran.com (layar "Sumber").
+
+Pemberitahuan hak cipta dari kepala berkas (disalin apa adanya):
+
+# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+#====================================================================
+#
+#  Quranic Arabic Corpus (morphology, version 0.4)
+#  Copyright (C) 2011 Kais Dukes
+#  License: GNU General Public License
+#
+#  The Quranic Arabic Corpus includes syntactic and morphological
+#  annotation of the Quran, and builds on the verified Arabic text
+#  distributed by the Tanzil project.
+#
+#  TERMS OF USE:
+#
+#  - Permission is granted to copy and distribute verbatim copies
+#    of this file, but CHANGING IT IS NOT ALLOWED.
+#
+#  - This annotation can be used in any website or application,
+#    provided its source (the Quranic Arabic Corpus) is clearly
+#    indicated, and a link is made to http://corpus.quran.com to enable
+#    users to keep track of changes.
+#
+#  - This copyright notice shall be included in all verbatim copies
+#    of the text, and shall be reproduced appropriately in all works
+#    derived from or containing substantial portion of this file.
+#
+#  Please check updates at: http://corpus.quran.com/download
+
+# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+#====================================================================
+#
+#  Tanzil Quran Text (Uthmani, version 1.0.2)
+#  Copyright (C) 2008-2009 Tanzil.info
+#  License: Creative Commons BY-ND 3.0 Unported
+#
+#  This copy of quran text is carefully produced, highly
+#  verified and continuously monitored by a group of specialists
+#  at Tanzil project.
+#
+#  TERMS OF USE:
+#
+#  - Permission is granted to copy and distribute verbatim copies
+#    of this text, but CHANGING IT IS NOT ALLOWED.
+#
+#  - This quran text can be used in any website or application,
+#    provided its source (Tanzil.info) is clearly indicated, and
+#    a link is made to http://tanzil.info to enable users to keep
+#    track of changes.
+#
+#  - This copyright notice shall be included in all verbatim copies
+#    of the text, and shall be reproduced appropriately in all files
+#    derived from or containing substantial portion of this text.
+#
+#  Please check updates at: http://tanzil.info/updates/
+#
+#====================================================================
+
+
+2. Arti kata bahasa Indonesia (default, diperiksa dan disunting ustadz)
+-----------------------------------------------------------------------
+Sumber    : QuranicWords, dataset/words.json, komit 3437ef974a4b33d055805e5026e8a7cfa899010e
+            https://github.com/rmrashahriar/QuranicWords
+Lisensi   : GNU GPL v3.0 atau lebih baru (dinyatakan di dataset/README.md dan
+            dataset/metadata.json repo itu). Teks lisensi dan keterangan asal data:
+            arti kata asalnya dari Greentech Apps Foundation (GTAF),
+            https://quran.gtaf.org, dicatat repo itu sebagai "public Dawah data" dengan atribusi.
+Catatan   : Hanya kolom bahasa Indonesia (arti per lema) yang dipakai
+            (sumber/quranicwords-arti-id.json). Data arti kata per posisi ayat dari GTAF
+            (quran.com / QUL "Indonesian wbw translation") TIDAK dipakai karena QUL
+            menandai lisensinya "Not yet confirmed" (dicek 5 Des 2026).
+Atribusi  : "Arti kata: Greentech Apps Foundation (GTAF) lewat QuranicWords (GPLv3)".
+
+3. Teks Qur'an
+---------------
+Teks Arab berharakat per kata diturunkan dari transliterasi Buckwalter di berkas QAC
+(yang berdasar teks Uthmani Tanzil). Pemberitahuan Tanzil ada di kepala berkas QAC di atas.
+Terjemahan ayat (misalnya Kemenag) tidak dipakai.
