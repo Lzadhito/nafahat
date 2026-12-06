@@ -1,3 +1,5 @@
+> **ABANDONED (5 Des 2026).** This change was replaced by `quran-understanding`, which removes hiwar and ta'bir from the app. Do NOT apply or archive it: its delta specs would restore the dialogue requirements that `quran-understanding` removes. Delete the folder after `quran-understanding` is archived.
+
 # Proposal
 
 ## Why

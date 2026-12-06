@@ -46,6 +46,22 @@ describe('daftar pola', () => {
     assert.equal(cocok(nomina, iv), false);
   });
 
+  test('pola mood hanya cocok untuk fi\'il mudhari\'; pola jenis kata cocok dengan kata dari jenis itu', () => {
+    const majzum = POLA.find((p) => p.id === 'mood:JUS');
+    const cocokMajzum = semuaKata.filter((k) => cocok(k, majzum));
+    assert.ok(cocokMajzum.length > 1000);
+    assert.ok(cocokMajzum.every((k) => k.morf.jenis === 'V' && k.morf.aspek === 'IMPF'));
+    const jar = POLA.find((p) => p.id === 'jenis:P');
+    assert.equal(semuaKata.filter((k) => cocok(k, jar)).length, semuaKata.filter((k) => k.morf.jenis === 'P').length);
+    assert.equal(cocok({ morf: { jenis: 'NEG' } }, jar), false);
+    assert.equal(jar.nama, 'huruf jar');
+  });
+
+  test('setiap pola punya kelompok dan nama; pola jenis kata hanya isim atau huruf', () => {
+    for (const p of POLA) assert.ok(p.grup && p.nama, p.id);
+    for (const p of POLA.filter((x) => x.fitur === 'jenis')) assert.ok(['isim', 'harf'].includes(golongan(p.nilai)), p.id);
+  });
+
   test('id pola unik', () => {
     assert.equal(new Set(POLA.map((p) => p.id)).size, POLA.length);
   });

@@ -29,22 +29,22 @@ The real names, genders and time zones SHALL be read from a private file that is
 - **THEN** it stops with an error and changes nothing
 
 ### Requirement: Per-person time zone and reminder time
-Each seeded person SHALL have their own time zone, taken from the roster: all in Asia/Jakarta except one ikhwan participant in Asia/Seoul. Every participant SHALL have a reminder time of 05:00 in their own zone; the ustadz SHALL have none.
+Each seeded person SHALL have their own time zone, taken from the roster: all in Asia/Jakarta except one ikhwan participant in Asia/Seoul. Every participant SHALL have a reminder time of 18:00 in their own zone; the ustadz SHALL have none.
 
 #### Scenario: Seoul participant's day
 - **WHEN** it is 23:00 on a given date in Asia/Jakarta
-- **THEN** the participant in Asia/Seoul is already on the next date and sees the next day's slice, while the others still see today's
+- **THEN** the participant in Asia/Seoul is already on the next date and sees the next day's quiz, while the others still see today's
 
 #### Scenario: Ustadz reminder
 - **WHEN** reminders become due
 - **THEN** none is due for the ustadz
 
 ### Requirement: Class settings seeded
-The seed SHALL set the daily slice size to 8 lines (4 question-answer pairs).
+The seed SHALL set the class schedule to Tuesday 05:15 Asia/Jakarta.
 
-#### Scenario: Default slice size
+#### Scenario: Default class schedule
 - **WHEN** the admin opens the Atur screen after seeding
-- **THEN** the slice size shows 8 lines and can be changed
+- **THEN** the class schedule shows Tuesday 05:15 Asia/Jakarta and can be changed
 
 ### Requirement: Personal links issued once
 The seed SHALL issue one random personal-link token per person and SHALL show each raw link only once, to the operator running the seed.
@@ -72,24 +72,20 @@ The seed SHALL run only against an explicitly configured production database and
 - **WHEN** the seed has run
 - **THEN** no person, token or text from the dummy test data exists in the database
 
-### Requirement: Textbook library loaded by the admin
-The ABY dialogue library SHALL NOT be loaded by the seed or bundled into the deployed app. The admin SHALL load it once from a local file, and every dialogue SHALL start as not yet checked.
+### Requirement: Lessons come from the repository, not the seed
+The Qur'an data SHALL ship with the code and SHALL NOT be loaded by the seed. No verse SHALL start as checked. The deployed app SHALL NOT contain textbook text, PDFs or audio.
 
 #### Scenario: Build output
 - **WHEN** the app is built for production
-- **THEN** the build output contains no textbook text
+- **THEN** the build output contains no textbook text, PDFs or audio
 
-#### Scenario: Admin loads the library
-- **WHEN** the admin loads the library file in the Atur screen
-- **THEN** the dialogues are stored with status "belum diperiksa", and loading it again does not overwrite existing dialogues
-
-#### Scenario: Who can read it
-- **WHEN** someone who is not signed in as a class member requests the dialogues
-- **THEN** the database returns none
+#### Scenario: Verses start unchecked
+- **WHEN** the seed has run
+- **THEN** no verse is marked checked, so no quiz or recitation task exists until the ustadz checks verses
 
 ### Requirement: Usage data starts empty
-The seed SHALL NOT create submissions, corrections, model recordings, schedule entries, push subscriptions or reminder records.
+The seed SHALL NOT create quiz results, weekly recitations, corrections, checked verses, meaning edits, weekly pattern or verse choices, push subscriptions or reminder records.
 
 #### Scenario: First day
-- **WHEN** the class opens the app before the ustadz has scheduled anything
-- **THEN** participants see that no practice is scheduled, and no reminders are sent
+- **WHEN** the class opens the app before the ustadz has checked any verse
+- **THEN** participants see that today's quiz is not ready yet, and no reminders are sent

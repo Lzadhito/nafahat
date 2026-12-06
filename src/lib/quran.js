@@ -7,3 +7,12 @@ export function muatSurah(nomor) {
   if (!muat) throw new Error(`Surah ${nomor} tidak ada`);
   return muat();
 }
+
+// Indeks pola -> ayat (dibuat scripts/quran-indeks.js): { 'surah:ayat': [nomor kata] } per pola, termuat saat pola dipakai.
+const berkasPola = import.meta.glob('../../data/quran/pola/*.json', { import: 'default' });
+
+export function muatPola(id) {
+  const muat = berkasPola[`../../data/quran/pola/${id.replace(':', '-')}.json`];
+  if (!muat) throw new Error(`Pola ${id} tidak ada`);
+  return muat();
+}

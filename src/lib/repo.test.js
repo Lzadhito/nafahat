@@ -18,7 +18,7 @@ test('minggu dimulai Senin', () => {
   assert.equal(mingguKe('2026-12-07'), mingguKe('2026-11-30') + 1);
 });
 
-test('akses setoran akhwat: hanya pemilik dan ustadz, tidak ada pengecualian', () => {
+test('akses rekaman akhwat: hanya pemilik dan ustadz, tidak ada pengecualian', () => {
   const a1 = orang('a1');
   const boleh = (id) => bolehDengar(orang(id), a1, null);
   assert.equal(boleh('a1'), true);
@@ -26,27 +26,27 @@ test('akses setoran akhwat: hanya pemilik dan ustadz, tidak ada pengecualian', (
   for (const id of ['adm', 'i1', 'i5']) assert.equal(boleh(id), false, id);
 });
 
-test('akses setoran ikhwan: hanya pemilik dan ustadz, sama seperti akhwat', () => {
+test('akses rekaman ikhwan: hanya pemilik dan ustadz, sama seperti akhwat', () => {
   const i1 = orang('i1');
   for (const id of ['i1', 'ust']) assert.equal(bolehDengar(orang(id), i1), true, id);
   for (const id of ['adm', 'i2', 'i5', 'a1']) assert.equal(bolehDengar(orang(id), i1), false, id);
 });
 
-test('repo: daftar setoran hanya berisi baris yang boleh dilihat, tanpa path audio', async () => {
+test('repo: daftar rekaman hanya berisi baris yang boleh dilihat, tanpa path audio', async () => {
   const repo = buatRepo(dummy);
-  const daftarI1 = (await repo.daftarSetoran('i1')).map((s) => s.id);
-  assert.ok(!daftarI1.includes('s-a1'), 'akhwat tidak terlihat oleh ikhwan');
-  assert.ok(daftarI1.includes('s-i1'));
-  assert.ok((await repo.daftarSetoran('ust')).length === 3);
-  assert.ok((await repo.daftarSetoran('adm'))[0].audio === undefined);
+  const daftarI1 = (await repo.daftarRekaman('i1')).map((s) => s.id);
+  assert.ok(!daftarI1.includes('r-a1'), 'akhwat tidak terlihat oleh ikhwan');
+  assert.ok(daftarI1.includes('r-i1'));
+  assert.ok((await repo.daftarRekaman('ust')).length === 3);
+  assert.ok((await repo.daftarRekaman('adm'))[0].audio === undefined);
 });
 
-test('repo: bacaSetoran menolak akhwat dari sisi ikhwan dan admin, memberi pesan sama seperti "tidak ada"', async () => {
+test('repo: bacaRekaman menolak akhwat dari sisi ikhwan dan admin, memberi pesan sama seperti "tidak ada"', async () => {
   const repo = buatRepo(dummy);
-  await assert.rejects(repo.bacaSetoran('i1', 's-a1'), Ditolak);
-  await assert.rejects(repo.bacaSetoran('adm', 's-a1'), Ditolak);
-  await assert.rejects(repo.bacaSetoran('i1', 'tidak-ada'), Ditolak);
-  assert.equal((await repo.bacaSetoran('ust', 's-a1')).pemilik, 'a1');
+  await assert.rejects(repo.bacaRekaman('i1', 'r-a1'), Ditolak);
+  await assert.rejects(repo.bacaRekaman('adm', 'r-a1'), Ditolak);
+  await assert.rejects(repo.bacaRekaman('i1', 'tidak-ada'), Ditolak);
+  assert.equal((await repo.bacaRekaman('ust', 'r-a1')).pemilik, 'a1');
 });
 
 test('repo: token pribadi, dibuat ulang admin, dan tidak pernah dikembalikan', async () => {
@@ -58,10 +58,4 @@ test('repo: token pribadi, dibuat ulang admin, dan tidak pernah dikembalikan', a
   assert.equal(await repo.masuk('tok-i1'), null);
   assert.equal((await repo.masuk(baru)).id, 'i1');
   await assert.rejects(repo.buatUlangToken('i1', 'i2'), Ditolak); // bukan admin
-});
-
-test('repo: setoran memakai tanggal lokal pemilik', async () => {
-  const repo = buatRepo(dummy);
-  const s = await repo.tambahSetoran('i5', { audio: 'a.m4a', waktu: new Date('2026-12-01T16:30:00Z') });
-  assert.equal(s.tanggal, '2026-12-02'); // i5 di KST
 });

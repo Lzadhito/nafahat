@@ -40,7 +40,7 @@ test('roster tidak sah ditolak', () => {
   for (const [nama, r] of Object.entries(kasus)) assert.throws(() => periksaRoster(r), SeedDitolak, nama);
 });
 
-test('seed menyimpan hash token, bukan token mentah, dan jam 05:00 hanya untuk peserta', async () => {
+test('seed menyimpan hash token, bukan token mentah, dan jam 18:00 hanya untuk peserta', async () => {
   const klien = klienPalsu();
   const tautan = await jalankan(roster(), klien, 'https://contoh.test');
   const sisip = klien.log.filter((q) => q.sql.startsWith('insert into orang'));
@@ -52,7 +52,7 @@ test('seed menyimpan hash token, bukan token mentah, dan jam 05:00 hanya untuk p
     assert.equal(sisip[i].p[5], hashToken(token));
     assert.ok(!JSON.stringify(klien.log).includes(token), 'token mentah tidak boleh dikirim ke database');
   });
-  assert.deepEqual(sisip.map((q) => q.p[4]), [null, ...Array(7).fill('05:00')]);
+  assert.deepEqual(sisip.map((q) => q.p[4]), [null, ...Array(7).fill('18:00')]);
   assert.ok(klien.log.some((q) => q.sql.startsWith('insert into pengaturan')));
   assert.equal(new Set(tautan.map((t) => t.tautan)).size, 8);
 });

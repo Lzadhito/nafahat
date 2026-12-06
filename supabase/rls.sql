@@ -1,4 +1,5 @@
--- DRAFT, diuji pada Postgres sementara (seed-produksi), belum dijalankan di proyek Supabase produksi. Mencerminkan src/lib/akses.js (bolehDengar).
+-- DRAFT USANG: Supabase tidak dipakai; digantikan skema D1 oleh `worker-d1-backend` (folder ini akan dihapus di sana).
+-- Isi di bawah hanya diperbarui agar seed produksi dan uji lamanya tetap konsisten. DRAFT, diuji pada Postgres sementara (seed-produksi), belum dijalankan di proyek Supabase produksi. Mencerminkan src/lib/akses.js (bolehDengar).
 -- Sebelum dipakai: tentukan cara tautan token dipetakan ke auth.uid() (lihat README).
 
 create table orang (
@@ -14,7 +15,10 @@ create table orang (
 -- Pengaturan kelas: satu baris saja (kolom id selalu true). Diisi oleh seed produksi.
 create table pengaturan (
   id boolean primary key default true check (id),
-  ukuran_potongan int not null default 8 check (ukuran_potongan between 1 and 40)  -- baris per hari; 8 = 4 pasang
+  -- Jadwal kelas nahwu (awal minggu tugas rekaman): hari 0-6 (0 = Minggu), jam 'HH:MM', zona IANA. Awal: Selasa 05:15 WIB.
+  kelas_hari int not null default 2 check (kelas_hari between 0 and 6),
+  kelas_jam text not null default '05:15' check (kelas_jam ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'),
+  kelas_zona text not null default 'Asia/Jakarta'
 );
 
 create table setoran (
@@ -44,20 +48,8 @@ create function boleh_dengar(p_pemilik uuid) returns boolean language sql stable
   select 'ustadz' = any(peran_saya()) or auth.uid() = p_pemilik
 $$;
 
--- Pustaka hiwar (teks dari buku, dimuat dari berkas ekstraksi yang TIDAK ada di git). Teks saja, tanpa gambar halaman.
-create table hiwar (
-  id text primary key,                 -- mis. 'aby2a-u1-1'
-  judul text not null,
-  unit int,
-  urutan int,
-  halaman_buku int,
-  status text not null default 'belum diperiksa' check (status in ('belum diperiksa', 'diperiksa')),
-  baris jsonb not null                 -- [{ no, peran, teks, ragu? }]
-);
-
 alter table orang enable row level security;
 alter table pengaturan enable row level security;
-alter table hiwar enable row level security;
 alter table setoran enable row level security;
 alter table koreksi enable row level security;
 
@@ -87,20 +79,6 @@ create policy koreksi_baca on koreksi for select
   using (exists (select 1 from setoran s where s.id = setoran_id and boleh_dengar(s.pemilik)));
 
 create policy koreksi_tulis on koreksi for insert
-  with check ('ustadz' = any(peran_saya()));
-
--- Hiwar: semua anggota kelas boleh membaca (seluruh teks, bukan hanya potongan hari ini); ustadz menyunting;
--- admin hanya memuat hiwar baru dari berkas (insert), tidak menyunting yang ada.
--- Aturan kunci struktur (jumlah dan urutan baris tidak berubah setelah dijadwalkan) ditegakkan di trigger sebelum update:
--- tolak update jika jadwal.hiwar_id merujuk hiwar ini dan jumlah/urutan baris berbeda. (Tabel jadwal belum didraf.)
-create policy hiwar_baca on hiwar for select
-  using (auth.uid() is not null);
-
-create policy hiwar_muat on hiwar for insert
-  with check ('admin' = any(peran_saya()));
-
-create policy hiwar_sunting on hiwar for update
-  using ('ustadz' = any(peran_saya()))
   with check ('ustadz' = any(peran_saya()));
 
 -- Storage: bucket audio juga harus memakai aturan yang sama (belum ditulis, perlu keputusan soal pemetaan path).

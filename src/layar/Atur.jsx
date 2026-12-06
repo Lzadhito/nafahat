@@ -82,8 +82,8 @@ export default function Atur() {
               <div key={o.id} className="py-3 flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2"><b>{o.nama}</b><span className="badge badge-ghost badge-sm">{o.peran.join(', ')} · {o.zona}</span></div>
                 {o.peran.includes('peserta') && (
-                  <div className="flex items-center gap-2">
-                    <label className="text-sm text-base-content/60 flex items-center gap-2">Pengingat <input type="time" aria-label={`Jam pengingat ${o.nama}`} defaultValue={o.jam ?? ''} onChange={(e) => ubahJam(o.id, e.target.value)} className="input input-sm w-auto" /></label>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="text-sm text-base-content/60 flex items-center gap-2">Pengingat <input type="time" aria-label={`Jam pengingat ${o.nama}`} defaultValue={o.jam ?? ''} onChange={(e) => ubahJam(o.id, e.target.value)} className="input input-sm w-40 shrink-0" /></label>
                     <button className="btn btn-ghost btn-sm ml-auto" onClick={() => ulangToken(o.id)}>Tautan baru</button>
                   </div>
                 )}

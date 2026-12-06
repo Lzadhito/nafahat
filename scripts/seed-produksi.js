@@ -7,7 +7,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const JAM_PENGINGAT = '05:00';
+const JAM_PENGINGAT = '18:00'; // jam pengingat awal peserta, menurut zonanya sendiri (peserta bisa mengubahnya)
 
 export class SeedDitolak extends Error {}
 const tolak = (pesan) => { throw new SeedDitolak(pesan); };

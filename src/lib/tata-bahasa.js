@@ -38,18 +38,22 @@ export const istilah = (fitur, nilai) => ISTILAH[fitur]?.[nilai];
 // isim / fi'il / harf untuk satu kode jenis; undefined bila kode tidak dikenal.
 export const golongan = (jenis) => JENIS[jenis]?.[0];
 
-// Pola yang boleh dipilih ustadz: satu pasangan (fitur, nilai). `jenis` membatasi kata yang cocok.
-const pola = (fitur, daftar, jenis) => daftar.map((nilai) => ({
-  id: `${fitur}:${nilai}`, fitur, nilai, jenis, nama: ISTILAH[fitur][nilai],
+// Pola yang boleh dipilih ustadz: satu pasangan (fitur, nilai). `jenis` membatasi kata yang cocok; `grup` mengelompokkan
+// pilihan di layar ustadz dan, untuk fitur jenis, membatasi pilihan jawaban kuis ke kelompok yang sama.
+const pola = (fitur, daftar, { jenis, grup, nama = (n) => n } = {}) => daftar.map((nilai) => ({
+  id: `${fitur}:${nilai}`, fitur, nilai, jenis, grup, nama: nama(ISTILAH[fitur][nilai]),
 }));
 
 export const POLA = [
-  ...pola('kasus', ['NOM', 'ACC', 'GEN']).map((p) => ({ ...p, nama: `isim ${p.nama}` })),
-  ...pola('aspek', ['PERF', 'IMPF', 'IMPV']),
-  ...pola('bentuk', ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'], 'V')
-    .map((p) => ({ ...p, nama: `fi'il ${p.nama}` })),
-  ...pola('jumlah', ['S', 'D', 'P']),
-  ...pola('gender', ['M', 'F']),
+  ...pola('kasus', ['NOM', 'ACC', 'GEN'], { grup: "I'rab isim", nama: (n) => `isim ${n}` }),
+  ...pola('aspek', ['PERF', 'IMPF', 'IMPV'], { grup: "Waktu fi'il" }),
+  ...pola('mood', ['IND', 'SUBJ', 'JUS'], { jenis: 'V', grup: "I'rab fi'il mudhari'", nama: (n) => `fi'il mudhari' ${n}` }),
+  ...pola('bentuk', ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'], { jenis: 'V', grup: "Bentuk fi'il", nama: (n) => `fi'il ${n}` }),
+  ...pola('jumlah', ['S', 'D', 'P'], { grup: 'Jumlah' }),
+  ...pola('gender', ['M', 'F'], { grup: 'Jenis kata' }),
+  // Jenis kata dari tag kelas kata QAC; hanya yang sering muncul dan dipelajari di kelas.
+  ...pola('jenis', ['PRON', 'REL', 'DEM', 'ADJ', 'PN', 'T', 'LOC'], { grup: 'Jenis isim' }),
+  ...pola('jenis', ['P', 'NEG', 'ACC', 'COND', 'CONJ', 'SUB', 'RES', 'INTG', 'CERT', 'PRO'], { grup: 'Huruf' }),
 ];
 
 export const cariPola = (id) => POLA.find((p) => p.id === id);

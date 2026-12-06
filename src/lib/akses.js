@@ -28,7 +28,12 @@ export function menitLokal(zona, waktu) {
   return +p.hour * 60 + +p.minute;
 }
 
-// Boleh mendengar setoran atau koreksi milik `pemilik`? Hanya pemilik dan ustadz.
+// Boleh mendengar rekaman atau koreksi milik `pemilik`? Hanya pemilik dan ustadz.
 export function bolehDengar(lihat, pemilik) {
   return lihat.peran.includes('ustadz') || lihat.id === pemilik.id;
+}
+
+// Boleh melihat hasil kuis milik `pemilik`? Hanya pemilik sendiri: ustadz, admin, dan peserta lain tidak.
+export function bolehLihatKuis(lihat, pemilik) {
+  return lihat.id === pemilik.id;
 }
