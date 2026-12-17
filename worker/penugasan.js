@@ -1,6 +1,7 @@
 // Penugasan (ustadz memilih halaman tiap peserta) dan setoran (peserta mengirim rekaman bacaan).
 import { batasBawaan, kamisPekan, tanggalLokal, ZONA_WIB } from '../src/lib/waktu.js'
 import { adalah } from './izin.js'
+import { pesanPenugasan } from './pengingat.js'
 import { hapusAudio } from './rekaman.js'
 import { bacaJson, galat, idAcak, json } from './util.js'
 
@@ -57,6 +58,7 @@ export async function rutePenugasan(request, env, p, orang) {
       else {
         const id = idAcak('t')
         await env.UTAMA.prepare('INSERT INTO penugasan (id, pekan, orang_id, halaman_id, batas, ditetapkan_oleh) VALUES (?, ?, ?, ?, ?, ?)').bind(id, pekan, pes.id, hal.id, batas, orang.id).run()
+        await pesanPenugasan(env, id)
         hasil.push({ orang_id: pes.id, id, baru: true })
       }
     }

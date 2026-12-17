@@ -26,4 +26,13 @@ export default async function latihan({ halaman, klik, catat, tidur, dito, tmp }
   await p.getByRole('button', { name: 'Buka jawaban' }).waitFor()
   catat(true, 'Latihan: ulangan bebas tersedia setelah sesi selesai')
   await ctx.close()
+  // Pengingat (fase 6): kotak keluar admin berisi pesan dari penugasan dan koreksi, dan ukuran tampil.
+  const a = await halaman('dito', '/admin/pesan')
+  await a.p.getByText('Pesan pengingat').waitFor()
+  await a.p.getByRole('button', { name: 'Salin pesan' }).first().waitFor()
+  catat(await a.p.getByRole('button', { name: 'Salin pesan' }).count() >= 2, 'Pengingat: kotak keluar berisi pesan penugasan dan koreksi')
+  catat(!(await a.p.locator('body').innerText()).includes('tautan-'), 'Pengingat: tidak ada tautan pribadi di pesan')
+  await a.p.getByText('Ukuran keberhasilan').waitFor()
+  await a.p.screenshot({ path: join(tmp, 'pesan.png') })
+  await a.ctx.close()
 }

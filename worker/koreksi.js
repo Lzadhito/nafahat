@@ -1,6 +1,7 @@
 // Koreksi dengan ketuk kata (F4) dan kartu koreksi (F5).
 // Ustadz mengetuk kata -> kartu terbentuk dengan satu permintaan. Draf tersimpan di server setiap kali;
 // peserta baru melihatnya setelah "Kirim koreksi". Bentuk benar kartu adalah SALINAN saat kartu dibuat/disetujui.
+import { pesanKoreksi } from './pengingat.js'
 import namaSurah from '../data/matn/nama-surah.json'
 import { kunciKetat, nfc } from '../src/lib/matn/kunci.js'
 import { adalah } from './izin.js'
@@ -212,10 +213,10 @@ export async function ruteKoreksi(request, env, p, orang) {
   if (p[0] === 'koreksi' && p[2] === 'kirim' && m === 'POST') {
     const kor = await ambilKoreksi(env, p[1])
     if (!kor) return galat(404, 'Koreksi tidak ada')
-    if (kor.status !== 'terkirim') await env.UTAMA.batch([
+    if (kor.status !== 'terkirim') { await env.UTAMA.batch([
       env.UTAMA.prepare("UPDATE koreksi SET status = 'terkirim', dikirim = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").bind(kor.id),
       env.UTAMA.prepare("UPDATE setoran SET status = 'sudah-dikoreksi' WHERE id = ? AND status IN ('sudah-setor', 'sedang-dikoreksi')").bind(kor.s_id),
-    ])
+    ]); await pesanKoreksi(env, kor.id) }
     return json({ status: 'terkirim' })
   }
   if (p[0] === 'koreksi' && p[2] === 'aktif' && m === 'POST') {

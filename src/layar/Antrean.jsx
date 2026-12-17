@@ -13,14 +13,16 @@ export default function Antrean() {
   const [menunggu, setMenunggu] = createSignal([])
   const [pesan, setPesan] = createSignal(null)
   const [koreksi, setKoreksi] = createSignal(null) // kartu yang sedang dibetulkan
+  const [nilai, setNilai] = createSignal(null) // penilaian pekan ini
   const muat = async () => {
-    try { setAntre(await api('/api/setoran?semua=1')); setMenunggu(await api('/api/ustadz/menunggu-bentuk')) } catch (e) { setPesan(e.message) }
+    try { setAntre(await api('/api/setoran?semua=1')); setMenunggu(await api('/api/ustadz/menunggu-bentuk')); setNilai((await api('/api/ustadz/penilaian')).nilai) } catch (e) { setPesan(e.message) }
   }
   onSettled(() => { muat() })
   async function koreksiSetoran(s) {
     try { const r = await api(`/api/setoran/${s.id}/koreksi/mulai`, { method: 'POST' }); pergi(`/ustadz/koreksi/${r.id}`) } catch (e) { setPesan(e.message) }
   }
   const setujui = async (k, bentuk) => { try { await api(`/api/kartu/${k.id}/setujui`, { method: 'POST', body: bentuk ? { bentuk } : {} }); setKoreksi(null); await muat() } catch (e) { setPesan(e.message) } }
+  const beriNilai = async (n) => { try { setNilai((await api('/api/ustadz/penilaian', { method: 'PUT', body: { nilai: n } })).nilai) } catch (e) { setPesan(e.message) } }
   const menungguKoreksi = () => (antre() ?? []).filter((s) => s.status === 'sudah-setor' || s.status === 'sedang-dikoreksi')
   const selesai = () => (antre() ?? []).filter((s) => !['sudah-setor', 'sedang-dikoreksi'].includes(s.status))
   return (
@@ -43,6 +45,12 @@ export default function Antrean() {
           )}</For>
         </div></div>
       </Show>
+      <div class="card bg-base-200"><div class="card-body gap-2 p-3 text-sm">
+        <b>Pekan ini, mengoreksi di aplikasi terasa … dibanding WhatsApp</b>
+        <div class="join">
+          <For each={[['lebih-ringan', 'Lebih ringan'], ['sama', 'Sama'], ['lebih-berat', 'Lebih berat']]}>{([n, l]) => <button class={`btn btn-sm join-item ${nilai() === n ? 'btn-primary' : ''}`} onClick={() => beriNilai(n)}>{l}</button>}</For>
+        </div>
+      </div></div>
       <Show when={antre()} fallback={<span class="loading loading-dots" />}>
         <For each={menungguKoreksi()} fallback={<p class="text-sm opacity-70">Tidak ada setoran yang menunggu.</p>}>{(s) => (
           <div class="card bg-base-200"><div class="card-body gap-1 p-3 text-sm">

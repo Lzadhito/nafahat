@@ -5,12 +5,13 @@ import { rutePublik, ruteSaya, siapa } from './auth.js'
 import { ruteKoreksi } from './koreksi.js'
 import { ruteLatihan } from './latihan.js'
 import { ruteMatn } from './matn.js'
+import { jalankanPengingat, rutePengingat } from './pengingat.js'
 import { rutePenugasan } from './penugasan.js'
 import { ruteRekaman } from './rekaman.js'
 import { galat, json } from './util.js'
 
 /** Rute berurutan; tiap rute mengembalikan Response, atau null bila bukan miliknya. */
-const RUTE = [ruteSaya, ruteAdmin, ruteRekaman, ruteMatn, rutePenugasan, ruteBeranda, ruteKoreksi, ruteLatihan]
+const RUTE = [ruteSaya, ruteAdmin, ruteRekaman, ruteMatn, rutePenugasan, ruteBeranda, ruteKoreksi, ruteLatihan, rutePengingat]
 
 export default {
   async fetch(request, env) {
@@ -22,6 +23,10 @@ export default {
       console.error(e)
       return galat(500, 'Kesalahan server')
     }
+  },
+  /** Pemicu cron (wrangler.jsonc): pengingat menurut jam lokal dan pembersihan masa simpan. */
+  async scheduled(_event, env) {
+    console.log(JSON.stringify({ pengingat: await jalankanPengingat(env) }))
   },
 }
 

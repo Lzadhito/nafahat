@@ -11,7 +11,7 @@ export const bagianJalur = () => jalur().split('/').filter(Boolean)
 export const MENU = {
   peserta: [{ j: '/', t: 'Beranda' }, { j: '/setor', t: 'Setor' }, { j: '/latihan', t: 'Latihan' }, { j: '/buku', t: 'Buku Koreksi' }],
   ustadz: [{ j: '/', t: 'Beranda' }, { j: '/ustadz/antrean', t: 'Antrean' }, { j: '/ustadz/penugasan', t: 'Penugasan' }, { j: '/admin/matn', t: 'Matn' }],
-  admin: [{ j: '/', t: 'Beranda' }, { j: '/admin/peserta', t: 'Peserta' }, { j: '/admin/matn', t: 'Matn' }, { j: '/ustadz/penugasan', t: 'Pekan' }],
+  admin: [{ j: '/', t: 'Beranda' }, { j: '/admin/peserta', t: 'Peserta' }, { j: '/admin/matn', t: 'Matn' }, { j: '/ustadz/penugasan', t: 'Pekan' }, { j: '/admin/pesan', t: 'Pesan' }],
 }
 export const menuUntuk = (peran) => {
   const lihat = new Set(), hasil = []
