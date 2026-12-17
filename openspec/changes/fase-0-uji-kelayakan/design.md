@@ -47,10 +47,17 @@ Tanzil simple memakai ejaan imla'i, berharakat lengkap dalam bentuk washl, dan t
 Pemeriksaan awal pada berkas ini: ayat Al-An'am 59 memuat مَفَاتِحُ، الْبَرِّ، مِنْ، حَبَّةٍ، رَطْبٍ، يَابِسٍ persis seperti kunci uji. Ini bukan bukti gerbang (matn belum ada), hanya tanda sumbernya cocok.
 
 ### 8. Kunci pembanding dan penyejajaran
+- **Normalisasi Unicode:** semua teks dinormalisasi NFC sebelum dibandingkan atau disimpan. Urutan shadda dan harakat berbeda antarsumber (mis. حَبَّةٍ ditulis fathah-lalu-shadda di satu sumber dan shadda-lalu-fathah di sumber lain), sehingga tanpa NFC kata yang sama terlihat berbeda.
 - **Kunci ketat:** hapus harakat (U+064B–U+0652), alif kecil (U+0670), tatweel (U+0640), dan tanda Qur'ani (U+06D6–U+06ED). Token yang kosong setelah itu (tanda waqaf, ۞) dibuang. Hanya kecocokan kunci ketat yang mengisi lapis berharakat.
 - **Kunci longgar:** kunci ketat ditambah penyamaan أ/إ/آ/ٱ → ا, ى → ي, ة → ه. Kecocokan longgar hanya menjadi usulan yang ditandai.
 - **Batas kutipan:** bagian ayat dalam satu nomor dibatasi oleh kurung ﴿ ﴾ seperti di teks turath. Rujukan surah:ayat diberikan manusia per kutipan. Kata dalam kurung disejajarkan ke ayat rujukan dengan mencari jendela bersambung yang paling banyak cocok (kunci ketat, lalu longgar). Kata yang tidak sejajar ditandai.
-- **Masukan matn:** berkas teks per halaman, satu nomor per blok, dengan judul subbab ditandai. Format persisnya ditulis di tugas 3.1 setelah melihat bentuk salinan dari turath.
+- **Masukan matn:** diambil dari turath.io buku 22665. Halaman cetak 62 dan 63 ada di `?page=9` dan `?page=10`: nomor halaman cetak berbeda dari nomor halaman web, jadi pemetaannya disimpan. Kepala halaman, daftar isi, dan nomor halaman yang ikut terbawa saat mengambil teks harus dibuang, terutama bila satu kutipan ayat terpotong di pergantian halaman (Al-An'am 59 di hlm. 62–63).
+
+### 9. Temuan dari teks turath (17 Des 2026)
+- **Edisi ini sudah berharakat lengkap**, termasuk kalimat penulis. Judul subbab (mis. [صفة الحياة]) tidak berharakat. Artinya lapis gundul bisa dibuat secara pasti dengan menghapus harakat, dan harakat untuk teks bukan ayat sudah tersedia dari edisi yang sama. Apakah harakat itu boleh dipakai adalah keputusan ustadz (rencana bagian 11), jadi di fase 0 hanya dicatat dan tidak dipakai.
+- **Ayat di turath memakai ejaan campuran**, misalnya مِن tanpa sukun, إلَّا tanpa kasrah, dan السَّمَوَاتِ. Karena itu harakat ayat tetap diambil dari Tanzil.
+- **Uji awal hlm. 62–63** dengan aturan di atas: semua kata ayat di nomor 21–27 cocok ketat dengan Tanzil, kecuali satu. Sembilan kata kunci uji (setelah NFC) sama dengan bentuk Tanzil.
+- **Rujukan nomor 23 tertulis [التحريم: ٣]**, tetapi الْعَلِيمُ الْحَكِيمُ ada di At-Tahrim ayat 2; ayat 3 berakhir الْعَلِيمُ الْخَبِيرُ. Alat menandainya "tidak cocok" sesuai spec. Rujukan yang benar diputuskan manusia, bukan alat.
 
 ## Risks / Trade-offs
 

@@ -20,11 +20,11 @@
 
 ## 3. Pencocokan ayat (pencocokan-ayat)
 
-- [ ] 3.1 Simpan berkas Tanzil simple tanpa ubahan beserta pemberitahuan hak dan sidiknya, dan tetapkan format masukan matn per halaman setelah melihat salinan turath dari Dito; verifikasi sidik tercatat di `data/` dan format terdokumentasi
-- [ ] 3.2 Fungsi kunci ketat dan longgar; verifikasi uji unit: tanda waqaf dan ۞ terbuang, الرَّحْمَٰنِ → الرحمن, varian hamzah hanya cocok di kunci longgar
+- [ ] 3.1 Simpan berkas Tanzil simple tanpa ubahan beserta pemberitahuan hak dan sidiknya, dan tetapkan format masukan matn per halaman untuk teks yang diambil dari turath.io (buku 22665), termasuk pembuangan kepala halaman dan penyambungan kutipan lintas halaman; verifikasi sidik tercatat di `data/` dan format terdokumentasi
+- [ ] 3.2 Normalisasi NFC serta fungsi kunci ketat dan longgar; verifikasi uji unit: حَبَّةٍ dengan dua urutan shadda/fathah dianggap sama, tanda waqaf dan ۞ terbuang, الرَّحْمَٰنِ → الرحمن, varian hamzah hanya cocok di kunci longgar
 - [ ] 3.3 Penyejajaran kutipan ﴿ ﴾ ke ayat rujukan (kutipan sebagian, lintas ayat); verifikasi uji unit dengan ayat yang dikutip sebagian dari tengah
 - [ ] 3.4 Laporan berdampingan per halaman (HTML statis) dengan status cocok / cocok longgar / tidak cocok / kosong: bukan ayat, plus asal dan sidik sumber; verifikasi uji unit bahwa tidak ada kata berstatus selain "cocok" yang terisi
-- [ ] 3.5 Jalankan pada hlm. 62–63 nomor 21–27 dari salinan turath yang diberikan Dito; verifikasi gerbang (b): sembilan kata ayat kunci uji terisi sama dengan kunci, الحياة kosong
+- [ ] 3.5 Jalankan pada hlm. 62–63 nomor 21–27 dari turath.io buku 22665 (`?page=9` dan `?page=10`); verifikasi gerbang (b): sembilan kata ayat kunci uji terisi sama dengan kunci, الحياة kosong
 
 ## 4. Uji HP asli dan laporan gerbang
 

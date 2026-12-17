@@ -7,7 +7,7 @@ Mengisi lapis berharakat untuk kata-kata ayat dalam matn secara otomatis dari te
 ## ADDED Requirements
 
 ### Requirement: Teks hanya dari sumber yang ditentukan
-Sistem SHALL mengambil teks gundul matn hanya dari masukan manusia (salinan dari turath.io, edisi tahqiq Asyraf 'Abdul Maqshud) dan teks berharakat ayat hanya dari berkas mushaf yang ditentukan, serta mencatat asal dan versi keduanya.
+Sistem SHALL mengambil teks matn hanya dari turath.io (edisi tahqiq Asyraf 'Abdul Maqshud) atau dari masukan manusia dan teks berharakat ayat hanya dari berkas mushaf yang ditentukan, serta mencatat asal dan versi keduanya.
 
 #### Scenario: Asal tercatat
 - **WHEN** sebuah halaman selesai dicocokkan
