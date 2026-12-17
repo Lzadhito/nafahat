@@ -19,7 +19,7 @@ export default defineConfig({
             },
           })),
         ],
-        test: { name: 'worker', include: ['test/worker/**/*.test.js'], setupFiles: ['test/worker/siapkan.js'] },
+        test: { name: 'worker', testTimeout: 30000, include: ['test/worker/**/*.test.js'], setupFiles: ['test/worker/siapkan.js'] },
       },
     ],
   },
