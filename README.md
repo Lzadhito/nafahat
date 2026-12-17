@@ -1,6 +1,6 @@
 # Nafahat · Setoran Matn
 
-PWA setoran bacaan matn Al-'Aqidah Al-Wasithiyyah, kartu koreksi, dan latihan harian. Saat ini berisi **fase 0 (uji kelayakan)**: halaman uji rekam–kirim–putar dan alat pencocokan ayat. Rencana dan spesifikasi ada di `openspec/changes/fase-0-uji-kelayakan/`.
+PWA setoran bacaan matn Al-'Aqidah Al-Wasithiyyah, kartu koreksi, dan latihan harian. Rencana dan spesifikasi per fase ada di `openspec/changes/`. Halaman uji rekam fase 0 ada di `#/uji` setelah masuk.
 
 Teknologi: Solid 2 + daisyUI 5 (Tailwind 4, Vite 8), Cloudflare Worker + D1 (paket gratis), Vitest, pnpm.
 
@@ -13,10 +13,10 @@ pnpm wrangler d1 migrations apply nafahat-utama --local
 pnpm wrangler d1 migrations apply nafahat-audio --local
 ```
 
-Pasang token uji lokal (`token-dito`, `token-ustadz`, `token-lain`; hanya untuk komputer sendiri):
+Buat admin pertama (tautan pribadi dicetak; sidiknya masuk database lokal):
 
 ```sh
-cp dev.vars.contoh .dev.vars
+node scripts/buat-admin.mjs http://localhost:8787 "Nama Anda"   # jalankan perintah wrangler yang dicetak dengan --local
 ```
 
 Lalu:
@@ -35,7 +35,7 @@ pnpm build && pnpm test:e2e        # Chromium headless + mikrofon palsu melawan 
 pnpm test:e2e -- --menit 10        # ditambah rekaman 10 menit cara A dan B (±12 menit)
 ```
 
-Uji e2e memakai `.dev.vars` dengan token `token-dito`, `token-ustadz`, dan `token-lain`. Butuh `ffmpeg`/`ffprobe` dan Playwright (dipakai dari instalasi global bila tidak ada di proyek).
+Uji e2e menyiapkan database lokal dengan tiga orang contoh (sesi `sesi-dito`, `sesi-ustadz`, `sesi-lain`). Butuh `ffmpeg`/`ffprobe` dan Playwright (dipakai dari instalasi global bila tidak ada di proyek).
 
 ## Pencocokan ayat (gerbang fase 0 b)
 
@@ -58,11 +58,11 @@ pnpm wrangler d1 create nafahat-audio     # salin database_id ke wrangler.jsonc
 pnpm wrangler d1 migrations apply nafahat-utama --remote
 pnpm wrangler d1 migrations apply nafahat-audio --remote
 pnpm deploy                                # alamat: https://nafahat.<subdomain>.workers.dev
-node scripts/buat-token.mjs https://nafahat.<subdomain>.workers.dev dito:peserta ustadz:ustadz
-pnpm wrangler secret put TOKEN_UJI         # tempel baris JSON dari perintah sebelumnya
+node scripts/buat-admin.mjs https://nafahat.<subdomain>.workers.dev "Nama Anda"
+# jalankan perintah `wrangler d1 execute nafahat-utama --remote --command ...` yang dicetak
 ```
 
-`buat-token.mjs` mencetak tautan uji per orang (rahasia, berisi token) dan nilai `TOKEN_UJI` yang hanya memuat sidik SHA-256 token. Untuk mencabut token, buat ulang lalu `wrangler secret put TOKEN_UJI` lagi.
+`buat-admin.mjs` mencetak tautan pribadi admin pertama (rahasia) dan SQL yang hanya memuat sidik SHA-256-nya. Orang lain ditambahkan dari layar Admin > Peserta; mencabut atau membuat ulang tautan di layar itu langsung mematikan akses lama.
 
 Rekaman uji bisa dihapus setelah laporan fase 0 selesai: `pnpm wrangler d1 execute nafahat-audio --remote --command "DELETE FROM potongan"` dan `pnpm wrangler d1 execute nafahat-utama --remote --command "DELETE FROM rekaman"`.
 

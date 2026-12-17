@@ -1,0 +1,35 @@
+import { createSignal, Show } from 'solid-js'
+import { api, keluar, saya, setSaya } from '../api.js'
+import { jamLokal } from '../lib/waktu.js'
+
+export default function Pengaturan() {
+  const [jam, setJam] = createSignal(saya().jam_ingat)
+  const [aktif, setAktif] = createSignal(saya().ingat_aktif)
+  const [pesan, setPesan] = createSignal(null)
+  const [kode, setKode] = createSignal(null)
+  const simpan = async () => {
+    try {
+      setSaya(await api('/api/saya/pengaturan', { method: 'PATCH', body: { jam_ingat: jam(), ingat_aktif: aktif() } }))
+      setPesan({ ok: true, teks: 'Tersimpan.' })
+    } catch (e) { setPesan({ ok: false, teks: e.message }) }
+  }
+  const buatKode = async () => { try { setKode(await api('/api/kode', { method: 'POST' })) } catch (e) { setPesan({ ok: false, teks: e.message }) } }
+  return (
+    <div class="space-y-3">
+      <div class="card bg-base-200"><div class="card-body gap-2 p-4">
+        <h2 class="card-title text-base">Pengingat latihan</h2>
+        <label class="flex items-center gap-2"><input type="checkbox" class="toggle" checked={aktif()} onChange={(e) => setAktif(e.currentTarget.checked)} /> Ingatkan saya berlatih</label>
+        <label class="flex items-center gap-2">Jam <input type="time" class="input input-sm" value={jam()} onInput={(e) => setJam(e.currentTarget.value)} /> <span class="text-xs opacity-70">jam {saya().zona}; sekarang {jamLokal(Date.now(), saya().zona)}</span></label>
+        <button class="btn btn-primary btn-sm self-start" onClick={simpan}>Simpan</button>
+        <Show when={pesan()}>{(p) => <p class={p().ok ? 'text-success text-sm' : 'text-error text-sm'}>{p().teks}</p>}</Show>
+      </div></div>
+      <div class="card bg-base-200"><div class="card-body gap-2 p-4">
+        <h2 class="card-title text-base">Kode masuk</h2>
+        <p class="text-sm">Untuk masuk di ikon layar utama atau browser lain tanpa tautan. Berlaku 10 menit dan sekali pakai.</p>
+        <button class="btn btn-sm self-start" onClick={buatKode}>Buat kode masuk</button>
+        <Show when={kode()}>{(k) => <p class="font-mono text-3xl tracking-widest" data-uji="kode">{k().kode}</p>}</Show>
+      </div></div>
+      <button class="btn btn-ghost btn-sm" onClick={keluar}>Keluar dari perangkat ini</button>
+    </div>
+  )
+}

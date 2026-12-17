@@ -1,14 +1,9 @@
-import { SELF, env } from 'cloudflare:test'
+import { env } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest'
 import { pecahPotongan, sha256, unggahRekaman } from '../../src/lib/rekam/antrean.js'
+import { acak, idBaru, sebagai } from './bantu.js'
 
-const BASIS = 'https://nafahat.test'
-const dengan = (token) => (path, init = {}) => SELF.fetch(BASIS + path, { ...init, headers: { ...init.headers, ...(token ? { authorization: `Bearer ${token}` } : {}) } })
-const dito = dengan('token-dito'), ustadz = dengan('token-ustadz'), lain = dengan('token-lain'), tanpa = dengan(null)
-
-const acak = (n, benih = 1) => { const b = new Uint8Array(n); let x = benih; for (let i = 0; i < n; i++) { x = (x * 1103515245 + 12345) >>> 0; b[i] = x >>> 24 } return b }
-let urut = 0
-const idBaru = () => `uji-${Date.now()}-${urut++}`
+const dito = sebagai('dito'), ustadz = sebagai('ustadz'), lain = sebagai('lain'), admin = sebagai('admin'), tanpa = sebagai(null)
 
 async function rekamanUtuh(id, bytes, format = 'audio/mpeg') {
   await unggahRekaman({ id, cara: 'B', bagian: [{ format, bytes }], kirim: dito, jeda: () => 0 })
@@ -18,10 +13,11 @@ describe('API dasar', () => {
   it('sehat tanpa token', async () => {
     expect((await tanpa('/api/sehat')).status).toBe(200)
   })
-  it('saya butuh token yang sah', async () => {
+  it('saya butuh sesi yang sah', async () => {
     expect((await tanpa('/api/saya')).status).toBe(401)
-    expect((await dengan('token-palsu')('/api/saya')).status).toBe(401)
-    expect(await (await dito('/api/saya')).json()).toEqual({ nama: 'dito', peran: 'peserta' })
+    expect((await sebagai('palsu')('/api/saya')).status).toBe(401)
+    const saya = await (await dito('/api/saya')).json()
+    expect(saya).toMatchObject({ id: 'dito', peran: ['peserta', 'admin'] })
   })
 })
 
@@ -83,7 +79,7 @@ describe('Hak akses audio', () => {
   it('alamat audio dengan token di query string tetap ditolak', async () => {
     const id = idBaru()
     await rekamanUtuh(id, acak(100))
-    expect((await tanpa(`/api/rekaman/${id}/bagian/0/audio?token=token-dito`)).status).toBe(401)
+    expect((await tanpa(`/api/rekaman/${id}/bagian/0/audio?token=sesi-dito`)).status).toBe(401)
   })
   it('pihak lain tidak bisa menyisipkan potongan ke rekaman orang lain', async () => {
     const id = idBaru()
@@ -92,12 +88,19 @@ describe('Hak akses audio', () => {
     const p = acak(10)
     expect((await lain(`/api/rekaman/${id}/bagian/0/potongan/0`, { method: 'PUT', headers: { 'x-sha256': await sha256(p) }, body: p })).status).toBe(403)
   })
-  it('daftar rekaman: peserta hanya miliknya, ustadz melihat yang utuh', async () => {
+  it('daftar rekaman: peserta dan admin hanya milik sendiri, ustadz juga setoran yang utuh', async () => {
     const id = idBaru()
     await rekamanUtuh(id, acak(100))
     expect((await (await lain('/api/rekaman')).json()).some((r) => r.id === id)).toBe(false)
     expect((await (await dito('/api/rekaman')).json()).some((r) => r.id === id)).toBe(true)
+    expect((await (await admin('/api/rekaman')).json()).some((r) => r.id === id)).toBe(false)
     expect((await (await ustadz('/api/rekaman')).json()).some((r) => r.id === id)).toBe(true)
+  })
+  it('admin saja (tanpa peran ustadz) tidak bisa memutar rekaman peserta', async () => {
+    const id = idBaru()
+    await rekamanUtuh(id, acak(100))
+    expect((await admin(`/api/rekaman/${id}/bagian/0/audio`)).status).toBe(403)
+    expect((await admin(`/api/rekaman/${id}`)).status).toBe(403)
   })
 })
 
