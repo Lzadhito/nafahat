@@ -2,13 +2,14 @@
 import { ruteAdmin } from './admin.js'
 import { ruteBeranda } from './beranda.js'
 import { rutePublik, ruteSaya, siapa } from './auth.js'
+import { ruteKoreksi } from './koreksi.js'
 import { ruteMatn } from './matn.js'
 import { rutePenugasan } from './penugasan.js'
 import { ruteRekaman } from './rekaman.js'
 import { galat, json } from './util.js'
 
 /** Rute berurutan; tiap rute mengembalikan Response, atau null bila bukan miliknya. */
-const RUTE = [ruteSaya, ruteAdmin, ruteRekaman, ruteMatn, rutePenugasan, ruteBeranda]
+const RUTE = [ruteSaya, ruteAdmin, ruteRekaman, ruteMatn, rutePenugasan, ruteBeranda, ruteKoreksi]
 
 export default {
   async fetch(request, env) {

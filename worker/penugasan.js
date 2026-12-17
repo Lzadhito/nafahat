@@ -108,10 +108,10 @@ export async function rutePenugasan(request, env, p, orang) {
   if (p[0] === 'setoran' && p.length === 1 && m === 'GET') {
     if (!ustadz) return galat(403, 'Khusus ustadz')
     const { results } = await env.UTAMA.prepare(`
-      SELECT s.id, s.status, s.telat, s.dikirim, s.durasi_ms, s.rekaman_id, o.id AS orang_id, o.nama, h.cetak_awal, h.cetak_akhir, k.judul AS kitab, p.halaman_id, p.pekan
-      FROM setoran s JOIN penugasan p ON p.id = s.penugasan_id JOIN orang o ON o.id = p.orang_id JOIN halaman h ON h.id = p.halaman_id JOIN kitab k ON k.id = h.kitab_id
-      WHERE s.status IN ('sudah-setor', 'sedang-dikoreksi') ORDER BY s.dikirim`).all()
-    return json(results.map((r) => ({ id: r.id, status: r.status, telat: !!r.telat, dikirim: r.dikirim, durasi_ms: r.durasi_ms, rekaman_id: r.rekaman_id, orang_id: r.orang_id, nama: r.nama, halaman: labelHalaman(r), halaman_id: r.halaman_id, kitab: r.kitab, pekan: r.pekan })))
+      SELECT s.id, s.status, s.telat, s.dikirim, s.durasi_ms, s.rekaman_id, o.id AS orang_id, o.nama, h.cetak_awal, h.cetak_akhir, k.judul AS kitab, p.halaman_id, p.pekan, ko.id AS koreksi_id
+      FROM setoran s JOIN penugasan p ON p.id = s.penugasan_id JOIN orang o ON o.id = p.orang_id JOIN halaman h ON h.id = p.halaman_id JOIN kitab k ON k.id = h.kitab_id LEFT JOIN koreksi ko ON ko.setoran_id = s.id
+      WHERE (s.status IN ('sudah-setor', 'sedang-dikoreksi') OR (?1 = 1 AND s.status IN ('sudah-dikoreksi', 'sudah-dibuka'))) ORDER BY s.dikirim DESC`).bind(new URL(request.url).searchParams.get('semua') ? 1 : 0).all()
+    return json(results.map((r) => ({ id: r.id, koreksi_id: r.koreksi_id, status: r.status, telat: !!r.telat, dikirim: r.dikirim, durasi_ms: r.durasi_ms, rekaman_id: r.rekaman_id, orang_id: r.orang_id, nama: r.nama, halaman: labelHalaman(r), halaman_id: r.halaman_id, kitab: r.kitab, pekan: r.pekan })))
   }
   return null
 }

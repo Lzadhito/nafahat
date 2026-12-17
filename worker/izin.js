@@ -13,8 +13,12 @@ export const adalah = (orang, peran) => orang.peran.includes(peran)
 export async function bolehBacaRekaman(env, orang, rek) {
   if (rek.pemilik === orang.id) return true
   if (rek.jenis === 'setoran') return adalah(orang, 'ustadz') && rek.status === 'utuh'
-  // Suara ustadz (penjelasan/catatan): aturan untuk peserta ditambah di fase 4.
-  return false
+  const r = await env.UTAMA.prepare(`
+    SELECT 1 FROM koreksi k JOIN setoran s ON s.id = k.setoran_id JOIN penugasan p ON p.id = s.penugasan_id
+    WHERE k.status = 'terkirim' AND p.orang_id = ?1 AND (
+      k.catatan_rekaman_id = ?2 OR EXISTS (SELECT 1 FROM kartu c WHERE c.koreksi_id = k.id AND c.suara_id = ?2 AND c.dihapus = 0))
+    LIMIT 1`).bind(orang.id, rek.id).first()
+  return !!r
 }
 
 /** Boleh menulis (mengunggah) ke rekaman? Hanya pemilik. */

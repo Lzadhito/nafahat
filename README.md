@@ -32,6 +32,7 @@ pnpm preview             # build + wrangler dev di http://localhost:8787
 ```sh
 pnpm test                          # uji unit (pencocokan, penyimpanan) + uji Worker (API, hak akses, putus sinyal)
 pnpm build && pnpm test:e2e        # Chromium headless + mikrofon palsu melawan wrangler dev lokal
+pnpm build && pnpm test:alur        # alur penuh di Chromium: admin → ustadz menugaskan → setor → koreksi ketuk kata → kartu → latihan
 pnpm test:e2e -- --menit 10        # ditambah rekaman 10 menit cara A dan B (±12 menit)
 ```
 

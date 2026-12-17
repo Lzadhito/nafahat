@@ -12,6 +12,7 @@
     "deploy": "pnpm build && wrangler deploy",
     "test": "vitest run",
     "test:e2e": "node scripts/e2e.mjs",
+    "test:alur": "node scripts/e2e-alur.mjs",
     "cocokkan": "node scripts/cocokkan.mjs"
   },
   "dependencies": {

@@ -24,3 +24,22 @@ export async function buatHalamanSiap(env, { kata = ['ا ب ت', 'ث ج ح', 'خ
   }
   return h
 }
+
+/** Halaman siap dengan dua nomor. Kata 'cocok' = punya bentuk berharakat yang disetujui; 'kosong' = belum ada. Bentuk uji, bukan teks matn. */
+export async function buatHalamanKartu(env) {
+  const k = idBaru(), h = idBaru()
+  await env.UTAMA.prepare("INSERT INTO kitab (id, judul) VALUES (?, 'Kitab Uji')").bind(k).run()
+  await env.UTAMA.prepare("INSERT INTO halaman (id, kitab_id, cetak_awal, cetak_akhir, urutan, status) VALUES (?, ?, 62, 62, 1, 'siap')").bind(h, k).run()
+  const baris = [
+    [0, '21', 'kutipan', 'اب', 'اَبَ', 'mushaf', 1, '6:59:3'], [0, '21', 'kutipan', 'ات', null, null, 0, null], [0, '21', 'kutipan', 'بث', 'بَثَ', 'mushaf', 1, '6:59:4'],
+    [1, '22', 'kalimat', 'جح', null, null, 0, null], [1, '22', 'kalimat', 'خد', null, null, 0, null],
+  ]
+  const ids = []
+  let urut = 0
+  for (const [butir, letak, jenis, g, ber, asal, setuju, pos] of baris) {
+    const r = await env.UTAMA.prepare("INSERT INTO kata (halaman_id, urut, butir, letak, jenis, bagian, gundul, berharakat, asal, status, disetujui, posisi_mushaf) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, 'cocok', ?, ?) RETURNING id")
+      .bind(h, urut++, butir, letak, jenis, g, ber, asal, setuju, pos).first()
+    ids.push(r.id)
+  }
+  return { halaman: h, kata: ids }
+}

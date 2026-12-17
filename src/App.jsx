@@ -6,7 +6,11 @@ import AdminPeserta from './layar/AdminPeserta.jsx'
 import Penugasan from './layar/Penugasan.jsx'
 import PeriksaMatn from './layar/PeriksaMatn.jsx'
 import Setor from './layar/Setor.jsx'
+import Antrean from './layar/Antrean.jsx'
 import Beranda from './layar/Beranda.jsx'
+import BukuKoreksi from './layar/BukuKoreksi.jsx'
+import KoreksiHasil from './layar/KoreksiHasil.jsx'
+import KoreksiUstadz from './layar/KoreksiUstadz.jsx'
 import Masuk from './layar/Masuk.jsx'
 import Pengaturan from './layar/Pengaturan.jsx'
 import Uji from './layar/Uji.jsx'
@@ -30,6 +34,10 @@ export default function App() {
                 <Match when={jalur().startsWith('/admin/matn/')}><PeriksaMatn id={bagianJalur()[2]} /></Match>
                 <Match when={jalur() === '/setor'}><Setor /></Match>
                 <Match when={jalur() === '/ustadz/penugasan'}><Penugasan /></Match>
+                <Match when={jalur() === '/buku'}><BukuKoreksi /></Match>
+                <Match when={jalur().startsWith('/koreksi/')}><KoreksiHasil id={bagianJalur()[1]} /></Match>
+                <Match when={jalur() === '/ustadz/antrean'}><Antrean /></Match>
+                <Match when={jalur().startsWith('/ustadz/koreksi/')}><KoreksiUstadz id={bagianJalur()[2]} /></Match>
                 <Match when={jalur() === '/uji'}><Uji /></Match>
               </Switch>
             </main>

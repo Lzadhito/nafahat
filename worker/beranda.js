@@ -27,3 +27,22 @@ PENGUMPUL.push(async (env, orang) => {
   const n = (await env.UTAMA.prepare("SELECT COUNT(*) AS n FROM setoran WHERE status IN ('sudah-setor', 'sedang-dikoreksi')").first()).n
   return n ? [{ jenis: 'antrean', judul: 'Setoran menunggu', teks: `${n} setoran belum selesai dikoreksi.`, tautan: '/ustadz/antrean' }] : []
 })
+
+// Peserta: koreksi baru yang belum dibuka tampil paling atas.
+PENGUMPUL.unshift(async (env, orang) => {
+  if (!adalah(orang, 'peserta')) return []
+  const { results } = await env.UTAMA.prepare(`SELECT k.id FROM koreksi k JOIN setoran s ON s.id = k.setoran_id JOIN penugasan p ON p.id = s.penugasan_id
+    WHERE p.orang_id = ? AND k.status = 'terkirim' AND k.dibuka IS NULL ORDER BY k.dikirim`).bind(orang.id).all()
+  return results.map((r) => ({ jenis: 'koreksi', judul: 'Koreksi baru', teks: 'Ustadz sudah mengoreksi bacaanmu. Buka dan dengarkan penjelasannya.', tautan: `/koreksi/${r.id}` }))
+})
+
+// Ustadz: bentuk benar usulan peserta menunggu persetujuan, dan harakat isian admin.
+PENGUMPUL.push(async (env, orang) => {
+  if (!adalah(orang, 'ustadz')) return []
+  const a = (await env.UTAMA.prepare("SELECT COUNT(*) AS n FROM kartu WHERE dihapus = 0 AND bentuk_status = 'menunggu'").first()).n
+  const b = (await env.UTAMA.prepare("SELECT COUNT(*) AS n FROM kata WHERE berharakat IS NOT NULL AND disetujui = 0 AND asal = 'admin'").first()).n
+  const hasil = []
+  if (a) hasil.push({ jenis: 'persetujuan', judul: 'Bentuk benar menunggu', teks: `${a} bentuk benar dari peserta menunggu persetujuanmu.`, tautan: '/ustadz/antrean' })
+  if (b) hasil.push({ jenis: 'persetujuan-matn', judul: 'Harakat matn menunggu', teks: `${b} kata berharakat isian admin menunggu persetujuan.`, tautan: '/admin/matn' })
+  return hasil
+})

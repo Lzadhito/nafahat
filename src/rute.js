@@ -9,8 +9,8 @@ export const bagianJalur = () => jalur().split('/').filter(Boolean)
 
 /** Menu bawah per peran. Fase berikutnya menambah isinya. */
 export const MENU = {
-  peserta: [{ j: '/', t: 'Beranda' }, { j: '/setor', t: 'Setor' }],
-  ustadz: [{ j: '/', t: 'Beranda' }, { j: '/ustadz/penugasan', t: 'Penugasan' }, { j: '/admin/matn', t: 'Matn' }],
+  peserta: [{ j: '/', t: 'Beranda' }, { j: '/setor', t: 'Setor' }, { j: '/buku', t: 'Buku Koreksi' }],
+  ustadz: [{ j: '/', t: 'Beranda' }, { j: '/ustadz/antrean', t: 'Antrean' }, { j: '/ustadz/penugasan', t: 'Penugasan' }, { j: '/admin/matn', t: 'Matn' }],
   admin: [{ j: '/', t: 'Beranda' }, { j: '/admin/peserta', t: 'Peserta' }, { j: '/admin/matn', t: 'Matn' }, { j: '/ustadz/penugasan', t: 'Pekan' }],
 }
 export const menuUntuk = (peran) => {
