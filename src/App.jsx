@@ -3,7 +3,9 @@ import { galatMasuk, mulaiSesi, saya, siap } from './api.js'
 import { bagianJalur, jalur, menuUntuk, pergi } from './rute.js'
 import AdminMatn from './layar/AdminMatn.jsx'
 import AdminPeserta from './layar/AdminPeserta.jsx'
+import Penugasan from './layar/Penugasan.jsx'
 import PeriksaMatn from './layar/PeriksaMatn.jsx'
+import Setor from './layar/Setor.jsx'
 import Beranda from './layar/Beranda.jsx'
 import Masuk from './layar/Masuk.jsx'
 import Pengaturan from './layar/Pengaturan.jsx'
@@ -26,6 +28,8 @@ export default function App() {
                 <Match when={jalur() === '/admin/peserta'}><AdminPeserta /></Match>
                 <Match when={jalur() === '/admin/matn'}><AdminMatn /></Match>
                 <Match when={jalur().startsWith('/admin/matn/')}><PeriksaMatn id={bagianJalur()[2]} /></Match>
+                <Match when={jalur() === '/setor'}><Setor /></Match>
+                <Match when={jalur() === '/ustadz/penugasan'}><Penugasan /></Match>
                 <Match when={jalur() === '/uji'}><Uji /></Match>
               </Switch>
             </main>

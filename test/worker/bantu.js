@@ -10,3 +10,17 @@ export const kirimJson = (f, path, metode, isi) => f(path, { method: metode, bod
 export const acak = (n, benih = 1) => { const b = new Uint8Array(n); let x = benih; for (let i = 0; i < n; i++) { x = (x * 1103515245 + 12345) >>> 0; b[i] = x >>> 24 } return b }
 let urut = 0
 export const idBaru = () => `uji-${Date.now()}-${urut++}`
+
+/** Halaman siap dengan kata contoh (huruf polos, bukan teks matn). Mengembalikan id halaman. */
+export async function buatHalamanSiap(env, { kata = ['ا ب ت', 'ث ج ح', 'خ د ذ'] } = {}) {
+  const k = idBaru(), h = idBaru()
+  await env.UTAMA.prepare("INSERT INTO kitab (id, judul, muhaqqiq) VALUES (?, 'Kitab Uji', 'Penguji')").bind(k).run()
+  await env.UTAMA.prepare("INSERT INTO halaman (id, kitab_id, cetak_awal, cetak_akhir, urutan, status) VALUES (?, ?, 62, 63, 1, 'siap')").bind(h, k).run()
+  let urut = 0
+  for (const [i, kal] of kata.entries()) {
+    for (const g of kal.split(' ')) {
+      await env.UTAMA.prepare("INSERT INTO kata (halaman_id, urut, butir, letak, jenis, bagian, gundul, status) VALUES (?, ?, ?, ?, 'kalimat', 0, ?, 'kosong-bukan-ayat')").bind(h, urut++, i, String(21 + i), g).run()
+    }
+  }
+  return h
+}

@@ -40,3 +40,9 @@ export function instanDariLokal(tanggal, jam, offsetJam) {
 export const batasBawaan = (kamis) => instanDariLokal(tambahHari(kamis, 1), '23:59', 7)
 
 export const ZONA_WIB = 'Asia/Jakarta'
+
+/** Tampilan instan dalam jam lokal zona itu, mis. "Sab, 19 Des, 01.59 (KST)". */
+export function tampilLokal(waktu, zona) {
+  const f = new Intl.DateTimeFormat('id-ID', { timeZone: zona, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short', hourCycle: 'h23' })
+  return f.format(new Date(waktu))
+}
