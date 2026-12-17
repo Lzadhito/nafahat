@@ -58,14 +58,14 @@ pnpm wrangler d1 create nafahat-utama     # salin database_id ke wrangler.jsonc
 pnpm wrangler d1 create nafahat-audio     # salin database_id ke wrangler.jsonc
 pnpm wrangler d1 migrations apply nafahat-utama --remote
 pnpm wrangler d1 migrations apply nafahat-audio --remote
-pnpm deploy                                # alamat: https://nafahat.<subdomain>.workers.dev
+pnpm run deploy                              # alamat: https://nafahat.<subdomain>.workers.dev
 node scripts/buat-admin.mjs https://nafahat.<subdomain>.workers.dev "Nama Anda"
 # jalankan perintah `wrangler d1 execute nafahat-utama --remote --command ...` yang dicetak
 ```
 
 `buat-admin.mjs` mencetak tautan pribadi admin pertama (rahasia) dan SQL yang hanya memuat sidik SHA-256-nya. Orang lain ditambahkan dari layar Admin > Peserta; mencabut atau membuat ulang tautan di layar itu langsung mematikan akses lama.
 
-Pemicu cron (`*/15 * * * *` di `wrangler.jsonc`) ikut terpasang saat `pnpm deploy`: pengingat menurut jam lokal dan penghapusan audio berumur lebih dari 90 hari. Pesan pengingat muncul di layar Admin > Pesan (salin atau buka WhatsApp, lalu tandai terkirim); tidak ada layanan pengiriman otomatis. Web Push opsional dan belum dibuat, menunggu keputusan.
+Pemicu cron (`*/15 * * * *` di `wrangler.jsonc`) ikut terpasang saat `pnpm run deploy`: pengingat menurut jam lokal dan penghapusan audio berumur lebih dari 90 hari. Pesan pengingat muncul di layar Admin > Pesan (salin atau buka WhatsApp, lalu tandai terkirim); tidak ada layanan pengiriman otomatis. Web Push opsional dan belum dibuat, menunggu keputusan.
 
 Rekaman uji bisa dihapus setelah laporan fase 0 selesai: `pnpm wrangler d1 execute nafahat-audio --remote --command "DELETE FROM potongan"` dan `pnpm wrangler d1 execute nafahat-utama --remote --command "DELETE FROM rekaman"`.
 
