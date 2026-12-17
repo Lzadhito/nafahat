@@ -2,9 +2,9 @@
 
 ## 1. Rangka proyek
 
-- [ ] 1.1 Buat rangka Vite + Solid 2 + Tailwind 4 + daisyUI 5 dengan versi dikunci persis; verifikasi `npm run build` sukses dan halaman kosong tampil di `npm run dev`
+- [ ] 1.1 Buat rangka Vite + Solid 2 + Tailwind 4 + daisyUI 5 memakai pnpm (`packageManager` di package.json, `pnpm-lock.yaml` di-commit) dengan versi dikunci persis; verifikasi `pnpm build` sukses dan halaman kosong tampil di `pnpm dev`
 - [ ] 1.2 Tambah Worker (static assets + API) dan konfigurasi `wrangler` dengan dua binding D1 (`utama`, `audio`); verifikasi `wrangler dev` menyajikan halaman dan `GET /api/sehat` menjawab 200
-- [ ] 1.3 Pasang Vitest (unit) dan uji Worker lokal; verifikasi `npm test` jalan dengan satu uji contoh
+- [ ] 1.3 Pasang Vitest (unit) dan uji Worker lokal; verifikasi `pnpm test` jalan dengan satu uji contoh
 - [ ] 1.4 Tulis `README.md` (cara menjalankan, memasang, menguji) dan `.gitignore` untuk audio, `.env`, `.wrangler/`; verifikasi perintah di README berjalan seperti tertulis
 
 ## 2. Rekam dan kirim (rekaman-bacaan)

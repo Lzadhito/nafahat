@@ -19,7 +19,7 @@ Batas Cloudflare paket gratis yang membentuk rancangan (Des 2026): baris/BLOB D1
 ## Decisions
 
 ### 1. Tampilan: Solid 2 + daisyUI 5 (Tailwind 4) di Vite
-Keputusan Dito. `solid-js` 2.0.x stabil, tetapi `vite-plugin-solid` untuk Solid 2 masih rilis "next" (3.0.0-next). Versi dikunci persis di `package.json`. Bila plugin bermasalah, pekerjaan berhenti dan Dito diberi tahu sebelum mengganti apa pun.
+Keputusan Dito. `solid-js` 2.0.x stabil, tetapi `vite-plugin-solid` untuk Solid 2 masih rilis "next" (3.0.0-next). Pengelola paket: pnpm (keputusan Dito), dengan `packageManager` di `package.json` dan `pnpm-lock.yaml` di-commit. Versi dikunci persis. Bila plugin bermasalah, pekerjaan berhenti dan Dito diberi tahu sebelum mengganti apa pun.
 
 ### 2. Server: satu Cloudflare Worker + D1 di `*.workers.dev`
 Worker menyajikan berkas statis dan API dari satu alamat (tanpa CORS), HTTPS bawaan sehingga mikrofon bisa dipakai di HP. Dibanding Supabase: Supabase gratis menidurkan proyek setelah 7 hari tanpa aktivitas dan penyimpanannya 1 GB; D1 tidak tidur dan batasnya keras. R2 ditolak karena butuh kartu kredit.
