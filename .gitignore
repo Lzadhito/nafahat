@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env*
+# Teks turath dan laporan turunannya tidak di-commit
+data/matn/cache/
+laporan/
+# Audio tidak pernah di-commit
+*.mp3
+*.m4a
+*.mp4
+*.webm
+*.ogg
+*.wav
+*.aac
+test-results/

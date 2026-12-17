@@ -1,0 +1,18 @@
+{
+  "_asal": "Rencana produk bagian 9 (ditulis Dito). Ini kunci uji, bukan sumber teks: teks halaman tetap diambil dari turath.io.",
+  "buku": 22665,
+  "halamanWeb": [9, 10],
+  "harapanKartu": 10,
+  "kartu": [
+    { "letak": "Judul", "kata": ["الحياة"], "bentukBenar": ["الْحَيَاةِ"], "kategori": "Sharaf: jenis kata", "ayat": false },
+    { "letak": "22", "kata": ["الأول", "والآخر", "والظاهر", "والباطن"], "bentukBenar": ["الْأَوَّلُ", "وَالْآخِرُ", "وَالظَّاهِرُ", "وَالْبَاطِنُ"], "kategori": "Sukun berlebihan", "ayat": true },
+    { "letak": "24", "kata": ["يخرج"], "bentukBenar": ["يَخْرُجُ"], "kategori": "Sharaf: wazan", "ayat": true },
+    { "letak": "25", "kata": ["مفاتح"], "bentukBenar": ["مَفَاتِحُ"], "kategori": "I'rab", "ayat": true },
+    { "letak": "25", "kata": ["البر"], "bentukBenar": ["الْبَرِّ"], "kategori": "Makna/mufradat", "ayat": true },
+    { "letak": "25", "kata": ["من"], "bentukBenar": ["مِنْ"], "kategori": "Huruf/partikel", "ayat": true },
+    { "letak": "25", "kata": ["حبة"], "bentukBenar": ["حَبَّةٍ"], "kategori": "I'rab", "ayat": true },
+    { "letak": "25", "kata": ["رطب"], "bentukBenar": ["رَطْبٍ"], "kategori": "I'rab", "ayat": true },
+    { "letak": "25", "kata": ["يابس"], "bentukBenar": ["يَابِسٍ"], "kategori": "Sharaf: jenis kata", "ayat": true },
+    { "letak": "26", "kata": ["بعلمه"], "bentukBenar": ["بِعِلْمِهِ"], "kategori": "I'rab", "ayat": true }
+  ]
+}

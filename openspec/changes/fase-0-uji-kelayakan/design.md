@@ -19,7 +19,7 @@ Batas Cloudflare paket gratis yang membentuk rancangan (Des 2026): baris/BLOB D1
 ## Decisions
 
 ### 1. Tampilan: Solid 2 + daisyUI 5 (Tailwind 4) di Vite
-Keputusan Dito. `solid-js` 2.0.x stabil, tetapi `vite-plugin-solid` untuk Solid 2 masih rilis "next" (3.0.0-next). Pengelola paket: pnpm (keputusan Dito), dengan `packageManager` di `package.json` dan `pnpm-lock.yaml` di-commit. Versi dikunci persis. Bila plugin bermasalah, pekerjaan berhenti dan Dito diberi tahu sebelum mengganti apa pun.
+Keputusan Dito. `solid-js` 2.0.5 dan `@solidjs/web` 2.0.5 stabil. Plugin Vite untuk Solid 2 sudah stabil dengan nama baru `@solidjs/vite-plugin` 3.0.1 (Des 2026), dipakai bersama Vite 8. Uji Worker memakai `@cloudflare/vitest-plugin` (pengganti `@cloudflare/vitest-pool-workers`). Pengelola paket: pnpm (keputusan Dito), dengan `packageManager` di `package.json` dan `pnpm-lock.yaml` di-commit. Versi dikunci persis. Bila plugin bermasalah, pekerjaan berhenti dan Dito diberi tahu sebelum mengganti apa pun.
 
 ### 2. Server: satu Cloudflare Worker + D1 di `*.workers.dev`
 Worker menyajikan berkas statis dan API dari satu alamat (tanpa CORS), HTTPS bawaan sehingga mikrofon bisa dipakai di HP. Dibanding Supabase: Supabase gratis menidurkan proyek setelah 7 hari tanpa aktivitas dan penyimpanannya 1 GB; D1 tidak tidur dan batasnya keras. R2 ditolak karena butuh kartu kredit.
@@ -59,15 +59,21 @@ Pemeriksaan awal pada berkas ini: ayat Al-An'am 59 memuat مَفَاتِحُ، �
 - **Uji awal hlm. 62–63** dengan aturan di atas: semua kata ayat di nomor 21–27 cocok ketat dengan Tanzil, kecuali satu. Sembilan kata kunci uji (setelah NFC) sama dengan bentuk Tanzil.
 - **Rujukan nomor 23 tertulis [التحريم: ٣]**, tetapi الْعَلِيمُ الْحَكِيمُ ada di At-Tahrim ayat 2; ayat 3 berakhir الْعَلِيمُ الْخَبِيرُ. Alat menandainya "tidak cocok" sesuai spec. Rujukan yang benar diputuskan manusia, bukan alat.
 
+### 10. Temuan saat membangun (17 Des 2026)
+- **Browser di dalam WhatsApp tidak bisa dikenali dengan pasti** dari user agent (iOS memakai SFSafariViewController, Android memakai Custom Tabs). Halaman uji menebak dan penguji memilih "Dibuka dari" sendiri; petunjuk pindah browser muncul bila mikrofon tidak tersedia atau ditolak.
+- **Muat ulang di tengah perekaman, cara A (Chromium, `audio/mp4`):** bagian yang sedang direkam nyaris hilang seluruhnya (8 detik terekam, 0,1 detik tersimpan), karena MediaRecorder MP4 baru mengeluarkan data yang bisa diputar saat berhenti. Cara B kehilangan paling banyak satu segmen (≤5 detik). Perlu dikonfirmasi di HP asli.
+- **Cara A menghasilkan beberapa berkas** setelah gangguan; pemutar memutarnya berurutan. Cara B selalu satu berkas MP3.
+- **Rujukan surah** di tanda ayat turath (mis. `[الأنعام: ٥٩]`) dipetakan ke nomor lewat `data/matn/nama-surah.json`. Nomor yang salah terlihat sebagai kata "tidak cocok", tidak pernah terisi diam-diam.
+- **Hasil gerbang (b):** semua 13 kata kunci uji lolos (12 kata ayat terisi sama persis dengan kunci, الحياة kosong). Dari hlm. 62–63 (nomor 20–33): 168 kata ayat cocok, 1 tidak cocok (nomor 23, rujukan [التحريم: ٣]), 43 kata bukan ayat.
+
 ## Risks / Trade-offs
 
 - [Browser di dalam WhatsApp (iOS) menolak atau terus meminta izin mikrofon] → Diuji di matriks; bila gagal, halaman mendeteksi browser itu dan menampilkan petunjuk membuka di Safari/Chrome.
 - [Safari menghapus IndexedDB situs yang tidak dibuka 7 hari] → Rekaman biasanya terkirim dalam hitungan menit; status "belum terkirim" ditampilkan jelas. Ikon layar utama tidak terkena aturan ini.
 - [HP iPhone menghentikan mikrofon saat layar terkunci atau aplikasi ke latar belakang] → Tidak bisa dicegah dari web; ditangani dengan simpan bertahap dan "lanjutkan" (keputusan 6).
 - [Encoder MP3 di HP lama terlalu berat] → Diukur di laporan (CPU, panas, baterai sesi 10 menit); bila berat, pakai cara A dengan perbaikan durasi.
-- [vite-plugin-solid untuk Solid 2 belum stabil] → Versi dikunci; masalah dilaporkan ke Dito.
 - [Tanzil simple di npm adalah versi 1.0.2 (2010)] → Bandingkan dengan unduhan resmi terbaru bila Dito bisa mengunduhnya.
-- [Teks turath tidak bisa diambil dari lingkungan Claude karena host diblokir] → Dito menempelkan teks hlm. 62–63 atau mengizinkan host itu. Teks tidak pernah diisi dari ingatan.
+- [Satu query D1 mengambil semua potongan satu bagian (sampai ±20 MB)] → Bila ternyata dibatasi di produksi, ganti dengan query per potongan.
 
 ## Migration Plan
 

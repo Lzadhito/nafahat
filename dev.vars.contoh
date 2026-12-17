@@ -1,0 +1,2 @@
+# Hanya untuk uji lokal (token-dito, token-ustadz, token-lain)
+TOKEN_UJI='{"dd1a373589c1daa1e4e8af817070bef098fe5fe37c4d0af0055834cba0a92156":{"nama":"dito","peran":"peserta"},"cccdd741e363307b09745abe91bf1aba7b7ce31950faa52c1aae449f29a76804":{"nama":"ustadz","peran":"ustadz"},"3b8a1cb42415ea5103802f7542294c3f2d9b8203e4013cf757cc56333194616d":{"nama":"lain","peran":"peserta"}}'
