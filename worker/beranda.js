@@ -1,5 +1,6 @@
 // Beranda: satu tindakan terpenting saat ini per peran (rencana bagian 6). Urutan = prioritas.
 import { adalah } from './izin.js'
+import { sesiUntuk } from './latihan.js'
 import { json } from './util.js'
 
 /** Pengumpul tindakan; tiap fase menambah pengumpulnya. Masing-masing mengembalikan array {jenis, judul, teks, tautan}. */
@@ -45,4 +46,11 @@ PENGUMPUL.push(async (env, orang) => {
   if (a) hasil.push({ jenis: 'persetujuan', judul: 'Bentuk benar menunggu', teks: `${a} bentuk benar dari peserta menunggu persetujuanmu.`, tautan: '/ustadz/antrean' })
   if (b) hasil.push({ jenis: 'persetujuan-matn', judul: 'Harakat matn menunggu', teks: `${b} kata berharakat isian admin menunggu persetujuan.`, tautan: '/admin/matn' })
   return hasil
+})
+
+// Peserta: latihan harian bila ada kartu jatuh tempo/baru dan kuota hari ini belum habis.
+PENGUMPUL.push(async (env, orang) => {
+  if (!adalah(orang, 'peserta')) return []
+  const s = await sesiUntuk(env, orang)
+  return s.kartu.length ? [{ jenis: 'latihan', judul: 'Latihan harian', teks: `${s.kartu.length} kartu, sekitar ${Math.max(1, Math.round(s.kartu.length / 2))} menit.`, tautan: '/latihan' }] : []
 })

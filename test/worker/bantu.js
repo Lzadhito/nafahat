@@ -43,3 +43,21 @@ export async function buatHalamanKartu(env) {
   }
   return { halaman: h, kata: ids }
 }
+
+/** Membuat koreksi terkirim milik `orangId` berisi n kartu lengkap (langsung lewat SQL). Mengembalikan id kartu. */
+export async function buatKartuLengkap(env, orangId, n, { pekan = '2031-01-02', status = 'lengkap' } = {}) {
+  const h = await buatHalamanSiap(env)
+  const t = idBaru(), rek = idBaru(), s = idBaru(), kor = idBaru()
+  await env.UTAMA.prepare("INSERT INTO penugasan (id, pekan, orang_id, halaman_id, batas, ditetapkan_oleh) VALUES (?, ?, ?, ?, '2031-01-03T16:59:00Z', 'ustadz')").bind(t, `${pekan}-${t}`, orangId, h).run()
+  await env.UTAMA.prepare("INSERT INTO rekaman (id, pemilik, cara, status, bagian) VALUES (?, ?, 'B', 'utuh', '[]')").bind(rek, orangId).run()
+  await env.UTAMA.prepare('INSERT INTO setoran (id, penugasan_id, rekaman_id, status) VALUES (?, ?, ?, ?)').bind(s, t, rek, 'sudah-dikoreksi').run()
+  await env.UTAMA.prepare("INSERT INTO koreksi (id, setoran_id, ustadz_id, status, dikirim) VALUES (?, ?, 'ustadz', 'terkirim', '2031-01-01T00:00:00Z')").bind(kor, s).run()
+  const ids = []
+  for (let i = 0; i < n; i++) {
+    const id = `kartu-${kor}-${String(i).padStart(2, '0')}`
+    await env.UTAMA.prepare("INSERT INTO kartu (id, koreksi_id, kata_ids, waktu_ms, bentuk, bentuk_status, konteks, dibuat) VALUES (?, ?, '[]', 0, ?, ?, ?, ?)")
+      .bind(id, kor, JSON.stringify([`ب${'َ'}`]), status, JSON.stringify({ letak: '21', gundul: ['ا', 'ب', 'ت'], harakat: [null, null, null], idx: [1] }), `2031-01-01T00:00:${String(i).padStart(2, '0')}Z`).run()
+    ids.push(id)
+  }
+  return ids
+}

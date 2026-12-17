@@ -11,6 +11,7 @@ import Beranda from './layar/Beranda.jsx'
 import BukuKoreksi from './layar/BukuKoreksi.jsx'
 import KoreksiHasil from './layar/KoreksiHasil.jsx'
 import KoreksiUstadz from './layar/KoreksiUstadz.jsx'
+import Latihan from './layar/Latihan.jsx'
 import Masuk from './layar/Masuk.jsx'
 import Pengaturan from './layar/Pengaturan.jsx'
 import Uji from './layar/Uji.jsx'
@@ -34,6 +35,7 @@ export default function App() {
                 <Match when={jalur().startsWith('/admin/matn/')}><PeriksaMatn id={bagianJalur()[2]} /></Match>
                 <Match when={jalur() === '/setor'}><Setor /></Match>
                 <Match when={jalur() === '/ustadz/penugasan'}><Penugasan /></Match>
+                <Match when={jalur() === '/latihan'}><Latihan /></Match>
                 <Match when={jalur() === '/buku'}><BukuKoreksi /></Match>
                 <Match when={jalur().startsWith('/koreksi/')}><KoreksiHasil id={bagianJalur()[1]} /></Match>
                 <Match when={jalur() === '/ustadz/antrean'}><Antrean /></Match>
