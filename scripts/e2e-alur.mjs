@@ -6,7 +6,7 @@
 // Teks Arab di halaman uji disusun dari berkas Tanzil (bukan dari ingatan).
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -33,6 +33,7 @@ const wr = (...args) => execFileSync('pnpm', ['wrangler', ...args], { stdio: 'pi
 let server
 let ALAMAT = o.alamat
 if (!ALAMAT) {
+  rmSync('.wrangler/state', { recursive: true, force: true }) // mulai dari basis data bersih
   wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local'); wr('d1', 'migrations', 'apply', 'nafahat-audio', '--local')
   const orang = [['dito', 'Dito', 'peserta,admin'], ['ustadz', 'Ustadz', 'ustadz'], ['lain', 'Lain', 'peserta']]
   wr('d1', 'execute', 'nafahat-utama', '--local', '--command', orang.map(([id, nama, peran]) => `INSERT OR IGNORE INTO orang (id, nama, peran) VALUES ('${id}', '${nama}', '${peran}'); INSERT OR IGNORE INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-' + id)}', '${id}'); INSERT OR IGNORE INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}');`).join(' '))
