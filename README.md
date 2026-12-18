@@ -27,6 +27,20 @@ pnpm preview             # build + wrangler dev di http://localhost:8787
 
 `pnpm dev` (Vite, http://localhost:5173) meneruskan `/api` ke `wrangler dev` di port 8787, jadi jalankan keduanya bila ingin hot reload.
 
+## Data contoh untuk demo (hanya lokal)
+
+```sh
+pnpm isi-demo --ulang            # hapus database lokal, isi data contoh, cetak tautan pribadi
+pnpm isi-demo --ulang --turath   # sama, ditambah hlm. 62–63 Al-Wasithiyyah dari turath.io (impor biasa)
+pnpm preview                     # lalu buka tautan yang dicetak (juga tersimpan di demo-tautan.txt)
+```
+
+Skrip `scripts/isi-demo.mjs` menjalankan `wrangler dev --local` sendiri, mengisi lewat API aplikasi, lalu berhenti. Ia **hanya** menyentuh `.wrangler/state` (semua perintah memakai `--local`); `--remote` ditolak. Tanpa `--ulang` ia menolak jalan bila database lokal sudah berisi orang.
+
+Isinya: admin, ustadz, dan lima peserta (salah satunya di zona Makassar dan satu di Berlin); "Kitab Contoh" 4 halaman siap + 1 draf; penugasan, setoran (audio nada sintetis), koreksi, kartu, dan penilaian ustadz untuk 3 pekan lalu; latihan 6 hari terakhir; satu bentuk benar menunggu ustadz; dua harakat isian admin menunggu; pesan pengingat. Pekan ini: Ahmad belum setor, Fatimah menunggu koreksi, Yusuf sedang dikoreksi (draf), Maryam punya koreksi baru, Hasan sudah membukanya. Dengan `--turath`, Ahmad dan Fatimah mendapat hlm. 62–63 asli pekan ini.
+
+Teks "Kitab Contoh" adalah **pengganti**, bukan matn: tiap kata satu huruf diulang (ببب تتت). Kutipan ayatnya diambil dari berkas Tanzil dan lapis berharakatnya diisi oleh pencocokan aplikasi. Harakat pada alur usulan peserta/isian admin hanya fathah di atas huruf pengganti. Tidak ada teks matn, ayat, atau harakat yang ditulis dari ingatan.
+
 ## Menguji
 
 ```sh
