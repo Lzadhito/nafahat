@@ -1,0 +1,101 @@
+import { createSignal, For, onSettled, Show } from 'solid-js'
+import { api } from '../api.js'
+import { Butir } from '../komponen/Arab.jsx'
+import { KATEGORI_LABEL } from '../komponen/Kartu.jsx'
+import PemutarKoreksi from '../komponen/PemutarKoreksi.jsx'
+import Perekam from '../komponen/Perekam.jsx'
+
+/** Layar terpenting: pemutar menempel di atas, teks halaman di bawah; ketuk kata yang salah = satu kartu. */
+export default function KoreksiUstadz(props) {
+  const [d, setD] = createSignal(null)
+  const [aktif, setAktif] = createSignal(null) // id kartu yang sedang dibuka
+  const [gabung, setGabung] = createSignal(false)
+  const [pesan, setPesan] = createSignal(null)
+  const [kirimOk, setKirimOk] = createSignal(false)
+  let kendali = null
+  const tanda = () => new Set((d()?.kartu ?? []).flatMap((c) => c.kata_ids))
+  const kartuAktif = () => d()?.kartu.find((c) => c.id === aktif())
+  const muat = async () => { try { setD(await api(`/api/koreksi/${props.id}`)) } catch (e) { setPesan(e.message) } }
+  onSettled(() => {
+    muat()
+    const t = setInterval(() => { if (document.visibilityState === 'visible') api(`/api/koreksi/${props.id}/aktif`, { method: 'POST', body: { detik: 15 } }).catch(() => {}) }, 15000)
+    return () => clearInterval(t)
+  })
+  const ganti = (kartu) => setD({ ...d(), kartu: d().kartu.some((c) => c.id === kartu.id) ? d().kartu.map((c) => (c.id === kartu.id ? { ...c, ...kartu, rekaman_bagian: c.rekaman_bagian } : c)) : [...d().kartu, kartu] })
+  async function ketuk(kata) {
+    setPesan(null)
+    try {
+      if (gabung() && aktif()) { ganti(await api(`/api/kartu/${aktif()}/kata`, { method: 'POST', body: { kata_id: kata.id } })); return }
+      // Satu ketukan = satu kartu; pemutaran tidak berhenti.
+      const r = await api(`/api/koreksi/${props.id}/kartu`, { method: 'POST', body: { kata_id: kata.id, waktu_ms: kendali?.waktuMs() ?? 0 } })
+      ganti({ ...r.kartu, rekaman_bagian: d().rekaman.bagian.map((b) => b.durasiMs) })
+      setAktif(r.kartu.id)
+    } catch (e) { setPesan(e.message) }
+  }
+  const ubah = async (id, sebagian) => { try { ganti(await api(`/api/kartu/${id}`, { method: 'PATCH', body: sebagian })) } catch (e) { setPesan(e.message) } }
+  async function batalkan(id) { try { await api(`/api/kartu/${id}`, { method: 'DELETE' }); setD({ ...d(), kartu: d().kartu.filter((c) => c.id !== id) }); setAktif(null); setGabung(false) } catch (e) { setPesan(e.message) } }
+  async function lepas(id, kataId) { try { const r = await api(`/api/kartu/${id}/kata/${kataId}`, { method: 'DELETE' }); if (r.dihapus) { setD({ ...d(), kartu: d().kartu.filter((c) => c.id !== id) }); setAktif(null) } else ganti(r) } catch (e) { setPesan(e.message) } }
+  async function kirimKoreksi() { try { await api(`/api/koreksi/${props.id}/kirim`, { method: 'POST' }); setKirimOk(true); await muat() } catch (e) { setPesan(e.message) } }
+  const simpanCatatan = (teks) => api(`/api/koreksi/${props.id}`, { method: 'PUT', body: { catatan_teks: teks } }).catch((e) => setPesan(e.message))
+  const kataTeks = (id) => d().butir.flatMap((b) => b.bagian.flatMap((g) => g.kata)).find((k) => k.id === id)?.gundul
+
+  return (
+    <div class="space-y-2 pb-[60vh]">
+      <Show when={pesan()}><div role="alert" class="alert alert-error text-sm">{pesan()}</div></Show>
+      <Show when={d()} fallback={<span class="loading loading-dots" />}>{(k) => (
+        <>
+          <div class="flex items-center justify-between text-sm"><b>{k().peserta.nama} · {k().halaman.label}</b><span class={`badge ${k().status === 'terkirim' ? 'badge-success' : 'badge-warning'}`}>{k().status === 'terkirim' ? 'terkirim' : 'draf'}</span></div>
+          <Show when={k().rekaman.ada} fallback={<div role="alert" class="alert alert-warning text-sm">Rekaman sudah dihapus karena masa simpan habis.</div>}>
+            <PemutarKoreksi rekamanId={k().rekaman.id} bagian={k().rekaman.bagian} kendali={(x) => { kendali = x }} />
+          </Show>
+          <p class="text-xs opacity-70">Ketuk kata yang salah; kartu langsung dibuat dan bacaan tidak berhenti. Ketuk kata bertanda untuk membuka kartunya.</p>
+          <div>
+            <For each={k().butir}>{(b) => <Butir butir={b} lapis="gundul" tanda={tanda()} aktif={kartuAktif()?.kata_ids?.[0]} onKata={ketuk} />}</For>
+          </div>
+        </>
+      )}</Show>
+
+      <div class="fixed inset-x-0 bottom-0 z-10 pb-[max(.5rem,env(safe-area-inset-bottom))] max-h-[45vh] overflow-y-auto border-t border-base-300 bg-base-100 p-2">
+        <div class="mx-auto max-w-xl space-y-2">
+          <Show when={kartuAktif()} fallback={
+            <details>
+              <summary class="cursor-pointer text-sm font-semibold">Catatan umum untuk seluruh setoran ({d()?.kartu.length ?? 0} kartu)</summary>
+              <div class="space-y-2 pt-2">
+                <textarea class="textarea textarea-sm w-full" rows="2" placeholder="Kebiasaan, pujian, saran…" value={d()?.catatan_teks ?? ''} onChange={(e) => simpanCatatan(e.currentTarget.value)} />
+                <Perekam tujuan={`catatan:${props.id}`} jenis="catatan" ringkas setelahUnggah={async (id) => { await api(`/api/koreksi/${props.id}`, { method: 'PUT', body: { catatan_rekaman_id: id } }); await muat() }} />
+                <Show when={d()?.catatan_rekaman_id}><p class="text-xs text-success">Catatan suara tersimpan.</p></Show>
+              </div>
+            </details>
+          }>{(c) => (
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="arab text-lg" lang="ar">{c().kata_ids.map(kataTeks).join(' ')}</span>
+                <button class="btn btn-ghost btn-xs" onClick={() => { setAktif(null); setGabung(false) }}>Tutup</button>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <For each={Object.entries(KATEGORI_LABEL)}>{([kode, label]) => (
+                  <button class={`btn btn-xs ${c().kategori === kode ? 'btn-primary' : ''}`} onClick={() => ubah(c().id, { kategori: c().kategori === kode ? null : kode })}>{label}</button>
+                )}</For>
+              </div>
+              <Show when={c().bentuk_status !== 'lengkap'}><p class="text-xs text-warning">Bentuk benar belum ada (kata tanpa harakat). Peserta menyusunnya setelah mendengar penjelasanmu; kamu menyetujuinya.</p></Show>
+              <Show when={c().bentuk_status === 'lengkap'}><p class="arab text-center">{c().bentuk.join(' ')}</p></Show>
+              <div class="flex flex-wrap items-center gap-2">
+                <button class={`btn btn-xs ${gabung() ? 'btn-active' : ''}`} onClick={() => setGabung(!gabung())}>{gabung() ? 'Selesai menggabung' : '+ Gabung kata'}</button>
+                <Show when={c().kata_ids.length > 1}><For each={c().kata_ids}>{(id) => <button class="btn btn-xs btn-outline arab !text-base" onClick={() => lepas(c().id, id)}>✕ {kataTeks(id)}</button>}</For></Show>
+                <button class="btn btn-xs btn-error btn-outline ms-auto" onClick={() => batalkan(c().id)}>Batalkan kartu</button>
+              </div>
+              <textarea class="textarea textarea-sm w-full" rows="1" placeholder="Catatan singkat (mis. mubtada' mu'akhkhar)" value={c().teks ?? ''} onChange={(e) => ubah(c().id, { teks: e.currentTarget.value })} />
+              <input class="input input-sm arab w-full" placeholder="Yang dibaca peserta (opsional)" value={c().dibaca ?? ''} onChange={(e) => ubah(c().id, { dibaca: e.currentTarget.value })} />
+              <div onClick={() => kendali?.jeda()}>
+                <Perekam tujuan={`penjelasan:${c().id}`} jenis="penjelasan" ringkas setelahUnggah={async (id) => { await ubah(c().id, { suara_id: id }) }} />
+              </div>
+              <Show when={c().suara_id}><p class="text-xs text-success">Penjelasan suara tersimpan di kartu.</p></Show>
+            </div>
+          )}</Show>
+          <button class="btn btn-primary w-full" onClick={kirimKoreksi} data-uji="kirim-koreksi">{d()?.status === 'terkirim' ? 'Koreksi terkirim ✓ (perubahan langsung terlihat peserta)' : `Kirim koreksi${d()?.kartu.length ? '' : ' (tanpa kartu)'}`}</button>
+          <Show when={kirimOk()}><p class="text-success text-xs">Terkirim. Peserta mendapat pemberitahuan.</p></Show>
+        </div>
+      </div>
+    </div>
+  )
+}
