@@ -28,6 +28,11 @@ async function tukar(path, isi) {
   simpan(data.sesi)
   setSaya(data.orang)
 }
+/** Masuk dengan tautan pribadi yang ditempel (utuh dengan #t=, atau tokennya saja). */
+export const masukTautan = (teks) => {
+  const m = String(teks).match(/[#&]t=([^&\s]+)/)
+  return tukar('/api/masuk', { token: decodeURIComponent((m ? m[1] : String(teks).trim())) })
+}
 export const masukKode = (kode) => tukar('/api/masuk-kode', { kode })
 
 /** Dipanggil sekali saat aplikasi dibuka: tukar tautan bila ada, lalu pulihkan sesi. */
