@@ -17,6 +17,7 @@
     "isi-demo": "node scripts/isi-demo.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
     "@solidjs/web": "2.0.5",
     "solid-js": "2.0.5"
   },

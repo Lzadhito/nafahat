@@ -44,7 +44,7 @@ export default function AdminMatn() {
         </div></div>
       )}</For>
       <Show when={saya().peran.includes('admin')}>
-      <form class="card bg-base-100 border border-base-300" onSubmit={tambahKitab}><div class="card-body gap-2 p-4 text-sm">
+      <form class="card bg-base-100" onSubmit={tambahKitab}><div class="card-body gap-2 p-4 text-sm">
         <h3 class="card-title text-base">Tambah kitab</h3>
         <input class="input input-sm w-full" placeholder="Judul" value={baruKitab().judul} onInput={(e) => setBaruKitab({ ...baruKitab(), judul: e.currentTarget.value })} />
         <input class="input input-sm w-full" placeholder="Muhaqqiq" value={baruKitab().muhaqqiq} onInput={(e) => setBaruKitab({ ...baruKitab(), muhaqqiq: e.currentTarget.value })} />
