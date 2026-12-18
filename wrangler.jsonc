@@ -23,5 +23,6 @@
       "migrations_dir": "worker/migrasi-audio"
     }
   ],
+  "triggers": { "crons": ["*/15 * * * *"] },
   "observability": { "enabled": true }
 }

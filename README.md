@@ -1,6 +1,6 @@
 # Nafahat · Setoran Matn
 
-PWA setoran bacaan matn Al-'Aqidah Al-Wasithiyyah, kartu koreksi, dan latihan harian. Saat ini berisi **fase 0 (uji kelayakan)**: halaman uji rekam–kirim–putar dan alat pencocokan ayat. Rencana dan spesifikasi ada di `openspec/changes/fase-0-uji-kelayakan/`.
+PWA setoran bacaan matn Al-'Aqidah Al-Wasithiyyah, kartu koreksi, dan latihan harian. Rencana dan spesifikasi per fase ada di `openspec/changes/`. Halaman uji rekam fase 0 ada di `#/uji` setelah masuk.
 
 Teknologi: Solid 2 + daisyUI 5 (Tailwind 4, Vite 8), Cloudflare Worker + D1 (paket gratis), Vitest, pnpm.
 
@@ -13,10 +13,10 @@ pnpm wrangler d1 migrations apply nafahat-utama --local
 pnpm wrangler d1 migrations apply nafahat-audio --local
 ```
 
-Pasang token uji lokal (`token-dito`, `token-ustadz`, `token-lain`; hanya untuk komputer sendiri):
+Buat admin pertama (tautan pribadi dicetak; sidiknya masuk database lokal):
 
 ```sh
-cp dev.vars.contoh .dev.vars
+node scripts/buat-admin.mjs http://localhost:8787 "Nama Anda"   # jalankan perintah wrangler yang dicetak dengan --local
 ```
 
 Lalu:
@@ -27,15 +27,30 @@ pnpm preview             # build + wrangler dev di http://localhost:8787
 
 `pnpm dev` (Vite, http://localhost:5173) meneruskan `/api` ke `wrangler dev` di port 8787, jadi jalankan keduanya bila ingin hot reload.
 
+## Data contoh untuk demo (hanya lokal)
+
+```sh
+pnpm isi-demo --ulang            # hapus database lokal, isi data contoh, cetak tautan pribadi
+pnpm isi-demo --ulang --turath   # sama, ditambah hlm. 62–63 Al-Wasithiyyah dari turath.io (impor biasa)
+pnpm preview                     # lalu buka tautan yang dicetak (juga tersimpan di demo-tautan.txt)
+```
+
+Skrip `scripts/isi-demo.mjs` menjalankan `wrangler dev --local` sendiri, mengisi lewat API aplikasi, lalu berhenti. Ia **hanya** menyentuh `.wrangler/state` (semua perintah memakai `--local`); `--remote` ditolak. Tanpa `--ulang` ia menolak jalan bila database lokal sudah berisi orang.
+
+Isinya: admin, ustadz, dan lima peserta (salah satunya di zona Makassar dan satu di Berlin); "Kitab Contoh" 4 halaman siap + 1 draf; penugasan, setoran (audio nada sintetis), koreksi, kartu, dan penilaian ustadz untuk 3 pekan lalu; latihan 6 hari terakhir; satu bentuk benar menunggu ustadz; dua harakat isian admin menunggu; pesan pengingat. Pekan ini: Ahmad belum setor, Fatimah menunggu koreksi, Yusuf sedang dikoreksi (draf), Maryam punya koreksi baru, Hasan sudah membukanya. Dengan `--turath`, Ahmad dan Fatimah mendapat hlm. 62–63 asli pekan ini.
+
+Teks "Kitab Contoh" adalah **pengganti**, bukan matn: tiap kata satu huruf diulang (ببب تتت). Kutipan ayatnya diambil dari berkas Tanzil dan lapis berharakatnya diisi oleh pencocokan aplikasi. Harakat pada alur usulan peserta/isian admin hanya fathah di atas huruf pengganti. Tidak ada teks matn, ayat, atau harakat yang ditulis dari ingatan.
+
 ## Menguji
 
 ```sh
 pnpm test                          # uji unit (pencocokan, penyimpanan) + uji Worker (API, hak akses, putus sinyal)
 pnpm build && pnpm test:e2e        # Chromium headless + mikrofon palsu melawan wrangler dev lokal
+pnpm build && pnpm test:alur        # alur penuh di Chromium: admin → ustadz menugaskan → setor → koreksi ketuk kata → kartu → latihan
 pnpm test:e2e -- --menit 10        # ditambah rekaman 10 menit cara A dan B (±12 menit)
 ```
 
-Uji e2e memakai `.dev.vars` dengan token `token-dito`, `token-ustadz`, dan `token-lain`. Butuh `ffmpeg`/`ffprobe` dan Playwright (dipakai dari instalasi global bila tidak ada di proyek).
+Uji e2e menyiapkan database lokal dengan tiga orang contoh (sesi `sesi-dito`, `sesi-ustadz`, `sesi-lain`). Butuh `ffmpeg`/`ffprobe` dan Playwright (dipakai dari instalasi global bila tidak ada di proyek).
 
 ## Pencocokan ayat (gerbang fase 0 b)
 
@@ -57,12 +72,14 @@ pnpm wrangler d1 create nafahat-utama     # salin database_id ke wrangler.jsonc
 pnpm wrangler d1 create nafahat-audio     # salin database_id ke wrangler.jsonc
 pnpm wrangler d1 migrations apply nafahat-utama --remote
 pnpm wrangler d1 migrations apply nafahat-audio --remote
-pnpm deploy                                # alamat: https://nafahat.<subdomain>.workers.dev
-node scripts/buat-token.mjs https://nafahat.<subdomain>.workers.dev dito:peserta ustadz:ustadz
-pnpm wrangler secret put TOKEN_UJI         # tempel baris JSON dari perintah sebelumnya
+pnpm run deploy                              # alamat: https://nafahat.<subdomain>.workers.dev
+node scripts/buat-admin.mjs https://nafahat.<subdomain>.workers.dev "Nama Anda"
+# jalankan perintah `wrangler d1 execute nafahat-utama --remote --command ...` yang dicetak
 ```
 
-`buat-token.mjs` mencetak tautan uji per orang (rahasia, berisi token) dan nilai `TOKEN_UJI` yang hanya memuat sidik SHA-256 token. Untuk mencabut token, buat ulang lalu `wrangler secret put TOKEN_UJI` lagi.
+`buat-admin.mjs` mencetak tautan pribadi admin pertama (rahasia) dan SQL yang hanya memuat sidik SHA-256-nya. Orang lain ditambahkan dari layar Admin > Peserta; mencabut atau membuat ulang tautan di layar itu langsung mematikan akses lama.
+
+Pemicu cron (`*/15 * * * *` di `wrangler.jsonc`) ikut terpasang saat `pnpm run deploy`: pengingat menurut jam lokal dan penghapusan audio berumur lebih dari 90 hari. Pesan pengingat muncul di layar Admin > Pesan (salin atau buka WhatsApp, lalu tandai terkirim); tidak ada layanan pengiriman otomatis. Web Push opsional dan belum dibuat, menunggu keputusan.
 
 Rekaman uji bisa dihapus setelah laporan fase 0 selesai: `pnpm wrangler d1 execute nafahat-audio --remote --command "DELETE FROM potongan"` dan `pnpm wrangler d1 execute nafahat-utama --remote --command "DELETE FROM rekaman"`.
 

@@ -2,3 +2,23 @@
 @plugin "daisyui" {
   themes: light --default;
 }
+
+/* Teks Arab: besar, longgar, harakat terbaca. Ukuran bisa diatur (variabel --ukuran-arab). */
+:root { --ukuran-arab: 1.75rem; }
+.arab { font-family: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Geeza Pro", "Traditional Arabic", serif; font-size: var(--ukuran-arab); line-height: 2.6; direction: rtl; unicode-bidi: isolate; }
+.kata { display: inline-block; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .5rem; margin: .1rem; border-radius: .5rem; text-align: center; cursor: default; }
+button.kata { cursor: pointer; background: transparent; }
+button.kata:active { background: oklch(var(--color-base-300)); }
+.kata-tanda { background: color-mix(in oklab, var(--color-warning) 35%, transparent); }
+.kata-tanda-aktif { outline: 2px solid var(--color-primary); }
+.kata-kosong { background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
+.kata-masalah { background: color-mix(in oklab, var(--color-error) 25%, transparent); }
+.kata-usulan { background: color-mix(in oklab, var(--color-warning) 30%, transparent); }
+
+/* Lembar layar penuh muncul dari bawah, seperti bottom sheet. */
+@keyframes lembar-naik { from { transform: translateY(1.5rem); opacity: 0 } to { transform: none; opacity: 1 } }
+.lembar { animation: lembar-naik .18s ease-out; }
+@media (prefers-reduced-motion: reduce) { .lembar { animation: none; } }
+/* Kepala lembar setinggi tetap supaya pemutar koreksi bisa menempel tepat di bawahnya. */
+.kepala-lembar { height: calc(3.5rem + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+.di-bawah-kepala { top: calc(3.5rem + env(safe-area-inset-top) + .25rem); }

@@ -1,23 +1,55 @@
-// Token uji disimpan di localStorage. Tautan uji berbentuk https://…/#t=TOKEN.
-const KUNCI = 'nafahat-token-uji'
+// Sesi di perangkat ini disimpan di localStorage. Tautan pribadi berbentuk https://…/#t=TOKEN
+// (fragmen tidak dikirim ke server dan tidak masuk log) dan hanya ditukar menjadi sesi.
+import { createSignal } from 'solid-js'
 
-export function ambilTokenDariAlamat() {
-  const m = location.hash.match(/[#&]t=([^&]+)/)
-  if (m) {
-    localStorage.setItem(KUNCI, decodeURIComponent(m[1]))
-    history.replaceState(null, '', location.pathname + location.search)
-  }
-  return localStorage.getItem(KUNCI)
-}
-export const simpanToken = (t) => localStorage.setItem(KUNCI, t.trim())
-export const hapusToken = () => localStorage.removeItem(KUNCI)
+const KUNCI = 'nafahat-sesi'
+
+export const [saya, setSaya] = createSignal(null)
+export const [siap, setSiap] = createSignal(false)
+export const [galatMasuk, setGalatMasuk] = createSignal(null)
+
 export const token = () => localStorage.getItem(KUNCI)
+const simpan = (t) => localStorage.setItem(KUNCI, t)
+export const hapusSesi = () => { localStorage.removeItem(KUNCI); setSaya(null) }
 
 export const kirim = (path, init = {}) =>
   fetch(path, { ...init, headers: { ...init.headers, authorization: `Bearer ${token()}` } })
 
-export async function api(path, init) {
-  const res = await kirim(path, init)
+export async function api(path, init = {}) {
+  const res = await kirim(path, init.body && typeof init.body === 'object' && !(init.body instanceof Uint8Array) ? { ...init, body: JSON.stringify(init.body), headers: { 'content-type': 'application/json', ...init.headers } } : init)
   if (!res.ok) throw Object.assign(new Error((await res.json().catch(() => null))?.galat ?? `HTTP ${res.status}`), { status: res.status })
   return res.json()
+}
+
+async function tukar(path, isi) {
+  const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(isi) })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.galat ?? `HTTP ${res.status}`)
+  simpan(data.sesi)
+  setSaya(data.orang)
+}
+/** Masuk dengan tautan pribadi yang ditempel (utuh dengan #t=, atau tokennya saja). */
+export const masukTautan = (teks) => {
+  const m = String(teks).match(/[#&]t=([^&\s]+)/)
+  return tukar('/api/masuk', { token: decodeURIComponent((m ? m[1] : String(teks).trim())) })
+}
+export const masukKode = (kode) => tukar('/api/masuk-kode', { kode })
+
+/** Dipanggil sekali saat aplikasi dibuka: tukar tautan bila ada, lalu pulihkan sesi. */
+export async function mulaiSesi() {
+  const m = location.hash.match(/[#&]t=([^&]+)/)
+  if (m) {
+    history.replaceState(null, '', location.pathname + location.search + '#/')
+    try { await tukar('/api/masuk', { token: decodeURIComponent(m[1]) }) } catch (e) { setGalatMasuk(e.message) }
+  } else if (token()) {
+    try { setSaya(await api('/api/saya')) } catch (e) {
+      if (e.status === 401) { hapusSesi(); setGalatMasuk('Akses Anda sudah dicabut atau berakhir. Minta tautan baru kepada admin, atau pakai kode masuk.') }
+      else setGalatMasuk(`Tidak bisa menghubungi server: ${e.message}`)
+    }
+  }
+  setSiap(true)
+}
+export async function keluar() {
+  try { await api('/api/keluar', { method: 'POST' }) } catch {}
+  hapusSesi()
 }

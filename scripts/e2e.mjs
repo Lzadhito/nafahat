@@ -4,6 +4,7 @@
 //   --detik : lama tiap potong rekaman di alur gangguan (default 12)
 //   --menit : bila > 0, juga merekam cara A dan B tanpa jeda selama sekian menit dan memeriksa durasinya
 import { execFileSync, spawn } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -22,6 +23,16 @@ const tidur = (ms) => new Promise((r) => setTimeout(r, ms))
 const wav = join(tmp, 'suara.wav')
 execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=220:sample_rate=48000,volume=0.5', '-t', '30', '-ac', '1', wav])
 
+// Database lokal: migrasi + orang contoh (sesi "sesi-<id>", tautan "tautan-<id>") hanya untuk uji lokal.
+const sidik = (t) => createHash('sha256').update(t).digest('hex')
+const wr = (...args) => execFileSync('pnpm', ['wrangler', ...args], { stdio: 'pipe', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
+if (!o.alamat) {
+  wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local'); wr('d1', 'migrations', 'apply', 'nafahat-audio', '--local')
+  const orang = [['dito', 'Dito', 'peserta,admin'], ['ustadz', 'Ustadz', 'ustadz'], ['lain', 'Lain', 'peserta']]
+  const sql = orang.map(([id, nama, peran]) => `INSERT OR IGNORE INTO orang (id, nama, peran) VALUES ('${id}', '${nama}', '${peran}'); INSERT OR IGNORE INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-' + id)}', '${id}'); INSERT OR IGNORE INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}');`).join(' ')
+  wr('d1', 'execute', 'nafahat-utama', '--local', '--command', sql)
+}
+
 let server
 let ALAMAT = o.alamat
 if (!ALAMAT) {
@@ -30,7 +41,7 @@ if (!ALAMAT) {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
 }
 const apiDengan = (t) => (p) => fetch(ALAMAT + p, { headers: { authorization: `Bearer ${t}` } })
-const dito = apiDengan('token-dito'), ustadz = apiDengan('token-ustadz')
+const dito = apiDengan('sesi-dito'), ustadz = apiDengan('sesi-ustadz')
 
 const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${wav}`, '--autoplay-policy=no-user-gesture-required'] })
 const halamanBaru = async (token) => {
@@ -38,7 +49,9 @@ const halamanBaru = async (token) => {
   const p = await ctx.newPage()
   p.on('pageerror', (e) => console.log('  [pageerror]', e.message))
   await p.goto(`${ALAMAT}/#t=${token}`)
-  await p.getByText(/· (peserta|ustadz)/).waitFor()
+  await p.getByText(/Assalamu/).waitFor()
+  await p.goto(`${ALAMAT}/#/uji`)
+  await p.getByRole('heading', { name: /Uji Rekam/ }).waitFor()
   return { ctx, p }
 }
 const tombol = (p, nama) => p.getByRole('button', { name: nama })
@@ -72,7 +85,7 @@ async function idTerakhir() {
 try {
   // 1. Alur gangguan untuk cara A dan B: rekam, jeda, lanjut, latar belakang, muat ulang, lanjutkan, kirim dengan sinyal putus
   for (const cara of ['A', 'B']) {
-    const { ctx, p } = await halamanBaru('token-dito')
+    const { ctx, p } = await halamanBaru('tautan-dito')
     await tombol(p, new RegExp(`Cara ${cara}`)).click()
     await tombol(p, /Mulai merekam/).click()
     await p.getByText('● Merekam').waitFor()
@@ -107,7 +120,7 @@ try {
     const pesan = await p.locator('[data-uji=pesan-kirim]').innerText()
     catat(/Terkirim utuh/.test(pesan), `Cara ${cara}: terkirim walau sinyal putus di tengah`, pesan)
     // Muat ulang tidak menimbulkan sisa lokal
-    await p.reload(); await p.getByText(/· peserta/).waitFor()
+    await p.reload(); await p.getByRole('heading', { name: /Uji Rekam/ }).waitFor()
     catat(await p.getByText('Belum terkirim').count() === 0, `Cara ${cara}: tidak ada sisa rekaman lokal setelah terkirim`)
     // ~4 x DETIK dtk direkam (jeda tidak dihitung). Bagian sebelum muat ulang bisa terpotong sampai 5 dtk (segmen terakhir belum tersimpan).
     await periksaServer(await idTerakhir(), DETIK * 4, `Cara ${cara}`, 5)
@@ -117,7 +130,7 @@ try {
 
   // 2. Ustadz memutar dari "perangkat" lain: putar, geser, kecepatan
   {
-    const { ctx, p } = await halamanBaru('token-ustadz')
+    const { ctx, p } = await halamanBaru('tautan-ustadz')
     await tombol(p, 'Putar').first().click()
     await p.locator('audio').first().waitFor()
     await p.waitForFunction(() => document.querySelector('audio')?.readyState >= 1, null, { timeout: 15000 })
@@ -139,7 +152,7 @@ try {
   if (MENIT > 0) {
     const sesi = []
     for (const cara of ['A', 'B']) {
-      const { ctx, p } = await halamanBaru('token-dito')
+      const { ctx, p } = await halamanBaru('tautan-dito')
       await tombol(p, new RegExp(`Cara ${cara}`)).click()
       await tombol(p, /Mulai merekam/).click()
       await p.getByText('● Merekam').waitFor()

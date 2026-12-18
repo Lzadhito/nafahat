@@ -15,3 +15,5 @@ laporan/
 *.wav
 *.aac
 test-results/
+# Tautan pribadi data contoh (rahasia, lokal)
+demo-tautan.txt

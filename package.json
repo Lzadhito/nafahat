@@ -12,7 +12,9 @@
     "deploy": "pnpm build && wrangler deploy",
     "test": "vitest run",
     "test:e2e": "node scripts/e2e.mjs",
-    "cocokkan": "node scripts/cocokkan.mjs"
+    "test:alur": "node scripts/e2e-alur.mjs",
+    "cocokkan": "node scripts/cocokkan.mjs",
+    "isi-demo": "node scripts/isi-demo.mjs"
   },
   "dependencies": {
     "@solidjs/web": "2.0.5",

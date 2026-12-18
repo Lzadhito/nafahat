@@ -20,6 +20,7 @@ const tidur = (ms) => new Promise((r) => setTimeout(r, ms))
  * @param {string} o.id ID rekaman
  * @param {'A'|'B'} o.cara
  * @param {object} [o.info]
+ * @param {'setoran'|'penjelasan'|'catatan'} [o.jenis]
  * @param {{format:string, bytes:Uint8Array, durasiMs?:number}[]} o.bagian isi rekaman per bagian
  * @param {(path:string, init?:RequestInit) => Promise<Response>} o.kirim fetch dengan token sudah terpasang
  * @param {(p:{terkirim:number, total:number}) => void} [o.kemajuan]
@@ -27,7 +28,7 @@ const tidur = (ms) => new Promise((r) => setTimeout(r, ms))
  * @param {(n:number) => number} [o.jeda] ms tunggu sebelum percobaan ke-n
  * @returns {Promise<{utuh:true}>}
  */
-export async function unggahRekaman({ id, cara, info, bagian, kirim, kemajuan, percobaanMaks = 6, jeda = (n) => Math.min(30000, 1000 * 2 ** n), ukuranPotongan = UKURAN_POTONGAN }) {
+export async function unggahRekaman({ id, cara, info, jenis = 'setoran', bagian, kirim, kemajuan, percobaanMaks = 6, jeda = (n) => Math.min(30000, 1000 * 2 ** n), ukuranPotongan = UKURAN_POTONGAN }) {
   const ulang = async (fn) => {
     for (let n = 0; ; n++) {
       try {
@@ -56,7 +57,7 @@ export async function unggahRekaman({ id, cara, info, bagian, kirim, kemajuan, p
   }
   const total = rencana.reduce((s, r) => s + r.potongan.length, 0)
 
-  await ulang(() => panggil(`/api/rekaman/${id}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cara, info }) }))
+  await ulang(() => panggil(`/api/rekaman/${id}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cara, info, jenis }) }))
   const sudah = await ulang(async () => (await panggil(`/api/rekaman/${id}/diterima`)).json())
   const diterima = new Set(sudah.map((r) => `${r.bagian}/${r.nomor}/${r.sha256}`))
   let terkirim = 0
