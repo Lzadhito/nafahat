@@ -1,20 +1,59 @@
 // Router hash sederhana: #/jalur/bagian. Tautan masuk (#t=…) ditangani di api.js sebelum router jalan.
+// Aplikasi hanya untuk HP: 2–3 tab di bawah, sisanya lembar layar penuh (tanpa tab) untuk kerja yang butuh fokus.
 import { createSignal } from 'solid-js'
 
-const baca = () => location.hash.replace(/^#/, '').split('?')[0] || '/'
+/** Jalur lama (tautan di pesan pengingat yang sudah terkirim) diarahkan ke jalur baru. */
+const ALIAS = [
+  [/^\/buku$/, '/koreksi'],
+  [/^\/ustadz\/antrean$/, '/'],
+  [/^\/admin\/pesan$/, '/'],
+  [/^\/ustadz\/penugasan$/, '/kelas/pekan'],
+  [/^\/admin\/peserta$/, '/kelas/orang'],
+  [/^\/admin\/matn$/, '/kelas/matn'],
+  [/^\/admin\/matn\/(.+)$/, '/kelas/matn/$1'],
+  [/^\/pengaturan$/, '/akun'],
+]
+export const arahkan = (j) => { for (const [re, ke] of ALIAS) if (re.test(j)) return j.replace(re, ke); return j }
+
+const baca = () => {
+  const mentah = location.hash.replace(/^#/, '').split('?')[0] || '/'
+  const baru = arahkan(mentah)
+  if (baru !== mentah) history.replaceState(null, '', location.pathname + location.search + '#' + baru)
+  return baru
+}
 export const [jalur, setJalur] = createSignal(baca())
-window.addEventListener('hashchange', () => setJalur(baca()))
-export const pergi = (j) => { location.hash = '#' + j }
+window.addEventListener('hashchange', () => { setJalur(baca()); window.scrollTo(0, 0) })
+export const pergi = (j) => { location.hash = '#' + arahkan(j) }
 export const bagianJalur = () => jalur().split('/').filter(Boolean)
 
-/** Menu bawah per peran. Fase berikutnya menambah isinya. */
-export const MENU = {
-  peserta: [{ j: '/', t: 'Beranda' }, { j: '/setor', t: 'Setor' }, { j: '/latihan', t: 'Latihan' }, { j: '/buku', t: 'Buku Koreksi' }],
-  ustadz: [{ j: '/', t: 'Beranda' }, { j: '/ustadz/antrean', t: 'Antrean' }, { j: '/ustadz/penugasan', t: 'Penugasan' }, { j: '/admin/matn', t: 'Matn' }],
-  admin: [{ j: '/', t: 'Beranda' }, { j: '/admin/peserta', t: 'Peserta' }, { j: '/admin/matn', t: 'Matn' }, { j: '/ustadz/penugasan', t: 'Pekan' }, { j: '/admin/pesan', t: 'Pesan' }],
+/** Lembar layar penuh: judul dan jalur induk (tujuan tombol ✕). Null bila jalur adalah tab. */
+export function lembar(j) {
+  const b = j.split('/').filter(Boolean)
+  if (j === '/setor') return { judul: 'Setor bacaan', induk: '/' }
+  if (j === '/latihan') return { judul: 'Latihan harian', induk: '/' }
+  if (j === '/akun') return { judul: 'Akun', induk: '/' }
+  if (j === '/uji') return { judul: 'Uji rekam (fase 0)', induk: '/akun' }
+  if (b[0] === 'koreksi' && b[1]) return { judul: 'Hasil koreksi', induk: '/koreksi' }
+  if (b[0] === 'ustadz' && b[1] === 'koreksi' && b[2]) return { judul: 'Koreksi setoran', induk: '/' }
+  if (b[0] === 'kelas' && b[1] === 'matn' && b[2]) return { judul: 'Periksa matn', induk: '/kelas/matn' }
+  return null
 }
-export const menuUntuk = (peran) => {
-  const lihat = new Set(), hasil = []
-  for (const p of ['peserta', 'ustadz', 'admin']) if (peran.includes(p)) for (const m of MENU[p]) if (!lihat.has(m.j)) { lihat.add(m.j); hasil.push(m) }
-  return [...hasil, { j: '/pengaturan', t: 'Pengaturan' }]
+
+/** Tab bawah per peran; orang dengan beberapa peran mendapat gabungannya. */
+export const tabUntuk = (peran) => [
+  { j: '/', t: 'Hari ini' },
+  ...(peran.includes('peserta') ? [{ j: '/koreksi', t: 'Koreksi' }] : []),
+  ...(peran.some((p) => p === 'ustadz' || p === 'admin') ? [{ j: '/kelas', t: 'Kelas' }] : []),
+]
+export const tabAktif = (j, tab) => (tab === '/' ? j === '/' : j === tab || j.startsWith(tab + '/'))
+
+/** Segmen di tab Kelas. */
+export const segmenKelas = (peran) => {
+  const admin = peran.includes('admin')
+  return [
+    { k: 'pekan', t: 'Pekan' },
+    ...(admin ? [{ k: 'orang', t: 'Orang' }] : []),
+    { k: 'matn', t: 'Matn' },
+    ...(admin ? [{ k: 'laporan', t: 'Laporan' }] : []),
+  ]
 }

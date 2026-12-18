@@ -3,7 +3,6 @@ import { api } from '../api.js'
 import { Butir } from '../komponen/Arab.jsx'
 import Kartu from '../komponen/Kartu.jsx'
 import { mainkanSuara } from '../lib/audio.js'
-import { pergi } from '../rute.js'
 
 /** Hasil koreksi untuk peserta: teks dengan kata bertanda, kartu, catatan umum. */
 export default function KoreksiHasil(props) {
@@ -22,7 +21,6 @@ export default function KoreksiHasil(props) {
   }
   return (
     <div class="space-y-3">
-      <button class="btn btn-ghost btn-sm" onClick={() => pergi('/buku')}>← Buku Koreksi</button>
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={d()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}>{(k) => (
         <>

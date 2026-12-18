@@ -38,7 +38,6 @@ export default function Latihan() {
   }
   return (
     <div class="space-y-3">
-      <h2 class="text-lg font-bold">Latihan harian</h2>
       <Show when={tertunda() > 0}><p class="text-xs opacity-70">{tertunda()} jawaban menunggu jaringan; akan terkirim otomatis.</p></Show>
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={kartu()} fallback={<span class="loading loading-dots" />}>{(daftar) => (
@@ -46,7 +45,7 @@ export default function Latihan() {
           <div class="card bg-base-200"><div class="card-body gap-2 p-4">
             <h3 class="font-bold">{daftar().length ? 'Latihan selesai. Barakallahu fiik.' : 'Belum ada kartu untuk dilatih hari ini.'}</h3>
             <p class="text-sm">{bebas() ? 'Ulangan bebas tidak mengubah jadwalmu.' : 'Jadwal ulang sudah diatur sesuai jawabanmu.'}</p>
-            <div class="flex gap-2"><button class="btn btn-sm" onClick={() => muat('bebas')}>Ulangan bebas</button><button class="btn btn-sm btn-ghost" onClick={() => pergi('/')}>Beranda</button></div>
+            <div class="flex gap-2"><button class="btn btn-sm" onClick={() => muat('bebas')}>Ulangan bebas</button><button class="btn btn-sm btn-ghost" onClick={() => pergi('/')}>Selesai</button></div>
           </div></div>
         }>
           <div class="space-y-2">
