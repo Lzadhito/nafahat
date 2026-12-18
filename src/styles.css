@@ -14,3 +14,11 @@ button.kata:active { background: oklch(var(--color-base-300)); }
 .kata-kosong { background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
 .kata-masalah { background: color-mix(in oklab, var(--color-error) 25%, transparent); }
 .kata-usulan { background: color-mix(in oklab, var(--color-warning) 30%, transparent); }
+
+/* Lembar layar penuh muncul dari bawah, seperti bottom sheet. */
+@keyframes lembar-naik { from { transform: translateY(1.5rem); opacity: 0 } to { transform: none; opacity: 1 } }
+.lembar { animation: lembar-naik .18s ease-out; }
+@media (prefers-reduced-motion: reduce) { .lembar { animation: none; } }
+/* Kepala lembar setinggi tetap supaya pemutar koreksi bisa menempel tepat di bawahnya. */
+.kepala-lembar { height: calc(3.5rem + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+.di-bawah-kepala { top: calc(3.5rem + env(safe-area-inset-top) + .25rem); }

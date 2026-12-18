@@ -1,6 +1,5 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { api, saya } from '../api.js'
-import { pergi } from '../rute.js'
 
 const LABEL = { 'cocok': 'cocok', 'cocok-longgar': 'usulan', 'tidak-cocok': 'tidak cocok', 'kosong-bukan-ayat': 'bukan ayat', 'kosong-rujukan': 'rujukan bermasalah' }
 const KELAS = { 'cocok': '', 'cocok-longgar': 'kata-usulan', 'tidak-cocok': 'kata-masalah', 'kosong-bukan-ayat': 'kata-kosong', 'kosong-rujukan': 'kata-masalah' }
@@ -20,7 +19,6 @@ export default function PeriksaMatn(props) {
   const tampil = (k) => saring() === 'semua' || (saring() === 'masalah' ? !(k.status === 'cocok' && k.berharakat) || (k.berharakat && !k.disetujui) : k.berharakat === null)
   return (
     <div class="space-y-3">
-      <button class="btn btn-ghost btn-sm" onClick={() => pergi('/admin/matn')}>← Perpustakaan</button>
       <Show when={pesan()}><div role="alert" class="alert alert-error text-sm">{pesan()}</div></Show>
       <Show when={h()} fallback={<span class="loading loading-dots" />}>{(d) => (
         <>

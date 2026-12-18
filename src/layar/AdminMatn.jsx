@@ -20,19 +20,19 @@ export default function AdminMatn() {
     try {
       const r = await api('/api/matn/halaman', { method: 'POST', body: { kitab_id: k.id, halaman_web: web } })
       await muat()
-      pergi(`/admin/matn/${r.id}`)
+      pergi(`/kelas/matn/${r.id}`)
     } catch (err) { setPesan(err.message) } finally { setImpor({ ...impor(), [k.id]: { ...impor()[k.id], sibuk: false } }) }
   }
   return (
     <div class="space-y-3">
-      <h2 class="text-lg font-bold">Perpustakaan matn</h2>
+      
       <Show when={pesan()}><div role="alert" class="alert alert-error text-sm">{pesan()}</div></Show>
       <For each={kitab()} fallback={<p class="text-sm opacity-70">Belum ada kitab.</p>}>{(k) => (
         <div class="card bg-base-200"><div class="card-body gap-2 p-4 text-sm">
           <b>{k.judul}</b>
           <p class="opacity-70">{k.muhaqqiq ? `Muhaqqiq: ${k.muhaqqiq} · ` : ''}{k.turath_buku ? `turath.io buku ${k.turath_buku}` : 'tanpa turath'}</p>
           <For each={k.halaman}>{(h) => (
-            <button class="btn btn-sm justify-between" onClick={() => pergi(`/admin/matn/${h.id}`)}><span>{h.label}</span><span class={`badge ${h.status === 'siap' ? 'badge-success' : 'badge-warning'}`}>{h.status}</span></button>
+            <button class="btn btn-sm justify-between" onClick={() => pergi(`/kelas/matn/${h.id}`)}><span>{h.label}</span><span class={`badge ${h.status === 'siap' ? 'badge-success' : 'badge-warning'}`}>{h.status}</span></button>
           )}</For>
           <Show when={k.turath_buku && saya().peran.includes('admin')}>
             <div class="join w-full">

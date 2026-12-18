@@ -44,7 +44,7 @@ export default function PemutarKoreksi(props) {
   }
   const toggle = () => { const el = elAktif(); if (!el) return; if (main()) { el.pause(); setMain(false) } else { el.playbackRate = laju(); el.play(); setMain(true) } }
   return (
-    <div class="sticky top-0 z-20 space-y-1 rounded-box border border-base-300 bg-base-100 p-2 shadow">
+    <div class="di-bawah-kepala sticky z-20 space-y-1 rounded-box border border-base-300 bg-base-100 p-2 shadow">
       <Show when={galat()}><p class="text-error text-sm">{galat()}</p></Show>
       <For each={urls()}>{(u, i) => (
         <audio preload="auto" src={u} class="hidden" ref={(el) => { els[i()] = el }}

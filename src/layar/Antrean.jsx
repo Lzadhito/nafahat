@@ -7,7 +7,7 @@ import { saya } from '../api.js'
 
 const jam = (ms) => { const d = Math.round((ms ?? 0) / 1000); return `${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}` }
 
-/** Beranda ustadz: antrean setoran dan bentuk benar yang menunggu persetujuan. */
+/** Bagian ustadz di tab Hari ini: antrean setoran, bentuk benar yang menunggu persetujuan, penilaian pekan. */
 export default function Antrean() {
   const [antre, setAntre] = createSignal(null)
   const [menunggu, setMenunggu] = createSignal([])
@@ -30,7 +30,7 @@ export default function Antrean() {
       <h2 class="text-lg font-bold">Setoran masuk</h2>
       <Show when={pesan()}><div role="alert" class="alert alert-error text-sm">{pesan()}</div></Show>
       <Show when={menunggu().length}>
-        <div class="card border border-warning bg-base-100"><div class="card-body gap-2 p-3 text-sm">
+        <div id="persetujuan" class="card scroll-mt-3 border border-warning bg-base-100"><div class="card-body gap-2 p-3 text-sm">
           <b>Bentuk benar menunggu persetujuan</b>
           <For each={menunggu()}>{(k) => (
             <div class="space-y-1 border-t border-base-200 pt-2">
@@ -56,7 +56,7 @@ export default function Antrean() {
           <div class="card bg-base-200"><div class="card-body gap-1 p-3 text-sm">
             <div class="flex items-center justify-between"><b>{s.nama}</b><span class={`badge ${s.status === 'sedang-dikoreksi' ? 'badge-info' : 'badge-warning'}`}>{s.status === 'sedang-dikoreksi' ? 'sedang dikoreksi' : 'menunggu'}{s.telat ? ' · telat' : ''}</span></div>
             <p>{s.kitab} · {s.halaman} · {jam(s.durasi_ms)} · dikirim {tampilLokal(s.dikirim, saya().zona)}</p>
-            <button class="btn btn-primary btn-sm self-start" onClick={() => koreksiSetoran(s)}>{s.status === 'sedang-dikoreksi' ? 'Lanjutkan koreksi' : 'Mulai koreksi'}</button>
+            <button class="btn btn-primary btn-sm w-full" onClick={() => koreksiSetoran(s)}>{s.status === 'sedang-dikoreksi' ? 'Lanjutkan koreksi' : 'Mulai koreksi'}</button>
           </div></div>
         )}</For>
         <Show when={selesai().length}>

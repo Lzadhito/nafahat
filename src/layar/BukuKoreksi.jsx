@@ -28,17 +28,23 @@ export default function BukuKoreksi() {
       <h2 class="text-lg font-bold">Buku Koreksi</h2>
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={daftar().length}>
-        <div class="flex flex-wrap gap-2">
-          <For each={daftar()}>{(r) => <button class={`btn btn-sm ${r.dibuka ? '' : 'btn-primary'}`} onClick={() => pergi(`/koreksi/${r.id}`)}>{r.halaman} · {tampilLokal(r.dikirim, saya().zona)}{r.dibuka ? '' : ' · baru'}</button>}</For>
-        </div>
+        <ul class="list rounded-box bg-base-200">
+          <For each={daftar()}>{(r) => (
+            <li><button class="list-row w-full items-center text-start" onClick={() => pergi(`/koreksi/${r.id}`)}>
+              <span class="list-col-grow"><b>Koreksi {r.halaman}</b><span class="block text-xs opacity-70">Setoran {tampilLokal(r.dikirim, saya().zona)}</span></span>
+              <Show when={!r.dibuka} fallback={<span class="opacity-50">›</span>}><span class="badge badge-primary">baru</span></Show>
+            </button></li>
+          )}</For>
+        </ul>
+        <h3 class="pt-1 font-semibold">Semua kartu</h3>
       </Show>
-      <div class="flex gap-2">
-        <select class="select select-sm" value={kat()} onChange={(e) => { setKat(e.currentTarget.value); muat() }}>
+      <div class="grid grid-cols-2 gap-2">
+        <select class="select select-sm w-full" value={kat()} onChange={(e) => { setKat(e.currentTarget.value); muat() }}>
           <option value="">Semua kategori</option>
           <For each={Object.entries(KATEGORI_LABEL)}>{([k, l]) => <option value={k}>{l}</option>}</For>
           <option value="tanpa">Tanpa kategori</option>
         </select>
-        <select class="select select-sm" value={hal()} onChange={(e) => { setHal(e.currentTarget.value); muat() }}>
+        <select class="select select-sm w-full" value={hal()} onChange={(e) => { setHal(e.currentTarget.value); muat() }}>
           <option value="">Semua halaman</option>
           <For each={halaman()}>{([id, l]) => <option value={id}>{l}</option>}</For>
         </select>

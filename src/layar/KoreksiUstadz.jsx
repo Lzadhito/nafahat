@@ -4,7 +4,6 @@ import { Butir } from '../komponen/Arab.jsx'
 import { KATEGORI_LABEL } from '../komponen/Kartu.jsx'
 import PemutarKoreksi from '../komponen/PemutarKoreksi.jsx'
 import Perekam from '../komponen/Perekam.jsx'
-import { pergi } from '../rute.js'
 
 /** Layar terpenting: pemutar menempel di atas, teks halaman di bawah; ketuk kata yang salah = satu kartu. */
 export default function KoreksiUstadz(props) {
@@ -42,7 +41,6 @@ export default function KoreksiUstadz(props) {
 
   return (
     <div class="space-y-2 pb-[60vh]">
-      <button class="btn btn-ghost btn-sm" onClick={() => pergi('/ustadz/antrean')}>← Antrean</button>
       <Show when={pesan()}><div role="alert" class="alert alert-error text-sm">{pesan()}</div></Show>
       <Show when={d()} fallback={<span class="loading loading-dots" />}>{(k) => (
         <>
@@ -57,7 +55,7 @@ export default function KoreksiUstadz(props) {
         </>
       )}</Show>
 
-      <div class="fixed inset-x-0 bottom-16 z-10 max-h-[45vh] overflow-y-auto border-t border-base-300 bg-base-100 p-2">
+      <div class="fixed inset-x-0 bottom-0 z-10 pb-[max(.5rem,env(safe-area-inset-bottom))] max-h-[45vh] overflow-y-auto border-t border-base-300 bg-base-100 p-2">
         <div class="mx-auto max-w-xl space-y-2">
           <Show when={kartuAktif()} fallback={
             <details>

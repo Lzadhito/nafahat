@@ -4,21 +4,19 @@ import { api } from '../api.js'
 const NILAI = { 'lebih-ringan': 'Lebih ringan', sama: 'Sama', 'lebih-berat': 'Lebih berat' }
 const teksPesan = (m) => `${m.isi}\n${location.origin}/#${m.tautan}`
 
-/** Kotak keluar pengingat (salin pesan) dan ukuran keberhasilan. */
-export default function AdminPesan() {
+/** Kotak keluar pengingat (salin pesan), tampil di tab Hari ini untuk admin. */
+export function KotakPesan() {
   const [daftar, setDaftar] = createSignal(null)
-  const [ukuran, setUkuran] = createSignal(null)
   const [galat, setGalat] = createSignal(null)
   const [disalin, setDisalin] = createSignal(null)
-  const muat = async () => { try { setDaftar(await api('/api/admin/pesan')); setUkuran(await api('/api/admin/ukuran')) } catch (e) { setGalat(e.message) } }
+  const muat = async () => { try { setDaftar(await api('/api/admin/pesan')) } catch (e) { setGalat(e.message) } }
   onSettled(() => { muat() })
   async function salin(m) {
     try { await navigator.clipboard.writeText(teksPesan(m)); setDisalin(m.id) } catch { setGalat('Salin gagal; tekan lama pada teks pesan.') }
   }
   async function tandai(m) { try { await api(`/api/admin/pesan/${m.id}/terkirim`, { method: 'POST' }); await muat() } catch (e) { setGalat(e.message) } }
-  const persen = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : '–')
   return (
-    <div class="space-y-4">
+    <div class="space-y-3">
       <h2 class="text-lg font-bold">Pesan pengingat</h2>
       <p class="text-xs opacity-70">Salin pesan, kirim lewat WhatsApp, lalu tandai terkirim. Pesan tidak memuat rincian koreksi dan tidak memuat tautan pribadi.</p>
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
@@ -27,15 +25,28 @@ export default function AdminPesan() {
           <div class="card bg-base-200"><div class="card-body gap-2 p-3 text-sm">
             <b>{m.nama}</b>
             <p class="whitespace-pre-wrap">{teksPesan(m)}</p>
-            <div class="flex flex-wrap gap-2">
+            <div class="grid grid-cols-2 gap-2">
               <button class="btn btn-sm btn-primary" onClick={() => salin(m)}>{disalin() === m.id ? 'Tersalin' : 'Salin pesan'}</button>
-              <Show when={m.wa}><a class="btn btn-sm" target="_blank" rel="noopener" href={`https://wa.me/${m.wa}?text=${encodeURIComponent(teksPesan(m))}`}>Buka WhatsApp</a></Show>
-              <button class="btn btn-sm btn-ghost" onClick={() => tandai(m)}>Tandai terkirim</button>
+              <Show when={m.wa} fallback={<span />}><a class="btn btn-sm" target="_blank" rel="noopener" href={`https://wa.me/${m.wa}?text=${encodeURIComponent(teksPesan(m))}`}>Buka WhatsApp</a></Show>
+              <button class="btn btn-sm btn-ghost col-span-2" onClick={() => tandai(m)}>Tandai terkirim</button>
             </div>
           </div></div>
         )}</For>
       )}</Show>
+    </div>
+  )
+}
+
+/** Ukuran keberhasilan, segmen Laporan di tab Kelas. */
+export function Laporan() {
+  const [ukuran, setUkuran] = createSignal(null)
+  const [galat, setGalat] = createSignal(null)
+  onSettled(() => { api('/api/admin/ukuran').then(setUkuran).catch((e) => setGalat(e.message)) })
+  const persen = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : '–')
+  return (
+    <div class="space-y-3">
       <h2 class="text-lg font-bold">Ukuran keberhasilan</h2>
+      <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={ukuran()}>{(u) => (
         <div class="space-y-3 text-sm">
           <section><b>Waktu koreksi ustadz per pekan</b>

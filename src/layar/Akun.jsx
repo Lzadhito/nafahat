@@ -2,8 +2,10 @@ import { createSignal, Show } from 'solid-js'
 import { api, keluar, saya, setSaya } from '../api.js'
 import { pasangUkuranArab, ukuranArab } from '../komponen/Arab.jsx'
 import { jamLokal } from '../lib/waktu.js'
+import { pergi } from '../rute.js'
 
-export default function Pengaturan() {
+/** Lembar akun: pengingat, ukuran teks, kode masuk, keluar. Dibuka dari nama di kepala layar. */
+export default function Akun() {
   const [jam, setJam] = createSignal(saya().jam_ingat)
   const [aktif, setAktif] = createSignal(saya().ingat_aktif)
   const [pesan, setPesan] = createSignal(null)
@@ -36,7 +38,11 @@ export default function Pengaturan() {
         <button class="btn btn-sm self-start" onClick={buatKode}>Buat kode masuk</button>
         <Show when={kode()}>{(k) => <p class="font-mono text-3xl tracking-widest" data-uji="kode">{k().kode}</p>}</Show>
       </div></div>
-      <button class="btn btn-ghost btn-sm" onClick={keluar}>Keluar dari perangkat ini</button>
+      <p class="text-sm opacity-70">Masuk sebagai <b>{saya().nama}</b> ({saya().peran.join(', ')})</p>
+      <div class="flex flex-wrap gap-2">
+        <button class="btn btn-ghost btn-sm" onClick={() => { keluar(); pergi('/') }}>Keluar dari perangkat ini</button>
+        <button class="btn btn-ghost btn-sm" onClick={() => pergi('/uji')}>Halaman uji rekam (fase 0)</button>
+      </div>
     </div>
   )
 }
