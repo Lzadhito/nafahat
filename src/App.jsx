@@ -1,0 +1,78 @@
+import { For, Match, onSettled, Show, Switch } from 'solid-js'
+import { galatMasuk, mulaiSesi, saya, siap } from './api.js'
+import { bagianJalur, jalur, lembar, pergi, tabAktif, tabUntuk } from './rute.js'
+import Akun from './layar/Akun.jsx'
+import BukuKoreksi from './layar/BukuKoreksi.jsx'
+import HariIni from './layar/HariIni.jsx'
+import Kelas from './layar/Kelas.jsx'
+import KoreksiHasil from './layar/KoreksiHasil.jsx'
+import KoreksiUstadz from './layar/KoreksiUstadz.jsx'
+import Latihan from './layar/Latihan.jsx'
+import Masuk from './layar/Masuk.jsx'
+import PeriksaMatn from './layar/PeriksaMatn.jsx'
+import Setor from './layar/Setor.jsx'
+import Uji from './layar/Uji.jsx'
+
+const IKON = {
+  '/': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>,
+  '/koreksi': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z" /><path d="M8 9h6M8 13h4" /></svg>,
+  '/kelas': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-2-4.5" /></svg>,
+}
+
+/** Lembar layar penuh: judul + tombol tutup di atas, tanpa tab bawah. */
+function Lembar(props) {
+  return (
+    <div class="lembar mx-auto min-h-dvh max-w-xl">
+      <header class="kepala-lembar sticky top-0 z-30 flex items-center gap-2 border-b border-base-300 bg-base-100/95 px-2 backdrop-blur">
+        <button class="btn btn-ghost btn-circle" aria-label="Tutup" onClick={() => pergi(props.info.induk)}>✕</button>
+        <h1 class="font-semibold">{props.info.judul}</h1>
+      </header>
+      <main class="p-3">{props.children}</main>
+    </div>
+  )
+}
+
+export default function App() {
+  onSettled(() => { mulaiSesi() })
+  return (
+    <Show when={siap()} fallback={<div class="p-8 text-center"><span class="loading loading-dots" /></div>}>
+      <Show when={saya()} fallback={<Masuk galat={galatMasuk()} />}>
+        {(orang) => (
+          <Show when={lembar(jalur())} fallback={
+            <div class="mx-auto max-w-xl p-3 pb-24 pt-[max(.75rem,env(safe-area-inset-top))]">
+              <header class="mb-3 flex items-center justify-between">
+                <h1 class="text-xl font-bold">Nafahat</h1>
+                <button class="btn btn-sm btn-ghost rounded-full border border-base-300" onClick={() => pergi('/akun')} aria-label="Akun dan pengaturan">{orang().nama} ⚙︎</button>
+              </header>
+              <main>
+                <Switch fallback={<HariIni />}>
+                  <Match when={jalur() === '/koreksi'}><BukuKoreksi /></Match>
+                  <Match when={bagianJalur()[0] === 'kelas'}><Kelas segmen={bagianJalur()[1]} /></Match>
+                </Switch>
+              </main>
+              <Show when={tabUntuk(orang().peran).length > 1}>
+                <nav class="dock pb-[env(safe-area-inset-bottom)]">
+                  <For each={tabUntuk(orang().peran)}>{(m) => (
+                    <button class={tabAktif(jalur(), m.j) ? 'dock-active' : ''} onClick={() => pergi(m.j)}>{IKON[m.j]()}<span class="dock-label">{m.t}</span></button>
+                  )}</For>
+                </nav>
+              </Show>
+            </div>
+          }>{(info) => (
+            <Lembar info={info()}>
+              <Switch>
+                <Match when={jalur() === '/setor'}><Setor /></Match>
+                <Match when={jalur() === '/latihan'}><Latihan /></Match>
+                <Match when={jalur() === '/akun'}><Akun /></Match>
+                <Match when={jalur() === '/uji'}><Uji /></Match>
+                <Match when={bagianJalur()[0] === 'koreksi'}><KoreksiHasil id={bagianJalur()[1]} /></Match>
+                <Match when={bagianJalur()[0] === 'ustadz'}><KoreksiUstadz id={bagianJalur()[2]} /></Match>
+                <Match when={bagianJalur()[0] === 'kelas'}><PeriksaMatn id={bagianJalur()[2]} /></Match>
+              </Switch>
+            </Lembar>
+          )}</Show>
+        )}
+      </Show>
+    </Show>
+  )
+}

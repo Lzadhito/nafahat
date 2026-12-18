@@ -1,0 +1,38 @@
+{
+  "name": "nafahat",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "pnpm build && wrangler dev",
+    "deploy": "pnpm build && wrangler deploy",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:alur": "node scripts/e2e-alur.mjs",
+    "cocokkan": "node scripts/cocokkan.mjs",
+    "isi-demo": "node scripts/isi-demo.mjs"
+  },
+  "dependencies": {
+    "@solidjs/web": "2.0.5",
+    "solid-js": "2.0.5"
+  },
+  "devDependencies": {
+    "@babel/core": "8.1.8",
+    "@breezystack/lamejs": "1.2.7",
+    "@cloudflare/vitest-plugin": "1.12.1",
+    "@cloudflare/workers-types": "5.20261216.1",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@tailwindcss/vite": "4.3.5",
+    "ar.tanzil.quran-simple.txt": "1.0.0",
+    "daisyui": "5.8.3",
+    "fake-indexeddb": "6.2.9",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.4",
+    "vitest": "4.1.12",
+    "wrangler": "4.175.0"
+  }
+}
