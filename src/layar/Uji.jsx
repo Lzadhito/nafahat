@@ -96,7 +96,7 @@ export default function Uji() {
         </Show>
       </div></div>
 
-      <div class="card bg-base-100 border border-base-300"><div class="card-body p-4 gap-3">
+      <div class="card bg-base-100"><div class="card-body p-4 gap-3">
         <h2 class="card-title text-base">Rekam</h2>
         <Show when={keadaan() === 'siaga'}>
           <div class="join">
@@ -163,7 +163,7 @@ export default function Uji() {
       </Show>
 
       <Show when={saya()}>
-        <div class="card bg-base-100 border border-base-300"><div class="card-body p-4 gap-2">
+        <div class="card bg-base-100"><div class="card-body p-4 gap-2">
           <div class="flex items-center justify-between"><h2 class="card-title text-base">Rekaman di server</h2><button class="btn btn-sm btn-ghost" onClick={muatServer}>Muat ulang</button></div>
           <Show when={server().length} fallback={<p class="text-sm opacity-70">Belum ada rekaman.</p>}>
             <For each={server()}>{(r) => (

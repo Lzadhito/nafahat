@@ -19,7 +19,7 @@ export default function Masuk(props) {
   }
   return (
     <div class="mx-auto max-w-md space-y-4 p-4">
-      <h1 class="text-2xl font-bold">Nafahat</h1>
+      <h1 class="merek text-3xl">Nafahat</h1>
       <p>Buka aplikasi ini lewat <b>tautan pribadi</b> dari admin (biasanya lewat WhatsApp). Tautan itu rahasia; jangan dibagikan.</p>
       <Show when={props.galat}><div role="alert" class="alert alert-warning text-sm">{props.galat}</div></Show>
       <form class="card bg-base-200" onSubmit={kirimTautan}>

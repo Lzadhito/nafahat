@@ -23,7 +23,7 @@ const IKON = {
 function Lembar(props) {
   return (
     <div class="lembar mx-auto min-h-dvh max-w-xl">
-      <header class="kepala-lembar sticky top-0 z-30 flex items-center gap-2 border-b border-base-300 bg-base-100/95 px-2 backdrop-blur">
+      <header class="kepala-lembar sticky top-0 z-30 flex items-center gap-2 border-b-2 border-base-300 bg-base-100/95 px-2 backdrop-blur">
         <button class="btn btn-ghost btn-circle" aria-label="Tutup" onClick={() => pergi(props.info.induk)}>✕</button>
         <h1 class="font-semibold">{props.info.judul}</h1>
       </header>
@@ -41,7 +41,7 @@ export default function App() {
           <Show when={lembar(jalur())} fallback={
             <div class="mx-auto max-w-xl p-3 pb-24 pt-[max(.75rem,env(safe-area-inset-top))]">
               <header class="mb-3 flex items-center justify-between">
-                <h1 class="text-xl font-bold">Nafahat</h1>
+                <h1 class="merek text-2xl">Nafahat</h1>
                 <button class="btn btn-sm btn-ghost rounded-full border border-base-300" onClick={() => pergi('/akun')} aria-label="Akun dan pengaturan">{orang().nama} ⚙︎</button>
               </header>
               <main>
