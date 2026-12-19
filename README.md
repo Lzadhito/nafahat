@@ -64,7 +64,21 @@ Aturan: lapis berharakat hanya diisi bila kata cocok persis (kunci ketat) dengan
 
 ## Memasang ke Cloudflare (workers.dev, gratis)
 
-Butuh akun Cloudflare (paket gratis, tanpa kartu kredit).
+Butuh akun Cloudflare (paket gratis, tanpa kartu kredit). Pemasangan berjalan otomatis lewat GitHub Actions (`.github/workflows/pasang.yml`) setiap kali `master` berubah, atau manual dari tab **Actions → Pasang ke Cloudflare → Run workflow**. Semuanya bisa disiapkan dari browser HP.
+
+1. **Token API Cloudflare**: dash.cloudflare.com → My Profile → API Tokens → Create Token → templat *Edit Cloudflare Workers* → tambahkan izin **Account · D1 · Edit** → Create. Catat juga **Account ID** (Workers & Pages → kolom kanan).
+2. **Subdomain workers.dev**: buka Workers & Pages sekali; bila diminta, pilih nama subdomain.
+3. **Rahasia repo** (GitHub → Settings → Secrets and variables → Actions → New repository secret):
+   - `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (wajib)
+   - `QF_CLIENT_ID`, `QF_CLIENT_SECRET` (fitur mufradat; tanpa ini `/api/mufradat/surah` menjawab 503)
+   - `ADMIN_TOKEN`: kata sandi acak min. 24 karakter, hanya huruf, angka, `-`, `_` (misalnya dari pengelola kata sandi). Ini kunci tautan admin pertama.
+   - `ADMIN_NAMA` (opsional)
+4. Jalankan workflow. Ia menguji, membuat database D1 `nafahat-utama` dan `nafahat-audio` bila belum ada, menjalankan migrasi, build, deploy, lalu memasukkan admin pertama (hanya sidik SHA-256 token yang dikirim).
+5. Buka `https://nafahat.<subdomain>.workers.dev/#t=<ADMIN_TOKEN>` di perangkat mana pun, lalu tambahkan orang lain dari Admin > Peserta.
+
+Repo ini publik, jadi log Actions terbaca siapa saja: skrip pemasangan tidak pernah mencetak rahasia. `database_id` di `wrangler.jsonc` sengaja tetap `GANTI-…`; `scripts/siapkan-d1.mjs` mengisinya di salinan kerja CI berdasarkan nama database. Mengganti `ADMIN_TOKEN` membuat admin baru dengan tautan baru; cabut yang lama dari layar Admin > Peserta.
+
+Pemasangan manual dari komputer tetap bisa:
 
 ```sh
 pnpm wrangler login
@@ -72,16 +86,13 @@ pnpm wrangler d1 create nafahat-utama     # salin database_id ke wrangler.jsonc
 pnpm wrangler d1 create nafahat-audio     # salin database_id ke wrangler.jsonc
 pnpm wrangler d1 migrations apply nafahat-utama --remote
 pnpm wrangler d1 migrations apply nafahat-audio --remote
+pnpm wrangler secret put QF_CLIENT_ID && pnpm wrangler secret put QF_CLIENT_SECRET
 pnpm run deploy                              # alamat: https://nafahat.<subdomain>.workers.dev
 node scripts/buat-admin.mjs https://nafahat.<subdomain>.workers.dev "Nama Anda"
 # jalankan perintah `wrangler d1 execute nafahat-utama --remote --command ...` yang dicetak
 ```
 
 `buat-admin.mjs` mencetak tautan pribadi admin pertama (rahasia) dan SQL yang hanya memuat sidik SHA-256-nya. Orang lain ditambahkan dari layar Admin > Peserta; mencabut atau membuat ulang tautan di layar itu langsung mematikan akses lama.
-
-Pemicu cron (`*/15 * * * *` di `wrangler.jsonc`) ikut terpasang saat `pnpm run deploy`: pengingat menurut jam lokal dan penghapusan audio berumur lebih dari 90 hari. Pesan pengingat muncul di layar Admin > Pesan (salin atau buka WhatsApp, lalu tandai terkirim); tidak ada layanan pengiriman otomatis. Web Push opsional dan belum dibuat, menunggu keputusan.
-
-Rekaman uji bisa dihapus setelah laporan fase 0 selesai: `pnpm wrangler d1 execute nafahat-audio --remote --command "DELETE FROM potongan"` dan `pnpm wrangler d1 execute nafahat-utama --remote --command "DELETE FROM rekaman"`.
 
 ## Struktur
 
