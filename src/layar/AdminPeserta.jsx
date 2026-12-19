@@ -33,7 +33,7 @@ export default function AdminPeserta() {
       <h2 class="text-lg font-bold">Peserta dan akses</h2>
       <Show when={pesan()}><div role="alert" class="alert alert-error text-sm">{pesan()}</div></Show>
       <Show when={tautan()}>{(t) => (
-        <div class="card border border-warning bg-base-100"><div class="card-body gap-2 p-4 text-sm">
+        <div class="card border-warning bg-base-100"><div class="card-body gap-2 p-4 text-sm">
           <p><b>Tautan pribadi {t().nama}</b> (hanya tampil sekali; rahasia):</p>
           <p class="break-all font-mono" data-uji="tautan">{t().url}</p>
           <div class="flex flex-wrap gap-2">
@@ -61,7 +61,7 @@ export default function AdminPeserta() {
         </div></div>
       )}</For>
 
-      <form class="card bg-base-100 border border-base-300" onSubmit={tambah}><div class="card-body gap-2 p-4 text-sm">
+      <form class="card bg-base-100" onSubmit={tambah}><div class="card-body gap-2 p-4 text-sm">
         <h3 class="card-title text-base">Tambah orang</h3>
         <input class="input input-sm w-full" placeholder="Nama" value={baru().nama} onInput={(e) => setBaru({ ...baru(), nama: e.currentTarget.value })} />
         <input class="input input-sm w-full" placeholder="Nomor WhatsApp (62812…)" inputmode="tel" value={baru().wa} onInput={(e) => setBaru({ ...baru(), wa: e.currentTarget.value })} />
