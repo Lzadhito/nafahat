@@ -25,14 +25,14 @@ export function AturMufradat(props) {
     try { await simpanProfil({ target: target(), dengar: dengar(), pilihan: ringkasan()?.profil?.pilihan ?? null }); props.selesai?.() } catch (e) { setGalat(e.message) } finally { setSimpan(false) }
   }
   return (
-    <div class="space-y-4">
+    <div class="mufradat space-y-4">
       <div class="space-y-2">
         <h2 class="text-lg font-bold">Berapa lama kamu ingin belajar setiap hari?</h2>
         <p class="text-sm opacity-70">Bisa diubah kapan saja.</p>
         <div class="grid gap-2">
           <For each={PILIHAN_TARGET}>{(o) => (
-            <button type="button" class={`card w-full text-start ${target() === o.k ? 'bg-primary/15 border-primary' : 'bg-base-100'}`} aria-pressed={target() === o.k} onClick={() => setTarget(o.k)}>
-              <div class="card-body flex-row items-center justify-between p-3"><span><b>{o.t}</b> · {o.m}</span><span class="text-sm opacity-70">{ATURAN_MUFRADAT.target[o.k]} XP</span></div>
+            <button type="button" class={`btn pilihan h-auto min-h-14 w-full justify-between ${target() === o.k ? 'pilihan-aktif' : ''}`} aria-pressed={target() === o.k} onClick={() => setTarget(o.k)}>
+              <span><b>{o.t}</b> · <span class="font-semibold">{o.m}</span></span><span class="text-sm opacity-70">{ATURAN_MUFRADAT.target[o.k]} XP</span>
             </button>
           )}</For>
         </div>
@@ -52,10 +52,10 @@ function Statistik(props) {
   const persen = () => Math.min(100, Math.round((100 * r().xp_hari_ini) / targetXp(r())))
   return (
     <div class="grid grid-cols-3 gap-2 text-center">
-      <div class="card bg-base-100 p-2"><div class="text-xl font-extrabold text-orange-500">🔥 {r().istiqamah}</div><div class="text-xs opacity-70">hari istiqamah</div></div>
+      <div class="card bg-base-100 p-2"><div class="text-xl font-black text-[var(--oranye-gelap)]">🔥 {r().istiqamah}</div><div class="text-xs opacity-70">hari istiqamah</div></div>
       <div class="card bg-base-100 p-2 col-span-2">
-        <div class="flex items-baseline justify-between"><span class="font-extrabold text-warning">⚡ {r().xp_hari_ini} XP</span><span class="text-xs opacity-70">target {targetXp(r())}</span></div>
-        <progress class="progress progress-warning mt-1 w-full" value={persen()} max="100" aria-label={`${r().xp_hari_ini} dari ${targetXp(r())} XP hari ini`} />
+        <div class="flex items-baseline justify-between"><span class="font-black text-[var(--kuning-gelap)]">⚡ {r().xp_hari_ini} XP</span><span class="text-xs opacity-70">target {targetXp(r())}</span></div>
+        <progress class="progress progress-accent mt-1 w-full" value={persen()} max="100" aria-label={`${r().xp_hari_ini} dari ${targetXp(r())} XP hari ini`} />
       </div>
     </div>
   )
@@ -83,7 +83,7 @@ function MushafBercahaya(props) {
   // Gulirkan halaman mushaf agar kata berikutnya terlihat.
   createEffect(() => pBerikut()?.id, (id) => {
     const el = id && wadah?.querySelector(`[data-pelajaran="${id}"]`)
-    if (el) wadah.scrollTo({ top: Math.max(0, el.offsetTop - wadah.clientHeight / 3) })
+    if (el && el.offsetTop + el.offsetHeight > wadah.clientHeight) wadah.scrollTo({ top: Math.max(0, el.offsetTop - wadah.clientHeight / 3) })
   })
   return (
     <div class="space-y-3">
@@ -121,10 +121,7 @@ function MushafBercahaya(props) {
         <span><i class="legenda mkata-terkunci" /> belum</span>
       </div>
       <Show when={pBerikut()}>{(p) => (
-        <button class="btn btn-primary btn-lg w-full flex-nowrap justify-between" onClick={() => pergi(`/kata/belajar/${p().id}`)}>
-          <span class="shrink-0">Pelajari {p().kata.length} kata berikutnya</span>
-          <span class="arab-quran truncate text-lg font-normal" aria-hidden="true">{p().kata.slice(0, 2).map((k) => k.ar).join(' ')}{p().kata.length > 2 ? ' …' : ''}</span>
-        </button>
+        <button class="btn btn-primary btn-lg w-full" onClick={() => pergi(`/kata/belajar/${p().id}`)}>Pelajari {p().kata.length} kata berikutnya</button>
       )}</Show>
     </div>
   )
@@ -151,7 +148,7 @@ export default function Mufradat() {
   /** Indeks pelajaran pertama yang belum selesai (yang "berikutnya"). */
   const berikut = () => pelajaran()?.daftar.findIndex((p) => !selesai().has(p.id)) ?? -1
   return (
-    <div class="space-y-4">
+    <div class="mufradat space-y-4">
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={ringkasan()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}>{(r) => (
         <Show when={r().profil} fallback={

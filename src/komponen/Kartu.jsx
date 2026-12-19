@@ -23,7 +23,7 @@ export default function Kartu(props) {
     try { await api(`/api/kartu/${k().id}/usulan`, { method: 'PUT', body: { bentuk } }); setSusun(false); props.diPerbarui?.() } catch (e) { setGalat(e.message) }
   }
   return (
-    <div class="card bg-base-100 border border-base-300"><div class="card-body gap-2 p-3">
+    <div class="card bg-base-100"><div class="card-body gap-2 p-3">
       <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs opacity-80">
         <span>Nomor {k().konteks.letak}{k().nama_surah ? ` · ${k().nama_surah}: ${k().ayat}` : ''}</span>
         <Show when={k().kategori}><span class="badge badge-sm">{KATEGORI_LABEL[k().kategori]}</span></Show>
