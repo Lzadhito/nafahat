@@ -9,6 +9,10 @@ import KoreksiHasil from './layar/KoreksiHasil.jsx'
 import KoreksiUstadz from './layar/KoreksiUstadz.jsx'
 import Latihan from './layar/Latihan.jsx'
 import Masuk from './layar/Masuk.jsx'
+import Mufradat, { AturMufradat } from './layar/Mufradat.jsx'
+import MufradatPelajaran from './layar/MufradatPelajaran.jsx'
+import MufradatPilih from './layar/MufradatPilih.jsx'
+import MufradatSumber from './layar/MufradatSumber.jsx'
 import PeriksaMatn from './layar/PeriksaMatn.jsx'
 import Setor from './layar/Setor.jsx'
 import Uji from './layar/Uji.jsx'
@@ -16,6 +20,7 @@ import Uji from './layar/Uji.jsx'
 const IKON = {
   '/': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>,
   '/koreksi': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z" /><path d="M8 9h6M8 13h4" /></svg>,
+  '/kata': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z" /><path d="M4 20a2 2 0 0 0 2 1h12v-3M9 8h5M9 11h3" /></svg>,
   '/kelas': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-2-4.5" /></svg>,
 }
 
@@ -47,6 +52,7 @@ export default function App() {
               <main>
                 <Switch fallback={<HariIni />}>
                   <Match when={jalur() === '/koreksi'}><BukuKoreksi /></Match>
+                  <Match when={jalur() === '/kata'}><Mufradat /></Match>
                   <Match when={bagianJalur()[0] === 'kelas'}><Kelas segmen={bagianJalur()[1]} /></Match>
                 </Switch>
               </main>
@@ -65,6 +71,10 @@ export default function App() {
                 <Match when={jalur() === '/latihan'}><Latihan /></Match>
                 <Match when={jalur() === '/akun'}><Akun /></Match>
                 <Match when={jalur() === '/uji'}><Uji /></Match>
+                <Match when={bagianJalur()[0] === 'kata' && bagianJalur()[1] === 'belajar'}><MufradatPelajaran id={bagianJalur()[2]} /></Match>
+                <Match when={jalur() === '/kata/pilih'}><MufradatPilih /></Match>
+                <Match when={jalur() === '/kata/atur'}><AturMufradat selesai={() => pergi('/kata')} /></Match>
+                <Match when={jalur() === '/kata/sumber'}><MufradatSumber /></Match>
                 <Match when={bagianJalur()[0] === 'koreksi'}><KoreksiHasil id={bagianJalur()[1]} /></Match>
                 <Match when={bagianJalur()[0] === 'ustadz'}><KoreksiUstadz id={bagianJalur()[2]} /></Match>
                 <Match when={bagianJalur()[0] === 'kelas'}><PeriksaMatn id={bagianJalur()[2]} /></Match>

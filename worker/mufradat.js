@@ -1,0 +1,102 @@
+// Belajar mufradat: data surah (cache), profil, progres per kata, XP harian, istiqamah.
+// Terbuka untuk semua orang yang masuk; progres hanya milik pemiliknya.
+import { ATURAN_MUFRADAT, istiqamah, jatuhTempo, tingkatSesudah, xpUntuk } from '../src/lib/mufradat/jadwal.js'
+import { cariBagian } from '../src/lib/mufradat/jalur.js'
+import { tanggalLokal } from '../src/lib/waktu.js'
+import { ambilSurah, TanpaKunci } from './sumberQuran.js'
+import { bacaJson, galat, json } from './util.js'
+
+const KUNCI_SAH = /^[A-Za-z0-9_-]{8,64}$/
+const LOKASI_SAH = /^\d{1,3}:\d{1,3}:\d{1,3}$/
+
+async function dataSurah(env, surah) {
+  const ada = await env.UTAMA.prepare('SELECT data FROM mufradat_surah WHERE surah = ?').bind(surah).first()
+  if (ada) return JSON.parse(ada.data)
+  const d = await ambilSurah(env, surah)
+  await env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (?, ?)').bind(surah, JSON.stringify(d)).run()
+  return d
+}
+
+export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
+  const hariIni = tanggalLokal(waktu, orang.zona)
+  const profil = await env.UTAMA.prepare('SELECT target, dengar, pilihan FROM mufradat_profil WHERE orang_id = ?').bind(orang.id).first()
+  const { results: kata } = await env.UTAMA.prepare('SELECT kunci, lokasi, tingkat, jatuh_tempo FROM mufradat_kata WHERE orang_id = ?').bind(orang.id).all()
+  const { results: hari } = await env.UTAMA.prepare('SELECT tanggal, SUM(xp) AS xp FROM mufradat_riwayat WHERE orang_id = ? GROUP BY tanggal ORDER BY tanggal DESC LIMIT 400').bind(orang.id).all()
+  const { results: pel } = await env.UTAMA.prepare("SELECT DISTINCT pelajaran FROM mufradat_riwayat WHERE orang_id = ? AND jenis = 'pelajaran'").bind(orang.id).all()
+  const { results: tuntas } = await env.UTAMA.prepare('SELECT bagian FROM mufradat_bagian WHERE orang_id = ?').bind(orang.id).all()
+  return {
+    hari_ini: hariIni,
+    profil: profil ? { target: profil.target, dengar: !!profil.dengar, pilihan: profil.pilihan, target_xp: ATURAN_MUFRADAT.target[profil.target] } : null,
+    xp_hari_ini: hari.find((h) => h.tanggal === hariIni)?.xp ?? 0,
+    istiqamah: istiqamah(hari.map((h) => h.tanggal), hariIni),
+    kata: Object.fromEntries(kata.map((k) => [k.kunci, { t: k.tingkat, j: k.jatuh_tempo, l: k.lokasi }])),
+    selesai: pel.map((p) => p.pelajaran),
+    tuntas: tuntas.map((t) => t.bagian),
+  }
+}
+
+/** Catat satu pelajaran/murajaah selesai. Idempoten menurut `kunci`. */
+async function catatSelesai(env, orang, b) {
+  if (!b || !KUNCI_SAH.test(b.kunci ?? '') || !['pelajaran', 'murajaah'].includes(b.jenis) || !Array.isArray(b.kata) || b.kata.length > 60) return { galat: 'Isian tidak sah' }
+  if (b.jenis === 'pelajaran' && !/^s\d{1,3}a\d{1,3}-\d{1,3}~\d{1,4}$/.test(b.pelajaran ?? '')) return { galat: 'Pelajaran tidak sah' }
+  const kata = b.kata.filter((k) => typeof k?.kunci === 'string' && k.kunci.length <= 200 && LOKASI_SAH.test(k.lokasi ?? '') && typeof k.benar === 'boolean')
+  if (await env.UTAMA.prepare('SELECT 1 FROM mufradat_riwayat WHERE kunci = ?').bind(b.kunci).first()) return { ulang: true }
+  // Kiriman tertunda (luring) memakai waktu aslinya, maks. 7 hari ke belakang dan tidak di masa depan.
+  const kini = Date.now()
+  let waktu = Date.parse(b.waktu)
+  if (!Number.isFinite(waktu) || waktu > kini || waktu < kini - 7 * 86400000) waktu = kini
+  const iso = new Date(waktu).toISOString()
+  const tanggal = tanggalLokal(waktu, orang.zona)
+  const adaSalah = kata.some((k) => !k.benar)
+  const stmt = [env.UTAMA.prepare('INSERT INTO mufradat_riwayat (kunci, orang_id, waktu, tanggal, jenis, pelajaran, xp, benar, jumlah) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(b.kunci, orang.id, iso, tanggal, b.jenis, b.jenis === 'pelajaran' ? b.pelajaran : null, xpUntuk(b.jenis, adaSalah), kata.filter((k) => k.benar).length, kata.length)]
+  for (const k of kata) {
+    const lama = await env.UTAMA.prepare('SELECT tingkat, terakhir FROM mufradat_kata WHERE orang_id = ? AND kunci = ?').bind(orang.id, k.kunci).first()
+    if (lama && lama.terakhir > iso) continue // jawaban lama yang terlambat tidak menimpa yang lebih baru
+    const t = tingkatSesudah(lama?.tingkat ?? 0, k.benar)
+    stmt.push(env.UTAMA.prepare('INSERT INTO mufradat_kata (orang_id, kunci, lokasi, tingkat, jatuh_tempo, terakhir) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (orang_id, kunci) DO UPDATE SET tingkat = excluded.tingkat, jatuh_tempo = excluded.jatuh_tempo, terakhir = excluded.terakhir')
+      .bind(orang.id, k.kunci, k.lokasi, t, jatuhTempo(tanggal, t, k.benar), iso))
+  }
+  if (b.bagian_tuntas && cariBagian(b.bagian_tuntas)) stmt.push(env.UTAMA.prepare('INSERT OR IGNORE INTO mufradat_bagian (orang_id, bagian, tuntas) VALUES (?, ?, ?)').bind(orang.id, b.bagian_tuntas, iso))
+  await env.UTAMA.batch(stmt)
+  return { ok: true }
+}
+
+export async function ruteMufradat(request, env, p, orang) {
+  if (p[0] !== 'mufradat') return null
+  const m = request.method
+  if (p[1] === 'surah' && m === 'GET') {
+    const n = Number(p[2])
+    if (!Number.isInteger(n) || n < 1 || n > 114) return galat(400, 'Nomor surah tidak sah')
+    try {
+      const r = json(await dataSurah(env, n))
+      r.headers.set('cache-control', 'private, max-age=86400')
+      return r
+    } catch (e) {
+      if (e instanceof TanpaKunci) return galat(503, 'Data kata belum tersedia: kunci Quran Foundation belum dipasang di server.')
+      console.error(e)
+      return galat(502, 'Sumber data kata sedang tidak bisa dihubungi. Coba lagi nanti.')
+    }
+  }
+  if (p[1] === 'saya' && m === 'GET') return json(await ringkasanMufradat(env, orang))
+  if (p[1] === 'profil' && m === 'PUT') {
+    const b = await bacaJson(request)
+    if (!b || !(b.target in ATURAN_MUFRADAT.target)) return galat(400, 'Target tidak sah')
+    if (b.pilihan != null && !cariBagian(b.pilihan)) return galat(400, 'Bagian tidak sah')
+    await env.UTAMA.prepare('INSERT INTO mufradat_profil (orang_id, target, dengar, pilihan) VALUES (?, ?, ?, ?) ON CONFLICT (orang_id) DO UPDATE SET target = excluded.target, dengar = excluded.dengar, pilihan = excluded.pilihan')
+      .bind(orang.id, b.target, b.dengar ? 1 : 0, b.pilihan ?? null).run()
+    return json(await ringkasanMufradat(env, orang))
+  }
+  if (p[1] === 'selesai' && m === 'POST') {
+    const b = await bacaJson(request)
+    const daftar = Array.isArray(b?.daftar) ? b.daftar.slice(0, 30) : [b]
+    const hasil = []
+    for (const x of daftar) {
+      const r = await catatSelesai(env, orang, x)
+      if (r.galat && !Array.isArray(b?.daftar)) return galat(400, r.galat)
+      hasil.push({ kunci: x?.kunci, ...r })
+    }
+    return json({ hasil, ringkasan: await ringkasanMufradat(env, orang) })
+  }
+  return null
+}

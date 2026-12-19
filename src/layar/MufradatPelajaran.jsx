@@ -1,0 +1,238 @@
+import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js'
+import { saya } from '../api.js'
+import { pergi } from '../rute.js'
+import { TINGKAT } from '../lib/mufradat/jadwal.js'
+import { cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
+import { audioKata, cocokKetik } from '../lib/mufradat/kata.js'
+import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah } from '../lib/mufradat/pelajaran.js'
+import { catatSelesai, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
+
+const PETUNJUK = {
+  E1: 'Kata baru', E2: 'Pilih arti kata ini', E3: 'Pilih kata Arab untuk arti ini', E4: 'Dengarkan, lalu pilih artinya',
+  E5: 'Pasangkan kata dengan artinya', E6: 'Lengkapi ayat ini', E7: 'Susun arti potongan ayat ini', E8: 'Ketik arti kata ini',
+}
+
+const Arab = (props) => <span class={`arab-quran ${props.class ?? ''}`} lang="ar" dir="rtl">{props.children}</span>
+
+function TombolDengar(props) {
+  let audio
+  const putar = () => { audio?.pause(); audio = new Audio(audioKata(props.lokasi)); audio.play().catch(() => {}) }
+  return <button type="button" class={`btn btn-circle ${props.besar ? 'btn-lg btn-primary' : 'btn-sm'}`} aria-label="Putar bacaan kata" onClick={putar}>🔊</button>
+}
+
+/** Ayat dengan kata target ditandai, plus terjemahan Kemenag. */
+function KonteksAyat(props) {
+  const ay = () => props.data?.ayat.find((a) => a.a === props.kata.a)
+  return (
+    <Show when={ay()}>{(a) => (
+      <div class="rounded-box bg-base-200 p-3 text-center">
+        <p class="text-xs font-bold opacity-60">QS. {props.namaSurah}: {a().a}</p>
+        <p class="leading-loose"><For each={a().kata}>{(k) => <><Arab class={`text-2xl ${k.p === props.kata.p ? 'rounded bg-warning/40 px-1' : 'opacity-80'}`}>{k.ar}</Arab>{' '}</>}</For></p>
+        <Show when={a().terjemah}><p class="mt-1 text-sm opacity-80">{a().terjemah}</p></Show>
+      </div>
+    )}</Show>
+  )
+}
+
+function SoalPasangan(props) {
+  const [kiri, setKiri] = createSignal(null)
+  const [cocok, setCocok] = createSignal(new Set())
+  const [kedip, setKedip] = createSignal(null)
+  const salah = new Set()
+  const arti = Object.fromEntries(props.soal.pasangan.map((k) => [k.kunci, k]))
+  function pilihKanan(kunci) {
+    const k = kiri()
+    if (!k || cocok().has(kunci)) return
+    if (k === kunci) {
+      const baru = new Set(cocok()); baru.add(kunci); setCocok(baru); setKiri(null)
+      if (baru.size === props.soal.pasangan.length) props.selesai(salah.size === 0, [...salah])
+    } else { salah.add(k); setKedip(kunci); setTimeout(() => setKedip(null), 400) }
+  }
+  return (
+    <div class="grid grid-cols-2 gap-3">
+      <div class="grid gap-2">
+        <For each={props.soal.pasangan}>{(k) => (
+          <button type="button" class={`btn h-auto min-h-14 ${cocok().has(k.kunci) ? 'btn-success btn-soft' : kiri() === k.kunci ? 'btn-info' : ''}`} disabled={cocok().has(k.kunci)} aria-pressed={kiri() === k.kunci} onClick={() => setKiri(k.kunci)}><Arab class="text-3xl">{k.ar}</Arab></button>
+        )}</For>
+      </div>
+      <div class="grid gap-2">
+        <For each={props.soal.kanan}>{(kunci) => (
+          <button type="button" class={`btn h-auto min-h-14 normal-case ${cocok().has(kunci) ? 'btn-success btn-soft' : kedip() === kunci ? 'btn-error' : ''}`} disabled={cocok().has(kunci)} onClick={() => pilihKanan(kunci)}>{arti[kunci].arti}</button>
+        )}</For>
+      </div>
+    </div>
+  )
+}
+
+/** Lembar pelajaran (atau murajaah): soal satu per satu, tombol Periksa, umpan balik, ringkasan akhir. */
+export default function MufradatPelajaran(props) {
+  const [galat, setGalat] = createSignal(null)
+  const [sesi, setSesi] = createSignal(null) // { soal: [], target: [], data: Map, jenis, pelajaran, bagianTuntas }
+  const [no, setNo] = createSignal(0)
+  const [jawab, setJawab] = createSignal(null)
+  const [ketik, setKetik] = createSignal('')
+  const [susun, setSusun] = createSignal([])
+  const [cek, setCek] = createSignal(null) // 'benar' | 'salah'
+  const [hasil, setHasil] = createSignal(null)
+  const catatan = []
+
+  async function siapkan() {
+    const r = ringkasan() ?? (await muatRingkasan().catch(() => null))
+    const status = Object.fromEntries(Object.entries(r?.kata ?? {}).map(([k, v]) => [k, v.t]))
+    if (props.id === 'murajaah') {
+      const jatuh = Object.entries(r?.kata ?? {}).filter(([, v]) => v.j <= r.hari_ini).sort((a, b) => a[1].j.localeCompare(b[1].j)).slice(0, 12)
+      const surah = [...new Set(jatuh.map(([, v]) => Number(v.l.split(':')[0])))]
+      const data = new Map()
+      for (const s of surah) data.set(s, await muatSurah(s))
+      const kolam = [...data.values()].flatMap((d) => kataSurah(d))
+      const target = jatuh.map(([kunci, v]) => kolam.find((k) => k.lokasi === v.l && k.kunci === kunci)).filter(Boolean)
+      if (!target.length) { setGalat('Tidak ada kata yang perlu diulang sekarang.'); return }
+      setSesi({ jenis: 'murajaah', target, data, soal: susunMurajaah({ kata: target, kolam, status, benih: r.hari_ini }) })
+      return
+    }
+    const bagian = cariBagian(props.id.split('~')[0])
+    if (!bagian) { setGalat('Pelajaran tidak ditemukan.'); return }
+    const d = await muatSurah(bagian.surah)
+    const daftar = bagiPelajaran(d, bagian)
+    const pel = daftar.find((p) => p.id === props.id)
+    if (!pel) { setGalat('Pelajaran tidak ditemukan.'); return }
+    const sudah = new Set(r?.selesai ?? [])
+    const tuntas = daftar.every((p) => p.id === pel.id || sudah.has(p.id))
+    setSesi({ jenis: 'pelajaran', pelajaran: pel.id, target: pel.kata, data: new Map([[bagian.surah, d]]), bagianTuntas: tuntas ? bagian.id : null,
+      soal: susunLatihan({ pelajaran: pel, data: d, status, dengar: !!r?.profil?.dengar }) })
+  }
+  onSettled(() => { siapkan().catch((e) => setGalat(e.message)) })
+
+  const soal = () => sesi()?.soal[no()]
+  const dataUntuk = (k) => sesi()?.data.get(Number(k.lokasi.split(':')[0]))
+  const nama = (k) => namaSurah(Number(k.lokasi.split(':')[0]))
+  const siapPeriksa = () => {
+    const s = soal()
+    if (!s) return false
+    if (s.jenis === 'E8') return ketik().trim().length > 0
+    if (s.jenis === 'E7') return susun().length > 0
+    return jawab() != null
+  }
+  function catat(s, benar, salahKunci) {
+    if (!s.ulang && !s.tanpaNilai) catatan.push({ kunci: s.kunci, benar, salahKunci })
+    if (!benar && !s.ulang) setSesi({ ...sesi(), soal: [...sesi().soal, { ...s, ulang: true }] })
+    setCek(benar ? 'benar' : 'salah')
+  }
+  function periksa() {
+    const s = soal()
+    if (s.jenis === 'E1') return lanjut()
+    const benar = s.jenis === 'E8' ? cocokKetik(ketik(), s.kata.arti)
+      : s.jenis === 'E7' ? susun().length === s.benar.length && susun().every((x, i) => s.ubin[x] === s.benar[i])
+      : jawab() === s.benar
+    catat(s, benar)
+  }
+  function lanjut() {
+    setJawab(null); setKetik(''); setSusun([]); setCek(null)
+    if (no() + 1 < sesi().soal.length) { setNo(no() + 1); return }
+    const per = hasilPerKata(catatan)
+    const kata = sesi().target.map((k) => ({ kunci: k.kunci, lokasi: k.lokasi, benar: per[k.kunci] ?? true }))
+    const xp = catatSelesai({ jenis: sesi().jenis, pelajaran: sesi().pelajaran, bagian_tuntas: sesi().bagianTuntas, kata }, saya().zona)
+    setHasil({ xp, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })) })
+  }
+  const jawabanBenar = (s) => (['E3', 'E6'].includes(s.jenis) ? <Arab>{s.kata.ar}</Arab> : s.jenis === 'E7' ? s.benar.join(' · ') : s.kata.arti)
+
+  return (
+    <div class="space-y-4 pb-36">
+      <Show when={galat()}><div role="alert" class="alert alert-warning text-sm">{galat()}<button class="btn btn-xs" onClick={() => pergi('/kata')}>Kembali</button></div></Show>
+      <Show when={hasil()} fallback={
+        <Show when={soal()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}><For each={[soal()]}>{(s) => (
+          <>
+            <progress class="progress progress-success h-4 w-full" value={no()} max={sesi().soal.length} aria-label={`Latihan ${no() + 1} dari ${sesi().soal.length}`} />
+            <h2 class="text-xl font-extrabold">{s.ulang ? 'Ulangi: ' : ''}{PETUNJUK[s.jenis]}</h2>
+            <Switch>
+              <Match when={s.jenis === 'E1'}>
+                <div class="space-y-3 text-center">
+                  <div class="flex items-center justify-center gap-3"><Arab class="text-5xl leading-relaxed">{s.kata.ar}</Arab><TombolDengar lokasi={s.kata.lokasi} /></div>
+                  <p class="text-2xl font-bold">{s.kata.arti}</p>
+                  <KonteksAyat kata={s.kata} data={dataUntuk(s.kata)} namaSurah={nama(s.kata)} />
+                  <p class="text-xs opacity-60">Arti per kata: Quran Foundation · Terjemahan: Kemenag RI</p>
+                </div>
+              </Match>
+              <Match when={s.jenis === 'E2' || s.jenis === 'E4'}>
+                <div class="flex justify-center py-4">
+                  <Show when={s.jenis === 'E4' && !cek()} fallback={<Arab class="text-5xl leading-relaxed">{s.kata.ar}</Arab>}><TombolDengar lokasi={s.kata.lokasi} besar /></Show>
+                </div>
+                <div class="grid gap-2" role="radiogroup">
+                  <For each={s.pilihan}>{(o, i) => (
+                    <button type="button" role="radio" aria-checked={jawab() === o} disabled={!!cek()} class={`btn h-auto min-h-14 justify-start normal-case ${jawab() === o ? 'btn-info' : ''}`} onClick={() => setJawab(o)}>
+                      <span class="badge badge-ghost">{i() + 1}</span>{o}
+                    </button>
+                  )}</For>
+                </div>
+              </Match>
+              <Match when={s.jenis === 'E3' || s.jenis === 'E6'}>
+                <Show when={s.jenis === 'E6'} fallback={<p class="py-4 text-center text-2xl font-bold">“{s.kata.arti}”</p>}>
+                  <div class="rounded-box bg-base-200 p-3 text-center">
+                    <p class="leading-loose">
+                      <Show when={s.ayat.terpotong}><span class="opacity-50">… </span></Show>
+                      <For each={s.ayat.kata}>{(k, i) => <>{i() === s.ayat.kosong ? <span class="mx-1 inline-block min-w-16 border-b-4 border-dashed border-primary align-bottom">&nbsp;</span> : <Arab class="text-3xl">{k}</Arab>}{' '}</>}</For>
+                    </p>
+                    <Show when={s.ayat.terjemah}><p class="mt-1 text-sm opacity-80">{s.ayat.terjemah}</p></Show>
+                  </div>
+                </Show>
+                <div class="grid grid-cols-2 gap-2" role="radiogroup">
+                  <For each={s.pilihan}>{(o) => (
+                    <button type="button" role="radio" aria-checked={jawab() === o.kunci} disabled={!!cek()} class={`btn h-auto min-h-16 ${jawab() === o.kunci ? 'btn-info' : ''}`} onClick={() => setJawab(o.kunci)}><Arab class="text-3xl">{o.ar}</Arab></button>
+                  )}</For>
+                </div>
+              </Match>
+              <Match when={s.jenis === 'E5'}>
+                <SoalPasangan soal={s} selesai={(benar, salahKunci) => catat(s, benar, salahKunci)} />
+              </Match>
+              <Match when={s.jenis === 'E7'}>
+                <p class="text-center leading-loose"><For each={s.potongan}>{(k) => <><Arab class="text-3xl">{k.ar}</Arab>{' '}</>}</For></p>
+                <div class="flex min-h-16 flex-wrap gap-2 border-b-2 border-base-300 pb-2" aria-label="Jawabanmu">
+                  <For each={susun()}>{(x, i) => <button type="button" class="btn btn-sm normal-case" disabled={!!cek()} onClick={() => setSusun(susun().filter((_, j) => j !== i()))}>{s.ubin[x]}</button>}</For>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                  <For each={s.ubin}>{(u, i) => <button type="button" class="btn btn-sm normal-case" disabled={!!cek() || susun().includes(i())} onClick={() => setSusun([...susun(), i()])}>{u}</button>}</For>
+                </div>
+              </Match>
+              <Match when={s.jenis === 'E8'}>
+                <div class="py-4 text-center"><Arab class="text-5xl leading-relaxed">{s.kata.ar}</Arab></div>
+                <input class="input input-lg w-full" placeholder="Ketik artinya dalam bahasa Indonesia" value={ketik()} disabled={!!cek()} onInput={(e) => setKetik(e.currentTarget.value)} onKeyDown={(e) => { if (e.key === 'Enter' && siapPeriksa() && !cek()) periksa() }} autocomplete="off" autocapitalize="off" />
+              </Match>
+            </Switch>
+
+            <div class={`fixed inset-x-0 bottom-0 z-40 border-t-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] ${cek() === 'benar' ? 'border-success bg-success/15' : cek() === 'salah' ? 'border-error bg-error/15' : 'border-base-300 bg-base-100'}`}>
+              <div class="mx-auto max-w-xl space-y-2">
+                <Show when={cek()}>
+                  <div role="status">
+                    <p class={`text-lg font-extrabold ${cek() === 'benar' ? 'text-success' : 'text-error'}`}>{cek() === 'benar' ? 'Benar!' : 'Belum tepat'}</p>
+                    <Show when={cek() === 'salah' && s.jenis !== 'E5'}><p class="text-sm">Jawaban yang benar: <b>{jawabanBenar(s)}</b></p></Show>
+                    <Show when={cek() === 'salah'}><p class="text-xs opacity-70">Soal ini akan diulang di akhir.</p></Show>
+                  </div>
+                </Show>
+                <Show when={cek() || s.jenis === 'E1'} fallback={
+                  <Show when={s.jenis !== 'E5'}><button class="btn btn-primary w-full" disabled={!siapPeriksa()} onClick={periksa}>Periksa</button></Show>
+                }>
+                  <button class={`btn w-full ${cek() === 'salah' ? 'btn-error' : 'btn-success'}`} onClick={lanjut}>Lanjut</button>
+                </Show>
+              </div>
+            </div>
+          </>
+        )}</For></Show>
+      }>{(h) => (
+        <div class="space-y-4 text-center">
+          <p class="text-5xl" aria-hidden="true">🎉</p>
+          <h2 class="text-2xl font-extrabold">{sesi().jenis === 'murajaah' ? 'Murajaah selesai' : 'Pelajaran selesai'}</h2>
+          <p class="text-lg font-bold text-warning">+{h().xp} XP</p>
+          <ul class="space-y-2 text-start">
+            <For each={h().kata}>{(k) => (
+              <li class="card bg-base-100"><div class="card-body flex-row items-center gap-3 p-3">
+                <Arab class="text-3xl">{k.ar}</Arab><span class="flex-1">{k.arti}</span>
+                <span class={`badge ${k.benar ? 'badge-success' : 'badge-warning'}`}>{k.benar ? TINGKAT[Math.min(4, (ringkasan()?.kata[k.kunci]?.t ?? 1))] : 'diulang besok'}</span>
+              </div></li>
+            )}</For>
+          </ul>
+          <button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>Lanjut</button>
+        </div>
+      )}</Show>
+    </div>
+  )
+}

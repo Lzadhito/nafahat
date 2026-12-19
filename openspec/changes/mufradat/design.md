@@ -7,3 +7,6 @@
 - **Jalur**: daftar unit dibangkitkan dari urutan [1, juz 30, 29, …, 1]; satu unit = satu potongan ayat atau satu surah pendek. Pilihan pengguna hanya mengganti "unit berikutnya", tidak menghapus progres jalur bawaan.
 - **Penyimpanan**: jawaban idempoten dengan `kunci`, antrean offline di localStorage seperti `antreanLatihan.js`; hari lokal mengikuti `zona` pengguna.
 - **UI**: tema `nafahat` yang ada (tombol 3D, kartu bulat). Lembar layar penuh tanpa tab untuk pelajaran, bilah progres di atas, tombol Periksa di bawah, umpan balik benar/salah. Teks Arab memakai komponen `Arab.jsx`.
+- **Satuan pelajaran**: id `s<surah>a<dari>-<sampai>~<no>`; satu pelajaran = 4 kata pertama-muncul di bagian itu (urut mushaf). Kata yang sudah dikenal di bagian lain tetap muncul, tanpa kartu perkenalan.
+- **Tab**: Mufradat menjadi tab untuk semua peran (Hari ini, Mufradat, Koreksi, Kelas: paling banyak empat).
+- **Penilaian**: soal yang salah diulang sekali di akhir; kata dihitung benar bila semua soalnya benar pada percobaan pertama. Benar → naik satu tingkat (jarak 1/3/7/30 hari); salah → turun satu (min. Kenal), ulang besok. XP: pelajaran 10 (+5 tanpa salah), murajaah 10.

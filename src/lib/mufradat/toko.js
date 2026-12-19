@@ -1,0 +1,81 @@
+// Data mufradat di perangkat: cache surah (Cache API, supaya bisa luring), ringkasan progres, antrean kiriman.
+import { createSignal } from 'solid-js'
+import { api, kirim } from '../../api.js'
+import { istiqamah, jatuhTempo, tingkatSesudah, xpUntuk, ATURAN_MUFRADAT } from './jadwal.js'
+import { tanggalLokal } from '../waktu.js'
+
+const CACHE = 'nafahat-mufradat-v1'
+const memori = new Map()
+
+/** Data satu surah (kata, arti per kata, terjemahan). Memori → Cache API → server. */
+export async function muatSurah(n) {
+  if (memori.has(n)) return memori.get(n)
+  const url = `/api/mufradat/surah/${n}`
+  const tembolok = typeof caches !== 'undefined' ? await caches.open(CACHE).catch(() => null) : null
+  let r = await tembolok?.match(url)
+  if (!r) {
+    r = await kirim(url)
+    if (!r.ok) throw new Error((await r.json().catch(() => null))?.galat ?? `HTTP ${r.status}`)
+    await tembolok?.put(url, r.clone()).catch(() => {})
+  }
+  const d = await r.json()
+  memori.set(n, d)
+  return d
+}
+
+export const [ringkasan, setRingkasan] = createSignal(null)
+export const muatRingkasan = async () => { const r = await api('/api/mufradat/saya'); setRingkasan(r); return r }
+export const simpanProfil = async (isi) => setRingkasan(await api('/api/mufradat/profil', { method: 'PUT', body: isi }))
+
+const KUNCI = 'nafahat-antrean-mufradat'
+const baca = () => { try { return JSON.parse(localStorage.getItem(KUNCI) || '[]') } catch { return [] } }
+const tulis = (a) => localStorage.setItem(KUNCI, JSON.stringify(a))
+export const jumlahTertunda = () => baca().length
+
+/** Terapkan hasil ke ringkasan lokal segera (supaya jalan tetap bergerak saat luring). */
+function terapkanLokal(r, x, zona) {
+  const hariIni = tanggalLokal(Date.now(), zona)
+  const kata = { ...r.kata }
+  for (const k of x.kata) {
+    const t = tingkatSesudah(kata[k.kunci]?.t ?? 0, k.benar)
+    kata[k.kunci] = { t, j: jatuhTempo(hariIni, t, k.benar), l: kata[k.kunci]?.l ?? k.lokasi }
+  }
+  const xp = r.xp_hari_ini + xpUntuk(x.jenis, x.kata.some((k) => !k.benar))
+  return {
+    ...r, kata, xp_hari_ini: xp,
+    istiqamah: Math.max(r.istiqamah, istiqamah([hariIni], hariIni)),
+    selesai: x.pelajaran ? [...new Set([...r.selesai, x.pelajaran])] : r.selesai,
+    tuntas: x.bagian_tuntas ? [...new Set([...r.tuntas, x.bagian_tuntas])] : r.tuntas,
+  }
+}
+
+/** Simpan hasil pelajaran/murajaah: antre di perangkat, terapkan lokal, lalu kirim. Mengembalikan XP yang didapat. */
+export function catatSelesai(isi, zona) {
+  const x = { kunci: crypto.randomUUID().replace(/-/g, ''), waktu: new Date().toISOString(), ...isi }
+  tulis([...baca(), x])
+  if (ringkasan()) setRingkasan(terapkanLokal(ringkasan(), x, zona))
+  kirimTertunda()
+  return xpUntuk(x.jenis, x.kata.some((k) => !k.benar))
+}
+
+let berjalan = null
+export function kirimTertunda() {
+  if (berjalan) return berjalan
+  const tugas = (async () => {
+    const daftar = baca()
+    if (!daftar.length) return 0
+    try {
+      const r = await api('/api/mufradat/selesai', { method: 'POST', body: { daftar } })
+      const beres = new Set(r.hasil.map((h) => h.kunci))
+      const sisa = baca().filter((j) => !beres.has(j.kunci))
+      tulis(sisa)
+      if (!sisa.length) setRingkasan(r.ringkasan)
+      return daftar.length
+    } catch { return 0 }
+  })()
+  berjalan = tugas
+  tugas.finally(() => { if (berjalan === tugas) berjalan = null })
+  return tugas
+}
+
+export const targetXp = (r) => r?.profil?.target_xp ?? ATURAN_MUFRADAT.target.rutin

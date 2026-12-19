@@ -22,3 +22,11 @@ button.kata:active { background: oklch(var(--color-base-300)); }
 /* Kepala lembar setinggi tetap supaya pemutar koreksi bisa menempel tepat di bawahnya. */
 .kepala-lembar { height: calc(3.5rem + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
 .di-bawah-kepala { top: calc(3.5rem + env(safe-area-inset-top) + .25rem); }
+
+/* Mufradat: huruf Utsmani dan simpul jalan belajar. */
+.arab-quran { font-family: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif; direction: rtl; unicode-bidi: isolate; }
+.simpul { width: 4.5rem; height: 4.5rem; border-radius: 9999px; font-size: 1.5rem; font-weight: 800; border-bottom-width: 6px; transition: transform .1s; }
+.simpul:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 3px; }
+.simpul-selesai { background: var(--color-warning); color: var(--color-warning-content); border-color: color-mix(in oklab, var(--color-warning) 70%, black); }
+.simpul-berikut { background: var(--color-primary); color: var(--color-primary-content); border-color: color-mix(in oklab, var(--color-primary) 70%, black); box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-primary) 25%, transparent); }
+.simpul-terkunci { background: var(--color-base-300); color: color-mix(in oklab, var(--color-base-content) 45%, transparent); border-color: color-mix(in oklab, var(--color-base-300) 75%, black); }

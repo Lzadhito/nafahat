@@ -1,0 +1,63 @@
+import { env } from 'cloudflare:test'
+import { describe, expect, it } from 'vitest'
+import { idBaru, kirimJson, sebagai } from './bantu.js'
+
+const dito = sebagai('dito'), ustadz = sebagai('ustadz'), korea = sebagai('korea'), tanpa = sebagai(null)
+const selesai = (f, isi) => kirimJson(f, '/api/mufradat/selesai', 'POST', { kunci: idBaru().replace(/[^A-Za-z0-9_-]/g, ''), waktu: new Date().toISOString(), ...isi })
+const saya = async (f) => (await f('/api/mufradat/saya')).json()
+// Data uji: huruf polos dan arti buatan, bukan teks Al-Qur'an.
+const DATA = { surah: 114, ayat: [{ a: 1, terjemah: 'terjemah uji', kata: [{ p: 1, ar: 'ابت', arti: 'arti satu' }, { p: 2, ar: 'ثجح', arti: 'arti dua' }] }], sumber: {} }
+
+describe('Data surah', () => {
+  it('tanpa kunci Quran Foundation: 503 dengan pesan jelas; perlu masuk', async () => {
+    expect((await tanpa('/api/mufradat/surah/113')).status).toBe(401)
+    const r = await dito('/api/mufradat/surah/113')
+    expect(r.status).toBe(503)
+    expect((await r.json()).galat).toMatch(/kunci Quran Foundation/)
+    expect((await dito('/api/mufradat/surah/115')).status).toBe(400)
+  })
+  it('dari cache bila sudah ada', async () => {
+    await env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (114, ?)').bind(JSON.stringify(DATA)).run()
+    const r = await ustadz('/api/mufradat/surah/114')
+    expect(r.status).toBe(200)
+    expect(await r.json()).toEqual(DATA)
+  })
+})
+
+describe('Profil dan progres', () => {
+  it('profil kosong lalu disimpan; pilihan harus bagian yang ada', async () => {
+    expect((await saya(korea)).profil).toBeNull()
+    expect((await kirimJson(korea, '/api/mufradat/profil', 'PUT', { target: 'aneh' })).status).toBe(400)
+    expect((await kirimJson(korea, '/api/mufradat/profil', 'PUT', { target: 'rutin', pilihan: 's999a1-2' })).status).toBe(400)
+    const r = await (await kirimJson(korea, '/api/mufradat/profil', 'PUT', { target: 'tekun', dengar: true, pilihan: 's112a1-4' })).json()
+    expect(r.profil).toEqual({ target: 'tekun', dengar: true, pilihan: 's112a1-4', target_xp: 30 })
+  })
+  it('pelajaran selesai: XP, istiqamah, tingkat kata, idempoten', async () => {
+    const isi = { kunci: 'kunciUjiPelajaran01', jenis: 'pelajaran', pelajaran: 's114a1-6~1', kata: [{ kunci: 'ابت|arti satu', lokasi: '114:1:1', benar: true }, { kunci: 'ثجح|arti dua', lokasi: '114:1:2', benar: false }] }
+    expect((await kirimJson(dito, '/api/mufradat/selesai', 'POST', isi)).status).toBe(200)
+    const ulang = await (await kirimJson(dito, '/api/mufradat/selesai', 'POST', isi)).json()
+    expect(ulang.hasil[0].ulang).toBe(true)
+    const s = await saya(dito)
+    expect(s.xp_hari_ini).toBe(10) // ada salah: tanpa bonus
+    expect(s.istiqamah).toBe(1)
+    expect(s.selesai).toContain('s114a1-6~1')
+    expect(s.kata['ابت|arti satu']).toMatchObject({ t: 1, l: '114:1:1' })
+    expect(s.kata['ثجح|arti dua'].t).toBe(1)
+    expect(s.kata['ثجح|arti dua'].j > s.hari_ini).toBe(true)
+    // Progres tidak terlihat oleh orang lain.
+    expect((await saya(ustadz)).kata).toEqual({})
+  })
+  it('bagian tuntas tercatat; jawaban lama tidak menimpa yang baru', async () => {
+    await selesai(korea, { jenis: 'murajaah', kata: [{ kunci: 'x|y', lokasi: '1:1:1', benar: true }], bagian_tuntas: 's1a1-7' })
+    await selesai(korea, { jenis: 'murajaah', kata: [{ kunci: 'x|y', lokasi: '1:1:1', benar: true }] })
+    await selesai(korea, { jenis: 'murajaah', waktu: new Date(Date.now() - 86400000).toISOString(), kata: [{ kunci: 'x|y', lokasi: '1:1:1', benar: false }] })
+    const s = await saya(korea)
+    expect(s.tuntas).toEqual(['s1a1-7'])
+    expect(s.kata['x|y'].t).toBe(2)
+    expect(s.xp_hari_ini).toBe(20)
+  })
+  it('isian tidak sah ditolak', async () => {
+    expect((await selesai(dito, { jenis: 'pelajaran', pelajaran: '../x', kata: [] })).status).toBe(400)
+    expect((await selesai(dito, { jenis: 'lain', kata: [] })).status).toBe(400)
+  })
+})

@@ -1,9 +1,11 @@
 # Tasks
 
 - [x] 0a. Dito memilih sumber arti: Quran Foundation API (19 Des)
-- [ ] 0b. Gerbang: Dito menyetujui proposal ini dan menyimpan kunci API Quran Foundation
-- [ ] 1. Klien Quran Foundation + QuranEnc di Worker dengan cache D1; uji kecocokan teks kata dengan Tanzil
-- [ ] 2. Modul murni: jalur, penyusun pelajaran, penilaian jawaban ketik, jadwal; uji unit
-- [ ] 3. Migrasi dan API Worker (progres, jawaban idempoten, XP, istiqamah); uji Worker
-- [ ] 4. Layar: peta jalur, pelajaran E1–E8, ringkasan, pemilih surah/juz, onboarding, sumber; `pnpm test:alur`
-- [ ] 5. Gerbang: Dito mencoba Al-Fatihah + satu surah Juz 30 di HP asli (butuh manusia)
+- [x] 0b. Dito menyetujui proposal (19 Des, "Allow")
+- [x] 1. Klien Quran Foundation + QuranEnc di Worker dengan cache D1 (`worker/sumberQuran.js`); uji unit dengan respons tiruan
+- [x] 2. Modul murni `src/lib/mufradat/` (jalur, kata, jadwal, pelajaran); uji unit
+- [x] 3. Migrasi `0008_mufradat.sql` dan API `/api/mufradat/*` (surah, saya, profil, selesai idempoten); uji Worker
+- [x] 4. Layar: tab Mufradat (jalan belajar, XP, istiqamah, murajaah), lembar pelajaran E1–E8, pilih surah/juz, pengaturan, sumber; `pnpm test:mufradat` (10 pemeriksaan, data uji)
+- [ ] 5. Pasang kunci Quran Foundation (`wrangler secret put QF_CLIENT_ID` / `QF_CLIENT_SECRET`) dan periksa arti per kata asli untuk Al-Fatihah (butuh Dito)
+- [ ] 6. Gerbang: Dito mencoba Al-Fatihah + satu surah Juz 30 di HP asli (butuh manusia)
+- [ ] 7. Lanjutan (belum dibuat): cek cepat Al-Fatihah saat onboarding, akar/pecahan kata dari Quranic Arabic Corpus, laporan arti kurang tepat

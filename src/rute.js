@@ -32,6 +32,10 @@ export function lembar(j) {
   if (j === '/setor') return { judul: 'Setor bacaan', induk: '/' }
   if (j === '/latihan') return { judul: 'Latihan harian', induk: '/' }
   if (j === '/akun') return { judul: 'Akun', induk: '/' }
+  if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'murajaah' ? 'Murajaah' : 'Pelajaran', induk: '/kata' }
+  if (j === '/kata/pilih') return { judul: 'Pilih surah atau juz', induk: '/kata' }
+  if (j === '/kata/atur') return { judul: 'Pengaturan belajar', induk: '/kata' }
+  if (j === '/kata/sumber') return { judul: 'Sumber dan atribusi', induk: '/kata' }
   if (j === '/uji') return { judul: 'Uji rekam (fase 0)', induk: '/akun' }
   if (b[0] === 'koreksi' && b[1]) return { judul: 'Hasil koreksi', induk: '/koreksi' }
   if (b[0] === 'ustadz' && b[1] === 'koreksi' && b[2]) return { judul: 'Koreksi setoran', induk: '/' }
@@ -42,6 +46,7 @@ export function lembar(j) {
 /** Tab bawah per peran; orang dengan beberapa peran mendapat gabungannya. */
 export const tabUntuk = (peran) => [
   { j: '/', t: 'Hari ini' },
+  { j: '/kata', t: 'Mufradat' },
   ...(peran.includes('peserta') ? [{ j: '/koreksi', t: 'Koreksi' }] : []),
   ...(peran.some((p) => p === 'ustadz' || p === 'admin') ? [{ j: '/kelas', t: 'Kelas' }] : []),
 ]
