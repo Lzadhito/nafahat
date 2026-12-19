@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/amiri-quran':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@solidjs/web':
         specifier: 2.0.5
         version: 2.0.5(solid-js@2.0.5)
@@ -358,9 +355,6 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
-
-  '@fontsource/amiri-quran@5.3.1':
-    resolution: {integrity: sha512-BxhTsQ1wxULIwkAxC4wNXV3jTrn5nCaB7NSKEDC/LE+YuSGlXtlqPRRgpfNPx0Vfc2rWQFeyXZayzJUR/pX06A==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1751,8 +1745,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
-
-  '@fontsource/amiri-quran@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

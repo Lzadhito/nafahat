@@ -3,9 +3,13 @@
   themes: light --default;
 }
 
+/* Font Mushaf Madinah (KFGQPC HAFS Uthmanic Script), dipakai mushaf Madinah cetakan Indonesia.
+   Berkas di-host sendiri tanpa diubah; lisensi di src/fonts/LISENSI-KFGQPC.txt. */
+@font-face { font-family: "KFGQPC Hafs"; src: url("./fonts/UthmanicHafs1Ver18.woff2") format("woff2"); font-display: swap; }
+
 /* Teks Arab: besar, longgar, harakat terbaca. Ukuran bisa diatur (variabel --ukuran-arab). */
 :root { --ukuran-arab: 1.75rem; }
-.arab { font-family: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Geeza Pro", "Traditional Arabic", serif; font-size: var(--ukuran-arab); line-height: 2.6; direction: rtl; unicode-bidi: isolate; }
+.arab { font-family: "KFGQPC Hafs", "Noto Naskh Arabic", "Scheherazade New", "Geeza Pro", "Traditional Arabic", serif; font-size: var(--ukuran-arab); line-height: 2.6; direction: rtl; unicode-bidi: isolate; }
 .kata { display: inline-block; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .5rem; margin: .1rem; border-radius: .5rem; text-align: center; cursor: default; }
 button.kata { cursor: pointer; background: transparent; }
 button.kata:active { background: oklch(var(--color-base-300)); }
@@ -23,8 +27,8 @@ button.kata:active { background: oklch(var(--color-base-300)); }
 .kepala-lembar { height: calc(3.5rem + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
 .di-bawah-kepala { top: calc(3.5rem + env(safe-area-inset-top) + .25rem); }
 
-/* Mufradat: huruf Utsmani dan simpul jalan belajar. */
-.arab-quran { font-family: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif; direction: rtl; unicode-bidi: isolate; }
+/* Mufradat: teks Utsmani (font Madinah) dan simpul jalan belajar. */
+.arab-quran { font-family: "KFGQPC Hafs", "Noto Naskh Arabic", serif; direction: rtl; unicode-bidi: isolate; }
 .simpul { width: 4.5rem; height: 4.5rem; border-radius: 9999px; font-size: 1.5rem; font-weight: 800; border-bottom-width: 6px; transition: transform .1s; }
 .simpul:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 3px; }
 .simpul-selesai { background: var(--color-warning); color: var(--color-warning-content); border-color: color-mix(in oklab, var(--color-warning) 70%, black); }

@@ -32,7 +32,7 @@ ${gerbang.baris.map((g) => `<tr><td>${esc(g.letak)}</td><td class="ar">${esc(g.k
 <style>
 body{font-family:system-ui,sans-serif;margin:1rem;color:#222}
 table{border-collapse:collapse;width:100%;margin:.5rem 0 1.5rem}td,th{border:1px solid #ccc;padding:.25rem .5rem;text-align:start;vertical-align:top}
-.ar{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.5rem;direction:rtl;text-align:right;line-height:2}
+.ar{font-family:"KFGQPC HAFS Uthmanic Script","Amiri","Noto Naskh Arabic",serif;font-size:1.5rem;direction:rtl;text-align:right;line-height:2}
 .kepala td{background:#f3f3f3;font-weight:600}
 .st-cocok td:nth-child(4){color:#176b2c}.st-cocok-longgar td:nth-child(4){color:#8a5a00;font-weight:600}
 .st-tidak-cocok td:nth-child(4){color:#b00020;font-weight:700}.st-tidak-cocok{background:#fff0f0}
