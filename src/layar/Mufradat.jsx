@@ -24,14 +24,14 @@ export function AturMufradat(props) {
     try { await simpanProfil({ target: target(), dengar: dengar(), pilihan: ringkasan()?.profil?.pilihan ?? null }); props.selesai?.() } catch (e) { setGalat(e.message) } finally { setSimpan(false) }
   }
   return (
-    <div class="space-y-4">
+    <div class="mufradat space-y-4">
       <div class="space-y-2">
         <h2 class="text-lg font-bold">Berapa lama kamu ingin belajar setiap hari?</h2>
         <p class="text-sm opacity-70">Bisa diubah kapan saja.</p>
         <div class="grid gap-2">
           <For each={PILIHAN_TARGET}>{(o) => (
-            <button type="button" class={`card w-full text-start ${target() === o.k ? 'bg-primary/15 border-primary' : 'bg-base-100'}`} aria-pressed={target() === o.k} onClick={() => setTarget(o.k)}>
-              <div class="card-body flex-row items-center justify-between p-3"><span><b>{o.t}</b> · {o.m}</span><span class="text-sm opacity-70">{ATURAN_MUFRADAT.target[o.k]} XP</span></div>
+            <button type="button" class={`btn pilihan h-auto min-h-14 w-full justify-between ${target() === o.k ? 'pilihan-aktif' : ''}`} aria-pressed={target() === o.k} onClick={() => setTarget(o.k)}>
+              <span><b>{o.t}</b> · <span class="font-semibold">{o.m}</span></span><span class="text-sm opacity-70">{ATURAN_MUFRADAT.target[o.k]} XP</span>
             </button>
           )}</For>
         </div>
@@ -51,10 +51,10 @@ function Statistik(props) {
   const persen = () => Math.min(100, Math.round((100 * r().xp_hari_ini) / targetXp(r())))
   return (
     <div class="grid grid-cols-3 gap-2 text-center">
-      <div class="card bg-base-100 p-2"><div class="text-xl font-extrabold text-orange-500">🔥 {r().istiqamah}</div><div class="text-xs opacity-70">hari istiqamah</div></div>
+      <div class="card bg-base-100 p-2"><div class="text-xl font-black text-[var(--oranye-gelap)]">🔥 {r().istiqamah}</div><div class="text-xs opacity-70">hari istiqamah</div></div>
       <div class="card bg-base-100 p-2 col-span-2">
-        <div class="flex items-baseline justify-between"><span class="font-extrabold text-warning">⚡ {r().xp_hari_ini} XP</span><span class="text-xs opacity-70">target {targetXp(r())}</span></div>
-        <progress class="progress progress-warning mt-1 w-full" value={persen()} max="100" aria-label={`${r().xp_hari_ini} dari ${targetXp(r())} XP hari ini`} />
+        <div class="flex items-baseline justify-between"><span class="font-black text-[var(--kuning-gelap)]">⚡ {r().xp_hari_ini} XP</span><span class="text-xs opacity-70">target {targetXp(r())}</span></div>
+        <progress class="progress progress-accent mt-1 w-full" value={persen()} max="100" aria-label={`${r().xp_hari_ini} dari ${targetXp(r())} XP hari ini`} />
       </div>
     </div>
   )
@@ -81,7 +81,7 @@ export default function Mufradat() {
   /** Indeks pelajaran pertama yang belum selesai (yang "berikutnya"). */
   const berikut = () => pelajaran()?.daftar.findIndex((p) => !selesai().has(p.id)) ?? -1
   return (
-    <div class="space-y-4">
+    <div class="mufradat space-y-4">
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={ringkasan()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}>{(r) => (
         <Show when={r().profil} fallback={
@@ -116,13 +116,13 @@ export default function Mufradat() {
                     const geser = () => [0, 3, 4.5, 3, 0, -3, -4.5, -3][i() % 8]
                     return (
                       <li style={{ transform: `translateX(${geser()}rem)` }} class="flex flex-col items-center gap-1">
+                        <Show when={status() === 'berikut'}><span class="gelembung-mulai mb-2" aria-hidden="true">MULAI</span></Show>
                         <button
                           class={`simpul simpul-${status()}`}
                           disabled={status() === 'terkunci'}
                           aria-label={`Pelajaran ${p.no}: ${p.kata.map((k) => k.arti).join(', ')} (${status() === 'selesai' ? 'selesai' : status() === 'berikut' ? 'berikutnya' : 'terkunci'})`}
                           onClick={() => pergi(`/kata/belajar/${p.id}`)}
                         >{status() === 'selesai' ? '✓' : status() === 'berikut' ? '★' : p.no}</button>
-                        <Show when={status() === 'berikut'}><span class="text-xs font-bold text-primary">MULAI</span></Show>
                       </li>
                     )
                   }}</For>

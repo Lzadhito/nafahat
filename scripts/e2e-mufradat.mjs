@@ -54,7 +54,7 @@ const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, de
 const p = await ctx.newPage()
 const galatHalaman = []
 p.on('pageerror', (e) => { galatHalaman.push(e.message); console.log('  [pageerror]', e.message) })
-const foto = async (nama) => { if (o.gambar) { mkdirSync(o.gambar, { recursive: true }); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 80 }) } }
+const foto = async (nama) => { if (o.gambar) { await tidur(400); mkdirSync(o.gambar, { recursive: true }); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 80 }) } }
 
 async function jalaniPelajaran({ salahSekali = false } = {}) {
   const jenis = new Set()

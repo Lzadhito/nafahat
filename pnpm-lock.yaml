@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/nunito':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/amiri-quran':
         specifier: ^5.3.1
         version: 5.3.1
@@ -358,6 +361,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/nunito@5.3.1':
+    resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
 
   '@fontsource/amiri-quran@5.3.1':
     resolution: {integrity: sha512-BxhTsQ1wxULIwkAxC4wNXV3jTrn5nCaB7NSKEDC/LE+YuSGlXtlqPRRgpfNPx0Vfc2rWQFeyXZayzJUR/pX06A==}
@@ -1751,6 +1757,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource-variable/nunito@5.3.1': {}
 
   '@fontsource/amiri-quran@5.3.1': {}
 
