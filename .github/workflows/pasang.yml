@@ -1,0 +1,89 @@
+# Memasang Nafahat ke Cloudflare (workers.dev) setiap kali master berubah, atau manual dari tab Actions.
+# Rahasia repo (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   wajib: token API dengan izin Workers Scripts Edit + D1 Edit
+#   CLOUDFLARE_ACCOUNT_ID  wajib
+#   QF_CLIENT_ID, QF_CLIENT_SECRET   untuk fitur mufradat (Quran Foundation API)
+#   ADMIN_TOKEN            tautan rahasia admin pertama (min. 24 karakter acak: huruf, angka, - _)
+#   ADMIN_NAMA             nama admin pertama (opsional)
+# Repo ini publik: log Actions terbaca siapa saja, jadi tidak ada rahasia yang dicetak.
+name: Pasang ke Cloudflare
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: pasang-cloudflare
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Cek rahasia Cloudflare
+        id: cek
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID belum diisi; pemasangan dilewati."
+            echo "siap=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "siap=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cek.outputs.siap == '1'
+
+      - uses: pnpm/action-setup@v4
+        if: steps.cek.outputs.siap == '1'
+
+      - uses: actions/setup-node@v4
+        if: steps.cek.outputs.siap == '1'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Pasang dependensi
+        if: steps.cek.outputs.siap == '1'
+        run: pnpm install --frozen-lockfile
+
+      - name: Uji
+        if: steps.cek.outputs.siap == '1'
+        run: pnpm test
+
+      - name: Siapkan database D1
+        if: steps.cek.outputs.siap == '1'
+        run: node scripts/siapkan-d1.mjs
+
+      - name: Migrasi database
+        if: steps.cek.outputs.siap == '1'
+        run: |
+          pnpm exec wrangler d1 migrations apply nafahat-utama --remote
+          pnpm exec wrangler d1 migrations apply nafahat-audio --remote
+
+      - name: Build
+        if: steps.cek.outputs.siap == '1'
+        run: pnpm build
+
+      - name: Deploy Worker
+        if: steps.cek.outputs.siap == '1'
+        env:
+          QF_CLIENT_ID: ${{ secrets.QF_CLIENT_ID }}
+          QF_CLIENT_SECRET: ${{ secrets.QF_CLIENT_SECRET }}
+        run: |
+          node scripts/rahasia-deploy.mjs "$RUNNER_TEMP/rahasia.json"
+          pnpm exec wrangler deploy --secrets-file "$RUNNER_TEMP/rahasia.json"
+          rm -f "$RUNNER_TEMP/rahasia.json"
+
+      - name: Admin pertama
+        if: steps.cek.outputs.siap == '1'
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          ADMIN_NAMA: ${{ secrets.ADMIN_NAMA }}
+        run: node scripts/admin-awal.mjs
