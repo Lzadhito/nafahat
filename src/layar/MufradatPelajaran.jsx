@@ -1,10 +1,10 @@
 import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js'
 import { saya } from '../api.js'
 import { pergi } from '../rute.js'
-import { TINGKAT } from '../lib/mufradat/jadwal.js'
-import { cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
+import { ATURAN_MUFRADAT, lulusPenempatan, TINGKAT } from '../lib/mufradat/jadwal.js'
+import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
 import { audioKata, cocokKetik } from '../lib/mufradat/kata.js'
-import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah } from '../lib/mufradat/pelajaran.js'
+import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
 import { catatSelesai, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
 
 const PETUNJUK = {
@@ -64,6 +64,37 @@ function SoalPasangan(props) {
   )
 }
 
+/** Hasil tes penempatan: skor, lalu Al-Fatihah dilewati (lulus) atau mulai dari pelajaran 1. */
+function HasilPenempatan(props) {
+  const benar = () => props.h.kata.filter((k) => k.benar).length
+  const berikut = () => bagianAktif(ringkasan()?.tuntas ?? [], null)
+  return (
+    <div class="space-y-4 text-center">
+      <p class="text-5xl" aria-hidden="true">{props.h.lulus ? '🏆' : '🌱'}</p>
+      <h2 class="text-2xl font-black">{props.h.lulus ? 'Al-Fatihah dilewati!' : 'Kita mulai dari Al-Fatihah'}</h2>
+      <div class="mx-auto grid max-w-xs grid-cols-2 gap-3">
+        <div class="kotak-stat" style={{ '--warna': props.h.lulus ? 'var(--color-primary)' : 'var(--color-secondary)' }}><div>Skor</div><div>🎯 {benar()}/{props.h.kata.length}</div></div>
+        <div class="kotak-stat" style={{ '--warna': 'var(--color-accent)' }}><div>Total XP</div><div><span aria-hidden="true">⚡ </span>+{props.h.xp} XP</div></div>
+      </div>
+      <Show when={props.h.lulus} fallback={
+        <p class="font-semibold">Perlu {ATURAN_MUFRADAT.penempatan.lulus} jawaban benar untuk melewati Al-Fatihah. Tidak apa-apa: kita pelajari kata demi kata dari pelajaran pertama.</p>
+      }>
+        <p class="font-semibold">Masya Allah! Kata yang kamu jawab tetap masuk murajaah supaya terus teringat.</p>
+        <Show when={berikut()}>{(b) => <p class="font-black text-primary">Berikutnya: {b().judul} (Juz {b().juz})</p>}</Show>
+      </Show>
+      <ul class="space-y-2 text-start">
+        <For each={props.h.kata}>{(k) => (
+          <li class={`pilihan flex items-center gap-3 rounded-2xl p-3 ${k.benar ? 'pilihan-benar' : 'pilihan-salah'}`}>
+            <Arab class="text-3xl">{k.ar}</Arab><span class="flex-1 font-bold">{k.arti}</span>
+            <span class="lencana-umpan !h-8 !w-8 !text-base" aria-label={k.benar ? 'benar' : 'belum tepat'}>{k.benar ? '✓' : '✕'}</span>
+          </li>
+        )}</For>
+      </ul>
+      <button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>Lanjut</button>
+    </div>
+  )
+}
+
 /** Lembar pelajaran (atau murajaah): soal satu per satu, tombol Periksa, umpan balik, ringkasan akhir. */
 export default function MufradatPelajaran(props) {
   const [galat, setGalat] = createSignal(null)
@@ -88,6 +119,12 @@ export default function MufradatPelajaran(props) {
       const target = jatuh.map(([kunci, v]) => kolam.find((k) => k.lokasi === v.l && k.kunci === kunci)).filter(Boolean)
       if (!target.length) { setGalat('Tidak ada kata yang perlu diulang sekarang.'); return }
       setSesi({ jenis: 'murajaah', target, data, soal: susunMurajaah({ kata: target, kolam, status, benih: r.hari_ini }) })
+      return
+    }
+    if (props.id === 'penempatan') {
+      const d = await muatSurah(AL_FATIHAH.surah)
+      const { target, soal } = susunPenempatan({ data: d, bagian: AL_FATIHAH })
+      setSesi({ jenis: 'penempatan', target, data: new Map([[AL_FATIHAH.surah, d]]), soal })
       return
     }
     const bagian = cariBagian(props.id.split('~')[0])
@@ -115,7 +152,7 @@ export default function MufradatPelajaran(props) {
   }
   function catat(s, benar, salahKunci) {
     if (!s.ulang && !s.tanpaNilai) catatan.push({ kunci: s.kunci, benar, salahKunci })
-    if (!benar && !s.ulang) setSesi({ ...sesi(), soal: [...sesi().soal, { ...s, ulang: true }] })
+    if (!benar && !s.ulang && sesi().jenis !== 'penempatan') setSesi({ ...sesi(), soal: [...sesi().soal, { ...s, ulang: true }] })
     setCek(benar ? 'benar' : 'salah')
   }
   function periksa() {
@@ -132,7 +169,7 @@ export default function MufradatPelajaran(props) {
     const per = hasilPerKata(catatan)
     const kata = sesi().target.map((k) => ({ kunci: k.kunci, lokasi: k.lokasi, benar: per[k.kunci] ?? true }))
     const xp = catatSelesai({ jenis: sesi().jenis, pelajaran: sesi().pelajaran, bagian_tuntas: sesi().bagianTuntas, kata }, saya().zona)
-    setHasil({ xp, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })) })
+    setHasil({ xp, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })), lulus: sesi().jenis === 'penempatan' && lulusPenempatan(kata) })
   }
   /** Kelas kartu pilihan: biru saat dipilih; sesudah diperiksa, jawaban benar hijau dan pilihan salah merah. */
   const kelasPilihan = (dipilih, benarnya) => (cek() ? (benarnya ? 'pilihan-benar' : dipilih ? 'pilihan-salah' : 'pilihan-padam') : dipilih ? 'pilihan-aktif' : '')
@@ -209,7 +246,7 @@ export default function MufradatPelajaran(props) {
                     <div class="flex-1">
                       <p class="text-xl font-black">{cek() === 'benar' ? 'Benar!' : 'Belum tepat'}</p>
                       <Show when={cek() === 'salah' && s.jenis !== 'E5'}><p class="text-sm font-bold">Jawaban yang benar: <span class="font-black">{jawabanBenar(s)}</span></p></Show>
-                      <Show when={cek() === 'salah'}><p class="text-xs font-semibold opacity-80">Soal ini akan diulang di akhir.</p></Show>
+                      <Show when={cek() === 'salah' && sesi().jenis !== 'penempatan'}><p class="text-xs font-semibold opacity-80">Soal ini akan diulang di akhir.</p></Show>
                     </div>
                   </div>
                 </Show>
@@ -223,6 +260,7 @@ export default function MufradatPelajaran(props) {
           </>
         )}</For></Show>
       }>{(h) => (
+        <Show when={sesi().jenis === 'penempatan'} fallback={
         <div class="space-y-4 text-center">
           <p class="text-5xl" aria-hidden="true">🎉</p>
           <h2 class="text-2xl font-extrabold">{sesi().jenis === 'murajaah' ? 'Murajaah selesai' : 'Pelajaran selesai'}</h2>
@@ -240,6 +278,7 @@ export default function MufradatPelajaran(props) {
           </ul>
           <button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>Lanjut</button>
         </div>
+        }><HasilPenempatan h={h()} /></Show>
       )}</Show>
     </div>
   )

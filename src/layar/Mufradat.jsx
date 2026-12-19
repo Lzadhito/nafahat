@@ -1,7 +1,7 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { ATURAN_MUFRADAT, jatuhTempoHariIni } from '../lib/mufradat/jadwal.js'
-import { bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
+import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
 import { bagiPelajaran } from '../lib/mufradat/pelajaran.js'
 import { kirimTertunda, muatRingkasan, muatSurah, ringkasan, simpanProfil, targetXp } from '../lib/mufradat/toko.js'
 
@@ -108,6 +108,15 @@ export default function Mufradat() {
                 </div>
                 <button class="btn btn-sm" onClick={() => pergi('/kata/pilih')}>Ganti</button>
               </div>
+              <Show when={b().id === AL_FATIHAH.id && !r().penempatan && !r().selesai.some((p) => p.startsWith(AL_FATIHAH.id + '~'))}>
+                <div class="kartu-tes"><div class="flex items-start gap-3">
+                  <span class="text-3xl" aria-hidden="true">🎯</span>
+                  <div class="flex-1 space-y-1"><p class="text-lg font-black">Sudah paham arti Al-Fatihah?</p>
+                  <p class="text-sm font-semibold">Ikuti tes penempatan {ATURAN_MUFRADAT.penempatan.soal} soal dari kata-kata Al-Fatihah. Benar {ATURAN_MUFRADAT.penempatan.lulus} atau lebih, kamu langsung lanjut ke Juz 30.</p></div>
+                </div>
+                  <button class="btn btn-secondary mt-3 w-full" onClick={() => pergi('/kata/belajar/penempatan')}>Ikut tes penempatan</button>
+                </div>
+              </Show>
               <Show when={galatData()}><div role="alert" class="alert alert-warning text-sm">{galatData()}<button class="btn btn-xs" onClick={() => muatBagian(ringkasan())}>Coba lagi</button></div></Show>
               <Show when={pelajaran()?.bagian.id === b().id ? pelajaran() : null} fallback={<Show when={!galatData()}><span class="loading loading-dots" /></Show>}>{(pl) => (
                 <ol class="jalan-belajar flex flex-col items-center gap-4 py-2" aria-label={`Pelajaran ${b().judul}`}>

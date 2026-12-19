@@ -190,6 +190,8 @@ button.kata:active { background: var(--color-base-300); }
   .mufradat .btn:is(:disabled, [disabled]):not(.btn-ghost, .btn-link, .pilihan) { background-color: var(--color-base-300); border-color: var(--color-base-300); color: #afafaf; }
   /* Tombol dengar: kotak biru bertepi bawah. */
   .tombol-dengar { border-radius: 1rem; }
+  /* Kartu ajakan tes penempatan: biru muda bertepi bawah, senada pilihan aktif. */
+  .kartu-tes { background-color: #ddf4ff; border: 2px solid #84d8ff; border-bottom: 4px solid var(--color-secondary); border-radius: 1rem; padding: 1rem; color: var(--biru-gelap); }
   /* Kotak statistik hasil pelajaran. */
   .kotak-stat { border: 2px solid var(--warna); border-radius: 1rem; background: var(--warna); overflow: hidden; }
   .kotak-stat > :first-child { color: #fff; font-size: .7rem; font-weight: 800; text-transform: uppercase; padding: .2rem; }
