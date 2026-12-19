@@ -61,3 +61,30 @@ describe('Profil dan progres', () => {
     expect((await selesai(dito, { jenis: 'lain', kata: [] })).status).toBe(400)
   })
 })
+
+describe('Tes penempatan Al-Fatihah', () => {
+  const kataTes = (benar) => Array.from({ length: 10 }, (_, i) => ({ kunci: `uji${i}|arti ${i}`, lokasi: `1:${1 + (i % 7)}:${1 + i}`, benar: i < benar }))
+  it('tidak lulus: skor tercatat, Al-Fatihah belum tuntas, kata tidak masuk jadwal', async () => {
+    const r = await selesai(ustadz, { jenis: 'penempatan', kata: kataTes(7), bagian_tuntas: 's1a1-7' })
+    expect(r.status).toBe(200)
+    const s = await saya(ustadz)
+    expect(s.penempatan).toMatchObject({ benar: 7, jumlah: 10 })
+    expect(s.tuntas).not.toContain('s1a1-7')
+    expect(s.kata).toEqual({})
+    expect(s.xp_hari_ini).toBe(10)
+  })
+  it('lulus (8 dari 10): Al-Fatihah tuntas dan kata masuk murajaah', async () => {
+    await selesai(ustadz, { jenis: 'penempatan', kata: kataTes(8) })
+    const s = await saya(ustadz)
+    expect(s.penempatan).toMatchObject({ benar: 8, jumlah: 10 })
+    expect(s.tuntas).toContain('s1a1-7')
+    expect(Object.keys(s.kata)).toHaveLength(10)
+    expect(s.kata['uji9|arti 9'].j > s.hari_ini).toBe(true)
+  })
+  it('hanya kata Al-Fatihah dan tepat 10 soal yang dihitung', async () => {
+    const luar = kataTes(10).map((k) => ({ ...k, lokasi: '2:1:1' }))
+    await selesai(korea, { jenis: 'penempatan', kata: luar })
+    expect((await saya(korea)).penempatan).toMatchObject({ benar: 0, jumlah: 0 })
+    expect((await selesai(korea, { jenis: 'penempatan', kata: [...kataTes(10), ...kataTes(1)] })).status).toBe(400)
+  })
+})

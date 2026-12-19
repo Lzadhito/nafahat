@@ -1,7 +1,8 @@
 // Data mufradat di perangkat: cache surah (Cache API, supaya bisa luring), ringkasan progres, antrean kiriman.
 import { createSignal } from 'solid-js'
 import { api, kirim } from '../../api.js'
-import { istiqamah, jatuhTempo, tingkatSesudah, xpUntuk, ATURAN_MUFRADAT } from './jadwal.js'
+import { istiqamah, jatuhTempo, lulusPenempatan, tingkatSesudah, xpUntuk, ATURAN_MUFRADAT } from './jadwal.js'
+import { AL_FATIHAH } from './jalur.js'
 import { tanggalLokal } from '../waktu.js'
 
 const CACHE = 'nafahat-mufradat-v1'
@@ -36,7 +37,11 @@ export const jumlahTertunda = () => baca().length
 function terapkanLokal(r, x, zona) {
   const hariIni = tanggalLokal(Date.now(), zona)
   const kata = { ...r.kata }
-  for (const k of x.kata) {
+  // Tes penempatan: kata dan status tuntas hanya berlaku bila lulus (sama dengan aturan server).
+  const tes = x.jenis === 'penempatan'
+  const lulus = tes && lulusPenempatan(x.kata)
+  const bagianTuntas = tes ? (lulus ? AL_FATIHAH.id : null) : x.bagian_tuntas
+  for (const k of tes && !lulus ? [] : x.kata) {
     const t = tingkatSesudah(kata[k.kunci]?.t ?? 0, k.benar)
     kata[k.kunci] = { t, j: jatuhTempo(hariIni, t, k.benar), l: kata[k.kunci]?.l ?? k.lokasi }
   }
@@ -45,7 +50,8 @@ function terapkanLokal(r, x, zona) {
     ...r, kata, xp_hari_ini: xp,
     istiqamah: Math.max(r.istiqamah, istiqamah([hariIni], hariIni)),
     selesai: x.pelajaran ? [...new Set([...r.selesai, x.pelajaran])] : r.selesai,
-    tuntas: x.bagian_tuntas ? [...new Set([...r.tuntas, x.bagian_tuntas])] : r.tuntas,
+    tuntas: bagianTuntas ? [...new Set([...r.tuntas, bagianTuntas])] : r.tuntas,
+    penempatan: tes ? { benar: x.kata.filter((k) => k.benar).length, jumlah: x.kata.length, waktu: x.waktu } : r.penempatan,
   }
 }
 

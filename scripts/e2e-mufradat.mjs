@@ -42,7 +42,8 @@ function dataUji(surah) {
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
 wr('d1', 'migrations', 'apply', 'nafahat-audio', '--local')
-const sql = [`INSERT INTO orang (id, nama, peran) VALUES ('dito', 'Dito', 'peserta,admin')`, `INSERT INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-dito')}', 'dito')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-dito')}', 'dito')`]
+const sql = [`INSERT INTO orang (id, nama, peran) VALUES ('dito', 'Dito', 'peserta,admin')`, `INSERT INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-dito')}', 'dito')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-dito')}', 'dito')`,
+  `INSERT INTO orang (id, nama, peran) VALUES ('ani', 'Ani', 'peserta')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-ani')}', 'ani')`]
 for (const s of [1, 112]) sql.push(`INSERT INTO mufradat_surah (surah, data) VALUES (${s}, '${JSON.stringify(dataUji(s)).replace(/'/g, "''")}')`)
 wr('d1', 'execute', 'nafahat-utama', '--local', '--command', sql.join('; '))
 const ALAMAT = 'http://localhost:8787'
@@ -51,17 +52,20 @@ for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok
 
 const browser = await chromium.launch()
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
-const p = await ctx.newPage()
+const halaman = await ctx.newPage()
+const p = halaman
 const galatHalaman = []
 p.on('pageerror', (e) => { galatHalaman.push(e.message); console.log('  [pageerror]', e.message) })
-const foto = async (nama) => { if (o.gambar) { await tidur(400); mkdirSync(o.gambar, { recursive: true }); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 80 }) } }
+const fotoLuar = async (nama) => { if (o.gambar) { await tidur(400); mkdirSync(o.gambar, { recursive: true }); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 80 }) } }
 
-async function jalaniPelajaran({ salahSekali = false } = {}) {
+const foto = fotoLuar
+async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
+  const foto = p === halaman ? fotoLuar : async () => {}
   const jenis = new Set()
   let sudahSalah = !salahSekali
   await p.locator('progress.progress-success').waitFor()
   for (let langkah = 0; langkah < 60; langkah++) {
-    if (await p.getByText(/(Pelajaran|Murajaah) selesai/).isVisible()) return jenis
+    if (await p.getByText(/(Pelajaran|Murajaah) selesai|^Al-Fatihah dilewati!$|^Kita mulai dari Al-Fatihah$/).isVisible()) return jenis
     const judul = (await p.locator('h2').first().innerText()).replace(/^Ulangi: /, '')
     jenis.add(judul)
     const arabBesar = async () => (await p.locator('.arab-quran.text-5xl').first().innerText()).trim()
@@ -126,24 +130,33 @@ try {
   await p.getByRole('button', { name: /Ringan/ }).click()
   await p.getByRole('button', { name: 'Mulai belajar' }).click()
   await p.getByRole('heading', { name: /Al-Fatihah/ }).waitFor()
-  const simpul = p.locator('.simpul')
-  await simpul.first().waitFor()
-  catat(await p.locator('.simpul-berikut').count() === 1 && await p.locator('.simpul-terkunci').count() === await simpul.count() - 1, 'jalur dimulai dari Al-Fatihah; hanya pelajaran pertama terbuka', `${await simpul.count()} pelajaran`)
+  // Peta "Mushaf bercahaya": ayat Al-Fatihah; hanya kata pelajaran 1 berbingkai, lainnya redup.
+  await p.locator('.mushaf .mkata').first().waitFor()
+  const pelajaranDi = async (kelas) => new Set(await p.locator(`.mushaf ${kelas}`).evaluateAll((el) => el.map((e) => e.dataset.pelajaran)))
+  const berikut0 = await pelajaranDi('.mkata-berikut')
+  catat(berikut0.size === 1 && [...berikut0][0].endsWith('~1') && (await pelajaranDi('.mkata-selesai')).size === 0 && await p.locator('.mushaf .mkata-terkunci').count() > 0 && await p.locator('.mushaf button.mkata-terkunci').count() === 0,
+    'peta dimulai dari Al-Fatihah; hanya pelajaran pertama terbuka', `${await p.locator('.mushaf .mkata').count()} kata`)
+  catat(await p.locator('.nomor-ayat').count() === 7, 'tujuh ayat Al-Fatihah tampil')
+  catat(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible(), 'tawaran tes penempatan Al-Fatihah tampil di awal')
   await foto('1-jalur')
-  await simpul.first().click()
+  await p.locator('.mushaf .mkata-berikut').first().click()
   const jenis = await jalaniPelajaran({ salahSekali: true })
   catat(jenis.size >= 6, 'pelajaran 1 memuat beragam soal tanpa latihan bicara', [...jenis].join(', '))
   const xp = await p.getByText(/^\+\d+ XP$/).innerText()
   catat(xp === '+10 XP', 'satu jawaban salah: XP tanpa bonus', xp)
   await foto('9-selesai')
   await p.getByRole('button', { name: 'Lanjut' }).click()
-  await p.locator('.simpul-selesai').first().waitFor()
+  await p.locator('.mushaf .mkata-selesai').first().waitFor()
+  catat((await pelajaranDi('.mkata-berikut')).has([...berikut0][0].replace('~1', '~2')), 'kata pelajaran 1 menyala; pelajaran 2 berbingkai')
+  catat(!(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible()), 'tawaran tes hilang setelah pelajaran Al-Fatihah dimulai')
   catat(await p.getByText('⚡ 10 XP').isVisible() && await p.getByText('🔥 1').isVisible(), 'XP harian dan istiqamah tampil')
-  await p.locator('.simpul-berikut').click()
+  await p.getByRole('button', { name: /Pelajari \d kata berikutnya/ }).click()
   await jalaniPelajaran()
   catat(await p.getByText('+15 XP').isVisible(), 'pelajaran tanpa salah: bonus XP')
   await p.getByRole('button', { name: 'Lanjut' }).click()
-  await p.locator('.simpul-selesai').nth(1).waitFor()
+  await p.locator('.mushaf .mkata-selesai').first().waitFor()
+  catat((await pelajaranDi('.mkata-selesai')).size === 2, 'dua pelajaran menyala di mushaf')
+  await foto('1b-jalur-menyala')
 
   // Murajaah: majukan jatuh tempo lalu muat ulang.
   wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_kata SET jatuh_tempo = '2020-01-01' WHERE orang_id = 'dito'")
@@ -168,12 +181,30 @@ try {
   await p.getByRole('button', { name: 'Ganti' }).click()
   await p.getByRole('button', { name: 'Kembali ke jalur bawaan' }).click()
   await p.getByRole('heading', { name: /Al-Fatihah/ }).waitFor()
-  await p.locator('.simpul').first().waitFor()
-  catat(await p.locator('.simpul-selesai').count() === 2, 'kembali ke jalur bawaan; progres tetap')
+  await p.locator('.mushaf .mkata').first().waitFor()
+  catat((await pelajaranDi('.mkata-selesai')).size === 2, 'kembali ke jalur bawaan; progres tetap')
+
+  // Tes penempatan (pengguna baru): jawab semua benar → Al-Fatihah dilewati.
+  const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
+  const p2 = await ctx2.newPage()
+  p2.on('pageerror', (e) => { galatHalaman.push(e.message); console.log('  [pageerror]', e.message, e.stack?.split('\n').slice(0, 4).join(' / ')) })
+  await p2.goto(`${ALAMAT}/#t=tautan-ani`)
+  await p2.getByRole('button', { name: /Mufradat/ }).click()
+  await p2.getByRole('button', { name: 'Mulai belajar' }).click()
+  await p2.getByRole('button', { name: 'Ikut tes penempatan' }).click()
+  if (o.gambar) await p2.screenshot({ path: `${o.gambar}/12-tes-penempatan.jpg`, type: 'jpeg', quality: 80 })
+  const jenisTes = await jalaniPelajaran({ p: p2 })
+  catat(await p2.getByText('🎯 10/10').isVisible() && await p2.getByRole('heading', { name: 'Al-Fatihah dilewati!' }).isVisible(), 'tes penempatan 10/10: Al-Fatihah dilewati', [...jenisTes].join(', '))
+  if (o.gambar) await p2.screenshot({ path: `${o.gambar}/13-hasil-penempatan.jpg`, type: 'jpeg', quality: 80 })
+  await p2.getByRole('button', { name: 'Lanjut' }).click()
+  await p2.getByRole('heading', { name: /An-Naba/ }).waitFor()
+  catat(true, 'sesudah lulus tes: jalur mulai dari Juz 30 (An-Naba)')
+  await ctx2.close()
   catat(galatHalaman.length === 0, 'tanpa galat halaman')
 } catch (e) {
   catat(false, 'alur terhenti', e.message.split('\n')[0])
   await foto('galat')
+  for (const c of browser.contexts()) for (const pg of c.pages()) if (pg !== halaman && o.gambar) await pg.screenshot({ path: `${o.gambar}/galat-2.jpg` }).catch(() => {})
 } finally {
   await browser.close()
   server.kill()

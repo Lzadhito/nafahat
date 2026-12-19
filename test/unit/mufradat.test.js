@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { AL_FATIHAH, bagianAktif, bagianJuz, bagianSesudah, jalurBawaan, uraiBagian } from '../../src/lib/mufradat/jalur.js'
 import { cocokKetik, kerangka, kunciKata, variasiArti } from '../../src/lib/mufradat/kata.js'
-import { istiqamah, jatuhTempo, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
-import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah } from '../../src/lib/mufradat/pelajaran.js'
+import { istiqamah, jatuhTempo, lulusPenempatan, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
+import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah, susunPenempatan } from '../../src/lib/mufradat/pelajaran.js'
 
 // Data uji: huruf polos dan arti buatan, bukan teks atau terjemahan Al-Qur'an.
 const HURUF = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'
@@ -110,5 +110,27 @@ describe('Pelajaran', () => {
     const m = susunMurajaah({ kata, kolam: kataSurah(data), status: { [kata[0].kunci]: 3 } })
     expect(m.some((s) => s.jenis === 'E8' && s.kata.kunci === kata[0].kunci)).toBe(true)
     expect(hasilPerKata([{ kunci: ['a', 'b'], benar: false, salahKunci: ['b'] }, { kunci: ['a'], benar: true }])).toEqual({ a: true, b: false })
+  })
+})
+
+describe('Tes penempatan', () => {
+  it('10 soal dari kata unik bagian itu, merata, bergantian pilih arti / pilih Arab, deterministik', () => {
+    const d = dataUji(1, [8, 8, 8, 8])
+    const bagian = { id: 's1a1-4', dari: 1, sampai: 4 }
+    const { target, soal } = susunPenempatan({ data: d, bagian })
+    expect(target).toHaveLength(10)
+    expect(new Set(target.map((k) => k.kunci)).size).toBe(10)
+    expect(target[0].a).toBe(1)
+    expect(target.at(-1).a).toBe(4)
+    expect(soal.map((x) => x.jenis)).toEqual(['E2', 'E3', 'E2', 'E3', 'E2', 'E3', 'E2', 'E3', 'E2', 'E3'])
+    for (const x of soal) expect(x.jenis === 'E2' ? x.pilihan : x.pilihan.map((p) => p.kunci)).toContain(x.benar)
+    expect(susunPenempatan({ data: d, bagian })).toEqual({ target, soal })
+  })
+  it('lulus bila ≥ 8 dari tepat 10 benar', () => {
+    const k = (n, m = 10) => Array.from({ length: m }, (_, i) => ({ benar: i < n }))
+    expect(lulusPenempatan(k(8))).toBe(true)
+    expect(lulusPenempatan(k(7))).toBe(false)
+    expect(lulusPenempatan(k(8, 8))).toBe(false)
+    expect(xpUntuk('penempatan', true)).toBe(10)
   })
 })

@@ -5,7 +5,7 @@ export default function MufradatSumber() {
     { n: 'Terjemahan Kementerian Agama RI', t: 'Terjemahan ayat Kementerian Agama RI, lewat QuranEnc.com (indonesian_affairs). Isinya tidak diubah.' },
     { n: 'Qari', t: 'Audio bacaan per kata lewat CDN Quran Foundation (audio.qurancdn.com).' },
     { n: 'quran-meta', t: 'Batas juz dan nama surah bahasa Indonesia (lisensi MIT).' },
-    { n: 'Amiri Quran', t: 'Huruf Arab untuk teks Utsmani (lisensi OFL).' },
+    { n: 'KFGQPC HAFS Uthmanic Script', t: 'Huruf Arab Mushaf Madinah dari King Fahd Glorious Quran Printing Complex, dipakai tanpa diubah.' },
   ]
   return (
     <div class="space-y-3">

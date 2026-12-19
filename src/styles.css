@@ -132,9 +132,13 @@ b, strong { font-weight: 800; }
   :where(.toggle, .checkbox) { --input-color: var(--color-base-300); }
 }
 
+/* Font Mushaf Madinah (KFGQPC HAFS Uthmanic Script), dipakai mushaf Madinah cetakan Indonesia.
+   Berkas di-host sendiri tanpa diubah; lisensi di src/fonts/LISENSI-KFGQPC.txt. */
+@font-face { font-family: "KFGQPC Hafs"; src: url("./fonts/UthmanicHafs1Ver18.woff2") format("woff2"); font-display: swap; }
+
 /* Teks Arab: besar, longgar, harakat terbaca. Ukuran bisa diatur (variabel --ukuran-arab). */
 :root { --ukuran-arab: 1.75rem; }
-.arab { font-family: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Geeza Pro", "Traditional Arabic", serif; font-size: var(--ukuran-arab); line-height: 2.6; direction: rtl; unicode-bidi: isolate; }
+.arab { font-family: "KFGQPC Hafs", "Noto Naskh Arabic", "Scheherazade New", "Geeza Pro", "Traditional Arabic", serif; font-size: var(--ukuran-arab); line-height: 2.6; direction: rtl; unicode-bidi: isolate; }
 .kata { display: inline-block; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .5rem; margin: .1rem; border-radius: .5rem; text-align: center; cursor: default; }
 button.kata { cursor: pointer; background: transparent; }
 button.kata:active { background: var(--color-base-300); }
@@ -154,9 +158,9 @@ button.kata:active { background: var(--color-base-300); }
 
 /*
  * Mufradat: memakai tema "nafahat" (gaya aplikasi belajar bahasa): kartu pilihan putih bertepi bawah 4px,
- * pilihan terpilih biru muda, umpan balik hijau/merah muda di bilah bawah, simpul jalan bulat "3D".
+ * pilihan terpilih biru muda, umpan balik hijau/merah muda di bilah bawah, peta "Mushaf bercahaya" (kata menyala hijau, kata berikutnya berbingkai biru).
  */
-.arab-quran { font-family: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif; direction: rtl; unicode-bidi: isolate; }
+.arab-quran { font-family: "KFGQPC Hafs", "Noto Naskh Arabic", serif; direction: rtl; unicode-bidi: isolate; }
 @layer utilities {
   /* Kartu pilihan jawaban. Ditulis sebagai properti biasa supaya tetap terbaca saat dinonaktifkan sesudah diperiksa. */
   .pilihan {
@@ -186,18 +190,22 @@ button.kata:active { background: var(--color-base-300); }
   .mufradat .btn:is(:disabled, [disabled]):not(.btn-ghost, .btn-link, .pilihan) { background-color: var(--color-base-300); border-color: var(--color-base-300); color: #afafaf; }
   /* Tombol dengar: kotak biru bertepi bawah. */
   .tombol-dengar { border-radius: 1rem; }
+  /* Kartu ajakan tes penempatan: biru muda bertepi bawah, senada pilihan aktif. */
+  .kartu-tes { background-color: #ddf4ff; border: 2px solid #84d8ff; border-bottom: 4px solid var(--color-secondary); border-radius: 1rem; padding: 1rem; color: var(--biru-gelap); }
   /* Kotak statistik hasil pelajaran. */
   .kotak-stat { border: 2px solid var(--warna); border-radius: 1rem; background: var(--warna); overflow: hidden; }
   .kotak-stat > :first-child { color: #fff; font-size: .7rem; font-weight: 800; text-transform: uppercase; padding: .2rem; }
   .kotak-stat > :last-child { background: #fff; border-radius: .8rem; color: var(--warna); font-size: 1.25rem; font-weight: 900; padding: .5rem; }
 }
-.simpul { width: 4.5rem; height: 4.5rem; border-radius: 9999px; font-size: 1.5rem; font-weight: 900; border-bottom-width: 7px; transition: translate .1s, border-bottom-width .1s; }
-.simpul:active:not(:disabled) { translate: 0 4px; border-bottom-width: 3px; }
-.simpul-selesai { background: var(--color-accent); color: #fff; border-color: var(--kuning-gelap); }
-.simpul-berikut { background: var(--color-primary); color: #fff; border-color: var(--hijau-gelap); box-shadow: 0 0 0 6px var(--color-base-100), 0 0 0 10px var(--color-base-300); }
-.simpul-terkunci { background: var(--color-base-300); color: #afafaf; border-color: #b7b7b7; }
-/* Gelembung "MULAI" di atas simpul berikutnya. */
-.gelembung-mulai { position: relative; border: 2px solid var(--color-base-300); border-radius: .75rem; background: #fff; color: var(--color-primary); font-weight: 900; font-size: .8rem; letter-spacing: .05em; padding: .3rem .7rem; animation: mulai-angguk 1.4s ease-in-out infinite; }
-.gelembung-mulai::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; background: #fff; border-right: 2px solid var(--color-base-300); border-bottom: 2px solid var(--color-base-300); transform: translateX(-50%) rotate(45deg); }
-@keyframes mulai-angguk { 50% { translate: 0 -4px } }
-@media (prefers-reduced-motion: reduce) { .gelembung-mulai { animation: none; } }
+.mushaf { position: relative; max-height: 45vh; overflow-y: auto; border-radius: 1rem; border: 2px solid var(--color-base-300); border-bottom-width: 4px; background: var(--color-base-100); padding: 1rem .75rem; scroll-behavior: smooth; }
+.mushaf-teks { font-size: 1.55rem; line-height: 2.6; text-align: justify; text-align-last: center; color: var(--judul); }
+.mkata { display: inline-block; line-height: 1.9; vertical-align: middle; border-radius: .75rem; padding: 0 .3rem; font: inherit; border: 2px solid transparent; transition: background-color .3s, color .3s, translate .1s; }
+.mkata-selesai { background: #d7ffb8; border-color: #a5ed6e; border-bottom-width: 4px; color: var(--hijau-gelap); cursor: pointer; }
+.mkata-berikut { background: #ddf4ff; border-color: #84d8ff; border-bottom: 4px solid var(--color-secondary); color: var(--biru-gelap); cursor: pointer; animation: kata-denyut 1.6s ease-in-out infinite; }
+.mkata-terkunci, .mkata-tanpa { color: #c4c4c4; }
+.mkata:is(button):active { translate: 0 2px; border-bottom-width: 2px; animation: none; }
+@keyframes kata-denyut { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-secondary) 30%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .mkata-berikut { animation: none; } }
+.nomor-ayat { font-size: 1rem; font-weight: 700; color: var(--kuning-gelap); }
+.legenda { display: inline-block; width: .8rem; height: .8rem; border-radius: .25rem; vertical-align: -.1rem; margin-inline-end: .25rem; padding: 0; animation: none; border-width: 2px; }
+.legenda.mkata-terkunci { background: var(--color-base-300); }

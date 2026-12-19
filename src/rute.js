@@ -32,7 +32,7 @@ export function lembar(j) {
   if (j === '/setor') return { judul: 'Setor bacaan', induk: '/' }
   if (j === '/latihan') return { judul: 'Latihan harian', induk: '/' }
   if (j === '/akun') return { judul: 'Akun', induk: '/' }
-  if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'murajaah' ? 'Murajaah' : 'Pelajaran', induk: '/kata' }
+  if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'murajaah' ? 'Murajaah' : b[2] === 'penempatan' ? 'Tes penempatan' : 'Pelajaran', induk: '/kata' }
   if (j === '/kata/pilih') return { judul: 'Pilih surah atau juz', induk: '/kata' }
   if (j === '/kata/atur') return { judul: 'Pengaturan belajar', induk: '/kata' }
   if (j === '/kata/sumber') return { judul: 'Sumber dan atribusi', induk: '/kata' }
