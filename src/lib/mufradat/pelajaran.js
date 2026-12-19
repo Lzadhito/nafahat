@@ -119,6 +119,22 @@ export function susunLatihan({ pelajaran, data, status = {}, kolam, dengar = fal
   return hasil
 }
 
+/**
+ * Tes penempatan: satu soal per kata dari kata-kata unik bagian itu (Al-Fatihah), diambil merata dari awal sampai akhir.
+ * Soal bergantian pilih arti (E2) dan pilih kata Arab (E3); pengecoh dari bagian yang sama.
+ */
+export function susunPenempatan({ data, bagian, n = ATURAN_MUFRADAT.penempatan.soal }) {
+  const acak = acakBerbenih(`penempatan-${bagian.id}`)
+  const kolam = kataSurah(data, bagian.dari, bagian.sampai)
+  const unik = []
+  const ada = new Set()
+  for (const k of kolam) if (!ada.has(k.kunci)) { ada.add(k.kunci); unik.push(k) }
+  const m = Math.min(n, unik.length)
+  const target = Array.from({ length: m }, (_, i) => unik[Math.floor((i * unik.length) / m)])
+  const soal = target.map((t, i) => (i % 2 === 0 ? soalE2(t, kolam, acak) : soalE3(t, kolam, acak)))
+  return { target, soal }
+}
+
 /** Murajaah: kata jatuh tempo; jenis soal makin sulit menurut tingkat. */
 export function susunMurajaah({ kata, kolam, status = {}, benih = 'murajaah' }) {
   const acak = acakBerbenih(benih)

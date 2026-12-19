@@ -10,6 +10,8 @@ export const ATURAN_MUFRADAT = {
   target: { ringan: 10, rutin: 20, tekun: 30, intens: 50 },
   kataPerPelajaran: 4,
   maksMurajaah: 12,
+  penempatan: { soal: 10, lulus: 8 }, // tes penempatan Al-Fatihah: lulus ≥ 8 dari 10 benar [Asumsi]
+  xpPenempatan: 10,
 }
 
 /** Benar → naik satu tingkat (maks. Mutqin). Salah → turun satu (min. Kenal) dan diulang besok. */
@@ -22,6 +24,7 @@ export function jatuhTempo(tanggal, tingkatBaru, benar) {
 
 export function xpUntuk(jenis, adaSalah) {
   if (jenis === 'murajaah') return ATURAN_MUFRADAT.xpMurajaah
+  if (jenis === 'penempatan') return ATURAN_MUFRADAT.xpPenempatan
   return ATURAN_MUFRADAT.xpPelajaran + (adaSalah ? 0 : ATURAN_MUFRADAT.xpSempurna)
 }
 
@@ -36,3 +39,9 @@ export function istiqamah(tanggalKegiatan, hariIni) {
 
 export const jatuhTempoHariIni = (kata, hariIni) => Object.values(kata).filter((k) => k.j && k.j <= hariIni)
 export const hariSejak = selisihHari
+
+/** Tes penempatan lulus? Dihitung per kata yang diuji (benar pada percobaan pertama). */
+export function lulusPenempatan(kata) {
+  const { soal, lulus } = ATURAN_MUFRADAT.penempatan
+  return kata.length === soal && kata.filter((k) => k.benar).length >= lulus
+}

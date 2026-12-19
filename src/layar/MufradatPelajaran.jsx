@@ -1,10 +1,10 @@
 import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js'
 import { saya } from '../api.js'
 import { pergi } from '../rute.js'
-import { TINGKAT } from '../lib/mufradat/jadwal.js'
-import { cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
+import { ATURAN_MUFRADAT, lulusPenempatan, TINGKAT } from '../lib/mufradat/jadwal.js'
+import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
 import { audioKata, cocokKetik } from '../lib/mufradat/kata.js'
-import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah } from '../lib/mufradat/pelajaran.js'
+import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
 import { catatSelesai, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
 
 const PETUNJUK = {
@@ -64,6 +64,33 @@ function SoalPasangan(props) {
   )
 }
 
+/** Hasil tes penempatan: skor, lalu Al-Fatihah dilewati (lulus) atau mulai dari pelajaran 1. */
+function HasilPenempatan(props) {
+  const benar = () => props.h.kata.filter((k) => k.benar).length
+  const berikut = () => bagianAktif(ringkasan()?.tuntas ?? [], null)
+  return (
+    <div class="space-y-4 text-center">
+      <p class="text-5xl" aria-hidden="true">{props.h.lulus ? '🏆' : '🌱'}</p>
+      <h2 class="text-2xl font-extrabold">Skormu {benar()} dari {props.h.kata.length}</h2>
+      <Show when={props.h.lulus} fallback={
+        <p>Perlu {ATURAN_MUFRADAT.penempatan.lulus} jawaban benar untuk melewati Al-Fatihah. Tidak apa-apa: kita mulai dari pelajaran pertama Al-Fatihah, kata demi kata.</p>
+      }>
+        <p>Masya Allah! Al-Fatihah dilewati. Kata yang kamu jawab tetap masuk murajaah supaya terus teringat.</p>
+        <Show when={berikut()}>{(b) => <p class="font-bold">Berikutnya: {b().judul} (Juz {b().juz})</p>}</Show>
+      </Show>
+      <ul class="space-y-2 text-start">
+        <For each={props.h.kata}>{(k) => (
+          <li class="card bg-base-100"><div class="card-body flex-row items-center gap-3 p-3">
+            <Arab class="text-3xl">{k.ar}</Arab><span class="flex-1">{k.arti}</span>
+            <span class={`badge ${k.benar ? 'badge-success' : 'badge-warning'}`}>{k.benar ? 'benar' : 'belum'}</span>
+          </div></li>
+        )}</For>
+      </ul>
+      <button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>Lanjut</button>
+    </div>
+  )
+}
+
 /** Lembar pelajaran (atau murajaah): soal satu per satu, tombol Periksa, umpan balik, ringkasan akhir. */
 export default function MufradatPelajaran(props) {
   const [galat, setGalat] = createSignal(null)
@@ -88,6 +115,12 @@ export default function MufradatPelajaran(props) {
       const target = jatuh.map(([kunci, v]) => kolam.find((k) => k.lokasi === v.l && k.kunci === kunci)).filter(Boolean)
       if (!target.length) { setGalat('Tidak ada kata yang perlu diulang sekarang.'); return }
       setSesi({ jenis: 'murajaah', target, data, soal: susunMurajaah({ kata: target, kolam, status, benih: r.hari_ini }) })
+      return
+    }
+    if (props.id === 'penempatan') {
+      const d = await muatSurah(AL_FATIHAH.surah)
+      const { target, soal } = susunPenempatan({ data: d, bagian: AL_FATIHAH })
+      setSesi({ jenis: 'penempatan', target, data: new Map([[AL_FATIHAH.surah, d]]), soal })
       return
     }
     const bagian = cariBagian(props.id.split('~')[0])
@@ -115,7 +148,7 @@ export default function MufradatPelajaran(props) {
   }
   function catat(s, benar, salahKunci) {
     if (!s.ulang && !s.tanpaNilai) catatan.push({ kunci: s.kunci, benar, salahKunci })
-    if (!benar && !s.ulang) setSesi({ ...sesi(), soal: [...sesi().soal, { ...s, ulang: true }] })
+    if (!benar && !s.ulang && sesi().jenis !== 'penempatan') setSesi({ ...sesi(), soal: [...sesi().soal, { ...s, ulang: true }] })
     setCek(benar ? 'benar' : 'salah')
   }
   function periksa() {
@@ -132,7 +165,7 @@ export default function MufradatPelajaran(props) {
     const per = hasilPerKata(catatan)
     const kata = sesi().target.map((k) => ({ kunci: k.kunci, lokasi: k.lokasi, benar: per[k.kunci] ?? true }))
     const xp = catatSelesai({ jenis: sesi().jenis, pelajaran: sesi().pelajaran, bagian_tuntas: sesi().bagianTuntas, kata }, saya().zona)
-    setHasil({ xp, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })) })
+    setHasil({ xp, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })), lulus: sesi().jenis === 'penempatan' && lulusPenempatan(kata) })
   }
   const jawabanBenar = (s) => (['E3', 'E6'].includes(s.jenis) ? <Arab>{s.kata.ar}</Arab> : s.jenis === 'E7' ? s.benar.join(' · ') : s.kata.arti)
 
@@ -205,7 +238,7 @@ export default function MufradatPelajaran(props) {
                   <div role="status">
                     <p class={`text-lg font-extrabold ${cek() === 'benar' ? 'text-success' : 'text-error'}`}>{cek() === 'benar' ? 'Benar!' : 'Belum tepat'}</p>
                     <Show when={cek() === 'salah' && s.jenis !== 'E5'}><p class="text-sm">Jawaban yang benar: <b>{jawabanBenar(s)}</b></p></Show>
-                    <Show when={cek() === 'salah'}><p class="text-xs opacity-70">Soal ini akan diulang di akhir.</p></Show>
+                    <Show when={cek() === 'salah' && sesi().jenis !== 'penempatan'}><p class="text-xs opacity-70">Soal ini akan diulang di akhir.</p></Show>
                   </div>
                 </Show>
                 <Show when={cek() || s.jenis === 'E1'} fallback={
@@ -218,6 +251,7 @@ export default function MufradatPelajaran(props) {
           </>
         )}</For></Show>
       }>{(h) => (
+        <Show when={sesi().jenis === 'penempatan'} fallback={
         <div class="space-y-4 text-center">
           <p class="text-5xl" aria-hidden="true">🎉</p>
           <h2 class="text-2xl font-extrabold">{sesi().jenis === 'murajaah' ? 'Murajaah selesai' : 'Pelajaran selesai'}</h2>
@@ -232,6 +266,7 @@ export default function MufradatPelajaran(props) {
           </ul>
           <button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>Lanjut</button>
         </div>
+        }><HasilPenempatan h={h()} /></Show>
       )}</Show>
     </div>
   )
