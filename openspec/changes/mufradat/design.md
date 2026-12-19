@@ -1,0 +1,9 @@
+# Design
+
+- **Data kata, bukan dari AI.** Teks kata, glosa Indonesia (`language=id`, `words=true`), dan audio kata diambil dari Quran Foundation Content API (`apis.quran.foundation/content/api/v4`, token dari `oauth2.quran.foundation/oauth2/token`). Worker meminta per surah saat pertama dibutuhkan lalu menyimpannya di D1 sebagai cache (tidak di-commit ke repo, karena syarat penyebaran ulang belum jelas). Klien juga menyimpan cache per surah di perangkat untuk luring. Terjemahan ayat Kemenag ditampilkan apa adanya. Akar dan pecahan kata dari Quranic Arabic Corpus (GPL, cocok dengan lisensi GPLv3 repo).
+- **Lema sebagai satuan ingatan.** Satu lema bisa muncul di banyak ayat; penguasaan dicatat per lema, sedangkan arti yang ditampilkan per lokasi (`surah:ayat:kata`) karena glosa bisa berbeda menurut konteks.
+- **Penyusun pelajaran murni** di `src/lib/mufradat/pelajaran.js`: masukan = daftar kata unit + status penguasaan; keluaran = urutan latihan E1..E8 deterministik (benih acak tersimpan) agar diuji unit. Pengecoh diambil dari kata lain di juz yang sama.
+- **Jadwal**: tingkat penguasaan 0..4 (Baru..Mutqin). Benar → naik; dibantu/ulang → tetap; salah → turun satu dan jatuh tempo besok. Jarak 1/3/7/14/30 hari mengikuti fase 5 agar konsisten. (FSRS dapat dipertimbangkan kemudian.)
+- **Jalur**: daftar unit dibangkitkan dari urutan [1, juz 30, 29, …, 1]; satu unit = satu potongan ayat atau satu surah pendek. Pilihan pengguna hanya mengganti "unit berikutnya", tidak menghapus progres jalur bawaan.
+- **Penyimpanan**: jawaban idempoten dengan `kunci`, antrean offline di localStorage seperti `antreanLatihan.js`; hari lokal mengikuti `zona` pengguna.
+- **UI**: tema `nafahat` yang ada (tombol 3D, kartu bulat). Lembar layar penuh tanpa tab untuk pelajaran, bilah progres di atas, tombol Periksa di bawah, umpan balik benar/salah. Teks Arab memakai komponen `Arab.jsx`.
