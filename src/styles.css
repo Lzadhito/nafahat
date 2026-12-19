@@ -23,10 +23,17 @@ button.kata:active { background: oklch(var(--color-base-300)); }
 .kepala-lembar { height: calc(3.5rem + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
 .di-bawah-kepala { top: calc(3.5rem + env(safe-area-inset-top) + .25rem); }
 
-/* Mufradat: huruf Utsmani dan simpul jalan belajar. */
+/* Mufradat: huruf Utsmani dan peta "Mushaf bercahaya". */
 .arab-quran { font-family: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif; direction: rtl; unicode-bidi: isolate; }
-.simpul { width: 4.5rem; height: 4.5rem; border-radius: 9999px; font-size: 1.5rem; font-weight: 800; border-bottom-width: 6px; transition: transform .1s; }
-.simpul:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 3px; }
-.simpul-selesai { background: var(--color-warning); color: var(--color-warning-content); border-color: color-mix(in oklab, var(--color-warning) 70%, black); }
-.simpul-berikut { background: var(--color-primary); color: var(--color-primary-content); border-color: color-mix(in oklab, var(--color-primary) 70%, black); box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-primary) 25%, transparent); }
-.simpul-terkunci { background: var(--color-base-300); color: color-mix(in oklab, var(--color-base-content) 45%, transparent); border-color: color-mix(in oklab, var(--color-base-300) 75%, black); }
+.mushaf { position: relative; max-height: 45vh; overflow-y: auto; border-radius: 1rem; border: 2px solid color-mix(in oklab, var(--color-base-300) 80%, var(--color-warning)); background: color-mix(in oklab, var(--color-base-100) 94%, var(--color-warning)); padding: 1rem .75rem; scroll-behavior: smooth; }
+.mushaf-teks { font-size: 1.55rem; line-height: 2.6; text-align: justify; text-align-last: center; }
+.mkata { display: inline-block; line-height: 1.9; vertical-align: middle; border-radius: .5rem; padding: 0 .25rem; font: inherit; transition: background-color .3s, color .3s; }
+.mkata-selesai { background: color-mix(in oklab, var(--color-success) 40%, var(--color-base-100)); color: color-mix(in oklab, var(--color-success) 55%, black); cursor: pointer; }
+.mkata-berikut { background: var(--color-base-100); outline: 3px dashed var(--color-primary); outline-offset: -2px; cursor: pointer; animation: kata-denyut 1.6s ease-in-out infinite; }
+.mkata-terkunci, .mkata-tanpa { color: color-mix(in oklab, var(--color-base-content) 30%, transparent); }
+.mkata:is(button):active { transform: translateY(2px); }
+@keyframes kata-denyut { 50% { outline-color: color-mix(in oklab, var(--color-primary) 35%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .mkata-berikut { animation: none; } }
+.nomor-ayat { font-size: 1rem; color: color-mix(in oklab, var(--color-warning) 60%, var(--color-base-content)); }
+.legenda { display: inline-block; width: .8rem; height: .8rem; border-radius: .25rem; vertical-align: -.1rem; margin-inline-end: .25rem; }
+.legenda.mkata-terkunci { background: var(--color-base-300); }
