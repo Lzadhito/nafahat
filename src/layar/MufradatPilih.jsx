@@ -15,7 +15,7 @@ export default function MufradatPilih() {
   }
   const Baris = (props) => (
     <li>
-      <button class={`flex w-full items-center gap-3 rounded-box px-3 py-2 text-start ${ringkasan()?.profil?.pilihan === props.b.id ? 'bg-primary/15' : 'hover:bg-base-200'}`} onClick={() => pilih(props.b.id)}>
+      <button class={`flex w-full items-center gap-3 rounded-box px-3 py-2 text-start ${ringkasan()?.profil?.pilihan === props.b.id ? 'border-2 border-[#84d8ff] bg-[#ddf4ff] text-[var(--biru-gelap)]' : 'hover:bg-base-200'}`} onClick={() => pilih(props.b.id)}>
         <span class="w-8 text-center text-sm opacity-60">{props.b.surah}</span>
         <span class="flex-1"><b>{props.b.judul}</b> <span class="text-sm opacity-70">{props.b.rentang ?? artiNamaSurah(props.b.surah)}</span></span>
         <Show when={tuntas().has(props.b.id)}><span class="text-success" aria-label="tuntas">✓</span></Show>
@@ -23,7 +23,7 @@ export default function MufradatPilih() {
     </li>
   )
   return (
-    <div class="space-y-3">
+    <div class="mufradat space-y-3">
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={ringkasan()?.profil?.pilihan}>
         <button class="btn btn-outline w-full" onClick={() => pilih(null)}>Kembali ke jalur bawaan</button>

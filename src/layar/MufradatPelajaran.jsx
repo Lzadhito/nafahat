@@ -17,7 +17,7 @@ const Arab = (props) => <span class={`arab-quran ${props.class ?? ''}`} lang="ar
 function TombolDengar(props) {
   let audio
   const putar = () => { audio?.pause(); audio = new Audio(audioKata(props.lokasi)); audio.play().catch(() => {}) }
-  return <button type="button" class={`btn btn-circle ${props.besar ? 'btn-lg btn-primary' : 'btn-sm'}`} aria-label="Putar bacaan kata" onClick={putar}>🔊</button>
+  return <button type="button" class={`btn btn-secondary btn-square tombol-dengar ${props.besar ? 'size-24 text-4xl' : 'btn-sm'}`} aria-label="Putar bacaan kata" onClick={putar}>🔊</button>
 }
 
 /** Ayat dengan kata target ditandai, plus terjemahan Kemenag. */
@@ -27,7 +27,7 @@ function KonteksAyat(props) {
     <Show when={ay()}>{(a) => (
       <div class="rounded-box bg-base-200 p-3 text-center">
         <p class="text-xs font-bold opacity-60">QS. {props.namaSurah}: {a().a}</p>
-        <p class="leading-loose"><For each={a().kata}>{(k) => <><Arab class={`text-2xl ${k.p === props.kata.p ? 'rounded bg-warning/40 px-1' : 'opacity-80'}`}>{k.ar}</Arab>{' '}</>}</For></p>
+        <p class="leading-loose"><For each={a().kata}>{(k) => <><Arab class={`text-2xl ${k.p === props.kata.p ? 'rounded bg-accent/40 px-1' : 'opacity-80'}`}>{k.ar}</Arab>{' '}</>}</For></p>
         <Show when={a().terjemah}><p class="mt-1 text-sm opacity-80">{a().terjemah}</p></Show>
       </div>
     )}</Show>
@@ -52,12 +52,12 @@ function SoalPasangan(props) {
     <div class="grid grid-cols-2 gap-3">
       <div class="grid gap-2">
         <For each={props.soal.pasangan}>{(k) => (
-          <button type="button" class={`btn h-auto min-h-14 ${cocok().has(k.kunci) ? 'btn-success btn-soft' : kiri() === k.kunci ? 'btn-info' : ''}`} disabled={cocok().has(k.kunci)} aria-pressed={kiri() === k.kunci} onClick={() => setKiri(k.kunci)}><Arab class="text-3xl">{k.ar}</Arab></button>
+          <button type="button" class={`btn pilihan h-auto min-h-14 ${cocok().has(k.kunci) ? 'pilihan-padam' : kiri() === k.kunci ? 'pilihan-aktif' : ''}`} disabled={cocok().has(k.kunci)} aria-pressed={kiri() === k.kunci} onClick={() => setKiri(k.kunci)}><Arab class="text-3xl">{k.ar}</Arab></button>
         )}</For>
       </div>
       <div class="grid gap-2">
         <For each={props.soal.kanan}>{(kunci) => (
-          <button type="button" class={`btn h-auto min-h-14 normal-case ${cocok().has(kunci) ? 'btn-success btn-soft' : kedip() === kunci ? 'btn-error' : ''}`} disabled={cocok().has(kunci)} onClick={() => pilihKanan(kunci)}>{arti[kunci].arti}</button>
+          <button type="button" class={`btn pilihan h-auto min-h-14 ${cocok().has(kunci) ? 'pilihan-padam' : kedip() === kunci ? 'pilihan-salah' : ''}`} disabled={cocok().has(kunci)} onClick={() => pilihKanan(kunci)}>{arti[kunci].arti}</button>
         )}</For>
       </div>
     </div>
@@ -134,10 +134,12 @@ export default function MufradatPelajaran(props) {
     const xp = catatSelesai({ jenis: sesi().jenis, pelajaran: sesi().pelajaran, bagian_tuntas: sesi().bagianTuntas, kata }, saya().zona)
     setHasil({ xp, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })) })
   }
+  /** Kelas kartu pilihan: biru saat dipilih; sesudah diperiksa, jawaban benar hijau dan pilihan salah merah. */
+  const kelasPilihan = (dipilih, benarnya) => (cek() ? (benarnya ? 'pilihan-benar' : dipilih ? 'pilihan-salah' : 'pilihan-padam') : dipilih ? 'pilihan-aktif' : '')
   const jawabanBenar = (s) => (['E3', 'E6'].includes(s.jenis) ? <Arab>{s.kata.ar}</Arab> : s.jenis === 'E7' ? s.benar.join(' · ') : s.kata.arti)
 
   return (
-    <div class="space-y-4 pb-36">
+    <div class="mufradat space-y-4 pb-36">
       <Show when={galat()}><div role="alert" class="alert alert-warning text-sm">{galat()}<button class="btn btn-xs" onClick={() => pergi('/kata')}>Kembali</button></div></Show>
       <Show when={hasil()} fallback={
         <Show when={soal()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}><For each={[soal()]}>{(s) => (
@@ -159,8 +161,8 @@ export default function MufradatPelajaran(props) {
                 </div>
                 <div class="grid gap-2" role="radiogroup">
                   <For each={s.pilihan}>{(o, i) => (
-                    <button type="button" role="radio" aria-checked={jawab() === o} disabled={!!cek()} class={`btn h-auto min-h-14 justify-start normal-case ${jawab() === o ? 'btn-info' : ''}`} onClick={() => setJawab(o)}>
-                      <span class="badge badge-ghost">{i() + 1}</span>{o}
+                    <button type="button" role="radio" aria-checked={jawab() === o} disabled={!!cek()} class={`btn pilihan h-auto min-h-14 justify-start ${kelasPilihan(jawab() === o, o === s.benar)}`} onClick={() => setJawab(o)}>
+                      <span class="nomor-pilihan">{i() + 1}</span>{o}
                     </button>
                   )}</For>
                 </div>
@@ -177,7 +179,7 @@ export default function MufradatPelajaran(props) {
                 </Show>
                 <div class="grid grid-cols-2 gap-2" role="radiogroup">
                   <For each={s.pilihan}>{(o) => (
-                    <button type="button" role="radio" aria-checked={jawab() === o.kunci} disabled={!!cek()} class={`btn h-auto min-h-16 ${jawab() === o.kunci ? 'btn-info' : ''}`} onClick={() => setJawab(o.kunci)}><Arab class="text-3xl">{o.ar}</Arab></button>
+                    <button type="button" role="radio" aria-checked={jawab() === o.kunci} disabled={!!cek()} class={`btn pilihan h-auto min-h-16 ${kelasPilihan(jawab() === o.kunci, o.kunci === s.benar)}`} onClick={() => setJawab(o.kunci)}><Arab class="text-3xl">{o.ar}</Arab></button>
                   )}</For>
                 </div>
               </Match>
@@ -186,11 +188,11 @@ export default function MufradatPelajaran(props) {
               </Match>
               <Match when={s.jenis === 'E7'}>
                 <p class="text-center leading-loose"><For each={s.potongan}>{(k) => <><Arab class="text-3xl">{k.ar}</Arab>{' '}</>}</For></p>
-                <div class="flex min-h-16 flex-wrap gap-2 border-b-2 border-base-300 pb-2" aria-label="Jawabanmu">
-                  <For each={susun()}>{(x, i) => <button type="button" class="btn btn-sm normal-case" disabled={!!cek()} onClick={() => setSusun(susun().filter((_, j) => j !== i()))}>{s.ubin[x]}</button>}</For>
+                <div class="flex min-h-28 flex-wrap content-start gap-2 bg-[linear-gradient(transparent_calc(3.5rem-2px),var(--color-base-300)_calc(3.5rem-2px))] bg-[length:100%_3.5rem] py-2" aria-label="Jawabanmu">
+                  <For each={susun()}>{(x, i) => <button type="button" class="ubin" disabled={!!cek()} onClick={() => setSusun(susun().filter((_, j) => j !== i()))}>{s.ubin[x]}</button>}</For>
                 </div>
                 <div class="flex flex-wrap justify-center gap-2">
-                  <For each={s.ubin}>{(u, i) => <button type="button" class="btn btn-sm normal-case" disabled={!!cek() || susun().includes(i())} onClick={() => setSusun([...susun(), i()])}>{u}</button>}</For>
+                  <For each={s.ubin}>{(u, i) => <button type="button" class={`ubin ${susun().includes(i()) ? 'ubin-terpakai' : ''}`} disabled={!!cek() || susun().includes(i())} onClick={() => setSusun([...susun(), i()])}>{u}</button>}</For>
                 </div>
               </Match>
               <Match when={s.jenis === 'E8'}>
@@ -199,13 +201,16 @@ export default function MufradatPelajaran(props) {
               </Match>
             </Switch>
 
-            <div class={`fixed inset-x-0 bottom-0 z-40 border-t-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] ${cek() === 'benar' ? 'border-success bg-success/15' : cek() === 'salah' ? 'border-error bg-error/15' : 'border-base-300 bg-base-100'}`}>
+            <div class={`fixed inset-x-0 bottom-0 z-40 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] ${cek() === 'benar' ? 'bilah-periksa bilah-benar' : cek() === 'salah' ? 'bilah-periksa bilah-salah' : 'bilah-periksa'}`}>
               <div class="mx-auto max-w-xl space-y-2">
                 <Show when={cek()}>
-                  <div role="status">
-                    <p class={`text-lg font-extrabold ${cek() === 'benar' ? 'text-success' : 'text-error'}`}>{cek() === 'benar' ? 'Benar!' : 'Belum tepat'}</p>
-                    <Show when={cek() === 'salah' && s.jenis !== 'E5'}><p class="text-sm">Jawaban yang benar: <b>{jawabanBenar(s)}</b></p></Show>
-                    <Show when={cek() === 'salah'}><p class="text-xs opacity-70">Soal ini akan diulang di akhir.</p></Show>
+                  <div role="status" class="flex items-start gap-3">
+                    <span class="lencana-umpan" aria-hidden="true">{cek() === 'benar' ? '✓' : '✕'}</span>
+                    <div class="flex-1">
+                      <p class="text-xl font-black">{cek() === 'benar' ? 'Benar!' : 'Belum tepat'}</p>
+                      <Show when={cek() === 'salah' && s.jenis !== 'E5'}><p class="text-sm font-bold">Jawaban yang benar: <span class="font-black">{jawabanBenar(s)}</span></p></Show>
+                      <Show when={cek() === 'salah'}><p class="text-xs font-semibold opacity-80">Soal ini akan diulang di akhir.</p></Show>
+                    </div>
                   </div>
                 </Show>
                 <Show when={cek() || s.jenis === 'E1'} fallback={
@@ -221,7 +226,10 @@ export default function MufradatPelajaran(props) {
         <div class="space-y-4 text-center">
           <p class="text-5xl" aria-hidden="true">🎉</p>
           <h2 class="text-2xl font-extrabold">{sesi().jenis === 'murajaah' ? 'Murajaah selesai' : 'Pelajaran selesai'}</h2>
-          <p class="text-lg font-bold text-warning">+{h().xp} XP</p>
+          <div class="mx-auto grid max-w-xs grid-cols-2 gap-3">
+            <div class="kotak-stat" style={{ '--warna': 'var(--color-accent)' }}><div>Total XP</div><div><span aria-hidden="true">⚡ </span><span>+{h().xp} XP</span></div></div>
+            <div class="kotak-stat" style={{ '--warna': 'var(--color-secondary)' }}><div>Kata</div><div>📖 {h().kata.length}</div></div>
+          </div>
           <ul class="space-y-2 text-start">
             <For each={h().kata}>{(k) => (
               <li class="card bg-base-100"><div class="card-body flex-row items-center gap-3 p-3">
