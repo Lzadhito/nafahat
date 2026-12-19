@@ -43,7 +43,7 @@ export default function PeriksaMatn(props) {
             </div>
           </Show>
           <For each={d().butir}>{(b) => (
-            <div class="card bg-base-100 border border-base-300"><div class="card-body gap-1 p-3">
+            <div class="card bg-base-100"><div class="card-body gap-1 p-3">
               <b class="text-sm">{b.letak === 'Judul' ? 'Judul subbab' : `Nomor ${b.letak}`}</b>
               <For each={b.bagian}>{(g) => (
                 <div>
