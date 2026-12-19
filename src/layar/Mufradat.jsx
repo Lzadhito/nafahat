@@ -1,8 +1,9 @@
-import { createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { ATURAN_MUFRADAT, jatuhTempoHariIni } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
 import { bagiPelajaran } from '../lib/mufradat/pelajaran.js'
+import { kunciKata } from '../lib/mufradat/kata.js'
 import { kirimTertunda, muatRingkasan, muatSurah, ringkasan, simpanProfil, targetXp } from '../lib/mufradat/toko.js'
 
 const PILIHAN_TARGET = [
@@ -60,7 +61,73 @@ function Statistik(props) {
   )
 }
 
-/** Tab Mufradat: jalan belajar bergaya aplikasi bahasa. */
+const angkaArab = (n) => n.toLocaleString('ar-EG')
+
+/**
+ * Peta pelajaran "Mushaf bercahaya": teks ayat bagian aktif. Kata dari pelajaran yang selesai menyala,
+ * kata pelajaran berikutnya berbingkai, sisanya redup. Tap kata yang menyala/berbingkai untuk membuka pelajarannya.
+ */
+function MushafBercahaya(props) {
+  /** kunci kata → pelajaran pertama yang memperkenalkannya. */
+  const peta = () => {
+    const m = new Map()
+    props.pl.daftar.forEach((p, i) => p.kata.forEach((k) => { if (!m.has(k.kunci)) m.set(k.kunci, { p, i }) }))
+    return m
+  }
+  const status = (i) => (props.selesai.has(props.pl.daftar[i].id) ? 'selesai' : i === props.berikut ? 'berikut' : 'terkunci')
+  const ayat = () => props.pl.data.ayat.filter((ay) => ay.a >= props.pl.bagian.dari && ay.a <= props.pl.bagian.sampai)
+  const jumlahKata = () => props.pl.daftar.reduce((n, p) => n + p.kata.length, 0)
+  const kataPaham = () => props.pl.daftar.reduce((n, p) => n + (props.selesai.has(p.id) ? p.kata.length : 0), 0)
+  const pBerikut = () => props.pl.daftar[props.berikut] ?? null
+  let wadah
+  // Gulirkan halaman mushaf agar kata berikutnya terlihat.
+  createEffect(() => pBerikut()?.id, (id) => {
+    const el = id && wadah?.querySelector(`[data-pelajaran="${id}"]`)
+    if (el && el.offsetTop + el.offsetHeight > wadah.clientHeight) wadah.scrollTo({ top: Math.max(0, el.offsetTop - wadah.clientHeight / 3) })
+  })
+  return (
+    <div class="space-y-3">
+      <p class="text-sm opacity-70">{kataPaham()} dari {jumlahKata()} kata sudah kamu pahami</p>
+      <div ref={wadah} class="mushaf" aria-label={`Ayat ${props.pl.bagian.judul}`}>
+        <p class="arab-quran mushaf-teks">
+          <For each={ayat()}>{(ay) => (
+            <>
+              <For each={ay.kata}>{(k) => {
+                const t = () => (k.arti ? peta().get(kunciKata(k)) : null)
+                const st = () => (t() ? status(t().i) : 'tanpa')
+                return (
+                  <>
+                    <Show when={st() === 'selesai' || st() === 'berikut'} fallback={<span class={`mkata mkata-${st()}`} data-pelajaran={t()?.p.id}>{k.ar}</span>}>
+                      <button
+                        type="button"
+                        class={`mkata mkata-${st()}`}
+                        data-pelajaran={t().p.id}
+                        title={st() === 'selesai' ? k.arti : undefined}
+                        aria-label={`${k.ar}: pelajaran ${t().p.no} (${st() === 'selesai' ? `selesai, artinya ${k.arti}` : 'berikutnya'})`}
+                        onClick={() => pergi(`/kata/belajar/${t().p.id}`)}
+                      >{k.ar}</button>
+                    </Show>{' '}
+                  </>
+                )
+              }}</For>
+              <span class="nomor-ayat" aria-label={`ayat ${ay.a}`}>{angkaArab(ay.a)}</span>{' '}
+            </>
+          )}</For>
+        </p>
+      </div>
+      <div class="flex justify-center gap-4 text-xs opacity-70" aria-hidden="true">
+        <span><i class="legenda mkata-selesai" /> sudah dipahami</span>
+        <span><i class="legenda mkata-berikut" /> berikutnya</span>
+        <span><i class="legenda mkata-terkunci" /> belum</span>
+      </div>
+      <Show when={pBerikut()}>{(p) => (
+        <button class="btn btn-primary btn-lg w-full" onClick={() => pergi(`/kata/belajar/${p().id}`)}>Pelajari {p().kata.length} kata berikutnya</button>
+      )}</Show>
+    </div>
+  )
+}
+
+/** Tab Mufradat: peta pelajaran berupa ayat yang menyala kata demi kata. */
 export default function Mufradat() {
   const [galat, setGalat] = createSignal(null)
   const [pelajaran, setPelajaran] = createSignal(null)
@@ -71,7 +138,7 @@ export default function Mufradat() {
     if (!b || b.id === bagianDimuat) return
     bagianDimuat = b.id
     setPelajaran(null); setGalatData(null)
-    try { setPelajaran({ bagian: b, daftar: bagiPelajaran(await muatSurah(b.surah), b) }) } catch (e) { setGalatData(e.message); bagianDimuat = null }
+    try { const data = await muatSurah(b.surah); setPelajaran({ bagian: b, data, daftar: bagiPelajaran(data, b) }) } catch (e) { setGalatData(e.message); bagianDimuat = null }
   }
   onSettled(() => {
     kirimTertunda().then(muatRingkasan).then(muatBagian).catch((e) => { if (ringkasan()) muatBagian(ringkasan()); else setGalat(e.message) })
@@ -119,23 +186,7 @@ export default function Mufradat() {
               </Show>
               <Show when={galatData()}><div role="alert" class="alert alert-warning text-sm">{galatData()}<button class="btn btn-xs" onClick={() => muatBagian(ringkasan())}>Coba lagi</button></div></Show>
               <Show when={pelajaran()?.bagian.id === b().id ? pelajaran() : null} fallback={<Show when={!galatData()}><span class="loading loading-dots" /></Show>}>{(pl) => (
-                <ol class="jalan-belajar flex flex-col items-center gap-4 py-2" aria-label={`Pelajaran ${b().judul}`}>
-                  <For each={pl().daftar}>{(p, i) => {
-                    const status = () => (selesai().has(p.id) ? 'selesai' : i() === berikut() ? 'berikut' : 'terkunci')
-                    const geser = () => [0, 3, 4.5, 3, 0, -3, -4.5, -3][i() % 8]
-                    return (
-                      <li style={{ transform: `translateX(${geser()}rem)` }} class="flex flex-col items-center gap-1">
-                        <Show when={status() === 'berikut'}><span class="gelembung-mulai mb-2" aria-hidden="true">MULAI</span></Show>
-                        <button
-                          class={`simpul simpul-${status()}`}
-                          disabled={status() === 'terkunci'}
-                          aria-label={`Pelajaran ${p.no}: ${p.kata.map((k) => k.arti).join(', ')} (${status() === 'selesai' ? 'selesai' : status() === 'berikut' ? 'berikutnya' : 'terkunci'})`}
-                          onClick={() => pergi(`/kata/belajar/${p.id}`)}
-                        >{status() === 'selesai' ? '✓' : status() === 'berikut' ? '★' : p.no}</button>
-                      </li>
-                    )
-                  }}</For>
-                </ol>
+                <MushafBercahaya pl={pl()} selesai={selesai()} berikut={berikut()} />
               )}</Show>
               <Show when={bagianSesudah(b().id, r().tuntas)}>{(n) => <p class="text-center text-xs opacity-60">Sesudah ini: {n().judul} (Juz {n().juz})</p>}</Show>
             </div>
