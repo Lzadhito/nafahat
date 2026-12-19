@@ -1,0 +1,114 @@
+import { describe, expect, it } from 'vitest'
+import { AL_FATIHAH, bagianAktif, bagianJuz, bagianSesudah, jalurBawaan, uraiBagian } from '../../src/lib/mufradat/jalur.js'
+import { cocokKetik, kerangka, kunciKata, variasiArti } from '../../src/lib/mufradat/kata.js'
+import { istiqamah, jatuhTempo, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
+import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah } from '../../src/lib/mufradat/pelajaran.js'
+
+// Data uji: huruf polos dan arti buatan, bukan teks atau terjemahan Al-Qur'an.
+const HURUF = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'
+const kataUji = (n) => HURUF[n % HURUF.length] + HURUF[(n * 7 + 3) % HURUF.length] + HURUF[(n * 3 + 1) % HURUF.length]
+function dataUji(surah = 200, ayat = [5, 6, 4], ulang = true) {
+  let n = 0
+  return {
+    surah,
+    ayat: ayat.map((jml, i) => ({ a: i + 1, terjemah: `terjemah uji ${i + 1}`, kata: Array.from({ length: jml }, (_, p) => {
+      const id = ulang && p === 0 ? 0 : ++n // kata pertama tiap ayat sama → hanya dihitung sekali
+      return { p: p + 1, ar: kataUji(id), arti: `arti ${id}` }
+    }) })),
+  }
+}
+
+describe('Jalur', () => {
+  it('Al-Fatihah dulu, lalu Juz 30 mulai An-Naba, lalu Juz 29', () => {
+    const j = jalurBawaan()
+    expect(j[0]).toMatchObject({ id: 's1a1-7', surah: 1 })
+    expect(j[1]).toMatchObject({ surah: 78, juz: 30, dari: 1 })
+    expect(j.find((b) => b.juz === 29)).toMatchObject({ surah: 67, dari: 1 })
+    expect(j.filter((b) => b.surah === 1)).toHaveLength(1)
+    expect(j.at(-1)).toMatchObject({ juz: 1, surah: 2 })
+  })
+  it('surah panjang dipotong per juz', () => {
+    const j2 = bagianJuz(2)
+    expect(j2).toHaveLength(1)
+    expect(j2[0].surah).toBe(2)
+    expect(j2[0].dari).toBeGreaterThan(1)
+    expect(j2[0].rentang).toMatch(/^ayat /)
+    expect(uraiBagian(j2[0].id)).toMatchObject({ surah: 2, dari: j2[0].dari })
+  })
+  it('bagian aktif mengikuti pilihan bila belum tuntas', () => {
+    expect(bagianAktif([], null)).toBe(AL_FATIHAH)
+    expect(bagianAktif(['s1a1-7'], null).surah).toBe(78)
+    expect(bagianAktif([], 's112a1-4').surah).toBe(112)
+    expect(bagianAktif(['s112a1-4'], 's112a1-4')).toBe(AL_FATIHAH)
+    expect(bagianSesudah('s1a1-7', ['s78a1-40']).surah).toBe(79)
+  })
+})
+
+describe('Kata', () => {
+  it('kerangka mengabaikan harakat dan bentuk alif', () => {
+    expect(kerangka('ٱلْحَمْدُ')).toBe(kerangka('الحمد'))
+    expect(kunciKata({ ar: 'بِسۡمِ', arti: 'Dengan nama' })).toBe(kunciKata({ ar: 'بسم', arti: 'dengan  nama!' }))
+  })
+  it('jawaban ketik toleran', () => {
+    expect(variasiArti('(dengan) nama / sebutan')).toEqual(expect.arrayContaining(['dengan nama sebutan', 'nama', 'sebutan', 'dengan nama']))
+    expect(cocokKetik('Nama', '(dengan) nama')).toBe(true)
+    expect(cocokKetik('penyayang', 'Maha Penyayang')).toBe(false)
+    expect(cocokKetik('maha penyayng', 'Maha Penyayang')).toBe(true)
+    expect(cocokKetik('', 'apa')).toBe(false)
+  })
+})
+
+describe('Jadwal', () => {
+  it('benar naik, salah turun dan besok', () => {
+    expect(tingkatSesudah(0, true)).toBe(1)
+    expect(tingkatSesudah(4, true)).toBe(4)
+    expect(tingkatSesudah(3, false)).toBe(2)
+    expect(tingkatSesudah(1, false)).toBe(1)
+    expect(jatuhTempo('2027-01-01', 2, true)).toBe('2027-01-04')
+    expect(jatuhTempo('2027-01-01', 2, false)).toBe('2027-01-02')
+    expect(xpUntuk('pelajaran', false)).toBe(15)
+    expect(xpUntuk('pelajaran', true)).toBe(10)
+  })
+  it('istiqamah berakhir hari ini atau kemarin', () => {
+    expect(istiqamah(['2027-01-01', '2027-01-02', '2027-01-03'], '2027-01-03')).toBe(3)
+    expect(istiqamah(['2027-01-01', '2027-01-02'], '2027-01-03')).toBe(2)
+    expect(istiqamah(['2027-01-01'], '2027-01-03')).toBe(0)
+  })
+})
+
+describe('Pelajaran', () => {
+  const data = dataUji()
+  const bagian = { id: 's200a1-3', surah: 200, dari: 1, sampai: 3 }
+  it('kata berulang hanya diperkenalkan sekali; maks 4 kata per pelajaran', () => {
+    const p = bagiPelajaran(data, bagian)
+    const semua = p.flatMap((x) => x.kata.map((k) => k.kunci))
+    expect(new Set(semua).size).toBe(semua.length)
+    expect(semua.length).toBe(13) // 15 kata, kata pertama ayat 2 dan 3 sama dengan ayat 1
+    expect(p.map((x) => x.kata.length)).toEqual([4, 4, 4, 1])
+    expect(p[0].id).toBe('s200a1-3~1')
+  })
+  it('kata baru mendapat kartu perkenalan; soal deterministik; tanpa latihan bicara', () => {
+    const [p] = bagiPelajaran(data, bagian)
+    const a = susunLatihan({ pelajaran: p, data })
+    const b = susunLatihan({ pelajaran: p, data })
+    expect(a).toEqual(b)
+    expect(a.filter((s) => s.jenis === 'E1')).toHaveLength(4)
+    expect(new Set(a.map((s) => s.jenis))).toEqual(new Set(['E1', 'E2', 'E3', 'E5', 'E6', 'E7', 'E8']))
+    for (const s of a.filter((x) => x.jenis === 'E2')) {
+      expect(s.pilihan).toHaveLength(4)
+      expect(s.pilihan).toContain(s.benar)
+      expect(new Set(s.pilihan).size).toBe(4)
+    }
+    const e7 = a.find((s) => s.jenis === 'E7')
+    expect(e7.ubin.length).toBe(e7.benar.length + 1)
+    const sudahKenal = Object.fromEntries(p.kata.map((k) => [k.kunci, 2]))
+    expect(susunLatihan({ pelajaran: p, data, status: sudahKenal }).some((s) => s.jenis === 'E1')).toBe(false)
+    expect(susunLatihan({ pelajaran: p, data, dengar: true }).some((s) => s.jenis === 'E4')).toBe(true)
+  })
+  it('murajaah dan hasil per kata', () => {
+    const kata = kataSurah(data).slice(1, 6)
+    const m = susunMurajaah({ kata, kolam: kataSurah(data), status: { [kata[0].kunci]: 3 } })
+    expect(m.some((s) => s.jenis === 'E8' && s.kata.kunci === kata[0].kunci)).toBe(true)
+    expect(hasilPerKata([{ kunci: ['a', 'b'], benar: false, salahKunci: ['b'] }, { kunci: ['a'], benar: true }])).toEqual({ a: true, b: false })
+  })
+})

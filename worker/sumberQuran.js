@@ -1,0 +1,59 @@
+// Pengambil data surah dari sumber terbitan. Tidak ada teks atau arti yang dibuat sendiri.
+// - Quran Foundation Content API v4: teks kata (Utsmani) dan arti per kata bahasa Indonesia. Butuh klien OAuth
+//   (rahasia QF_CLIENT_ID, QF_CLIENT_SECRET; wrangler secret put).
+// - QuranEnc: terjemahan Kementerian Agama RI (indonesian_affairs), apa adanya.
+export const QF_OAUTH = 'https://oauth2.quran.foundation/oauth2/token'
+export const QF_API = 'https://apis.quran.foundation/content/api/v4'
+export const QURANENC = 'https://quranenc.com/api/v1/translation/sura/indonesian_affairs'
+
+export class TanpaKunci extends Error {}
+
+let token = null // { nilai, habis }
+async function tokenQF(env, f) {
+  if (!env.QF_CLIENT_ID || !env.QF_CLIENT_SECRET) throw new TanpaKunci('Kunci Quran Foundation belum dipasang')
+  if (token && token.habis > Date.now() + 60_000) return token.nilai
+  const r = await f(QF_OAUTH, {
+    method: 'POST',
+    headers: { authorization: `Basic ${btoa(`${env.QF_CLIENT_ID}:${env.QF_CLIENT_SECRET}`)}`, 'content-type': 'application/x-www-form-urlencoded' },
+    body: 'grant_type=client_credentials&scope=content',
+  })
+  if (!r.ok) throw new Error(`Token Quran Foundation ditolak (HTTP ${r.status})`)
+  const d = await r.json()
+  token = { nilai: d.access_token, habis: Date.now() + (d.expires_in ?? 3600) * 1000 }
+  return token.nilai
+}
+
+async function kataQF(env, surah, f) {
+  const t = await tokenQF(env, f)
+  const ayat = []
+  for (let hal = 1, total = 1; hal <= total; hal++) {
+    const url = `${QF_API}/verses/by_chapter/${surah}?language=id&words=true&word_fields=text_uthmani&per_page=50&page=${hal}`
+    const r = await f(url, { headers: { 'x-auth-token': t, 'x-client-id': env.QF_CLIENT_ID, accept: 'application/json' } })
+    if (!r.ok) throw new Error(`Quran Foundation HTTP ${r.status}`)
+    const d = await r.json()
+    total = d.pagination?.total_pages ?? 1
+    for (const v of d.verses) ayat.push({
+      a: v.verse_number,
+      kata: v.words.filter((w) => w.char_type_name === 'word').map((w) => ({ p: w.position, ar: w.text_uthmani ?? w.text, arti: w.translation?.text ?? null, bahasa: w.translation?.language_name ?? null })),
+    })
+  }
+  return ayat
+}
+
+async function terjemahKemenag(surah, f) {
+  const r = await f(`${QURANENC}/${surah}`, { headers: { accept: 'application/json' } })
+  if (!r.ok) throw new Error(`QuranEnc HTTP ${r.status}`)
+  const d = await r.json()
+  return new Map(d.result.map((x) => [Number(x.aya), x.translation]))
+}
+
+/** Satu surah lengkap: kata + arti per kata (QF) dan terjemahan ayat (Kemenag). */
+export async function ambilSurah(env, surah, f = fetch) {
+  const [ayat, terjemah] = await Promise.all([kataQF(env, surah, f), terjemahKemenag(surah, f)])
+  const bahasa = new Set(ayat.flatMap((a) => a.kata.map((k) => k.bahasa)).filter(Boolean))
+  return {
+    surah,
+    ayat: ayat.sort((x, y) => x.a - y.a).map((a) => ({ a: a.a, terjemah: terjemah.get(a.a) ?? null, kata: a.kata.map(({ p, ar, arti }) => ({ p, ar, arti })) })),
+    sumber: { kata: 'Quran Foundation', bahasa_arti: [...bahasa], terjemah: 'Kementerian Agama RI via QuranEnc (indonesian_affairs)' },
+  }
+}

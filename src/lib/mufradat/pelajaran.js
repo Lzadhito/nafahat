@@ -1,0 +1,145 @@
+// Penyusun pelajaran: membagi satu bagian menjadi pelajaran pendek dan menyusun latihannya.
+// Murni dan deterministik (benih dari id pelajaran) supaya mudah diuji. Tanpa latihan berbicara.
+import { kunciKata, rapiArti, kerangka } from './kata.js'
+import { ATURAN_MUFRADAT } from './jadwal.js'
+
+/** Pembangkit acak berbenih (mulberry32). */
+export function acakBerbenih(teks) {
+  let h = 1779033703
+  for (const c of String(teks)) h = Math.imul(h ^ c.charCodeAt(0), 3432918353), h = (h << 13) | (h >>> 19)
+  let a = h >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+export const kocok = (arr, acak) => {
+  const a = [...arr]
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] }
+  return a
+}
+
+/** Kata-kata surah (data dari Worker) dengan lokasi dan kunci, dibatasi rentang ayat. */
+export function kataSurah(data, dari = 1, sampai = Infinity) {
+  const hasil = []
+  for (const ay of data.ayat) {
+    if (ay.a < dari || ay.a > sampai) continue
+    for (const k of ay.kata) if (k.arti) hasil.push({ ...k, a: ay.a, lokasi: `${data.surah}:${ay.a}:${k.p}`, kunci: kunciKata(k) })
+  }
+  return hasil
+}
+
+/** Bagi satu bagian menjadi pelajaran berisi ≤ 4 kata (kemunculan pertama di bagian itu), urut mushaf. */
+export function bagiPelajaran(data, bagian) {
+  const terlihat = new Set()
+  const baru = []
+  for (const k of kataSurah(data, bagian.dari, bagian.sampai)) if (!terlihat.has(k.kunci)) { terlihat.add(k.kunci); baru.push(k) }
+  const n = ATURAN_MUFRADAT.kataPerPelajaran
+  const hasil = []
+  for (let i = 0; i < baru.length; i += n) hasil.push({ id: `${bagian.id}~${hasil.length + 1}`, bagian: bagian.id, no: hasil.length + 1, kata: baru.slice(i, i + n) })
+  return hasil
+}
+
+/** Pengecoh: kata lain yang arti dan kerangkanya berbeda dari target dan dari satu sama lain. */
+function pengecoh(target, kolam, n, acak) {
+  const dipakaiArti = new Set([rapiArti(target.arti)])
+  const dipakaiAr = new Set([kerangka(target.ar)])
+  const hasil = []
+  for (const k of kocok(kolam, acak)) {
+    const ra = rapiArti(k.arti), kr = kerangka(k.ar)
+    if (dipakaiArti.has(ra) || dipakaiAr.has(kr)) continue
+    dipakaiArti.add(ra); dipakaiAr.add(kr); hasil.push(k)
+    if (hasil.length === n) break
+  }
+  return hasil
+}
+
+const pilihArti = (t, kolam, acak) => kocok([t.arti, ...pengecoh(t, kolam, 3, acak).map((k) => k.arti)], acak)
+const pilihAr = (t, kolam, acak) => kocok([t, ...pengecoh(t, kolam, 3, acak)], acak).map((k) => ({ ar: k.ar, kunci: k.kunci }))
+
+function soalE2(t, kolam, acak, jenis = 'E2') { return { jenis, kata: t, pilihan: pilihArti(t, kolam, acak), benar: t.arti, kunci: [t.kunci] } }
+function soalE3(t, kolam, acak) { return { jenis: 'E3', kata: t, pilihan: pilihAr(t, kolam, acak), benar: t.kunci, kunci: [t.kunci] } }
+const soalE8 = (t) => ({ jenis: 'E8', kata: t, kunci: [t.kunci] })
+function soalE5(daftar, acak) {
+  const unik = []
+  const artiAda = new Set(), arAda = new Set()
+  for (const k of daftar) { const ra = rapiArti(k.arti), kr = kerangka(k.ar); if (!artiAda.has(ra) && !arAda.has(kr)) { artiAda.add(ra); arAda.add(kr); unik.push(k) } }
+  if (unik.length < 3) return null
+  return { jenis: 'E5', pasangan: unik, kanan: kocok(unik.map((k) => k.kunci), acak), kunci: unik.map((k) => k.kunci) }
+}
+/** Lengkapi ayat: satu kata target dikosongkan; pilihan bentuk Arab. Ayat dipotong ≤ 9 kata di sekitar target. */
+function soalE6(t, data, kolam, acak) {
+  const ay = data.ayat.find((x) => x.a === t.a)
+  if (!ay || ay.kata.length < 3) return null
+  const i = ay.kata.findIndex((k) => k.p === t.p)
+  const awal = Math.max(0, Math.min(i - 4, ay.kata.length - 9))
+  const potong = ay.kata.slice(awal, awal + 9)
+  return { jenis: 'E6', kata: t, ayat: { a: ay.a, terjemah: ay.terjemah, kata: potong.map((k) => k.ar), kosong: i - awal, terpotong: awal > 0 || awal + 9 < ay.kata.length }, pilihan: pilihAr(t, kolam, acak), benar: t.kunci, kunci: [t.kunci] }
+}
+/** Susun arti potongan ayat: 3–4 kata berurutan; ubin = arti per kata (+1 pengecoh), dikocok. */
+function soalE7(t, data, kolam, acak) {
+  const ay = data.ayat.find((x) => x.a === t.a)
+  const kata = (ay?.kata ?? []).filter((k) => k.arti)
+  const i = kata.findIndex((k) => k.p === t.p)
+  if (kata.length < 3 || i < 0) return null
+  const awal = Math.max(0, Math.min(i - 1, kata.length - 4))
+  const potong = kata.slice(awal, awal + 4)
+  const artiUnik = new Set(potong.map((k) => rapiArti(k.arti)))
+  if (artiUnik.size !== potong.length) return null
+  const lain = pengecoh(t, kolam.filter((k) => !artiUnik.has(rapiArti(k.arti))), 1, acak)
+  const ubin = kocok([...potong.map((k) => k.arti), ...lain.map((k) => k.arti)], acak)
+  return { jenis: 'E7', kata: t, potongan: potong.map((k) => ({ ar: k.ar, arti: k.arti })), ubin, benar: potong.map((k) => k.arti), kunci: [t.kunci] }
+}
+
+/**
+ * Susun latihan satu pelajaran.
+ * @param {{pelajaran, data, status: Record<string, number>, kolam: object[], dengar: boolean}} o
+ *   status = tingkat penguasaan per kunci (0/absen = Baru); kolam = kata lain untuk pengecoh.
+ */
+export function susunLatihan({ pelajaran, data, status = {}, kolam, dengar = false }) {
+  const acak = acakBerbenih(pelajaran.id)
+  const T = pelajaran.kata
+  const kol = kolam ?? kataSurah(data)
+  const hasil = []
+  for (const [i, t] of T.entries()) {
+    if (!status[t.kunci]) hasil.push({ jenis: 'E1', kata: t, kunci: [t.kunci], tanpaNilai: true })
+    hasil.push(soalE2(t, kol, acak, dengar && i === 1 ? 'E4' : 'E2'))
+  }
+  const e5 = soalE5(T, acak)
+  if (e5) hasil.push(e5)
+  for (const t of T.slice(0, 2)) hasil.push(soalE3(t, kol, acak))
+  const e6 = soalE6(T[T.length - 1], data, kol, acak)
+  if (e6) hasil.push(e6)
+  const e7 = soalE7(T[0], data, kol, acak)
+  if (e7) hasil.push(e7)
+  for (const t of T.filter((_, i) => i % 2 === 0)) hasil.push(soalE8(t))
+  return hasil
+}
+
+/** Murajaah: kata jatuh tempo; jenis soal makin sulit menurut tingkat. */
+export function susunMurajaah({ kata, kolam, status = {}, benih = 'murajaah' }) {
+  const acak = acakBerbenih(benih)
+  const hasil = []
+  for (const t of kata) {
+    const tk = status[t.kunci] ?? 1
+    hasil.push(tk >= 3 ? soalE8(t) : tk === 2 ? soalE3(t, kolam, acak) : soalE2(t, kolam, acak))
+  }
+  for (let i = 0; i + 3 <= kata.length; i += 4) { const e5 = soalE5(kata.slice(i, i + 4), acak); if (e5) hasil.push(e5) }
+  return kocok(hasil, acak)
+}
+
+/**
+ * Hasil per kata dari catatan jawaban: benar bila semua soal yang memuat kata itu benar pada percobaan pertama.
+ * @param {{kunci: string[], benar: boolean, salahKunci?: string[]}[]} catatan
+ */
+export function hasilPerKata(catatan) {
+  const hasil = {}
+  for (const c of catatan) {
+    for (const k of c.kunci) hasil[k] ??= true
+    if (!c.benar) for (const k of c.salahKunci ?? c.kunci) hasil[k] = false
+  }
+  return hasil
+}

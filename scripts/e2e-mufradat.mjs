@@ -1,0 +1,183 @@
+#!/usr/bin/env node
+// Uji alur mufradat di Chromium headless (390 px) melawan `wrangler dev` lokal dengan basis data bersih.
+// Cache surah diisi data UJI: teks ayat dari berkas Tanzil (bukan dari ingatan), arti per kata = "arti uji N"
+// (penanda, bukan terjemahan). Data asli datang dari Quran Foundation bila kuncinya terpasang.
+// Pemakaian: pnpm build && node scripts/e2e-mufradat.mjs [--gambar folder]
+import { execFileSync, spawn } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { mkdirSync, rmSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { parseArgs } from 'node:util'
+import { getSurahMeta } from 'quran-meta/hafs'
+import { kerangka } from '../src/lib/mufradat/kata.js'
+import { chromium } from './pw.mjs'
+
+const { values: o } = parseArgs({ options: { gambar: { type: 'string' } } })
+const require = createRequire(import.meta.url)
+const tanzil = require('ar.tanzil.quran-simple.txt/content.json')
+const hasil = []
+const catat = (lolos, nama, rinci = '') => { hasil.push(lolos); console.log(`${lolos ? '✓' : '✗'} ${nama}${rinci ? ' · ' + rinci : ''}`) }
+const tidur = (ms) => new Promise((r) => setTimeout(r, ms))
+const sidik = (t) => createHash('sha256').update(t).digest('hex')
+const wr = (...args) => execFileSync('pnpm', ['wrangler', ...args], { stdio: 'pipe', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
+
+// Data uji per surah: kata dari Tanzil; arti penanda unik per kerangka kata.
+const artiKe = new Map() // kerangka → arti uji
+const arKe = new Map()   // arti uji → teks Arab
+function dataUji(surah) {
+  const m = getSurahMeta(surah)
+  const ayat = []
+  for (let a = 1; a <= m.ayahCount; a++) {
+    const kata = tanzil[m.firstAyahId + a - 2].split(' ').map((ar, i) => {
+      const k = kerangka(ar)
+      if (!artiKe.has(k)) artiKe.set(k, `arti uji ${artiKe.size + 1}`)
+      arKe.set(artiKe.get(k), ar)
+      return { p: i + 1, ar, arti: artiKe.get(k) }
+    })
+    ayat.push({ a, terjemah: `terjemah uji ayat ${a}`, kata })
+  }
+  return { surah, ayat, sumber: { kata: 'uji' } }
+}
+
+rmSync('.wrangler/state', { recursive: true, force: true })
+wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
+wr('d1', 'migrations', 'apply', 'nafahat-audio', '--local')
+const sql = [`INSERT INTO orang (id, nama, peran) VALUES ('dito', 'Dito', 'peserta,admin')`, `INSERT INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-dito')}', 'dito')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-dito')}', 'dito')`]
+for (const s of [1, 112]) sql.push(`INSERT INTO mufradat_surah (surah, data) VALUES (${s}, '${JSON.stringify(dataUji(s)).replace(/'/g, "''")}')`)
+wr('d1', 'execute', 'nafahat-utama', '--local', '--command', sql.join('; '))
+const ALAMAT = 'http://localhost:8787'
+const server = spawn('pnpm', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
+for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
+
+const browser = await chromium.launch()
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
+const p = await ctx.newPage()
+const galatHalaman = []
+p.on('pageerror', (e) => { galatHalaman.push(e.message); console.log('  [pageerror]', e.message) })
+const foto = async (nama) => { if (o.gambar) { await tidur(400); mkdirSync(o.gambar, { recursive: true }); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 80 }) } }
+
+async function jalaniPelajaran({ salahSekali = false } = {}) {
+  const jenis = new Set()
+  let sudahSalah = !salahSekali
+  await p.locator('progress.progress-success').waitFor()
+  for (let langkah = 0; langkah < 60; langkah++) {
+    if (await p.getByText(/(Pelajaran|Murajaah) selesai/).isVisible()) return jenis
+    const judul = (await p.locator('h2').first().innerText()).replace(/^Ulangi: /, '')
+    jenis.add(judul)
+    const arabBesar = async () => (await p.locator('.arab-quran.text-5xl').first().innerText()).trim()
+    const artiDari = (ar) => artiKe.get(kerangka(ar))
+    if (judul === 'Kata baru') { if (langkah === 0) await foto('2-kata-baru'); await p.getByRole('button', { name: 'Lanjut' }).click(); continue }
+    if (judul === 'Pasangkan kata dengan artinya') {
+      await foto('4-pasangkan')
+      const kiri = p.locator('.grid.grid-cols-2 > .grid').first().locator('button:not([disabled])')
+      while (await kiri.count()) {
+        const b = kiri.first(); const ar = (await b.innerText()).trim(); await b.click()
+        await p.locator('.grid.grid-cols-2 > .grid').nth(1).getByRole('button', { name: artiDari(ar), exact: true }).click()
+      }
+    } else if (judul === 'Pilih arti kata ini') {
+      const benar = artiDari(await arabBesar())
+      if (!sudahSalah) { await p.getByRole('radio').filter({ hasNotText: new RegExp(`${benar}$`) }).first().click(); sudahSalah = true } else await p.getByRole('radio').filter({ hasText: new RegExp(`${benar}$`) }).click()
+      if (jenis.size <= 2) await foto('3-pilih-arti')
+      await p.getByRole('button', { name: 'Periksa' }).click()
+    } else if (judul === 'Pilih kata Arab untuk arti ini') {
+      const arti = (await p.locator('p.text-2xl').first().innerText()).replace(/[“”]/g, '')
+      const kk = kerangka(arKe.get(arti))
+      const opsi = p.getByRole('radio'); const n = await opsi.count()
+      for (let i = 0; i < n; i++) if (kerangka(await opsi.nth(i).innerText()) === kk) { await opsi.nth(i).click(); break }
+      await p.getByRole('button', { name: 'Periksa' }).click()
+    } else if (judul === 'Lengkapi ayat ini') {
+      await foto('5-lengkapi-ayat')
+      // Kata yang hilang: cari ayat uji dengan urutan kata yang tampil.
+      const terlihat = (await p.locator('.rounded-box .arab-quran').allInnerTexts()).map((t) => t.trim())
+      const teksKosong = await p.evaluate(() => { const d = document.querySelector('.rounded-box p'); return [...d.childNodes].map((n) => (n.classList?.contains('border-dashed') ? '_' : n.textContent?.trim())).filter((x) => x && x !== '…') })
+      const iKosong = teksKosong.indexOf('_')
+      let jawab = null
+      for (const s of [1, 112]) for (const ay of dataUji(s).ayat) {
+        const ar = ay.kata.map((k) => k.ar)
+        for (let st = 0; st + teksKosong.length <= ar.length; st++) if (teksKosong.every((t, i) => t === '_' || t === ar[st + i])) jawab = ar[st + iKosong]
+      }
+      const opsi = p.getByRole('radio'); const n = await opsi.count()
+      for (let i = 0; i < n; i++) if (kerangka(await opsi.nth(i).innerText()) === kerangka(jawab)) { await opsi.nth(i).click(); break }
+      void terlihat
+      await p.getByRole('button', { name: 'Periksa' }).click()
+    } else if (judul === 'Susun arti potongan ayat ini') {
+      await foto('6-susun-arti')
+      for (const ar of (await p.locator('p.text-center .arab-quran').allInnerTexts()).map((t) => t.trim())) await p.locator('.flex-wrap.justify-center').getByRole('button', { name: artiDari(ar), exact: true }).click()
+      await p.getByRole('button', { name: 'Periksa' }).click()
+    } else if (judul === 'Ketik arti kata ini') {
+      await p.getByPlaceholder(/Ketik artinya/).fill(artiDari(await arabBesar()).toUpperCase() + '!')
+      await foto('7-ketik-arti')
+      await p.getByRole('button', { name: 'Periksa' }).click()
+    } else throw new Error(`Soal tak dikenal: ${judul}`)
+    const umpan = await p.getByRole('status').innerText()
+    if (/Belum tepat/.test(umpan)) await foto('8-belum-tepat')
+    await p.getByRole('button', { name: 'Lanjut' }).click()
+    await tidur(30)
+  }
+  throw new Error('Pelajaran tidak selesai')
+}
+
+try {
+  await p.goto(`${ALAMAT}/#t=tautan-dito`)
+  await p.getByText(/Assalamu/).waitFor()
+  await p.getByRole('button', { name: /Mufradat/ }).click()
+  await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
+  await foto('0-mulai')
+  await p.getByRole('button', { name: /Ringan/ }).click()
+  await p.getByRole('button', { name: 'Mulai belajar' }).click()
+  await p.getByRole('heading', { name: /Al-Fatihah/ }).waitFor()
+  const simpul = p.locator('.simpul')
+  await simpul.first().waitFor()
+  catat(await p.locator('.simpul-berikut').count() === 1 && await p.locator('.simpul-terkunci').count() === await simpul.count() - 1, 'jalur dimulai dari Al-Fatihah; hanya pelajaran pertama terbuka', `${await simpul.count()} pelajaran`)
+  await foto('1-jalur')
+  await simpul.first().click()
+  const jenis = await jalaniPelajaran({ salahSekali: true })
+  catat(jenis.size >= 6, 'pelajaran 1 memuat beragam soal tanpa latihan bicara', [...jenis].join(', '))
+  const xp = await p.getByText(/^\+\d+ XP$/).innerText()
+  catat(xp === '+10 XP', 'satu jawaban salah: XP tanpa bonus', xp)
+  await foto('9-selesai')
+  await p.getByRole('button', { name: 'Lanjut' }).click()
+  await p.locator('.simpul-selesai').first().waitFor()
+  catat(await p.getByText('⚡ 10 XP').isVisible() && await p.getByText('🔥 1').isVisible(), 'XP harian dan istiqamah tampil')
+  await p.locator('.simpul-berikut').click()
+  await jalaniPelajaran()
+  catat(await p.getByText('+15 XP').isVisible(), 'pelajaran tanpa salah: bonus XP')
+  await p.getByRole('button', { name: 'Lanjut' }).click()
+  await p.locator('.simpul-selesai').nth(1).waitFor()
+
+  // Murajaah: majukan jatuh tempo lalu muat ulang.
+  wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_kata SET jatuh_tempo = '2020-01-01' WHERE orang_id = 'dito'")
+  await p.reload()
+  await p.getByText(/Murajaah \d+ kata/).waitFor()
+  await foto('10-murajaah-tersedia')
+  await p.getByText(/Murajaah \d+ kata/).click()
+  await jalaniPelajaran()
+  catat(true, 'murajaah kata jatuh tempo selesai')
+  await p.getByRole('button', { name: 'Lanjut' }).click()
+
+  // Pilih surah lain, lalu surah tanpa data (tanpa kunci QF: pesan jelas).
+  await p.getByRole('button', { name: 'Ganti' }).click()
+  await foto('11-pilih')
+  await p.getByRole('button', { name: /Al-Ikhlas/ }).click()
+  await p.getByRole('heading', { name: /Al-Ikhlas/ }).waitFor()
+  catat(await p.getByText(/pilihanmu/).isVisible(), 'pilihan surah menggantikan bagian aktif')
+  await p.getByRole('button', { name: 'Ganti' }).click()
+  await p.getByRole('button', { name: /Al-Falaq/ }).click()
+  await p.getByText(/kunci Quran Foundation belum dipasang/).waitFor()
+  catat(true, 'tanpa kunci: pesan data belum tersedia')
+  await p.getByRole('button', { name: 'Ganti' }).click()
+  await p.getByRole('button', { name: 'Kembali ke jalur bawaan' }).click()
+  await p.getByRole('heading', { name: /Al-Fatihah/ }).waitFor()
+  await p.locator('.simpul').first().waitFor()
+  catat(await p.locator('.simpul-selesai').count() === 2, 'kembali ke jalur bawaan; progres tetap')
+  catat(galatHalaman.length === 0, 'tanpa galat halaman')
+} catch (e) {
+  catat(false, 'alur terhenti', e.message.split('\n')[0])
+  await foto('galat')
+} finally {
+  await browser.close()
+  server.kill()
+}
+const gagal = hasil.filter((x) => !x).length
+console.log(`\n${hasil.length - gagal}/${hasil.length} pemeriksaan lolos`)
+process.exit(gagal ? 1 : 0)

@@ -151,3 +151,53 @@ button.kata:active { background: var(--color-base-300); }
 /* Kepala lembar setinggi tetap supaya pemutar koreksi bisa menempel tepat di bawahnya. */
 .kepala-lembar { height: calc(3.5rem + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
 .di-bawah-kepala { top: calc(3.5rem + env(safe-area-inset-top) + .25rem); }
+
+/*
+ * Mufradat: memakai tema "nafahat" (gaya aplikasi belajar bahasa): kartu pilihan putih bertepi bawah 4px,
+ * pilihan terpilih biru muda, umpan balik hijau/merah muda di bilah bawah, simpul jalan bulat "3D".
+ */
+.arab-quran { font-family: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif; direction: rtl; unicode-bidi: isolate; }
+@layer utilities {
+  /* Kartu pilihan jawaban. Ditulis sebagai properti biasa supaya tetap terbaca saat dinonaktifkan sesudah diperiksa. */
+  .pilihan {
+    background-color: var(--color-base-100); border: 2px solid var(--color-base-300); border-bottom-width: 4px;
+    color: var(--judul); font-weight: 700; text-transform: none; letter-spacing: 0; box-shadow: none;
+  }
+  .pilihan:disabled { pointer-events: none; }
+  .pilihan:not(:disabled):active { translate: 0 2px; border-bottom-width: 2px; }
+  .pilihan-aktif { background-color: #ddf4ff; border-color: #84d8ff; border-bottom-color: var(--color-secondary); color: var(--biru-gelap); }
+  .pilihan-benar { background-color: #d7ffb8; border-color: #a5ed6e; border-bottom-color: var(--color-primary); color: var(--hijau-gelap); }
+  .pilihan-salah { background-color: #ffdfe0; border-color: #ffb2b2; border-bottom-color: var(--color-error); color: var(--merah-gelap); }
+  .pilihan-padam { background-color: var(--color-base-100); border-color: var(--color-base-300); color: #c4c4c4; }
+  .pilihan-padam .arab-quran { opacity: .45; }
+  /* Kotak nomor tombol pintas di kiri pilihan. */
+  .nomor-pilihan { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; border: 2px solid currentColor; border-radius: .5rem; font-size: .8rem; font-weight: 800; opacity: .55; }
+  .pilihan-aktif .nomor-pilihan { opacity: 1; }
+  /* Ubin kata untuk latihan susun. */
+  .ubin { background-color: var(--color-base-100); border: 2px solid var(--color-base-300); border-bottom-width: 4px; border-radius: .9rem; padding: .35rem .8rem; font-weight: 700; color: var(--judul); }
+  .ubin:not(:disabled):active { translate: 0 2px; border-bottom-width: 2px; }
+  .ubin-terpakai { background-color: var(--color-base-300); border-color: var(--color-base-300); color: transparent; }
+  /* Bilah tombol bawah dan umpan balik. */
+  .bilah-periksa { background-color: var(--color-base-100); border-top: 2px solid var(--color-base-300); }
+  .bilah-benar { background-color: #d7ffb8; border-top-color: transparent; color: var(--hijau-gelap); }
+  .bilah-salah { background-color: #ffdfe0; border-top-color: transparent; color: var(--merah-gelap); }
+  .lencana-umpan { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: #fff; font-size: 1.25rem; font-weight: 900; }
+  /* Tombol nonaktif: abu, seperti tombol "Periksa" sebelum ada jawaban. */
+  .mufradat .btn:is(:disabled, [disabled]):not(.btn-ghost, .btn-link, .pilihan) { background-color: var(--color-base-300); border-color: var(--color-base-300); color: #afafaf; }
+  /* Tombol dengar: kotak biru bertepi bawah. */
+  .tombol-dengar { border-radius: 1rem; }
+  /* Kotak statistik hasil pelajaran. */
+  .kotak-stat { border: 2px solid var(--warna); border-radius: 1rem; background: var(--warna); overflow: hidden; }
+  .kotak-stat > :first-child { color: #fff; font-size: .7rem; font-weight: 800; text-transform: uppercase; padding: .2rem; }
+  .kotak-stat > :last-child { background: #fff; border-radius: .8rem; color: var(--warna); font-size: 1.25rem; font-weight: 900; padding: .5rem; }
+}
+.simpul { width: 4.5rem; height: 4.5rem; border-radius: 9999px; font-size: 1.5rem; font-weight: 900; border-bottom-width: 7px; transition: translate .1s, border-bottom-width .1s; }
+.simpul:active:not(:disabled) { translate: 0 4px; border-bottom-width: 3px; }
+.simpul-selesai { background: var(--color-accent); color: #fff; border-color: var(--kuning-gelap); }
+.simpul-berikut { background: var(--color-primary); color: #fff; border-color: var(--hijau-gelap); box-shadow: 0 0 0 6px var(--color-base-100), 0 0 0 10px var(--color-base-300); }
+.simpul-terkunci { background: var(--color-base-300); color: #afafaf; border-color: #b7b7b7; }
+/* Gelembung "MULAI" di atas simpul berikutnya. */
+.gelembung-mulai { position: relative; border: 2px solid var(--color-base-300); border-radius: .75rem; background: #fff; color: var(--color-primary); font-weight: 900; font-size: .8rem; letter-spacing: .05em; padding: .3rem .7rem; animation: mulai-angguk 1.4s ease-in-out infinite; }
+.gelembung-mulai::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; background: #fff; border-right: 2px solid var(--color-base-300); border-bottom: 2px solid var(--color-base-300); transform: translateX(-50%) rotate(45deg); }
+@keyframes mulai-angguk { 50% { translate: 0 -4px } }
+@media (prefers-reduced-motion: reduce) { .gelembung-mulai { animation: none; } }
