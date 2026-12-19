@@ -56,7 +56,7 @@ const halaman = await ctx.newPage()
 const p = halaman
 const galatHalaman = []
 p.on('pageerror', (e) => { galatHalaman.push(e.message); console.log('  [pageerror]', e.message) })
-const fotoLuar = async (nama) => { if (o.gambar) { mkdirSync(o.gambar, { recursive: true }); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 80 }) } }
+const fotoLuar = async (nama) => { if (o.gambar) { await tidur(400); mkdirSync(o.gambar, { recursive: true }); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 80 }) } }
 
 const foto = fotoLuar
 async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
@@ -65,7 +65,7 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
   let sudahSalah = !salahSekali
   await p.locator('progress.progress-success').waitFor()
   for (let langkah = 0; langkah < 60; langkah++) {
-    if (await p.getByText(/(Pelajaran|Murajaah) selesai|^Skormu /).isVisible()) return jenis
+    if (await p.getByText(/(Pelajaran|Murajaah) selesai|^Al-Fatihah dilewati!$|^Kita mulai dari Al-Fatihah$/).isVisible()) return jenis
     const judul = (await p.locator('h2').first().innerText()).replace(/^Ulangi: /, '')
     jenis.add(judul)
     const arabBesar = async () => (await p.locator('.arab-quran.text-5xl').first().innerText()).trim()
@@ -187,7 +187,7 @@ try {
   await p2.getByRole('button', { name: 'Ikut tes penempatan' }).click()
   if (o.gambar) await p2.screenshot({ path: `${o.gambar}/12-tes-penempatan.jpg`, type: 'jpeg', quality: 80 })
   const jenisTes = await jalaniPelajaran({ p: p2 })
-  catat(await p2.getByText('Skormu 10 dari 10').isVisible() && await p2.getByText(/Al-Fatihah dilewati/).isVisible(), 'tes penempatan 10/10: Al-Fatihah dilewati', [...jenisTes].join(', '))
+  catat(await p2.getByText('🎯 10/10').isVisible() && await p2.getByRole('heading', { name: 'Al-Fatihah dilewati!' }).isVisible(), 'tes penempatan 10/10: Al-Fatihah dilewati', [...jenisTes].join(', '))
   if (o.gambar) await p2.screenshot({ path: `${o.gambar}/13-hasil-penempatan.jpg`, type: 'jpeg', quality: 80 })
   await p2.getByRole('button', { name: 'Lanjut' }).click()
   await p2.getByRole('heading', { name: /An-Naba/ }).waitFor()

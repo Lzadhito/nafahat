@@ -51,7 +51,7 @@ export default function Latihan() {
           <div class="space-y-2">
             <progress class="progress progress-primary w-full" value={no()} max={daftar().length} />
             <p class="text-xs opacity-70">Kartu {no() + 1} dari {daftar().length}{bebas() ? ' · ulangan bebas' : ''}</p>
-            <div class="card bg-base-100 border border-base-300"><div class="card-body gap-2 p-3">
+            <div class="card bg-base-100"><div class="card-body gap-2 p-3">
               <p class="arab text-center text-[0.9em]" lang="ar">
                 <For each={k().konteks.gundul}>{(g, i) => <span class={k().konteks.idx.includes(i()) ? 'font-bold text-primary underline' : 'opacity-80'}>{g}{' '}</span>}</For>
               </p>
