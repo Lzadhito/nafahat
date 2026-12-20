@@ -28,13 +28,12 @@ async function tukar(path, isi) {
   simpan(data.sesi)
   setSaya(data.orang)
 }
-/** Masuk dengan tautan pribadi yang ditempel (utuh dengan #t=, atau tokennya saja). */
-export const masukTautan = (teks) => {
-  const m = String(teks).match(/[#&]t=([^&\s]+)/)
-  return tukar('/api/masuk', { token: decodeURIComponent((m ? m[1] : String(teks).trim())) })
-}
-export const masukKode = (kode) => tukar('/api/masuk-kode', { kode })
+/** Setelah keluar, jangan langsung masuk otomatis lagi sampai tombol Google diketuk. */
+const KELUAR = 'nafahat-baru-keluar'
+export const baruKeluar = () => localStorage.getItem(KELUAR) === '1'
 
+/** Tukar ID token "Masuk dengan Google" menjadi sesi. */
+export const masukGoogle = (credential) => { localStorage.removeItem(KELUAR); return tukar('/api/masuk-google', { credential }) }
 /** Dipanggil sekali saat aplikasi dibuka: tukar tautan bila ada, lalu pulihkan sesi. */
 export async function mulaiSesi() {
   const m = location.hash.match(/[#&]t=([^&]+)/)
@@ -43,7 +42,7 @@ export async function mulaiSesi() {
     try { await tukar('/api/masuk', { token: decodeURIComponent(m[1]) }) } catch (e) { setGalatMasuk(e.message) }
   } else if (token()) {
     try { setSaya(await api('/api/saya')) } catch (e) {
-      if (e.status === 401) { hapusSesi(); setGalatMasuk('Akses Anda sudah dicabut atau berakhir. Minta tautan baru kepada admin, atau pakai kode masuk.') }
+      if (e.status === 401) { hapusSesi(); setGalatMasuk('Akses Anda sudah dicabut atau berakhir. Silakan masuk lagi.') }
       else setGalatMasuk(`Tidak bisa menghubungi server: ${e.message}`)
     }
   }
@@ -51,5 +50,6 @@ export async function mulaiSesi() {
 }
 export async function keluar() {
   try { await api('/api/keluar', { method: 'POST' }) } catch {}
+  localStorage.setItem(KELUAR, '1')
   hapusSesi()
 }

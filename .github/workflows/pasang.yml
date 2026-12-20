@@ -3,7 +3,9 @@
 #   CLOUDFLARE_API_TOKEN   wajib: token API dengan izin Workers Scripts Edit + D1 Edit
 #   CLOUDFLARE_ACCOUNT_ID  wajib
 #   QF_CLIENT_ID, QF_CLIENT_SECRET   untuk fitur mufradat (Quran Foundation API)
-#   ADMIN_TOKEN            tautan rahasia admin pertama (min. 24 karakter acak: huruf, angka, - _)
+#   GOOGLE_CLIENT_ID       Client ID OAuth "Web application" untuk tombol Masuk dengan Google
+#   ADMIN_EMAIL            email Google admin pertama (masuk dengan Google)
+#   ADMIN_TOKEN            tautan rahasia admin pertama (opsional bila ADMIN_EMAIL diisi)
 #   ADMIN_NAMA             nama admin pertama (opsional)
 # Repo ini publik: log Actions terbaca siapa saja, jadi tidak ada rahasia yang dicetak.
 name: Pasang ke Cloudflare
@@ -76,6 +78,7 @@ jobs:
         env:
           QF_CLIENT_ID: ${{ secrets.QF_CLIENT_ID }}
           QF_CLIENT_SECRET: ${{ secrets.QF_CLIENT_SECRET }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
         run: |
           node scripts/rahasia-deploy.mjs "$RUNNER_TEMP/rahasia.json"
           pnpm exec wrangler deploy --secrets-file "$RUNNER_TEMP/rahasia.json"
@@ -85,5 +88,6 @@ jobs:
         if: steps.cek.outputs.siap == '1'
         env:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           ADMIN_NAMA: ${{ secrets.ADMIN_NAMA }}
         run: node scripts/admin-awal.mjs

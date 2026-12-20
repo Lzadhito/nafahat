@@ -1,4 +1,5 @@
 // Akses pribadi (F1): tautan rahasia -> sesi per perangkat, kode masuk sekali pakai, pencabutan.
+import { emailDariTokenGoogle } from './google.js'
 import { bacaJson, galat, json, kodeAcak, sekarang, sha256, tokenAcak } from './util.js'
 
 export const PERAN = ['peserta', 'ustadz', 'admin']
@@ -6,7 +7,7 @@ const BATAS_GAGAL = 10
 const JENDELA_MS = 10 * 60 * 1000
 const KODE_BERLAKU_MS = 10 * 60 * 1000
 
-export const bentukOrang = (r) => ({ id: r.id, nama: r.nama, peran: r.peran.split(','), zona: r.zona, jam_ingat: r.jam_ingat, ingat_aktif: !!r.ingat_aktif, wa: r.wa ?? null })
+export const bentukOrang = (r) => ({ id: r.id, nama: r.nama, peran: r.peran.split(','), zona: r.zona, jam_ingat: r.jam_ingat, ingat_aktif: !!r.ingat_aktif, wa: r.wa ?? null, email: r.email ?? null })
 
 /** Siapa pemanggil, dari header Authorization: Bearer <sesi>. Null bila tidak sah. */
 export async function siapa(request, env) {
@@ -38,7 +39,8 @@ async function bukaSesi(env, orangId) {
 
 /** Rute /api/masuk, /api/masuk-kode (tanpa sesi). Mengembalikan null bila bukan rute ini. */
 export async function rutePublik(request, env, p) {
-  if (request.method !== 'POST' || !['masuk', 'masuk-kode'].includes(p[0])) return null
+  if (p[0] === 'konfig' && request.method === 'GET') return json({ google_client_id: env.GOOGLE_CLIENT_ID || null })
+  if (request.method !== 'POST' || !['masuk', 'masuk-kode', 'masuk-google'].includes(p[0])) return null
   const kunci = `${p[0]}:${request.headers.get('cf-connecting-ip') ?? 'lokal'}`
   if (await terkunci(env, kunci)) return galat(429, 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.')
   const body = await bacaJson(request)
@@ -47,6 +49,15 @@ export async function rutePublik(request, env, p) {
     const t = token && await env.UTAMA.prepare('SELECT t.orang_id FROM tautan t JOIN orang o ON o.id = t.orang_id WHERE t.sha256 = ? AND t.dicabut IS NULL AND o.aktif = 1').bind(await sha256(token)).first()
     if (!t) { await catatGagal(env, kunci); return galat(401, 'Tautan tidak berlaku. Minta tautan baru kepada admin.') }
     return bukaSesi(env, t.orang_id)
+  }
+  if (p[0] === 'masuk-google') {
+    if (!env.GOOGLE_CLIENT_ID) return galat(503, 'Masuk dengan Google belum disiapkan.')
+    let email = null
+    try { email = await emailDariTokenGoogle(body?.credential, env.GOOGLE_CLIENT_ID) } catch { return galat(502, 'Tidak bisa memeriksa akun Google. Coba lagi.') }
+    if (!email) { await catatGagal(env, kunci); return galat(401, 'Akun Google tidak sah. Coba lagi.') }
+    const o = await env.UTAMA.prepare('SELECT id FROM orang WHERE email = ? AND aktif = 1').bind(email).first()
+    if (!o) return galat(403, `${email} belum terdaftar. Minta admin menambahkan email ini.`)
+    return bukaSesi(env, o.id)
   }
   const kode = typeof body?.kode === 'string' ? body.kode.toUpperCase().replace(/[^A-Z0-9]/g, '') : ''
   const sidik = await sha256(kode)

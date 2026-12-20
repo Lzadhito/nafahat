@@ -105,3 +105,18 @@ describe('Pengaturan sendiri', () => {
     expect((await dengan(sesi)('/api/saya')).status).toBe(401)
   })
 })
+
+describe('Masuk dengan Google', () => {
+  it('tanpa GOOGLE_CLIENT_ID: konfig kosong dan rute menolak dengan jelas', async () => {
+    expect(await (await SELF.fetch(BASIS + '/api/konfig')).json()).toEqual({ google_client_id: null })
+    expect((await publik('/api/masuk-google', { credential: 'x' }, '3.3.3.3')).status).toBe(503)
+  })
+  it('admin mencatat email Google peserta; email ganda ditolak', async () => {
+    const b = await (await kirimJson(admin, '/api/admin/orang', 'POST', { nama: 'Surel', peran: ['peserta'], email: ' Surel@Contoh.ID ' })).json()
+    const daftar = await (await admin('/api/admin/orang')).json()
+    expect(daftar.find((o) => o.id === b.id).email).toBe('surel@contoh.id')
+    expect((await kirimJson(admin, '/api/admin/orang', 'POST', { nama: 'Ganda', peran: ['peserta'], email: 'surel@contoh.id' })).status).toBe(409)
+    expect((await kirimJson(admin, `/api/admin/orang/${b.id}`, 'PATCH', { email: 'bukan-email' })).status).toBe(400)
+    expect((await kirimJson(admin, `/api/admin/orang/${b.id}`, 'PATCH', { email: '' })).status).toBe(200)
+  })
+})

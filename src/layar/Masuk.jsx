@@ -1,49 +1,54 @@
-import { createSignal, Show } from 'solid-js'
-import { masukKode, masukTautan } from '../api.js'
+import { createSignal, onSettled, Show } from 'solid-js'
+import { baruKeluar, masukGoogle } from '../api.js'
 
+const SKRIP_GOOGLE = 'https://accounts.google.com/gsi/client'
+const muatSkrip = () => window.google?.accounts?.id ? Promise.resolve() : new Promise((jadi, gagal) => {
+  const s = Object.assign(document.createElement('script'), { src: SKRIP_GOOGLE, async: true, onload: jadi, onerror: () => gagal(new Error('Tidak bisa memuat tombol Google. Periksa internet lalu muat ulang.')) })
+  document.head.append(s)
+})
+
+/**
+ * Satu jalan masuk: tombol "Masuk dengan Google". Orang yang pernah masuk di browser ini
+ * langsung dimasukkan otomatis (auto select), kecuali baru saja menekan Keluar.
+ * Tautan pribadi dari admin (/#t=…) tetap langsung memasukkan saat diketuk dari WhatsApp.
+ */
 export default function Masuk(props) {
-  const [kode, setKode] = createSignal('')
   const [galat, setGalat] = createSignal(null)
-  const [tautan, setTautan] = createSignal('')
-  const [galatTautan, setGalatTautan] = createSignal(null)
   const [sibuk, setSibuk] = createSignal(false)
-  async function kirimKode(e) {
-    e.preventDefault()
+  const [tidakSiap, setTidakSiap] = createSignal(false)
+  let wadah
+
+  async function terima({ credential }) {
     setSibuk(true); setGalat(null)
-    try { await masukKode(kode()) } catch (err) { setGalat(err.message) } finally { setSibuk(false) }
+    try { await masukGoogle(credential) } catch (e) { setGalat(e.message) } finally { setSibuk(false) }
   }
-  async function kirimTautan(e) {
-    e.preventDefault()
-    setSibuk(true); setGalatTautan(null)
-    try { await masukTautan(tautan()) } catch (err) { setGalatTautan(err.message) } finally { setSibuk(false) }
-  }
+
+  onSettled(() => {
+    (async () => {
+      try {
+        const { google_client_id: clientId } = await (await fetch('/api/konfig')).json()
+        if (!clientId) { setTidakSiap(true); return }
+        await muatSkrip()
+        const id = window.google.accounts.id
+        id.initialize({ client_id: clientId, callback: terima, auto_select: !baruKeluar(), use_fedcm_for_prompt: true, cancel_on_tap_outside: false })
+        id.renderButton(wadah, { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', locale: 'id', width: Math.min(wadah.clientWidth || 320, 400) })
+        if (!baruKeluar()) id.prompt()
+      } catch (e) { setGalat(e.message) }
+    })()
+  })
+
   return (
-    <div class="mx-auto max-w-md space-y-4 p-4">
-      <h1 class="merek text-3xl">Nafahat</h1>
-      <p>Buka aplikasi ini lewat <b>tautan pribadi</b> dari admin (biasanya lewat WhatsApp). Tautan itu rahasia; jangan dibagikan.</p>
-      <Show when={props.galat}><div role="alert" class="alert alert-warning text-sm">{props.galat}</div></Show>
-      <form class="card bg-base-200" onSubmit={kirimTautan}>
-        <div class="card-body gap-2 p-4">
-          <h2 class="card-title text-base">Tautan tidak terbuka?</h2>
-          <p class="text-sm">Tempel tautan pribadi dari admin di sini (boleh seluruh tautan atau bagian setelah <code>#t=</code>).</p>
-          <div class="join w-full">
-            <input class="input join-item w-full font-mono text-xs" placeholder="https://…/#t=…" autocomplete="off" autocapitalize="off" value={tautan()} onInput={(e) => setTautan(e.currentTarget.value)} />
-            <button class="btn btn-primary join-item" disabled={sibuk() || tautan().trim().length < 16}>Masuk</button>
-          </div>
-          <Show when={galatTautan()}><p class="text-error text-sm">{galatTautan()}</p></Show>
-        </div>
-      </form>
-      <form class="card bg-base-200" onSubmit={kirimKode}>
-        <div class="card-body gap-2 p-4">
-          <h2 class="card-title text-base">Sudah masuk di browser lain?</h2>
-          <p class="text-sm">Dari aplikasi yang sudah masuk, buka Pengaturan lalu ketuk "Buat kode masuk". Ketik kodenya di sini (berlaku 10 menit, sekali pakai).</p>
-          <div class="join w-full">
-            <input class="input join-item w-full font-mono uppercase tracking-widest" placeholder="ABCD-2345" autocomplete="off" autocapitalize="characters" value={kode()} onInput={(e) => setKode(e.currentTarget.value)} />
-            <button class="btn btn-primary join-item" disabled={sibuk() || kode().replace(/[^A-Za-z0-9]/g, '').length < 8}>Masuk</button>
-          </div>
-          <Show when={galat()}><p class="text-error text-sm">{galat()}</p></Show>
-        </div>
-      </form>
+    <div class="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
+      <div class="space-y-2">
+        <h1 class="merek text-4xl">Nafahat</h1>
+        <p class="text-lg">Masuk dengan akun Google Anda.</p>
+      </div>
+      <Show when={galat() ?? props.galat}><div role="alert" class="alert alert-warning text-sm">{galat() ?? props.galat}</div></Show>
+      <Show when={!tidakSiap()} fallback={<p class="alert text-sm">Masuk dengan Google belum disiapkan. Untuk sementara, buka tautan dari admin.</p>}>
+        <div ref={wadah} class="flex min-h-11 w-full justify-center" data-uji="tombol-google" />
+        <Show when={sibuk()}><p class="text-center text-sm opacity-70">Memeriksa…</p></Show>
+      </Show>
+      <p class="text-sm opacity-70">Pakai email yang sama dengan yang Anda berikan ke admin. Belum terdaftar? Kirim email Anda ke admin.</p>
     </div>
   )
 }

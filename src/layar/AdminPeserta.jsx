@@ -6,7 +6,7 @@ const tautanPenuh = (t) => `${location.origin}/#t=${t}`
 
 export default function AdminPeserta() {
   const [daftar, setDaftar] = createSignal([])
-  const [baru, setBaru] = createSignal({ nama: '', peran: ['peserta'], zona: 'Asia/Jakarta', wa: '' })
+  const [baru, setBaru] = createSignal({ nama: '', email: '', peran: ['peserta'], zona: 'Asia/Jakarta', wa: '' })
   const [tautan, setTautan] = createSignal(null) // {nama, wa, url} sekali tampil
   const [pesan, setPesan] = createSignal(null)
   const muat = async () => { try { setDaftar(await api('/api/admin/orang')) } catch (e) { setPesan(e.message) } }
@@ -18,7 +18,7 @@ export default function AdminPeserta() {
     try {
       const r = await api('/api/admin/orang', { method: 'POST', body: baru() })
       tampilkan(baru(), r.tautan)
-      setBaru({ nama: '', peran: ['peserta'], zona: 'Asia/Jakarta', wa: '' })
+      setBaru({ nama: '', email: '', peran: ['peserta'], zona: 'Asia/Jakarta', wa: '' })
       muat()
     } catch (err) { setPesan(err.message) }
   }
@@ -52,6 +52,7 @@ export default function AdminPeserta() {
               <label class="flex items-center gap-1"><input type="checkbox" class="checkbox checkbox-sm" checked={o.peran.includes(p)} onChange={(e) => gantiPeran(o, p, e.currentTarget.checked)} />{p}</label>
             )}</For>
           </div>
+          <input class="input input-sm w-full" type="email" placeholder="Email Google" autocapitalize="off" value={o.email ?? ''} onChange={(e) => ubah(o, { email: e.currentTarget.value })} aria-label={`Email Google ${o.nama}`} />
           <p class="opacity-70">Tautan: {o.tautan_aktif ? `aktif (${o.jumlah_sesi} perangkat)` : 'tidak ada / dicabut'}</p>
           <div class="flex flex-wrap gap-2">
             <button class="btn btn-sm" onClick={() => tautanBaru(o)}>{o.tautan_aktif ? 'Buat ulang tautan' : 'Buat tautan'}</button>
@@ -64,6 +65,7 @@ export default function AdminPeserta() {
       <form class="card bg-base-100" onSubmit={tambah}><div class="card-body gap-2 p-4 text-sm">
         <h3 class="card-title text-base">Tambah orang</h3>
         <input class="input input-sm w-full" placeholder="Nama" value={baru().nama} onInput={(e) => setBaru({ ...baru(), nama: e.currentTarget.value })} />
+        <input class="input input-sm w-full" type="email" placeholder="Email Google (untuk Masuk dengan Google)" autocapitalize="off" value={baru().email} onInput={(e) => setBaru({ ...baru(), email: e.currentTarget.value })} />
         <input class="input input-sm w-full" placeholder="Nomor WhatsApp (62812…)" inputmode="tel" value={baru().wa} onInput={(e) => setBaru({ ...baru(), wa: e.currentTarget.value })} />
         <select class="select select-sm w-full" value={baru().zona} onChange={(e) => setBaru({ ...baru(), zona: e.currentTarget.value })}>
           <option value="Asia/Jakarta">WIB (Asia/Jakarta)</option>
@@ -76,7 +78,7 @@ export default function AdminPeserta() {
             <label class="flex items-center gap-1"><input type="checkbox" class="checkbox checkbox-sm" checked={baru().peran.includes(p)} onChange={(e) => setBaru({ ...baru(), peran: e.currentTarget.checked ? [...baru().peran, p] : baru().peran.filter((x) => x !== p) })} />{p}</label>
           )}</For>
         </div>
-        <button class="btn btn-primary btn-sm self-start" disabled={!baru().nama.trim() || !baru().peran.length}>Tambah dan buat tautan</button>
+        <button class="btn btn-primary btn-sm self-start" disabled={!baru().nama.trim() || !baru().peran.length}>Tambah</button>
       </div></form>
     </div>
   )
