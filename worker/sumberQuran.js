@@ -9,10 +9,11 @@ export const QURANENC = 'https://quranenc.com/api/v1/translation/sura/indonesian
 export class TanpaKunci extends Error {}
 /** Kegagalan sumber luar. `langkah` dan `status` aman ditampilkan (tanpa rahasia) agar penyebabnya bisa dilacak. */
 export class SumberGagal extends Error {
-  constructor(langkah, status, pesan) {
+  constructor(langkah, status, pesan, kode) {
     super(pesan)
     this.langkah = langkah
     this.status = status
+    this.kode = kode
   }
 }
 
@@ -25,7 +26,11 @@ async function tokenQF(env, f) {
     headers: { authorization: `Basic ${btoa(`${env.QF_CLIENT_ID}:${env.QF_CLIENT_SECRET}`)}`, 'content-type': 'application/x-www-form-urlencoded' },
     body: 'grant_type=client_credentials&scope=content',
   })
-  if (!r.ok) throw new SumberGagal('token-qf', r.status, `Token Quran Foundation ditolak (HTTP ${r.status})`)
+  if (!r.ok) {
+    // Kode galat OAuth (mis. invalid_scope, invalid_client) bukan rahasia; deskripsinya tidak disertakan.
+    const kode = (await r.json().catch(() => ({})))?.error
+    throw new SumberGagal('token-qf', r.status, `Token Quran Foundation ditolak (HTTP ${r.status}${typeof kode === 'string' ? ` ${kode}` : ''})`, typeof kode === 'string' ? kode.slice(0, 40).replace(/[^\w-]/g, '') : undefined)
+  }
   const d = await r.json()
   token = { nilai: d.access_token, habis: Date.now() + (d.expires_in ?? 3600) * 1000 }
   return token.nilai

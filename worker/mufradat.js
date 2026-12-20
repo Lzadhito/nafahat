@@ -91,7 +91,7 @@ export async function ruteMufradat(request, env, p, orang) {
     } catch (e) {
       if (e instanceof TanpaKunci) return galat(503, 'Data kata belum tersedia: kunci Quran Foundation belum dipasang di server.')
       console.error(e)
-      const rinci = e instanceof SumberGagal ? ` [${e.langkah}${e.status ? ` HTTP ${e.status}` : ''}]` : ` [${e?.name ?? 'Error'}]`
+      const rinci = e instanceof SumberGagal ? ` [${e.langkah}${e.status ? ` HTTP ${e.status}` : ''}${e.kode ? ` ${e.kode}` : ''}]` : ` [${e?.name ?? 'Error'}]`
       return galat(502, `Sumber data kata sedang tidak bisa dihubungi. Coba lagi nanti.${rinci}`)
     }
   }
