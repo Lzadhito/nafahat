@@ -5,7 +5,7 @@ import { pergi } from '../rute.js'
 import { saya } from '../api.js'
 import { tampilLokal } from '../lib/waktu.js'
 
-/** Semua kartu milik peserta, bisa disaring menurut kategori dan halaman. */
+/** Lembar Buku koreksi (dibuka dari tab Matn): semua kartu milik peserta, bisa disaring menurut kategori dan halaman. */
 export default function BukuKoreksi() {
   const [kartu, setKartu] = createSignal(null)
   const [daftar, setDaftar] = createSignal([])
@@ -25,7 +25,6 @@ export default function BukuKoreksi() {
   onSettled(() => { muat() })
   return (
     <div class="space-y-3">
-      <h2 class="text-lg font-bold">Buku Koreksi</h2>
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={daftar().length}>
         <ul class="list rounded-box bg-base-200">

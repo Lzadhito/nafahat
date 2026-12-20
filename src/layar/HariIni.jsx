@@ -8,14 +8,26 @@ import { KotakPesan } from './AdminPesan.jsx'
 // Kartu tindakan yang menunjuk ke bagian di layar ini sendiri: gulir ke sana, jangan pindah layar.
 const JANGKAR = { antrean: 'antrean', persetujuan: 'persetujuan' }
 
+/** Pintu ke lembar yang jarang dibuka; tidak menjadi tab agar tab bawah tetap dua. */
+function Pintu(props) {
+  return (
+    <li><button class="list-row w-full items-center text-start" onClick={() => pergi(props.ke)}>
+      <span class="list-col-grow"><b>{props.judul}</b><span class="block text-xs opacity-70">{props.teks}</span></span>
+      <span class="opacity-50" aria-hidden="true">›</span>
+    </button></li>
+  )
+}
+
 /**
- * Tab "Hari ini": satu daftar semua yang perlu dikerjakan.
- * Satu tindakan terpenting di atas; di bawahnya antrean ustadz dan kotak pesan admin, langsung di layar ini.
+ * Tab "Matn": semua urusan setoran matn dalam satu layar.
+ * Satu tindakan terpenting di atas; lalu pintu ke Buku koreksi / Kelola kelas; di bawahnya antrean ustadz
+ * dan kotak pesan admin, langsung di layar ini.
  */
 export default function HariIni() {
   const [tindakan, setTindakan] = createSignal(null)
   const [galat, setGalat] = createSignal(null)
   const peran = () => saya().peran
+  const staf = () => peran().some((p) => p === 'ustadz' || p === 'admin')
   onSettled(() => { api('/api/beranda').then((d) => setTindakan(d.tindakan)).catch((e) => setGalat(e.message)) })
   function buka(t) {
     const j = arahkan(t.tautan)
@@ -44,6 +56,12 @@ export default function HariIni() {
           </Show>
         )}</Show>
       </div>
+      <Show when={peran().includes('peserta') || staf()}>
+        <ul class="list rounded-box bg-base-200">
+          <Show when={peran().includes('peserta')}><Pintu ke="/koreksi" judul="Buku koreksi" teks="Semua koreksi dan kartu dari ustadz" /></Show>
+          <Show when={staf()}><Pintu ke="/kelas" judul="Kelola kelas" teks={peran().includes('admin') ? 'Penugasan pekan, orang, matn, laporan' : 'Penugasan pekan dan matn'} /></Show>
+        </ul>
+      </Show>
       <Show when={peran().includes('ustadz')}><section id="antrean" class="scroll-mt-3"><Antrean /></section></Show>
       <Show when={peran().includes('admin')}><section id="pesan" class="scroll-mt-3"><KotakPesan /></section></Show>
     </div>

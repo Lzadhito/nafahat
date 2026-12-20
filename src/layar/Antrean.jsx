@@ -7,7 +7,7 @@ import { saya } from '../api.js'
 
 const jam = (ms) => { const d = Math.round((ms ?? 0) / 1000); return `${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}` }
 
-/** Bagian ustadz di tab Hari ini: antrean setoran, bentuk benar yang menunggu persetujuan, penilaian pekan. */
+/** Bagian ustadz di tab Matn: antrean setoran, bentuk benar yang menunggu persetujuan, penilaian pekan. */
 export default function Antrean() {
   const [antre, setAntre] = createSignal(null)
   const [menunggu, setMenunggu] = createSignal([])

@@ -33,10 +33,10 @@ export default async function latihan({ halaman, klik, catat, tidur, dito, tmp }
   catat(await a.p.getByRole('button', { name: 'Salin pesan' }).count() >= 2, 'Pengingat: kotak keluar berisi pesan penugasan dan koreksi')
   catat(!(await a.p.locator('body').innerText()).includes('tautan-'), 'Pengingat: tidak ada tautan pribadi di pesan')
   await a.p.screenshot({ path: join(tmp, 'hari-ini-admin.png'), fullPage: true })
-  await a.p.getByRole('button', { name: 'Kelas' }).click()
+  await a.p.getByRole('button', { name: /Kelola kelas/ }).click()
   await a.p.getByRole('tab', { name: 'Laporan' }).click()
   await a.p.getByText('Ukuran keberhasilan').waitFor()
-  catat(true, 'Tab Kelas: segmen Laporan menampilkan ukuran keberhasilan')
+  catat(true, 'Kelola kelas: segmen Laporan menampilkan ukuran keberhasilan')
   await a.p.screenshot({ path: join(tmp, 'pesan.png') })
   await a.ctx.close()
 }

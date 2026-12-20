@@ -18,10 +18,10 @@ import Setor from './layar/Setor.jsx'
 import Uji from './layar/Uji.jsx'
 
 const IKON = {
-  '/': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>,
-  '/koreksi': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z" /><path d="M8 9h6M8 13h4" /></svg>,
-  '/kata': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z" /><path d="M4 20a2 2 0 0 0 2 1h12v-3M9 8h5M9 11h3" /></svg>,
-  '/kelas': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-2-4.5" /></svg>,
+  // Matn: kitab terbuka.
+  '/': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14C17 4 14 4.5 12 6z" /><path d="M12 6v14" /></svg>,
+  // Mufradat: kartu kata berhuruf Arab.
+  '/kata': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4" /><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none">ع</text></svg>,
 }
 
 /** Lembar layar penuh: judul + tombol tutup di atas, tanpa tab bawah. */
@@ -51,18 +51,14 @@ export default function App() {
               </header>
               <main>
                 <Switch fallback={<HariIni />}>
-                  <Match when={jalur() === '/koreksi'}><BukuKoreksi /></Match>
                   <Match when={jalur() === '/kata'}><Mufradat /></Match>
-                  <Match when={bagianJalur()[0] === 'kelas'}><Kelas segmen={bagianJalur()[1]} /></Match>
                 </Switch>
               </main>
-              <Show when={tabUntuk(orang().peran).length > 1}>
-                <nav class="dock pb-[env(safe-area-inset-bottom)]">
-                  <For each={tabUntuk(orang().peran)}>{(m) => (
-                    <button class={tabAktif(jalur(), m.j) ? 'dock-active' : ''} onClick={() => pergi(m.j)}>{IKON[m.j]()}<span class="dock-label">{m.t}</span></button>
-                  )}</For>
-                </nav>
-              </Show>
+              <nav class="dock pb-[env(safe-area-inset-bottom)]">
+                <For each={tabUntuk()}>{(m) => (
+                  <button class={tabAktif(jalur(), m.j) ? 'dock-active' : ''} onClick={() => pergi(m.j)}>{IKON[m.j]()}<span class="dock-label">{m.t}</span></button>
+                )}</For>
+              </nav>
             </div>
           }>{(info) => (
             <Lembar info={info()}>
@@ -75,9 +71,11 @@ export default function App() {
                 <Match when={jalur() === '/kata/pilih'}><MufradatPilih /></Match>
                 <Match when={jalur() === '/kata/atur'}><AturMufradat selesai={() => pergi('/kata')} /></Match>
                 <Match when={jalur() === '/kata/sumber'}><MufradatSumber /></Match>
+                <Match when={jalur() === '/koreksi'}><BukuKoreksi /></Match>
                 <Match when={bagianJalur()[0] === 'koreksi'}><KoreksiHasil id={bagianJalur()[1]} /></Match>
                 <Match when={bagianJalur()[0] === 'ustadz'}><KoreksiUstadz id={bagianJalur()[2]} /></Match>
-                <Match when={bagianJalur()[0] === 'kelas'}><PeriksaMatn id={bagianJalur()[2]} /></Match>
+                <Match when={bagianJalur()[0] === 'kelas' && bagianJalur()[2]}><PeriksaMatn id={bagianJalur()[2]} /></Match>
+                <Match when={bagianJalur()[0] === 'kelas'}><Kelas segmen={bagianJalur()[1]} /></Match>
               </Switch>
             </Lembar>
           )}</Show>

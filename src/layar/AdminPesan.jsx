@@ -4,7 +4,7 @@ import { api } from '../api.js'
 const NILAI = { 'lebih-ringan': 'Lebih ringan', sama: 'Sama', 'lebih-berat': 'Lebih berat' }
 const teksPesan = (m) => `${m.isi}\n${location.origin}/#${m.tautan}`
 
-/** Kotak keluar pengingat (salin pesan), tampil di tab Hari ini untuk admin. */
+/** Kotak keluar pengingat (salin pesan), tampil di tab Matn untuk admin. */
 export function KotakPesan() {
   const [daftar, setDaftar] = createSignal(null)
   const [galat, setGalat] = createSignal(null)
@@ -37,7 +37,7 @@ export function KotakPesan() {
   )
 }
 
-/** Ukuran keberhasilan, segmen Laporan di tab Kelas. */
+/** Ukuran keberhasilan, segmen Laporan di lembar Kelola kelas. */
 export function Laporan() {
   const [ukuran, setUkuran] = createSignal(null)
   const [galat, setGalat] = createSignal(null)
