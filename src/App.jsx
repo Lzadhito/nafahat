@@ -1,6 +1,7 @@
 import { For, Match, onSettled, Show, Switch } from 'solid-js'
 import { galatMasuk, mulaiSesi, saya, siap } from './api.js'
 import { bagianJalur, jalur, lembar, pergi, tabAktif, tabUntuk } from './rute.js'
+import { bisaTampilMurid, setTampilMurid, tampilMurid } from './lib/tampilan.js'
 import Akun from './layar/Akun.jsx'
 import BukuKoreksi from './layar/BukuKoreksi.jsx'
 import HariIni from './layar/HariIni.jsx'
@@ -22,6 +23,17 @@ const IKON = {
   '/': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14C17 4 14 4.5 12 6z" /><path d="M12 6v14" /></svg>,
   // Mufradat: kartu kata berhuruf Arab.
   '/kata': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4" /><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none">ع</text></svg>,
+}
+
+/** Admin yang juga murid bisa beralih tampilan; kembali ke layar utama karena isinya bisa berubah. */
+function PilihTampilan() {
+  const pilih = (murid) => { setTampilMurid(murid); pergi('/') }
+  return (
+    <div class="join" role="group" aria-label="Tampilan">
+      <button class={`btn btn-xs join-item ${tampilMurid() ? 'btn-primary' : 'btn-ghost border border-base-300'}`} aria-pressed={tampilMurid()} onClick={() => pilih(true)}>Murid</button>
+      <button class={`btn btn-xs join-item ${tampilMurid() ? 'btn-ghost border border-base-300' : 'btn-primary'}`} aria-pressed={!tampilMurid()} onClick={() => pilih(false)}>Admin</button>
+    </div>
+  )
 }
 
 /** Lembar layar penuh: judul + tombol tutup di atas, tanpa tab bawah. */
@@ -47,7 +59,10 @@ export default function App() {
             <div class="mx-auto max-w-xl p-3 pb-24 pt-[max(.75rem,env(safe-area-inset-top))]">
               <header class="mb-3 flex items-center justify-between">
                 <h1 class="merek text-2xl">Nafahat</h1>
-                <button class="btn btn-sm btn-ghost rounded-full border border-base-300" onClick={() => pergi('/akun')} aria-label="Akun dan pengaturan">{orang().nama} ⚙︎</button>
+                <div class="flex min-w-0 items-center gap-2">
+                  <Show when={bisaTampilMurid(orang())}><PilihTampilan /></Show>
+                  <button class="btn btn-sm btn-ghost min-w-0 rounded-full border border-base-300" onClick={() => pergi('/akun')} aria-label="Akun dan pengaturan"><span class="truncate">{orang().nama}</span> ⚙︎</button>
+                </div>
               </header>
               <main>
                 <Switch fallback={<HariIni />}>
