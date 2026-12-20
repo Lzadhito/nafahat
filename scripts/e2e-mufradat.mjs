@@ -59,6 +59,13 @@ p.on('pageerror', (e) => { galatHalaman.push(e.message); console.log('  [pageerr
 const fotoLuar = async (nama) => { if (o.gambar) { await tidur(400); mkdirSync(o.gambar, { recursive: true }); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 80 }) } }
 
 const foto = fotoLuar
+// Urutan tampil kata dalam satu baris ayat harus kanan-ke-kiri: tiap kata (dan tanda kosong) berikutnya
+// berada di kiri kata sebelumnya bila sebaris, atau di baris bawah.
+const urutanRtl = (sel, p) => p.locator(sel).first().evaluate((el) => {
+  const kotak = [...el.children].filter((c) => c.matches('.arab-quran, [data-kosong]')).map((c) => c.getBoundingClientRect())
+  return kotak.length > 1 && kotak.every((b, i) => i === 0 || (Math.abs(b.top - kotak[i - 1].top) < 4 ? b.right <= kotak[i - 1].left + 1 : b.top > kotak[i - 1].top))
+})
+const cekRtl = new Set()
 async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
   const foto = p === halaman ? fotoLuar : async () => {}
   const jenis = new Set()
@@ -91,9 +98,10 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
       await p.getByRole('button', { name: 'Periksa' }).click()
     } else if (judul === 'Lengkapi ayat ini') {
       await foto('5-lengkapi-ayat')
+      if (!cekRtl.has('E6')) { cekRtl.add('E6'); catat(await urutanRtl('[data-ayat-e6]', p), 'lengkapi ayat: kata dan tanda kosong tersusun kanan-ke-kiri') }
       // Kata yang hilang: cari ayat uji dengan urutan kata yang tampil.
       const terlihat = (await p.locator('.rounded-box .arab-quran').allInnerTexts()).map((t) => t.trim())
-      const teksKosong = await p.evaluate(() => { const d = document.querySelector('.rounded-box p'); return [...d.childNodes].map((n) => (n.classList?.contains('border-dashed') ? '_' : n.textContent?.trim())).filter((x) => x && x !== '…') })
+      const teksKosong = await p.evaluate(() => { const d = document.querySelector('[data-ayat-e6]'); return [...d.childNodes].map((n) => (n.classList?.contains('border-dashed') ? '_' : n.textContent?.trim())).filter((x) => x && x !== '…') })
       const iKosong = teksKosong.indexOf('_')
       let jawab = null
       for (const s of [1, 112]) for (const ay of dataUji(s).ayat) {
@@ -106,6 +114,7 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
       await p.getByRole('button', { name: 'Periksa' }).click()
     } else if (judul === 'Susun arti potongan ayat ini') {
       await foto('6-susun-arti')
+      if (!cekRtl.has('E7')) { cekRtl.add('E7'); catat(await urutanRtl('p.text-center[dir=rtl]', p), 'susun arti: potongan ayat tersusun kanan-ke-kiri') }
       for (const ar of (await p.locator('p.text-center .arab-quran').allInnerTexts()).map((t) => t.trim())) await p.locator('.flex-wrap.justify-center').getByRole('button', { name: artiDari(ar), exact: true }).click()
       await p.getByRole('button', { name: 'Periksa' }).click()
     } else if (judul === 'Ketik arti kata ini') {
