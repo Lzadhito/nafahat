@@ -1,5 +1,6 @@
 // Router hash sederhana: #/jalur/bagian. Tautan masuk (#t=…) ditangani di api.js sebelum router jalan.
-// Aplikasi hanya untuk HP: 2–3 tab di bawah, sisanya lembar layar penuh (tanpa tab) untuk kerja yang butuh fokus.
+// Aplikasi hanya untuk HP. Dua tab untuk semua peran, satu per fitur utama: Matn (setoran) dan Mufradat.
+// Sisanya lembar layar penuh (tanpa tab): kerja fokus, arsip (Buku koreksi), dan pengelolaan (Kelola kelas).
 import { createSignal } from 'solid-js'
 
 /** Jalur lama (tautan di pesan pengingat yang sudah terkirim) diarahkan ke jalur baru. */
@@ -37,22 +38,22 @@ export function lembar(j) {
   if (j === '/kata/atur') return { judul: 'Pengaturan belajar', induk: '/kata' }
   if (j === '/kata/sumber') return { judul: 'Sumber dan atribusi', induk: '/kata' }
   if (j === '/uji') return { judul: 'Uji rekam (fase 0)', induk: '/akun' }
+  if (j === '/koreksi') return { judul: 'Buku koreksi', induk: '/' }
   if (b[0] === 'koreksi' && b[1]) return { judul: 'Hasil koreksi', induk: '/koreksi' }
   if (b[0] === 'ustadz' && b[1] === 'koreksi' && b[2]) return { judul: 'Koreksi setoran', induk: '/' }
   if (b[0] === 'kelas' && b[1] === 'matn' && b[2]) return { judul: 'Periksa matn', induk: '/kelas/matn' }
+  if (b[0] === 'kelas') return { judul: 'Kelola kelas', induk: '/' }
   return null
 }
 
-/** Tab bawah per peran; orang dengan beberapa peran mendapat gabungannya. */
-export const tabUntuk = (peran) => [
-  { j: '/', t: 'Hari ini' },
+/** Tab bawah: sama untuk semua peran, satu per fitur utama. Peran hanya mengubah isi tab Matn. */
+export const tabUntuk = () => [
+  { j: '/', t: 'Matn' },
   { j: '/kata', t: 'Mufradat' },
-  ...(peran.includes('peserta') ? [{ j: '/koreksi', t: 'Koreksi' }] : []),
-  ...(peran.some((p) => p === 'ustadz' || p === 'admin') ? [{ j: '/kelas', t: 'Kelas' }] : []),
 ]
 export const tabAktif = (j, tab) => (tab === '/' ? j === '/' : j === tab || j.startsWith(tab + '/'))
 
-/** Segmen di tab Kelas. */
+/** Segmen di lembar Kelola kelas. */
 export const segmenKelas = (peran) => {
   const admin = peran.includes('admin')
   return [
