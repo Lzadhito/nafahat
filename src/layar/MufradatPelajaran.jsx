@@ -26,7 +26,7 @@ function KonteksAyat(props) {
   return (
     <Show when={ay()}>{(a) => (
       <div class="rounded-box bg-base-200 p-3 text-center">
-        <p class="text-xs font-bold opacity-60">QS. {props.namaSurah}: {a().a}</p>
+        <p class="mb-3 text-xs font-bold opacity-60">QS. {props.namaSurah}: {a().a}</p>
         <p class="leading-loose" dir="rtl" lang="ar"><For each={a().kata}>{(k) => <><Arab class={`text-2xl ${k.p === props.kata.p ? 'rounded bg-accent/40 px-1' : 'opacity-80'}`}>{k.ar}</Arab>{' '}</>}</For></p>
         <Show when={a().terjemah}><p class="mt-1 text-sm opacity-80">{a().terjemah}</p></Show>
       </div>
