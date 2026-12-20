@@ -2,6 +2,7 @@ import { createSignal, For, onSettled, Show } from 'solid-js'
 import { api, saya } from '../api.js'
 import { arahkan, pergi } from '../rute.js'
 import { tampilLokal } from '../lib/waktu.js'
+import { peranTampil } from '../lib/tampilan.js'
 import Antrean from './Antrean.jsx'
 import { KotakPesan } from './AdminPesan.jsx'
 
@@ -15,7 +16,7 @@ const JANGKAR = { antrean: 'antrean', persetujuan: 'persetujuan' }
 export default function HariIni() {
   const [tindakan, setTindakan] = createSignal(null)
   const [galat, setGalat] = createSignal(null)
-  const peran = () => saya().peran
+  const peran = peranTampil
   onSettled(() => { api('/api/beranda').then((d) => setTindakan(d.tindakan)).catch((e) => setGalat(e.message)) })
   function buka(t) {
     const j = arahkan(t.tautan)
