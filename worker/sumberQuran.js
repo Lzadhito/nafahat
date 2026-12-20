@@ -7,6 +7,14 @@ export const QF_API = 'https://apis.quran.foundation/content/api/v4'
 export const QURANENC = 'https://quranenc.com/api/v1/translation/sura/indonesian_affairs'
 
 export class TanpaKunci extends Error {}
+/** Kegagalan sumber luar. `langkah` dan `status` aman ditampilkan (tanpa rahasia) agar penyebabnya bisa dilacak. */
+export class SumberGagal extends Error {
+  constructor(langkah, status, pesan) {
+    super(pesan)
+    this.langkah = langkah
+    this.status = status
+  }
+}
 
 let token = null // { nilai, habis }
 async function tokenQF(env, f) {
@@ -17,7 +25,7 @@ async function tokenQF(env, f) {
     headers: { authorization: `Basic ${btoa(`${env.QF_CLIENT_ID}:${env.QF_CLIENT_SECRET}`)}`, 'content-type': 'application/x-www-form-urlencoded' },
     body: 'grant_type=client_credentials&scope=content',
   })
-  if (!r.ok) throw new Error(`Token Quran Foundation ditolak (HTTP ${r.status})`)
+  if (!r.ok) throw new SumberGagal('token-qf', r.status, `Token Quran Foundation ditolak (HTTP ${r.status})`)
   const d = await r.json()
   token = { nilai: d.access_token, habis: Date.now() + (d.expires_in ?? 3600) * 1000 }
   return token.nilai
@@ -29,7 +37,7 @@ async function kataQF(env, surah, f) {
   for (let hal = 1, total = 1; hal <= total; hal++) {
     const url = `${QF_API}/verses/by_chapter/${surah}?language=id&words=true&word_fields=text_uthmani&per_page=50&page=${hal}`
     const r = await f(url, { headers: { 'x-auth-token': t, 'x-client-id': env.QF_CLIENT_ID, accept: 'application/json' } })
-    if (!r.ok) throw new Error(`Quran Foundation HTTP ${r.status}`)
+    if (!r.ok) throw new SumberGagal('kata-qf', r.status, `Quran Foundation HTTP ${r.status}`)
     const d = await r.json()
     total = d.pagination?.total_pages ?? 1
     for (const v of d.verses) ayat.push({
@@ -42,7 +50,7 @@ async function kataQF(env, surah, f) {
 
 async function terjemahKemenag(surah, f) {
   const r = await f(`${QURANENC}/${surah}`, { headers: { accept: 'application/json' } })
-  if (!r.ok) throw new Error(`QuranEnc HTTP ${r.status}`)
+  if (!r.ok) throw new SumberGagal('terjemah-quranenc', r.status, `QuranEnc HTTP ${r.status}`)
   const d = await r.json()
   return new Map(d.result.map((x) => [Number(x.aya), x.translation]))
 }

@@ -3,7 +3,7 @@
 import { ATURAN_MUFRADAT, istiqamah, jatuhTempo, lulusPenempatan, tingkatSesudah, xpUntuk } from '../src/lib/mufradat/jadwal.js'
 import { AL_FATIHAH, cariBagian } from '../src/lib/mufradat/jalur.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
-import { ambilSurah, TanpaKunci } from './sumberQuran.js'
+import { ambilSurah, TanpaKunci, SumberGagal } from './sumberQuran.js'
 import { bacaJson, galat, json } from './util.js'
 
 const KUNCI_SAH = /^[A-Za-z0-9_-]{8,64}$/
@@ -91,7 +91,8 @@ export async function ruteMufradat(request, env, p, orang) {
     } catch (e) {
       if (e instanceof TanpaKunci) return galat(503, 'Data kata belum tersedia: kunci Quran Foundation belum dipasang di server.')
       console.error(e)
-      return galat(502, 'Sumber data kata sedang tidak bisa dihubungi. Coba lagi nanti.')
+      const rinci = e instanceof SumberGagal ? ` [${e.langkah}${e.status ? ` HTTP ${e.status}` : ''}]` : ` [${e?.name ?? 'Error'}]`
+      return galat(502, `Sumber data kata sedang tidak bisa dihubungi. Coba lagi nanti.${rinci}`)
     }
   }
   if (p[1] === 'saya' && m === 'GET') return json(await ringkasanMufradat(env, orang))
