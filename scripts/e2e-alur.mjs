@@ -64,6 +64,28 @@ async function halaman(siapa, jalur = '/') {
 const klik = (p, nama, opsi = {}) => p.getByRole('button', { name: nama, ...opsi })
 
 try {
+  // 0. Layar masuk: satu kotak menerima pesan WhatsApp utuh (ditempel) maupun kode masuk
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } })
+    const p = await ctx.newPage()
+    await p.goto(ALAMAT + '/')
+    const kotak = p.getByLabel('Tautan atau kode masuk')
+    await kotak.waitFor()
+    await p.screenshot({ path: join(tmp, '00-masuk.png') })
+    const pesanWa = `Assalamu alaikum. Tautan masuk Nafahat Anda: ${ALAMAT}/#t=tautan-lain jangan dibagikan.`
+    await kotak.focus()
+    await p.evaluate((t) => { const d = new DataTransfer(); d.setData('text/plain', t); document.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })) }, pesanWa)
+    await p.getByText(/Assalamu/).waitFor({ timeout: 5000 }).catch(() => {})
+    catat(await p.getByText(/Assalamu/).isVisible(), 'Masuk: menempel pesan WhatsApp utuh langsung masuk')
+    const { kode } = await (await fetch(ALAMAT + '/api/kode', { method: 'POST', headers: { authorization: 'Bearer sesi-lain' } })).json()
+    const p2 = await ctx.browser().newContext({ viewport: { width: 390, height: 844 } }).then((c) => c.newPage())
+    await p2.goto(ALAMAT + '/')
+    await p2.getByLabel('Tautan atau kode masuk').fill(kode.toLowerCase())
+    await p2.getByRole('button', { name: 'Masuk' }).click()
+    await p2.getByText(/Assalamu/).waitFor({ timeout: 5000 }).catch(() => {})
+    catat(await p2.getByText(/Assalamu/).isVisible(), 'Masuk: kode masuk diketik di kotak yang sama')
+    await p2.context().close(); await ctx.close()
+  }
   // 1. Admin menyiapkan halaman dari HTML ala turath (disusun dari Tanzil)
   const ayat = mushaf.ayat(6, 1) // bahan teks uji
   const kalimat = tanzil[1].split(' ').slice(0, 3).join(' ')

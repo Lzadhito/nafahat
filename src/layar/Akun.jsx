@@ -34,7 +34,7 @@ export default function Akun() {
       </div></div>
       <div class="card bg-base-200"><div class="card-body gap-2 p-4">
         <h2 class="card-title text-base">Kode masuk</h2>
-        <p class="text-sm">Untuk masuk di ikon layar utama atau browser lain tanpa tautan. Berlaku 10 menit dan sekali pakai.</p>
+        <p class="text-sm">Untuk masuk di perangkat atau ikon layar utama lain: ketik kode ini di kotak layar masuk di sana. Berlaku 10 menit, sekali pakai.</p>
         <button class="btn btn-sm self-start" onClick={buatKode}>Buat kode masuk</button>
         <Show when={kode()}>{(k) => <p class="font-mono text-3xl tracking-widest" data-uji="kode">{k().kode}</p>}</Show>
       </div></div>

@@ -1,49 +1,52 @@
 import { createSignal, Show } from 'solid-js'
-import { masukKode, masukTautan } from '../api.js'
+import { masuk } from '../api.js'
+import { bacaIsianMasuk } from '../lib/masuk.js'
 
+/**
+ * Satu kotak, satu tombol. Kotak menerima apa saja yang dimiliki orang: tautan pribadi utuh,
+ * seluruh pesan WhatsApp yang memuat tautan itu, tokennya saja, atau kode masuk 8 huruf.
+ * Menempel isian yang sah langsung memasukkan tanpa perlu menekan tombol.
+ */
 export default function Masuk(props) {
-  const [kode, setKode] = createSignal('')
+  const [isi, setIsi] = createSignal('')
   const [galat, setGalat] = createSignal(null)
-  const [tautan, setTautan] = createSignal('')
-  const [galatTautan, setGalatTautan] = createSignal(null)
   const [sibuk, setSibuk] = createSignal(false)
-  async function kirimKode(e) {
-    e.preventDefault()
+  async function kirim(teks = isi()) {
+    if (sibuk()) return
     setSibuk(true); setGalat(null)
-    try { await masukKode(kode()) } catch (err) { setGalat(err.message) } finally { setSibuk(false) }
+    try { await masuk(teks) } catch (err) { setGalat(err.message) } finally { setSibuk(false) }
   }
-  async function kirimTautan(e) {
+  function tempel(e) {
+    const teks = e.clipboardData?.getData('text') ?? ''
+    if (!bacaIsianMasuk(teks)) return
     e.preventDefault()
-    setSibuk(true); setGalatTautan(null)
-    try { await masukTautan(tautan()) } catch (err) { setGalatTautan(err.message) } finally { setSibuk(false) }
+    setIsi(teks.trim())
+    kirim(teks)
   }
   return (
-    <div class="mx-auto max-w-md space-y-4 p-4">
-      <h1 class="merek text-3xl">Nafahat</h1>
-      <p>Buka aplikasi ini lewat <b>tautan pribadi</b> dari admin (biasanya lewat WhatsApp). Tautan itu rahasia; jangan dibagikan.</p>
-      <Show when={props.galat}><div role="alert" class="alert alert-warning text-sm">{props.galat}</div></Show>
-      <form class="card bg-base-200" onSubmit={kirimTautan}>
-        <div class="card-body gap-2 p-4">
-          <h2 class="card-title text-base">Tautan tidak terbuka?</h2>
-          <p class="text-sm">Tempel tautan pribadi dari admin di sini (boleh seluruh tautan atau bagian setelah <code>#t=</code>).</p>
-          <div class="join w-full">
-            <input class="input join-item w-full font-mono text-xs" placeholder="https://…/#t=…" autocomplete="off" autocapitalize="off" value={tautan()} onInput={(e) => setTautan(e.currentTarget.value)} />
-            <button class="btn btn-primary join-item" disabled={sibuk() || tautan().trim().length < 16}>Masuk</button>
-          </div>
-          <Show when={galatTautan()}><p class="text-error text-sm">{galatTautan()}</p></Show>
-        </div>
+    <div class="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
+      <div class="space-y-2">
+        <h1 class="merek text-4xl">Nafahat</h1>
+        <p class="text-lg">Tempel tautan masuk dari admin di sini.</p>
+      </div>
+      <Show when={galat() ?? props.galat}><div role="alert" class="alert alert-warning text-sm">{galat() ?? props.galat}</div></Show>
+      <form class="space-y-3" onSubmit={(e) => { e.preventDefault(); kirim() }}>
+        <input
+          class="input input-lg w-full"
+          aria-label="Tautan atau kode masuk"
+          placeholder="Tempel tautan di sini"
+          autocomplete="off" autocapitalize="off" spellcheck={false}
+          value={isi()} onInput={(e) => setIsi(e.currentTarget.value)} onPaste={tempel}
+          data-uji="isian-masuk"
+        />
+        <button class="btn btn-primary btn-lg w-full" disabled={sibuk() || !bacaIsianMasuk(isi())}>
+          {sibuk() ? 'Memeriksa…' : 'Masuk'}
+        </button>
       </form>
-      <form class="card bg-base-200" onSubmit={kirimKode}>
-        <div class="card-body gap-2 p-4">
-          <h2 class="card-title text-base">Sudah masuk di browser lain?</h2>
-          <p class="text-sm">Dari aplikasi yang sudah masuk, buka Pengaturan lalu ketuk "Buat kode masuk". Ketik kodenya di sini (berlaku 10 menit, sekali pakai).</p>
-          <div class="join w-full">
-            <input class="input join-item w-full font-mono uppercase tracking-widest" placeholder="ABCD-2345" autocomplete="off" autocapitalize="characters" value={kode()} onInput={(e) => setKode(e.currentTarget.value)} />
-            <button class="btn btn-primary join-item" disabled={sibuk() || kode().replace(/[^A-Za-z0-9]/g, '').length < 8}>Masuk</button>
-          </div>
-          <Show when={galat()}><p class="text-error text-sm">{galat()}</p></Show>
-        </div>
-      </form>
+      <p class="text-sm opacity-70">
+        Tautannya ada di pesan WhatsApp dari admin. Belum punya? Minta kepada admin.
+        Kalau diberi kode 8 huruf (dari Akun di perangkat lain), ketik kode itu di kotak yang sama.
+      </p>
     </div>
   )
 }
