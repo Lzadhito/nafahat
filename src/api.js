@@ -1,7 +1,6 @@
 // Sesi di perangkat ini disimpan di localStorage. Tautan pribadi berbentuk https://…/#t=TOKEN
 // (fragmen tidak dikirim ke server dan tidak masuk log) dan hanya ditukar menjadi sesi.
 import { createSignal } from 'solid-js'
-import { bacaIsianMasuk } from './lib/masuk.js'
 
 const KUNCI = 'nafahat-sesi'
 
@@ -29,14 +28,12 @@ async function tukar(path, isi) {
   simpan(data.sesi)
   setSaya(data.orang)
 }
-/** Masuk dari satu kotak: tautan pribadi (utuh/token) atau kode masuk. */
-export async function masuk(teks) {
-  const isi = bacaIsianMasuk(teks)
-  if (!isi) throw new Error('Tempel tautan masuk dari admin, atau ketik kode 8 huruf.')
-  setGalatMasuk(null)
-  return isi.jenis === 'kode' ? tukar('/api/masuk-kode', { kode: isi.kode }) : tukar('/api/masuk', { token: isi.token })
-}
+/** Setelah keluar, jangan langsung masuk otomatis lagi sampai tombol Google diketuk. */
+const KELUAR = 'nafahat-baru-keluar'
+export const baruKeluar = () => localStorage.getItem(KELUAR) === '1'
 
+/** Tukar ID token "Masuk dengan Google" menjadi sesi. */
+export const masukGoogle = (credential) => { localStorage.removeItem(KELUAR); return tukar('/api/masuk-google', { credential }) }
 /** Dipanggil sekali saat aplikasi dibuka: tukar tautan bila ada, lalu pulihkan sesi. */
 export async function mulaiSesi() {
   const m = location.hash.match(/[#&]t=([^&]+)/)
@@ -45,7 +42,7 @@ export async function mulaiSesi() {
     try { await tukar('/api/masuk', { token: decodeURIComponent(m[1]) }) } catch (e) { setGalatMasuk(e.message) }
   } else if (token()) {
     try { setSaya(await api('/api/saya')) } catch (e) {
-      if (e.status === 401) { hapusSesi(); setGalatMasuk('Akses Anda sudah dicabut atau berakhir. Minta tautan baru kepada admin.') }
+      if (e.status === 401) { hapusSesi(); setGalatMasuk('Akses Anda sudah dicabut atau berakhir. Silakan masuk lagi.') }
       else setGalatMasuk(`Tidak bisa menghubungi server: ${e.message}`)
     }
   }
@@ -53,5 +50,6 @@ export async function mulaiSesi() {
 }
 export async function keluar() {
   try { await api('/api/keluar', { method: 'POST' }) } catch {}
+  localStorage.setItem(KELUAR, '1')
   hapusSesi()
 }

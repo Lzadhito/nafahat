@@ -1,52 +1,54 @@
-import { createSignal, Show } from 'solid-js'
-import { masuk } from '../api.js'
-import { bacaIsianMasuk } from '../lib/masuk.js'
+import { createSignal, onSettled, Show } from 'solid-js'
+import { baruKeluar, masukGoogle } from '../api.js'
+
+const SKRIP_GOOGLE = 'https://accounts.google.com/gsi/client'
+const muatSkrip = () => window.google?.accounts?.id ? Promise.resolve() : new Promise((jadi, gagal) => {
+  const s = Object.assign(document.createElement('script'), { src: SKRIP_GOOGLE, async: true, onload: jadi, onerror: () => gagal(new Error('Tidak bisa memuat tombol Google. Periksa internet lalu muat ulang.')) })
+  document.head.append(s)
+})
 
 /**
- * Satu kotak, satu tombol. Kotak menerima apa saja yang dimiliki orang: tautan pribadi utuh,
- * seluruh pesan WhatsApp yang memuat tautan itu, tokennya saja, atau kode masuk 8 huruf.
- * Menempel isian yang sah langsung memasukkan tanpa perlu menekan tombol.
+ * Satu jalan masuk: tombol "Masuk dengan Google". Orang yang pernah masuk di browser ini
+ * langsung dimasukkan otomatis (auto select), kecuali baru saja menekan Keluar.
+ * Tautan pribadi dari admin (/#t=…) tetap langsung memasukkan saat diketuk dari WhatsApp.
  */
 export default function Masuk(props) {
-  const [isi, setIsi] = createSignal('')
   const [galat, setGalat] = createSignal(null)
   const [sibuk, setSibuk] = createSignal(false)
-  async function kirim(teks = isi()) {
-    if (sibuk()) return
+  const [tidakSiap, setTidakSiap] = createSignal(false)
+  let wadah
+
+  async function terima({ credential }) {
     setSibuk(true); setGalat(null)
-    try { await masuk(teks) } catch (err) { setGalat(err.message) } finally { setSibuk(false) }
+    try { await masukGoogle(credential) } catch (e) { setGalat(e.message) } finally { setSibuk(false) }
   }
-  function tempel(e) {
-    const teks = e.clipboardData?.getData('text') ?? ''
-    if (!bacaIsianMasuk(teks)) return
-    e.preventDefault()
-    setIsi(teks.trim())
-    kirim(teks)
-  }
+
+  onSettled(() => {
+    (async () => {
+      try {
+        const { google_client_id: clientId } = await (await fetch('/api/konfig')).json()
+        if (!clientId) { setTidakSiap(true); return }
+        await muatSkrip()
+        const id = window.google.accounts.id
+        id.initialize({ client_id: clientId, callback: terima, auto_select: !baruKeluar(), use_fedcm_for_prompt: true, cancel_on_tap_outside: false })
+        id.renderButton(wadah, { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', locale: 'id', width: Math.min(wadah.clientWidth || 320, 400) })
+        if (!baruKeluar()) id.prompt()
+      } catch (e) { setGalat(e.message) }
+    })()
+  })
+
   return (
     <div class="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
       <div class="space-y-2">
         <h1 class="merek text-4xl">Nafahat</h1>
-        <p class="text-lg">Tempel tautan masuk dari admin di sini.</p>
+        <p class="text-lg">Masuk dengan akun Google Anda.</p>
       </div>
       <Show when={galat() ?? props.galat}><div role="alert" class="alert alert-warning text-sm">{galat() ?? props.galat}</div></Show>
-      <form class="space-y-3" onSubmit={(e) => { e.preventDefault(); kirim() }}>
-        <input
-          class="input input-lg w-full"
-          aria-label="Tautan atau kode masuk"
-          placeholder="Tempel tautan di sini"
-          autocomplete="off" autocapitalize="off" spellcheck={false}
-          value={isi()} onInput={(e) => setIsi(e.currentTarget.value)} onPaste={tempel}
-          data-uji="isian-masuk"
-        />
-        <button class="btn btn-primary btn-lg w-full" disabled={sibuk() || !bacaIsianMasuk(isi())}>
-          {sibuk() ? 'Memeriksa…' : 'Masuk'}
-        </button>
-      </form>
-      <p class="text-sm opacity-70">
-        Tautannya ada di pesan WhatsApp dari admin. Belum punya? Minta kepada admin.
-        Kalau diberi kode 8 huruf (dari Akun di perangkat lain), ketik kode itu di kotak yang sama.
-      </p>
+      <Show when={!tidakSiap()} fallback={<p class="alert text-sm">Masuk dengan Google belum disiapkan. Untuk sementara, buka tautan dari admin.</p>}>
+        <div ref={wadah} class="flex min-h-11 w-full justify-center" data-uji="tombol-google" />
+        <Show when={sibuk()}><p class="text-center text-sm opacity-70">Memeriksa…</p></Show>
+      </Show>
+      <p class="text-sm opacity-70">Pakai email yang sama dengan yang Anda berikan ke admin. Belum terdaftar? Kirim email Anda ke admin.</p>
     </div>
   )
 }

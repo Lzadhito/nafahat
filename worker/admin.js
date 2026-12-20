@@ -23,6 +23,13 @@ async function adminLain(env, kecualiId) {
   return results.some((r) => r.peran.split(',').includes('admin'))
 }
 
+/** Email huruf kecil, null bila kosong, false bila tidak sah. */
+const bersihEmail = (v) => {
+  const e = typeof v === 'string' ? v.trim().toLowerCase() : ''
+  if (!e) return null
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length <= 200 ? e : false
+}
+
 export async function ruteAdmin(request, env, p, orang) {
   if (p[0] !== 'admin' || p[1] !== 'orang') return null
   if (!orang.peran.includes('admin')) return galat(403, 'Khusus admin')
@@ -39,8 +46,11 @@ export async function ruteAdmin(request, env, p, orang) {
     if (!periksaPeran(b.peran)) return galat(400, 'Peran tidak sah')
     const zona = b.zona ?? 'Asia/Jakarta'
     if (!zonaSah(zona)) return galat(400, 'Zona waktu tidak dikenal')
+    const email = bersihEmail(b.email)
+    if (email === false) return galat(400, 'Email tidak sah')
+    if (email && await env.UTAMA.prepare('SELECT 1 FROM orang WHERE email = ?').bind(email).first()) return galat(409, 'Email itu sudah dipakai orang lain')
     const id = idAcak('o')
-    await env.UTAMA.prepare('INSERT INTO orang (id, nama, peran, zona, wa) VALUES (?, ?, ?, ?, ?)').bind(id, nama, b.peran.join(','), zona, b.wa ? String(b.wa).replace(/[^\d]/g, '') : null).run()
+    await env.UTAMA.prepare('INSERT INTO orang (id, nama, peran, zona, wa, email) VALUES (?, ?, ?, ?, ?, ?)').bind(id, nama, b.peran.join(','), zona, b.wa ? String(b.wa).replace(/[^\d]/g, '') : null, email).run()
     return json({ id, tautan: await tautanBaru(env, id) }, 201)
   }
   const id = p[2]
@@ -54,10 +64,13 @@ export async function ruteAdmin(request, env, p, orang) {
     if (!periksaPeran(peran)) return galat(400, 'Peran tidak sah')
     const zona = b.zona ?? o.zona
     if (!zonaSah(zona)) return galat(400, 'Zona waktu tidak dikenal')
+    const email = b.email === undefined ? o.email : bersihEmail(b.email)
+    if (email === false) return galat(400, 'Email tidak sah')
+    if (email && email !== o.email && await env.UTAMA.prepare('SELECT 1 FROM orang WHERE email = ? AND id != ?').bind(email, id).first()) return galat(409, 'Email itu sudah dipakai orang lain')
     const aktif = b.aktif === undefined ? o.aktif : b.aktif ? 1 : 0
     if ((!peran.includes('admin') || !aktif) && o.peran.includes('admin') && !(await adminLain(env, id))) return galat(409, 'Harus tetap ada satu admin aktif')
-    await env.UTAMA.prepare('UPDATE orang SET nama = ?, peran = ?, zona = ?, wa = ?, aktif = ? WHERE id = ?')
-      .bind((b.nama ?? o.nama).trim(), peran.join(','), zona, b.wa === undefined ? o.wa : b.wa ? String(b.wa).replace(/[^\d]/g, '') : null, aktif, id).run()
+    await env.UTAMA.prepare('UPDATE orang SET nama = ?, peran = ?, zona = ?, wa = ?, email = ?, aktif = ? WHERE id = ?')
+      .bind((b.nama ?? o.nama).trim(), peran.join(','), zona, b.wa === undefined ? o.wa : b.wa ? String(b.wa).replace(/[^\d]/g, '') : null, email, aktif, id).run()
     if (!aktif) await cabut(env, id)
     return json({ id })
   }

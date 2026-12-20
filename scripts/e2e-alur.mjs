@@ -64,27 +64,34 @@ async function halaman(siapa, jalur = '/') {
 const klik = (p, nama, opsi = {}) => p.getByRole('button', { name: nama, ...opsi })
 
 try {
-  // 0. Layar masuk: satu kotak menerima pesan WhatsApp utuh (ditempel) maupun kode masuk
+  // 0. Layar masuk: tanpa Client ID tampil petunjuk; dengan Client ID tombol Google memasukkan
+  //    (skrip Google diganti tiruan karena accounts.google.com tidak terjangkau saat uji).
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } })
     const p = await ctx.newPage()
     await p.goto(ALAMAT + '/')
-    const kotak = p.getByLabel('Tautan atau kode masuk')
-    await kotak.waitFor()
-    await p.screenshot({ path: join(tmp, '00-masuk.png') })
-    const pesanWa = `Assalamu alaikum. Tautan masuk Nafahat Anda: ${ALAMAT}/#t=tautan-lain jangan dibagikan.`
-    await kotak.focus()
-    await p.evaluate((t) => { const d = new DataTransfer(); d.setData('text/plain', t); document.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })) }, pesanWa)
-    await p.getByText(/Assalamu/).waitFor({ timeout: 5000 }).catch(() => {})
-    catat(await p.getByText(/Assalamu/).isVisible(), 'Masuk: menempel pesan WhatsApp utuh langsung masuk')
-    const { kode } = await (await fetch(ALAMAT + '/api/kode', { method: 'POST', headers: { authorization: 'Bearer sesi-lain' } })).json()
-    const p2 = await ctx.browser().newContext({ viewport: { width: 390, height: 844 } }).then((c) => c.newPage())
+    await p.getByText('belum disiapkan').waitFor({ timeout: 5000 }).catch(() => {})
+    catat(await p.getByText('belum disiapkan').isVisible(), 'Masuk: tanpa Client ID Google, layar memberi petunjuk')
+    await ctx.close()
+    const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } })
+    const p2 = await ctx2.newPage()
+    let diprompt = false
+    await p2.exposeFunction('catatPrompt', () => { diprompt = true })
+    await p2.route('**/api/konfig', (r) => r.fulfill({ json: { google_client_id: 'klien-uji.apps.googleusercontent.com' } }))
+    await p2.route('https://accounts.google.com/gsi/client', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.google = { accounts: { id: {
+      initialize(o) { window.__g = o },
+      renderButton(el) { const b = document.createElement('button'); b.textContent = 'Masuk dengan Google'; b.onclick = () => window.__g.callback({ credential: 'token-tiruan' }); el.append(b) },
+      prompt() { window.catatPrompt() } } } }` }))
+    let dikirim = null
+    await p2.route('**/api/masuk-google', async (r) => { dikirim = r.request().postDataJSON(); r.fulfill({ json: { sesi: 'sesi-lain', orang: await (await fetch(ALAMAT + '/api/saya', { headers: { authorization: 'Bearer sesi-lain' } })).json() } }) })
     await p2.goto(ALAMAT + '/')
-    await p2.getByLabel('Tautan atau kode masuk').fill(kode.toLowerCase())
-    await p2.getByRole('button', { name: 'Masuk' }).click()
-    await p2.getByText(/Assalamu/).waitFor({ timeout: 5000 }).catch(() => {})
-    catat(await p2.getByText(/Assalamu/).isVisible(), 'Masuk: kode masuk diketik di kotak yang sama')
-    await p2.context().close(); await ctx.close()
+    await p2.getByRole('button', { name: 'Masuk dengan Google' }).waitFor()
+    await p2.screenshot({ path: join(tmp, '00-masuk.png') })
+    catat(diprompt, 'Masuk: masuk otomatis Google ditawarkan saat layar dibuka')
+    await p2.getByRole('button', { name: 'Masuk dengan Google' }).click()
+    await p2.getByText(/Assalamu/).first().waitFor({ timeout: 5000 }).catch(() => {})
+    catat(dikirim?.credential === 'token-tiruan' && await p2.getByRole('button', { name: 'Masuk dengan Google' }).count() === 0, 'Masuk: tombol Google mengirim token dan membuka aplikasi')
+    await ctx2.close()
   }
   // 1. Admin menyiapkan halaman dari HTML ala turath (disusun dari Tanzil)
   const ayat = mushaf.ayat(6, 1) // bahan teks uji
