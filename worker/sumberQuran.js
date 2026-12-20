@@ -3,6 +3,8 @@
 //   (rahasia QF_CLIENT_ID, QF_CLIENT_SECRET; wrangler secret put).
 // - QuranEnc: terjemahan Kementerian Agama RI (indonesian_affairs), apa adanya.
 export const QF_OAUTH = 'https://oauth2.quran.foundation/oauth2/token'
+// Aplikasi production diberi scope halus (konsol: "Quran Scope" = content.quran.read: surah, ayat, kata); "content" polos ditolak (invalid_scope).
+export const QF_SCOPE = 'content.quran.read'
 export const QF_API = 'https://apis.quran.foundation/content/api/v4'
 export const QURANENC = 'https://quranenc.com/api/v1/translation/sura/indonesian_affairs'
 
@@ -24,7 +26,7 @@ async function tokenQF(env, f) {
   const r = await f(QF_OAUTH, {
     method: 'POST',
     headers: { authorization: `Basic ${btoa(`${env.QF_CLIENT_ID}:${env.QF_CLIENT_SECRET}`)}`, 'content-type': 'application/x-www-form-urlencoded' },
-    body: 'grant_type=client_credentials&scope=content',
+    body: new URLSearchParams({ grant_type: 'client_credentials', scope: QF_SCOPE }).toString(),
   })
   if (!r.ok) {
     // Kode galat OAuth (mis. invalid_scope, invalid_client) bukan rahasia; deskripsinya tidak disertakan.
