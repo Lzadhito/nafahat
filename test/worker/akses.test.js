@@ -1,5 +1,6 @@
-import { SELF } from 'cloudflare:test'
+import { env, SELF } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest'
+import { masukAkunGoogle } from '../../worker/auth.js'
 import { BASIS, dengan, kirimJson, sebagai } from './bantu.js'
 
 const publik = (path, isi, ip = '1.1.1.1') => SELF.fetch(BASIS + path, { method: 'POST', body: JSON.stringify(isi), headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip } })
@@ -77,9 +78,23 @@ describe('Admin mengelola orang dan akses', () => {
     expect((await kirimJson(admin, '/api/admin/orang', 'POST', { nama: 'X', peran: ['peserta'], zona: 'Mars/Olympus' })).status).toBe(400)
     expect((await kirimJson(admin, '/api/admin/orang', 'POST', { nama: ' ', peran: ['peserta'] })).status).toBe(400)
   })
-  it('orang bisa punya beberapa peran dan harus tetap ada satu admin aktif', async () => {
-    expect((await kirimJson(admin, '/api/admin/orang/lain', 'PATCH', { peran: ['peserta', 'ustadz'] })).status).toBe(200)
-    expect((await (await sebagai('lain')('/api/saya')).json()).peran).toEqual(['peserta', 'ustadz'])
+  it('admin menjadikan murid ustadz dan mengembalikannya; ustadz bukan murid', async () => {
+    expect((await kirimJson(admin, '/api/admin/orang/lain', 'PATCH', { peran: ['ustadz'] })).status).toBe(200)
+    expect((await (await sebagai('lain')('/api/saya')).json()).peran).toEqual(['ustadz'])
+    expect((await kirimJson(admin, '/api/admin/orang/lain', 'PATCH', { peran: ['peserta', 'ustadz'] })).status).toBe(400)
+    expect((await kirimJson(admin, '/api/admin/orang', 'POST', { nama: 'Ganda', peran: ['ustadz', 'peserta'] })).status).toBe(400)
+    expect((await kirimJson(admin, '/api/admin/orang/lain', 'PATCH', { peran: ['peserta'] })).status).toBe(200)
+    expect((await (await sebagai('lain')('/api/saya')).json()).peran).toEqual(['peserta'])
+  })
+  it('hanya admin yang boleh mengubah peran', async () => {
+    for (const bukanAdmin of ['ustadz', 'lain', 'korea']) {
+      expect((await kirimJson(sebagai(bukanAdmin), '/api/admin/orang/korea', 'PATCH', { peran: ['ustadz'] })).status).toBe(403)
+      expect((await sebagai(bukanAdmin)('/api/admin/orang')).status).toBe(403)
+    }
+    expect((await kirimJson(sebagai(null), '/api/admin/orang/korea', 'PATCH', { peran: ['admin'] })).status).toBe(401)
+    expect((await (await sebagai('korea')('/api/saya')).json()).peran).toEqual(['peserta'])
+  })
+  it('harus tetap ada satu admin aktif', async () => {
     // dito dan admin sama-sama admin: satu boleh dilepas, yang terakhir tidak
     expect((await kirimJson(admin, '/api/admin/orang/admin', 'PATCH', { peran: ['peserta'] })).status).toBe(200)
     expect((await kirimJson(admin, '/api/admin/orang/dito', 'PATCH', { peran: ['peserta'] })).status).toBe(409)
@@ -110,6 +125,28 @@ describe('Masuk dengan Google', () => {
   it('tanpa GOOGLE_CLIENT_ID: konfig kosong dan rute menolak dengan jelas', async () => {
     expect(await (await SELF.fetch(BASIS + '/api/konfig')).json()).toEqual({ google_client_id: null })
     expect((await publik('/api/masuk-google', { credential: 'x' }, '3.3.3.3')).status).toBe(503)
+  })
+  it('akun Google baru otomatis menjadi murid dan masuk; masuk ulang memakai akun yang sama', async () => {
+    const r = await masukAkunGoogle(env, { email: 'baru@contoh.id', nama: 'Fulan Baru' })
+    expect(r.status).toBe(200)
+    const { sesi, orang } = await r.json()
+    expect(orang).toMatchObject({ nama: 'Fulan Baru', peran: ['peserta'], email: 'baru@contoh.id', zona: 'Asia/Jakarta' })
+    expect((await dengan(sesi)('/api/saya')).status).toBe(200)
+    expect((await dengan(sesi)('/api/admin/orang')).status).toBe(403)
+    const lagi = await (await masukAkunGoogle(env, { email: 'baru@contoh.id', nama: 'Nama Lain' })).json()
+    expect(lagi.orang).toMatchObject({ id: orang.id, nama: 'Fulan Baru' })
+    const daftar = await (await admin('/api/admin/orang')).json()
+    expect(daftar.filter((o) => o.email === 'baru@contoh.id')).toHaveLength(1)
+  })
+  it('akun Google tanpa nama memakai awal email; akun yang dinonaktifkan tidak bisa masuk atau mendaftar ulang', async () => {
+    const { orang } = await (await masukAkunGoogle(env, { email: 'tanpanama@contoh.id', nama: '' })).json()
+    expect(orang.nama).toBe('tanpanama')
+    await kirimJson(admin, `/api/admin/orang/${orang.id}`, 'PATCH', { aktif: false })
+    expect((await masukAkunGoogle(env, { email: 'tanpanama@contoh.id', nama: '' })).status).toBe(403)
+  })
+  it('peran tetap dari admin: ustadz yang masuk dengan Google tetap ustadz', async () => {
+    await kirimJson(admin, '/api/admin/orang/ustadz', 'PATCH', { email: 'ustadz@contoh.id' })
+    expect((await (await masukAkunGoogle(env, { email: 'ustadz@contoh.id', nama: 'X' })).json()).orang.peran).toEqual(['ustadz'])
   })
   it('admin mencatat email Google peserta; email ganda ditolak', async () => {
     const b = await (await kirimJson(admin, '/api/admin/orang', 'POST', { nama: 'Surel', peran: ['peserta'], email: ' Surel@Contoh.ID ' })).json()

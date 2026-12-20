@@ -2,7 +2,9 @@
 import { bentukOrang, PERAN } from './auth.js'
 import { bacaJson, galat, idAcak, json, sekarang, sha256, tokenAcak, zonaSah } from './util.js'
 
+// Ustadz bukan murid: 'peserta' dan 'ustadz' tidak boleh bersamaan. Admin boleh juga murid.
 const periksaPeran = (peran) => Array.isArray(peran) && peran.length > 0 && peran.every((x) => PERAN.includes(x)) && new Set(peran).size === peran.length
+  && !(peran.includes('peserta') && peran.includes('ustadz'))
 
 async function tautanBaru(env, orangId) {
   await cabut(env, orangId)
@@ -61,7 +63,7 @@ export async function ruteAdmin(request, env, p, orang) {
     const b = await bacaJson(request)
     if (!b) return galat(400, 'Isi tidak sah')
     const peran = b.peran ?? o.peran.split(',')
-    if (!periksaPeran(peran)) return galat(400, 'Peran tidak sah')
+    if (b.peran !== undefined && !periksaPeran(peran)) return galat(400, 'Peran tidak sah')
     const zona = b.zona ?? o.zona
     if (!zonaSah(zona)) return galat(400, 'Zona waktu tidak dikenal')
     const email = b.email === undefined ? o.email : bersihEmail(b.email)

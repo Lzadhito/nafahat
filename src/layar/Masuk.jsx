@@ -48,7 +48,7 @@ export default function Masuk(props) {
         <div ref={wadah} class="flex min-h-11 w-full justify-center" data-uji="tombol-google" />
         <Show when={sibuk()}><p class="text-center text-sm opacity-70">Memeriksa…</p></Show>
       </Show>
-      <p class="text-sm opacity-70">Pakai email yang sama dengan yang Anda berikan ke admin. Belum terdaftar? Kirim email Anda ke admin.</p>
+      <p class="text-sm opacity-70">Belum punya akun? Cukup masuk dengan Google; Anda otomatis terdaftar sebagai murid.</p>
     </div>
   )
 }

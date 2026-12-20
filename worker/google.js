@@ -15,11 +15,14 @@ export async function ambilKunciGoogle() {
 const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '=')), (c) => c.charCodeAt(0))
 const teks = (s) => JSON.parse(new TextDecoder().decode(b64url(s)))
 
+/** Email (huruf kecil) bila token sah untuk clientId, selain itu null. */
+export const emailDariTokenGoogle = async (...a) => (await akunDariTokenGoogle(...a))?.email ?? null
+
 /**
- * Mengembalikan email (huruf kecil) bila token sah untuk clientId, selain itu null.
+ * { email (huruf kecil), nama } bila token sah untuk clientId, selain itu null.
  * `ambilKunci` dapat diganti di uji.
  */
-export async function emailDariTokenGoogle(token, clientId, ambilKunci = ambilKunciGoogle, kini = Date.now()) {
+export async function akunDariTokenGoogle(token, clientId, ambilKunci = ambilKunciGoogle, kini = Date.now()) {
   if (typeof token !== 'string' || !clientId) return null
   const bagian = token.split('.')
   if (bagian.length !== 3) return null
@@ -35,5 +38,6 @@ export async function emailDariTokenGoogle(token, clientId, ambilKunci = ambilKu
   if (!['accounts.google.com', 'https://accounts.google.com'].includes(isi.iss)) return null
   if (typeof isi.exp !== 'number' || isi.exp * 1000 < kini) return null
   if (isi.email_verified !== true || typeof isi.email !== 'string') return null
-  return isi.email.toLowerCase()
+  const nama = typeof isi.name === 'string' ? isi.name.trim().slice(0, 80) : ''
+  return { email: isi.email.toLowerCase(), nama }
 }

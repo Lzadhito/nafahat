@@ -23,5 +23,7 @@ const q = (s) => `'${String(s).replace(/'/g, "''")}'`
 let sql = `INSERT OR IGNORE INTO orang (id, nama, peran, zona) VALUES (${q(id)}, ${q(nama)}, 'peserta,admin', ${q(zona)});`
 if (token) sql += ` INSERT OR IGNORE INTO tautan (sha256, orang_id) VALUES (${q(sha(token))}, ${q(id)});`
 if (email) sql += ` UPDATE orang SET email = ${q(email)}, aktif = 1 WHERE id = ${q(id)} AND NOT EXISTS (SELECT 1 FROM orang WHERE email = ${q(email)} AND id != ${q(id)});`
+// Bila email admin sudah mendaftar sendiri lewat Google (otomatis murid), naikkan akun itu menjadi admin.
+if (email) sql += ` UPDATE orang SET peran = 'peserta,admin', aktif = 1 WHERE email = ${q(email)};`
 execFileSync('pnpm', ['exec', 'wrangler', 'd1', 'execute', 'nafahat-utama', '--remote', '--command', sql], { stdio: ['ignore', 'ignore', 'inherit'] })
 console.log(`Admin pertama siap (${nama}).${email ? ' Masuk dengan Google memakai ADMIN_EMAIL.' : ''}${token ? ' Tautan: <alamat>/#t=<ADMIN_TOKEN>.' : ''}`)

@@ -1,8 +1,10 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { api } from '../api.js'
 
-const PERAN = ['peserta', 'ustadz', 'admin']
 const tautanPenuh = (t) => `${location.origin}/#t=${t}`
+
+/** Label satu kata untuk daftar pengguna. Admin juga murid; ustadz bukan murid. */
+export const labelPeran = (peran) => peran.includes('admin') ? 'Admin' : peran.includes('ustadz') ? 'Ustadz' : 'Murid'
 
 export default function AdminPeserta() {
   const [daftar, setDaftar] = createSignal([])
@@ -25,12 +27,12 @@ export default function AdminPeserta() {
   const tautanBaru = async (o) => { try { tampilkan(o, (await api(`/api/admin/orang/${o.id}/tautan`, { method: 'POST' })).tautan); muat() } catch (e) { setPesan(e.message) } }
   const cabut = async (o) => { try { await api(`/api/admin/orang/${o.id}/tautan`, { method: 'DELETE' }); muat() } catch (e) { setPesan(e.message) } }
   const ubah = async (o, sebagian) => { try { await api(`/api/admin/orang/${o.id}`, { method: 'PATCH', body: sebagian }); setPesan(null); muat() } catch (e) { setPesan(e.message) } }
-  const gantiPeran = (o, p, nyala) => ubah(o, { peran: nyala ? [...new Set([...o.peran, p])] : o.peran.filter((x) => x !== p) })
   const salin = (t) => navigator.clipboard?.writeText(t)
 
   return (
     <div class="space-y-3">
-      <h2 class="text-lg font-bold">Peserta dan akses</h2>
+      <h2 class="text-lg font-bold">Pengguna</h2>
+      <p class="text-sm opacity-70">Setiap akun baru otomatis menjadi murid. Pilih akun yang mengajar lalu jadikan ustadz.</p>
       <Show when={pesan()}><div role="alert" class="alert alert-error text-sm">{pesan()}</div></Show>
       <Show when={tautan()}>{(t) => (
         <div class="card border-warning bg-base-100"><div class="card-body gap-2 p-4 text-sm">
@@ -46,12 +48,17 @@ export default function AdminPeserta() {
 
       <For each={daftar()} fallback={<p class="text-sm opacity-70">Belum ada orang.</p>}>{(o) => (
         <div class="card bg-base-200"><div class="card-body gap-2 p-4 text-sm">
-          <div class="flex items-center justify-between"><b>{o.nama}</b><span class="opacity-70">{o.zona}{o.aktif ? '' : ' · nonaktif'}</span></div>
-          <div class="flex flex-wrap gap-3">
-            <For each={PERAN}>{(p) => (
-              <label class="flex items-center gap-1"><input type="checkbox" class="checkbox checkbox-sm" checked={o.peran.includes(p)} onChange={(e) => gantiPeran(o, p, e.currentTarget.checked)} />{p}</label>
-            )}</For>
+          <div class="flex items-center justify-between gap-2">
+            <b class="truncate">{o.nama}</b>
+            <span class={`badge ${o.peran.includes('ustadz') ? 'badge-secondary' : o.peran.includes('admin') ? 'badge-accent' : 'badge-ghost'}`} data-uji="peran">{labelPeran(o.peran)}{o.aktif ? '' : ' · nonaktif'}</span>
           </div>
+          <Show when={!o.peran.includes('admin')}>
+            <Show when={o.peran.includes('ustadz')} fallback={
+              <button class="btn btn-sm btn-secondary self-start" onClick={() => ubah(o, { peran: ['ustadz'] })}>Jadikan ustadz</button>
+            }>
+              <button class="btn btn-sm btn-outline self-start" onClick={() => ubah(o, { peran: ['peserta'] })}>Kembalikan ke murid</button>
+            </Show>
+          </Show>
           <input class="input input-sm w-full" type="email" placeholder="Email Google" autocapitalize="off" value={o.email ?? ''} onChange={(e) => ubah(o, { email: e.currentTarget.value })} aria-label={`Email Google ${o.nama}`} />
           <p class="opacity-70">Tautan: {o.tautan_aktif ? `aktif (${o.jumlah_sesi} perangkat)` : 'tidak ada / dicabut'}</p>
           <div class="flex flex-wrap gap-2">
@@ -73,12 +80,12 @@ export default function AdminPeserta() {
           <option value="Asia/Makassar">WITA</option>
           <option value="Asia/Jayapura">WIT</option>
         </select>
-        <div class="flex gap-3">
-          <For each={PERAN}>{(p) => (
-            <label class="flex items-center gap-1"><input type="checkbox" class="checkbox checkbox-sm" checked={baru().peran.includes(p)} onChange={(e) => setBaru({ ...baru(), peran: e.currentTarget.checked ? [...baru().peran, p] : baru().peran.filter((x) => x !== p) })} />{p}</label>
+        <div class="flex gap-4">
+          <For each={[['peserta', 'Murid'], ['ustadz', 'Ustadz']]}>{([p, t]) => (
+            <label class="flex items-center gap-1"><input type="radio" name="peran-baru" class="radio radio-sm" checked={baru().peran[0] === p} onChange={() => setBaru({ ...baru(), peran: [p] })} />{t}</label>
           )}</For>
         </div>
-        <button class="btn btn-primary btn-sm self-start" disabled={!baru().nama.trim() || !baru().peran.length}>Tambah</button>
+        <button class="btn btn-primary btn-sm self-start" disabled={!baru().nama.trim()}>Tambah</button>
       </div></form>
     </div>
   )
