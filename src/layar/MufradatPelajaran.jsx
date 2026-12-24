@@ -26,8 +26,8 @@ function KonteksAyat(props) {
   return (
     <Show when={ay()}>{(a) => (
       <div class="rounded-box bg-base-200 p-3 text-center">
-        <p class="text-xs font-bold opacity-60">QS. {props.namaSurah}: {a().a}</p>
-        <p class="leading-loose"><For each={a().kata}>{(k) => <><Arab class={`text-2xl ${k.p === props.kata.p ? 'rounded bg-accent/40 px-1' : 'opacity-80'}`}>{k.ar}</Arab>{' '}</>}</For></p>
+        <p class="mb-3 text-xs font-bold opacity-60">QS. {props.namaSurah}: {a().a}</p>
+        <p class="leading-loose" dir="rtl" lang="ar"><For each={a().kata}>{(k) => <><Arab class={`text-2xl ${k.p === props.kata.p ? 'rounded bg-accent/40 px-1' : 'opacity-80'}`}>{k.ar}</Arab>{' '}</>}</For></p>
         <Show when={a().terjemah}><p class="mt-1 text-sm opacity-80">{a().terjemah}</p></Show>
       </div>
     )}</Show>
@@ -207,9 +207,9 @@ export default function MufradatPelajaran(props) {
               <Match when={s.jenis === 'E3' || s.jenis === 'E6'}>
                 <Show when={s.jenis === 'E6'} fallback={<p class="py-4 text-center text-2xl font-bold">“{s.kata.arti}”</p>}>
                   <div class="rounded-box bg-base-200 p-3 text-center">
-                    <p class="leading-loose">
+                    <p class="leading-loose" dir="rtl" lang="ar" data-ayat-e6>
                       <Show when={s.ayat.terpotong}><span class="opacity-50">… </span></Show>
-                      <For each={s.ayat.kata}>{(k, i) => <>{i() === s.ayat.kosong ? <span class="mx-1 inline-block min-w-16 border-b-4 border-dashed border-primary align-bottom">&nbsp;</span> : <Arab class="text-3xl">{k}</Arab>}{' '}</>}</For>
+                      <For each={s.ayat.kata}>{(k, i) => <>{i() === s.ayat.kosong ? <span class="mx-1 inline-block min-w-16 border-b-4 border-dashed border-primary align-bottom" role="img" aria-label="kata yang dikosongkan" data-kosong>&nbsp;</span> : <Arab class="text-3xl">{k}</Arab>}{' '}</>}</For>
                     </p>
                     <Show when={s.ayat.terjemah}><p class="mt-1 text-sm opacity-80">{s.ayat.terjemah}</p></Show>
                   </div>
@@ -224,7 +224,7 @@ export default function MufradatPelajaran(props) {
                 <SoalPasangan soal={s} selesai={(benar, salahKunci) => catat(s, benar, salahKunci)} />
               </Match>
               <Match when={s.jenis === 'E7'}>
-                <p class="text-center leading-loose"><For each={s.potongan}>{(k) => <><Arab class="text-3xl">{k.ar}</Arab>{' '}</>}</For></p>
+                <p class="text-center leading-loose" dir="rtl" lang="ar"><For each={s.potongan}>{(k) => <><Arab class="text-3xl">{k.ar}</Arab>{' '}</>}</For></p>
                 <div class="flex min-h-28 flex-wrap content-start gap-2 bg-[linear-gradient(transparent_calc(3.5rem-2px),var(--color-base-300)_calc(3.5rem-2px))] bg-[length:100%_3.5rem] py-2" aria-label="Jawabanmu">
                   <For each={susun()}>{(x, i) => <button type="button" class="ubin" disabled={!!cek()} onClick={() => setSusun(susun().filter((_, j) => j !== i()))}>{s.ubin[x]}</button>}</For>
                 </div>

@@ -47,8 +47,8 @@ export default function Antrean() {
       </Show>
       <div class="card bg-base-200"><div class="card-body gap-2 p-3 text-sm">
         <b>Pekan ini, mengoreksi di aplikasi terasa … dibanding WhatsApp</b>
-        <div class="join">
-          <For each={[['lebih-ringan', 'Lebih ringan'], ['sama', 'Sama'], ['lebih-berat', 'Lebih berat']]}>{([n, l]) => <button class={`btn btn-sm join-item ${nilai() === n ? 'btn-primary' : ''}`} onClick={() => beriNilai(n)}>{l}</button>}</For>
+        <div class="join w-full">
+          <For each={[['lebih-ringan', 'Lebih ringan'], ['sama', 'Sama'], ['lebih-berat', 'Lebih berat']]}>{([n, l]) => <button class={`btn btn-sm join-item h-auto min-h-9 min-w-0 flex-1 px-1 ${nilai() === n ? 'btn-primary' : ''}`} onClick={() => beriNilai(n)}>{l}</button>}</For>
         </div>
       </div></div>
       <Show when={antre()} fallback={<span class="loading loading-dots" />}>

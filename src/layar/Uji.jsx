@@ -99,9 +99,9 @@ export default function Uji() {
       <div class="card bg-base-100"><div class="card-body p-4 gap-3">
         <h2 class="card-title text-base">Rekam</h2>
         <Show when={keadaan() === 'siaga'}>
-          <div class="join">
-            <button class={`btn join-item ${cara() === 'A' ? 'btn-active' : ''}`} disabled={!dk.A && dk.A !== ''} onClick={() => setCara('A')}>Cara A · MediaRecorder</button>
-            <button class={`btn join-item ${cara() === 'B' ? 'btn-active' : ''}`} disabled={!dk.B} onClick={() => setCara('B')}>Cara B · MP3</button>
+          <div class="join w-full">
+            <button class={`btn join-item h-auto min-w-0 flex-1 flex-col gap-0 px-2 py-2 ${cara() === 'A' ? 'btn-active' : ''}`} disabled={!dk.A && dk.A !== ''} onClick={() => setCara('A')}><span>Cara A</span><span class="text-xs normal-case opacity-70">MediaRecorder</span></button>
+            <button class={`btn join-item h-auto min-w-0 flex-1 flex-col gap-0 px-2 py-2 ${cara() === 'B' ? 'btn-active' : ''}`} disabled={!dk.B} onClick={() => setCara('B')}><span>Cara B</span><span class="text-xs normal-case opacity-70">MP3</span></button>
           </div>
           <button class="btn btn-primary btn-lg" disabled={!saya() || !dk.mikrofon} onClick={mulai}>● Mulai merekam</button>
         </Show>

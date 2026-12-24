@@ -30,7 +30,7 @@ export default function Penugasan() {
   const samakan = (h) => setPilihan({ ...pilihan(), ...Object.fromEntries((papan()?.peserta ?? []).filter((x) => ['belum-ditugaskan', 'belum-setor'].includes(x.status)).map((x) => [x.orang_id, h])) })
   return (
     <div class="space-y-3">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-lg font-bold">Penugasan pekan</h2>
         <div class="join"><button class="btn btn-sm join-item" onClick={() => geser(-1)}>‹</button><span class="btn btn-sm join-item no-animation">Kamis {pekan()}</span><button class="btn btn-sm join-item" onClick={() => geser(1)}>›</button></div>
       </div>
