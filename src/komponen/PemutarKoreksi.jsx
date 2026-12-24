@@ -50,7 +50,7 @@ export default function PemutarKoreksi(props) {
         <audio preload="auto" src={u} class="hidden" ref={(el) => { els[i()] = el }}
           onEnded={() => { if (els[i() + 1]) { setBagian(i() + 1); els[i() + 1].playbackRate = laju(); els[i() + 1].play() } else setMain(false) }} />
       )}</For>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <button class="btn btn-circle btn-primary" disabled={!urls().length} onClick={toggle} aria-label={main() ? 'Jeda' : 'Putar'}>{main() ? '❚❚' : '▶'}</button>
         <button class="btn btn-sm" disabled={!urls().length} onClick={() => cari(waktuMs() - 5000)}>↺ 5 dtk</button>
         <select class="select select-sm" value={laju()} onChange={(e) => { const v = Number(e.currentTarget.value); setLaju(v); els.forEach((el) => { if (el) el.playbackRate = v }) }}>

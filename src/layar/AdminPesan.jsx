@@ -24,7 +24,7 @@ export function KotakPesan() {
         <For each={d()} fallback={<p class="text-sm opacity-70">Tidak ada pesan yang menunggu.</p>}>{(m) => (
           <div class="card bg-base-200"><div class="card-body gap-2 p-3 text-sm">
             <b>{m.nama}</b>
-            <p class="whitespace-pre-wrap">{teksPesan(m)}</p>
+            <p class="whitespace-pre-wrap wrap-anywhere">{teksPesan(m)}</p>
             <div class="grid grid-cols-2 gap-2">
               <button class="btn btn-sm btn-primary" onClick={() => salin(m)}>{disalin() === m.id ? 'Tersalin' : 'Salin pesan'}</button>
               <Show when={m.wa} fallback={<span />}><a class="btn btn-sm" target="_blank" rel="noopener" href={`https://wa.me/${m.wa}?text=${encodeURIComponent(teksPesan(m))}`}>Buka WhatsApp</a></Show>
