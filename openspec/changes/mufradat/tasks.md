@@ -11,3 +11,4 @@
 - [ ] 6. Gerbang: Dito mencoba Al-Fatihah + satu surah Juz 30 di HP asli (butuh manusia)
 - [ ] 7. Lanjutan (belum dibuat): cek cepat Al-Fatihah saat onboarding, laporan arti kurang tepat
 - [x] 8. Kartu Kata (`src/komponen/KartuKata.jsx`, `GET /api/mufradat/kartu/:lokasi`): akar dan sampai 3 contoh di ayat lain; kata seakar dan contoh ayat ditanyakan di dalam pelajaran (soal E10, `GET /api/mufradat/bonus`). Indeks akar `worker/data/akar.js` dibuat oleh `scripts/buat-akar.mjs`
+- [x] 9. Beda kata yang mirip di Kartu Kata dan soal E9 di akhir sesi (`src/lib/mufradat/mirip.js`, `src/komponen/KataMirip.jsx`, data `data/mufradat/pasangan.json`): 23 pasangan Juz 30 dengan kutipan Tafsir Al-Mukhtashar

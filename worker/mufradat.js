@@ -4,7 +4,7 @@ import { ATURAN_MUFRADAT, istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk } f
 import { AL_FATIHAH, cariBagian } from '../src/lib/mufradat/jalur.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
 import { ambilSurah, TanpaKunci, SumberGagal } from './sumberQuran.js'
-import { kartuKata, kataBonus } from './kartuKata.js'
+import { kartuKata, kataBonus, miripSesi } from './kartuKata.js'
 import { bacaJson, galat, json } from './util.js'
 
 const KUNCI_SAH = /^[A-Za-z0-9_-]{8,64}$/
@@ -119,6 +119,12 @@ export async function ruteMufradat(request, env, p, orang) {
       if (!k.kurang) r.headers.set('cache-control', 'private, max-age=86400')
       return r
     } catch (e) { return galatSumber(e) }
+  }
+  // Pasangan kata mirip untuk soal di satu sesi: ?kata=surah:ayat:kata,…
+  if (p[1] === 'mirip' && m === 'GET') {
+    const lokasi = (new URL(request.url).searchParams.get('kata') ?? '').split(',')
+    if (lokasi.length > 30 || !lokasi.every(lokasiAda)) return galat(400, 'Lokasi kata tidak sah')
+    return json({ pasangan: miripSesi(lokasi) })
   }
   // Kata seakar baru untuk satu pelajaran: ?kata=surah:ayat:kata,…
   if (p[1] === 'bonus' && m === 'GET') {

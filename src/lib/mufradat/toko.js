@@ -34,6 +34,7 @@ export async function muatKartu(lokasi) {
   }
   return kartu.get(lokasi)
 }
+export const muatMirip = async (kata) => (await api(`/api/mufradat/mirip?kata=${kata.map((k) => k.lokasi).join(',')}`)).pasangan
 export const muatBonus = async (kata) => (await api(`/api/mufradat/bonus?kata=${kata.map((k) => k.lokasi).join(',')}`)).bonus
 
 export const [ringkasan, setRingkasan] = createSignal(null)

@@ -2,10 +2,11 @@ import { createSignal, For, onSettled, Show } from 'solid-js'
 import { TINGKAT } from '../lib/mufradat/jadwal.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { muatKartu, ringkasan } from '../lib/mufradat/toko.js'
+import KataMirip from './KataMirip.jsx'
 import { Arab, KonteksAyat, TombolDengar } from './AyatKata.jsx'
 
 /**
- * Kartu Kata: arti, ayat asal, akar, dan sampai 3 contoh di ayat lain. Lembar bawah di atas layar yang sedang terbuka.
+ * Kartu Kata: arti, ayat asal, akar, beda dengan kata yang mirip (bila ada), dan sampai 3 contoh di ayat lain. Lembar bawah di atas layar yang sedang terbuka.
  * props.kata = {ar, arti, lokasi, kunci}; props.tutup().
  */
 export default function KartuKata(props) {
@@ -28,6 +29,7 @@ export default function KartuKata(props) {
             <KonteksAyat ayat={k()} p={k().p} namaSurah={namaSurah(k().surah)} />
             <Show when={k().akar} fallback={<p class="text-sm opacity-70">Kata ini tidak punya data akar kata, jadi belum ada contoh di ayat lain.</p>}>
               <p class="font-bold">Akar <Arab class="text-2xl">{[...k().akar].join(' ')}</Arab> · {k().jumlah} kali di Al-Qur'an</p>
+              <KataMirip pasangan={k().mirip} />
               <Show when={k().contoh.length > 0} fallback={
                 <Show when={!k().kurang}><p class="text-sm opacity-70">Akar kata ini tidak dipakai di ayat lain.</p></Show>
               }>

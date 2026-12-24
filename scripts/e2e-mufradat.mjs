@@ -13,6 +13,7 @@ import { parseArgs } from 'node:util'
 import { getSurahMeta } from 'quran-meta/hafs'
 import { calonBonus, calonContoh, cariAkar } from '../src/lib/mufradat/akar.js'
 import { AKAR } from '../worker/data/akar.js'
+import PASANGAN from '../data/mufradat/pasangan.json' with { type: 'json' }
 import { kerangka } from '../src/lib/mufradat/kata.js'
 import { chromium } from './pw.mjs'
 
@@ -142,6 +143,15 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
       await p.getByPlaceholder(/Ketik artinya/).fill(artiDari(await arabBesar()).toUpperCase() + '!')
       await foto('7-ketik-arti')
       await p.getByRole('button', { name: 'Periksa' }).click()
+    } else if (judul === 'Kenali bedanya') { await foto('16-kenali-beda'); await p.getByRole('button', { name: 'Lanjut' }).click(); continue
+    } else if (judul === 'Kata mana yang dimaksud tafsir ini?') {
+      const kutipan = (await p.locator('[data-kutipan-e9]').innerText()).replace(/[“”]/g, '')
+      const benar = PASANGAN.pasangan.flat().find((k) => k.kutipan === kutipan)
+      await p.getByRole('radio').filter({ hasText: benar.ar }).click()
+      await foto('17-soal-mirip')
+      await p.getByRole('button', { name: 'Periksa' }).click()
+      await p.locator('[data-kata-mirip]').waitFor()
+      await foto('18-soal-mirip-benar')
     } else throw new Error(`Soal tak dikenal: ${judul}`)
     const umpan = await p.getByRole('status').innerText()
     if (/Belum tepat/.test(umpan)) await foto('8-belum-tepat')
@@ -197,13 +207,23 @@ try {
   catat(!(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible()), 'tawaran tes hilang setelah pelajaran Al-Fatihah dimulai')
   catat(await p.getByText('⚡ 10 XP').isVisible() && await p.getByText('🔥 1').isVisible(), 'XP harian dan istiqamah tampil')
   await p.getByRole('button', { name: 'Belajar', exact: true }).click()
-  await jalaniPelajaran()
+  const jenis2 = await jalaniPelajaran()
+  catat(jenis2.has('Kenali bedanya') && jenis2.has('Kata mana yang dimaksud tafsir ini?'), 'pelajaran 2: beda rabb dan ilāh dikenalkan lalu diujikan')
   catat(await p.locator('ul > li .arab-quran').count() === 8, 'tombol Belajar: 4 kata baru disisipi 4 kata lama')
   catat(await p.getByText('+15 XP').isVisible(), 'pelajaran tanpa salah: bonus XP')
   await p.getByRole('button', { name: 'Lanjut' }).click()
   await p.locator('.mushaf .mkata-selesai').first().waitFor()
   catat((await pelajaranDi('.mkata-selesai')).size === 2, 'dua pelajaran menyala di mushaf')
   await foto('1b-jalur-menyala')
+  // Beda kata yang mirip: rabb (1:2:3) dipasangkan dengan ilāh, dengan kutipan tafsir.
+  await p.locator('.mushaf button.mkata-selesai').nth(6).click()
+  const mirip = p.locator('[data-kata-mirip]')
+  await mirip.waitFor()
+  catat(await mirip.getByText('“Tuhan yang telah menciptakanmu dan memeliharamu”').count() === 1 && await mirip.getByText('“sesembahan mereka yang hak”').count() === 1 && await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth), 'Kartu Kata: kata yang mirip berdampingan dengan kutipan tafsir')
+  await mirip.scrollIntoViewIfNeeded()
+  await foto('15-kata-mirip')
+  await dialog.getByRole('button', { name: 'Tutup kartu kata' }).click()
+  await dialog.waitFor({ state: 'detached' })
 
   // Kata lama jatuh tempo: masih lewat tombol yang sama. 8 kata → disisipkan (maks. 6); 12 kata → kata lama saja.
   const majukan = () => wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_kata SET jatuh_tempo = '2020-01-01' WHERE orang_id = 'dito'")

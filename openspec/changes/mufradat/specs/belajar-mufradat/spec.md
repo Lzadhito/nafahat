@@ -53,6 +53,17 @@ Mengetuk kata yang sudah dipelajari SHALL membuka Kartu Kata berisi arti, ayat a
 - **WHEN** akar kata tidak dipakai di ayat lain
 - **THEN** kartu menampilkan ayat asal dan mengatakan bahwa tidak ada contoh lain
 
+### Requirement: Beda kata yang mirip
+Kartu Kata SHALL menampilkan kata lain yang artinya mirip berdampingan dengan kata itu bila ada di daftar pasangan. Bedanya MUST berupa kutipan persis dari tafsir terbitan, dengan sumber dan nomor versinya, bukan tulisan sendiri.
+
+#### Scenario: Kata tidak punya pasangan
+- **WHEN** kata tidak ada di daftar pasangan
+- **THEN** bagian ini tidak ditampilkan
+
+#### Scenario: Beda kata diujikan
+- **WHEN** sesi belajar memuat kata yang punya pasangan
+- **THEN** di akhir sesi muncul soal yang meminta memilih kata menurut kutipan tafsir, paling banyak dua pasangan, didahului perkenalan bila katanya baru; jawaban soal ini tidak mengubah tingkat kata
+
 ### Requirement: Kata seakar dipelajari dan ditanyakan
 Pelajaran baru SHALL memuat paling banyak dua kata lain dari akar yang sama yang belum dikenal, memperkenalkan lalu mengujinya, dan memasukkannya ke jadwal murajaah. Pelajaran SHALL juga menanyakan arti kata seakar di ayat lain (paling banyak dua soal) tanpa mengubah tingkat kata asal.
 

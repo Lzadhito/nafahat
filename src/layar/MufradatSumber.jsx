@@ -4,6 +4,7 @@ export default function MufradatSumber() {
     { n: 'Quran Foundation', t: 'Quran data provided by Quran Foundation. Teks kata (Utsmani), arti per kata bahasa Indonesia, dan audio per kata diambil lewat Content API mereka dan disimpan sementara di server dan perangkat ini.' },
     { n: 'Terjemahan Kementerian Agama RI', t: 'Terjemahan ayat Kementerian Agama RI, lewat QuranEnc.com (indonesian_affairs). Isinya tidak diubah.' },
     { n: 'Quranic Arabic Corpus', t: 'Akar kata di Kartu Kata dan kata bonus: Quranic Arabic Corpus v0.4, © 2011 Kais Dukes, lisensi GPL, versi perbaikan dari github.com/mustafa0x/quran-morphology. Hanya akar, kata dasar, dan lokasinya yang diambil.', u: 'https://corpus.quran.com' },
+    { n: 'Tafsir Al-Mukhtashar', t: 'Kutipan tentang beda kata yang mirip: Terjemahan Al-Mukhtaṣar fī Tafsīr Al-Qur`ān Al-Karīm Berbahasa Indonesia V1.0.0, lewat QuranEnc.com (indonesian_mokhtasar). Isinya tidak diubah; hanya dipotong menjadi kutipan, dan tafsir lengkapnya bisa dibuka. Pasangan katanya dipilih dengan bantuan AI.', u: 'https://quranenc.com/id/browse/indonesian_mokhtasar' },
     { n: 'Qari', t: 'Audio bacaan per kata lewat CDN Quran Foundation (audio.qurancdn.com).' },
     { n: 'quran-meta', t: 'Batas juz dan nama surah bahasa Indonesia (lisensi MIT).' },
     { n: 'KFGQPC HAFS Uthmanic Script', t: 'Huruf Arab Mushaf Madinah dari King Fahd Glorious Quran Printing Complex, dipakai tanpa diubah.' },
