@@ -72,7 +72,7 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
   let sudahSalah = !salahSekali
   await p.locator('progress.progress-success').waitFor()
   for (let langkah = 0; langkah < 60; langkah++) {
-    if (await p.getByText(/(Pelajaran|Murajaah) selesai|^Al-Fatihah dilewati!$|^Kita mulai dari Al-Fatihah$/).isVisible()) return jenis
+    if (await p.getByText(/Pelajaran selesai|^Al-Fatihah dilewati!$|^Kita mulai dari Al-Fatihah$/).isVisible()) return jenis
     const judul = (await p.locator('h2').first().innerText()).replace(/^Ulangi: /, '')
     jenis.add(judul)
     const arabBesar = async () => (await p.locator('.arab-quran.text-5xl').first().innerText()).trim()
@@ -159,23 +159,40 @@ try {
   catat((await pelajaranDi('.mkata-berikut')).has([...berikut0][0].replace('~1', '~2')), 'kata pelajaran 1 menyala; pelajaran 2 berbingkai')
   catat(!(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible()), 'tawaran tes hilang setelah pelajaran Al-Fatihah dimulai')
   catat(await p.getByText('⚡ 10 XP').isVisible() && await p.getByText('🔥 1').isVisible(), 'XP harian dan istiqamah tampil')
-  await p.getByRole('button', { name: /Pelajari \d kata berikutnya/ }).click()
+  await p.getByRole('button', { name: 'Belajar', exact: true }).click()
   await jalaniPelajaran()
+  catat(await p.locator('ul > li .arab-quran').count() === 8, 'tombol Belajar: 4 kata baru disisipi 4 kata lama')
   catat(await p.getByText('+15 XP').isVisible(), 'pelajaran tanpa salah: bonus XP')
   await p.getByRole('button', { name: 'Lanjut' }).click()
   await p.locator('.mushaf .mkata-selesai').first().waitFor()
   catat((await pelajaranDi('.mkata-selesai')).size === 2, 'dua pelajaran menyala di mushaf')
   await foto('1b-jalur-menyala')
 
-  // Murajaah: majukan jatuh tempo lalu muat ulang.
-  wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_kata SET jatuh_tempo = '2020-01-01' WHERE orang_id = 'dito'")
-  await p.reload()
-  await p.getByText(/Murajaah \d+ kata/).waitFor()
-  await foto('10-murajaah-tersedia')
-  await p.getByText(/Murajaah \d+ kata/).click()
-  await jalaniPelajaran()
-  catat(true, 'murajaah kata jatuh tempo selesai')
-  await p.getByRole('button', { name: 'Lanjut' }).click()
+  // Kata lama jatuh tempo: masih lewat tombol yang sama. 8 kata → disisipkan (maks. 6); 12 kata → kata lama saja.
+  const majukan = () => wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_kata SET jatuh_tempo = '2020-01-01' WHERE orang_id = 'dito'")
+  const belajar = async () => {
+    await p.reload()
+    await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+    await jalaniPelajaran()
+    const n = await p.locator('ul > li .arab-quran').count()
+    await foto('10-selesai-campuran')
+    await p.getByRole('button', { name: 'Lanjut' }).click()
+    await p.locator('.mushaf .mkata').first().waitFor()
+    return n
+  }
+  majukan()
+  catat(await belajar() === 10 && (await pelajaranDi('.mkata-selesai')).size === 3, '8 kata jatuh tempo: 4 kata baru + 6 kata lama')
+  catat(await p.getByRole('button', { name: /murajaah/i }).count() === 0, 'tidak ada tombol murajaah terpisah')
+  majukan()
+  catat(await belajar() === 12 && (await pelajaranDi('.mkata-selesai')).size === 3, '12 kata jatuh tempo: sesi berisi kata lama saja')
+
+  // Kata yang kukenal: daftar menurut tingkat.
+  await p.getByRole('button', { name: /Kata yang kukenal/ }).click()
+  await p.locator('[data-kata] .arab-quran').first().waitFor()
+  const tingkat = (await p.getByRole('tab').allInnerTexts()).map((t) => parseInt(t, 10))
+  catat(tingkat.length === 4 && tingkat.reduce((a, b) => a + b, 0) === 12, 'kata yang kukenal tersusun menurut tingkat', tingkat.join(' | '))
+  await foto('14-kata-kukenal')
+  await p.getByRole('button', { name: 'Tutup' }).click()
 
   // Pilih surah lain, lalu surah tanpa data (tanpa kunci QF: pesan jelas).
   await p.getByRole('button', { name: 'Ganti' }).click()
@@ -191,7 +208,7 @@ try {
   await p.getByRole('button', { name: 'Kembali ke jalur bawaan' }).click()
   await p.getByRole('heading', { name: /Al-Fatihah/ }).waitFor()
   await p.locator('.mushaf .mkata').first().waitFor()
-  catat((await pelajaranDi('.mkata-selesai')).size === 2, 'kembali ke jalur bawaan; progres tetap')
+  catat((await pelajaranDi('.mkata-selesai')).size === 3, 'kembali ke jalur bawaan; progres tetap')
 
   // Tes penempatan (pengguna baru): jawab semua benar → Al-Fatihah dilewati.
   const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
