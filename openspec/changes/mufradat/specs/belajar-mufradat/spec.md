@@ -27,3 +27,17 @@ Sistem SHALL mencatat tingkat penguasaan per lema (Baru, Kenal, Ingat, Paham, Mu
 
 ### Requirement: Target harian dan istiqamah
 Sistem SHALL menampilkan XP hari ini terhadap target pilihan pengguna dan jumlah hari beruntun yang memenuhi minimal satu pelajaran atau murajaah.
+
+### Requirement: Kartu Kata
+Mengetuk kata yang sudah dipelajari SHALL membuka Kartu Kata berisi arti, ayat asal, akar kata, dan paling banyak tiga ayat lain yang memakai akar yang sama beserta terjemahan Kemenag. Semua isinya MUST berasal dari sumber terbitan.
+
+#### Scenario: Akar hanya ada di satu ayat
+- **WHEN** akar kata tidak dipakai di ayat lain
+- **THEN** kartu menampilkan ayat asal dan mengatakan bahwa tidak ada contoh lain
+
+### Requirement: Kata bonus
+Di akhir pelajaran sistem SHALL menawarkan paling banyak dua kata lain dari akar yang sama yang belum dikenal, dan kata itu MUST boleh dilewati.
+
+#### Scenario: Kata bonus diambil
+- **WHEN** pengguna mengambil kata bonus
+- **THEN** kata itu berstatus Kenal dan jatuh tempo besok, tanpa menambah XP dan tanpa mengubah kata yang sudah dikenal

@@ -24,6 +24,18 @@ export async function muatSurah(n) {
   return d
 }
 
+const kartu = new Map()
+/** Isi Kartu Kata (akar, contoh di ayat lain) untuk satu lokasi kata. */
+export async function muatKartu(lokasi) {
+  if (!kartu.has(lokasi)) {
+    const k = await api(`/api/mufradat/kartu/${lokasi}`)
+    if (k.kurang) return k // contoh belum lengkap karena sumber gagal: jangan disimpan
+    kartu.set(lokasi, k)
+  }
+  return kartu.get(lokasi)
+}
+export const muatBonus = async (kata) => (await api(`/api/mufradat/bonus?kata=${kata.map((k) => k.lokasi).join(',')}`)).bonus
+
 export const [ringkasan, setRingkasan] = createSignal(null)
 export const muatRingkasan = async () => { const r = await api('/api/mufradat/saya'); setRingkasan(r); return r }
 export const simpanProfil = async (isi) => setRingkasan(await api('/api/mufradat/profil', { method: 'PUT', body: isi }))
@@ -37,6 +49,10 @@ export const jumlahTertunda = () => baca().length
 function terapkanLokal(r, x, zona) {
   const hariIni = tanggalLokal(Date.now(), zona)
   const kata = { ...r.kata }
+  if (x.jenis === 'bonus') { // sama dengan server: Kenal, mulai besok; kata yang sudah dikenal tidak diubah
+    for (const k of x.kata) kata[k.kunci] ??= { t: 1, j: jatuhTempo(hariIni, 1, true), l: k.lokasi }
+    return { ...r, kata }
+  }
   // Tes penempatan: kata dan status tuntas hanya berlaku bila lulus (sama dengan aturan server).
   const tes = x.jenis === 'penempatan'
   const lulus = tes && lulusPenempatan(x.kata)

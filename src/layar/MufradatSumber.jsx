@@ -3,6 +3,7 @@ export default function MufradatSumber() {
   const SUMBER = [
     { n: 'Quran Foundation', t: 'Quran data provided by Quran Foundation. Teks kata (Utsmani), arti per kata bahasa Indonesia, dan audio per kata diambil lewat Content API mereka dan disimpan sementara di server dan perangkat ini.' },
     { n: 'Terjemahan Kementerian Agama RI', t: 'Terjemahan ayat Kementerian Agama RI, lewat QuranEnc.com (indonesian_affairs). Isinya tidak diubah.' },
+    { n: 'Quranic Arabic Corpus', t: 'Akar kata di Kartu Kata dan kata bonus: Quranic Arabic Corpus v0.4 oleh Kais Dukes (corpus.quran.com, lisensi GPL), versi perbaikan dari github.com/mustafa0x/quran-morphology. Hanya akar, kata dasar, dan lokasinya yang diambil.' },
     { n: 'Qari', t: 'Audio bacaan per kata lewat CDN Quran Foundation (audio.qurancdn.com).' },
     { n: 'quran-meta', t: 'Batas juz dan nama surah bahasa Indonesia (lisensi MIT).' },
     { n: 'KFGQPC HAFS Uthmanic Script', t: 'Huruf Arab Mushaf Madinah dari King Fahd Glorious Quran Printing Complex, dipakai tanpa diubah.' },

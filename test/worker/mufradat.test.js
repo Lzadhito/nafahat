@@ -88,3 +88,45 @@ describe('Tes penempatan Al-Fatihah', () => {
     expect((await selesai(korea, { jenis: 'penempatan', kata: [...kataTes(10), ...kataTes(1)] })).status).toBe(400)
   })
 })
+
+describe('Kartu Kata dan kata bonus', () => {
+  // Surah 79 dengan huruf uji; akar kata 79:2:1 hanya ada di ayat itu, akar kata 79:1:1 ada juga di surah lain.
+  const isiSurah = (surah, ayat) => env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (?, ?)').bind(surah, JSON.stringify({ surah, ayat, sumber: {} })).run()
+  const ayatUji = (a) => ({ a, terjemah: `terjemah uji ${a}`, kata: [{ p: 1, ar: 'ابت', arti: `arti ${a}a` }, { p: 2, ar: 'ثجح', arti: `arti ${a}b` }] })
+  it('kartu: perlu masuk, lokasi diperiksa, akar dan ayat asal tampil', async () => {
+    await isiSurah(79, [ayatUji(1), ayatUji(2)])
+    expect((await tanpa('/api/mufradat/kartu/79:2:1')).status).toBe(401)
+    expect((await dito('/api/mufradat/kartu/115:1:1')).status).toBe(400)
+    expect((await dito('/api/mufradat/kartu/79:9:1')).status).toBe(404)
+    const r = await dito('/api/mufradat/kartu/79:2:1')
+    expect(r.headers.get('cache-control')).toMatch(/max-age/)
+    expect(await r.json()).toMatchObject({ arti: 'arti 2a', terjemah: 'terjemah uji 2', akar: 'نشط', contoh: [], kurang: false })
+  })
+  it('contoh belum bisa dimuat (tanpa kunci): kartu tetap tampil dan tidak disimpan di cache', async () => {
+    const r = await dito('/api/mufradat/kartu/79:1:1')
+    expect(r.status).toBe(200)
+    expect(r.headers.get('cache-control') ?? '').not.toMatch(/max-age/)
+    expect(await r.json()).toMatchObject({ akar: 'نزع', kurang: true })
+  })
+  it('bonus: ditawarkan dari akar yang sama, lalu tidak lagi setelah diambil', async () => {
+    expect((await dito('/api/mufradat/bonus?kata=x')).status).toBe(400)
+    const minta = async () => (await (await dito('/api/mufradat/bonus?kata=79:2:1')).json()).bonus
+    const [b, ...lain] = await minta()
+    expect(lain).toEqual([])
+    expect(b).toMatchObject({ lokasi: '79:2:2', arti: 'arti 2b', dari: '79:2:1' })
+    const sebelum = await saya(dito)
+    await selesai(dito, { jenis: 'bonus', kata: [{ kunci: b.kunci, lokasi: b.lokasi, benar: true }] })
+    const s = await saya(dito)
+    expect(s.kata[b.kunci]).toMatchObject({ t: 1, l: '79:2:2' })
+    expect(s.kata[b.kunci].j > s.hari_ini).toBe(true)
+    expect(s.xp_hari_ini).toBe(sebelum.xp_hari_ini)
+    expect(await minta()).toEqual([])
+  })
+  it('mengambil bonus tidak menurunkan kata yang sudah dikenal', async () => {
+    const k = { kunci: 'bonus|uji', lokasi: '79:2:2', benar: true }
+    await selesai(dito, { jenis: 'murajaah', kata: [k] })
+    await selesai(dito, { jenis: 'murajaah', kata: [k] })
+    await selesai(dito, { jenis: 'bonus', kata: [k] })
+    expect((await saya(dito)).kata['bonus|uji'].t).toBe(2)
+  })
+})

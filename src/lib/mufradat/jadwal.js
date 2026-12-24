@@ -23,6 +23,7 @@ export function jatuhTempo(tanggal, tingkatBaru, benar) {
 }
 
 export function xpUntuk(jenis, adaSalah) {
+  if (jenis === 'bonus') return 0
   if (jenis === 'murajaah') return ATURAN_MUFRADAT.xpMurajaah
   if (jenis === 'penempatan') return ATURAN_MUFRADAT.xpPenempatan
   return ATURAN_MUFRADAT.xpPelajaran + (adaSalah ? 0 : ATURAN_MUFRADAT.xpSempurna)
