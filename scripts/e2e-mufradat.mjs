@@ -206,6 +206,15 @@ try {
   await p.locator('.mushaf .mkata-selesai').first().waitFor()
   catat((await pelajaranDi('.mkata-selesai')).size === 2, 'dua pelajaran menyala di mushaf')
   await foto('1b-jalur-menyala')
+  // Beda kata yang mirip: rabb (1:2:3) dipasangkan dengan ilāh, dengan kutipan tafsir.
+  await p.locator('.mushaf button.mkata-selesai').nth(6).click()
+  const mirip = p.locator('[data-kata-mirip]')
+  await mirip.waitFor()
+  catat(await mirip.getByText('“Tuhan yang telah menciptakanmu dan memeliharamu”').count() === 1 && await mirip.getByText('“sesembahan mereka yang hak”').count() === 1 && await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth), 'Kartu Kata: kata yang mirip berdampingan dengan kutipan tafsir')
+  await mirip.scrollIntoViewIfNeeded()
+  await foto('15-kata-mirip')
+  await dialog.getByRole('button', { name: 'Tutup kartu kata' }).click()
+  await dialog.waitFor({ state: 'detached' })
 
   // Murajaah: majukan jatuh tempo lalu muat ulang.
   wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_kata SET jatuh_tempo = '2020-01-01' WHERE orang_id = 'dito'")

@@ -1,5 +1,7 @@
 // Kartu Kata (akar + contoh di ayat lain) dan kata bonus. Semua teks dan arti dari data surah terbitan; akar dari indeks.
 import { calonBonus, calonContoh, cariAkar } from '../src/lib/mufradat/akar.js'
+import DATA_MIRIP from '../data/mufradat/pasangan.json'
+import { pasanganMirip } from '../src/lib/mufradat/mirip.js'
 import { kerangka, kunciKata } from '../src/lib/mufradat/kata.js'
 import { AKAR } from './data/akar.js'
 
@@ -22,6 +24,7 @@ export async function kartuKata(muat, lokasi) {
   if (!ini) return null
   const baris = cariAkar(AKAR, lokasi)
   const kartu = { ...potret({ s, a, p }, ini), akar: baris?.akar ?? null, lema: baris?.lema[baris.ini.l] ?? null, jumlah: baris?.kata.length ?? 0, contoh: [], kurang: false }
+  kartu.mirip = pasanganMirip(DATA_MIRIP, kartu.akar, kartu.lema)
   if (!baris) return kartu
   const terlihat = new Set([teksAyat(ini.ay)]) // ayat yang berulang persis tidak dijadikan contoh dua kali
   for (const k of calonContoh(baris).slice(0, MAKS_COBA)) {

@@ -35,6 +35,13 @@ Mengetuk kata yang sudah dipelajari SHALL membuka Kartu Kata berisi arti, ayat a
 - **WHEN** akar kata tidak dipakai di ayat lain
 - **THEN** kartu menampilkan ayat asal dan mengatakan bahwa tidak ada contoh lain
 
+### Requirement: Beda kata yang mirip
+Kartu Kata SHALL menampilkan kata lain yang artinya mirip berdampingan dengan kata itu bila ada di daftar pasangan. Bedanya MUST berupa kutipan persis dari tafsir terbitan, dengan sumber dan nomor versinya, bukan tulisan sendiri.
+
+#### Scenario: Kata tidak punya pasangan
+- **WHEN** kata tidak ada di daftar pasangan
+- **THEN** bagian ini tidak ditampilkan
+
 ### Requirement: Kata bonus
 Di akhir pelajaran sistem SHALL menawarkan paling banyak dua kata lain dari akar yang sama yang belum dikenal, dan kata itu MUST boleh dilewati.
 

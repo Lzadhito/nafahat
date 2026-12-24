@@ -100,7 +100,9 @@ describe('Kartu Kata dan kata bonus', () => {
     expect((await dito('/api/mufradat/kartu/79:9:1')).status).toBe(404)
     const r = await dito('/api/mufradat/kartu/79:2:1')
     expect(r.headers.get('cache-control')).toMatch(/max-age/)
-    expect(await r.json()).toMatchObject({ arti: 'arti 2a', terjemah: 'terjemah uji 2', akar: 'نشط', contoh: [], kurang: false })
+    const k = await r.json()
+    expect(k).toMatchObject({ arti: 'arti 2a', terjemah: 'terjemah uji 2', akar: 'نشط', contoh: [], kurang: false })
+    expect(k.mirip[0].map((x) => x.lokasi)).toEqual(['79:2:1', '79:1:1'])
   })
   it('contoh belum bisa dimuat (tanpa kunci): kartu tetap tampil dan tidak disimpan di cache', async () => {
     const r = await dito('/api/mufradat/kartu/79:1:1')
