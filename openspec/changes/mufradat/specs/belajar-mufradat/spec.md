@@ -25,5 +25,16 @@ Sistem SHALL mencatat tingkat penguasaan per lema (Baru, Kenal, Ingat, Paham, Mu
 - **WHEN** pengguna salah menjawab kata berstatus Ingat
 - **THEN** tingkatnya turun satu dan kata itu jatuh tempo besok menurut tanggal lokal pengguna
 
+#### Scenario: Benar sebelum jatuh tempo
+- **WHEN** pengguna menjawab benar kata yang belum jatuh tempo
+- **THEN** tingkat dan tanggal jatuh temponya tidak berubah
+
+### Requirement: Kata yang kukenal
+Sistem SHALL menampilkan semua kata yang dikenal pengguna menurut tingkat (Kenal sampai Mutqin) dan menyediakan murajaah kapan saja, termasuk saat tidak ada kata yang jatuh tempo.
+
+#### Scenario: Murajaah sekarang
+- **WHEN** pengguna menekan "Murajaah sekarang"
+- **THEN** sesi berisi paling banyak 12 kata: yang jatuh tempo dulu, lalu yang paling lama tidak dijawab
+
 ### Requirement: Target harian dan istiqamah
 Sistem SHALL menampilkan XP hari ini terhadap target pilihan pengguna dan jumlah hari beruntun yang memenuhi minimal satu pelajaran atau murajaah.

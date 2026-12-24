@@ -177,6 +177,22 @@ try {
   catat(true, 'murajaah kata jatuh tempo selesai')
   await p.getByRole('button', { name: 'Lanjut' }).click()
 
+  // Kata yang kukenal: daftar menurut tingkat; murajaah sebelum jatuh tempo tidak menaikkan tingkat.
+  await p.getByRole('button', { name: /Kata yang kukenal/ }).click()
+  await p.locator('[data-kata] .arab-quran').first().waitFor()
+  const isiTingkat = () => p.getByRole('tab').allInnerTexts()
+  const awal = await isiTingkat()
+  catat(/^8/.test(awal[1].trim()) && await p.locator('[data-kata]').count() === 8, 'kata yang kukenal tersusun menurut tingkat', awal.join(' | ').replace(/\n/g, ' '))
+  await foto('14-kata-kukenal')
+  await p.getByRole('button', { name: 'Murajaah sekarang' }).click()
+  await jalaniPelajaran()
+  await p.getByRole('button', { name: 'Lanjut' }).click()
+  await p.locator('[data-kata] .arab-quran').first().waitFor()
+  await p.reload()
+  await p.locator('[data-kata] .arab-quran').first().waitFor()
+  catat(JSON.stringify(await isiTingkat()) === JSON.stringify(awal), 'murajaah sekarang selesai; tingkat tidak naik sebelum jatuh tempo')
+  await p.getByRole('button', { name: /Tutup|Kembali/ }).first().click()
+
   // Pilih surah lain, lalu surah tanpa data (tanpa kunci QF: pesan jelas).
   await p.getByRole('button', { name: 'Ganti' }).click()
   await foto('11-pilih')

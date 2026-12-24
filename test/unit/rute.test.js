@@ -29,6 +29,8 @@ describe('Router: sedikit layar untuk HP', () => {
     expect(rute.lembar('/kelas/matn/h1').induk).toBe('/kelas/matn')
     expect(rute.lembar('/kata/belajar/s1a1-7~1').induk).toBe('/kata')
     expect(rute.lembar('/kata/belajar/murajaah').judul).toBe('Murajaah')
+    expect(rute.lembar('/kata/belajar/murajaah-sekarang')).toEqual({ judul: 'Murajaah', induk: '/kata/kenal' })
+    expect(rute.lembar('/kata/kenal')).toEqual({ judul: 'Kata yang kukenal', induk: '/kata' })
     expect(rute.lembar('/kata/pilih').induk).toBe('/kata')
     expect(rute.lembar('/koreksi')).toEqual({ judul: 'Buku koreksi', induk: '/' })
     for (const k of ['/kelas', '/kelas/pekan', '/kelas/orang', '/kelas/matn', '/kelas/laporan']) expect(rute.lembar(k)).toEqual({ judul: 'Kelola kelas', induk: '/' })

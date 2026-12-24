@@ -1,6 +1,6 @@
 // Belajar mufradat: data surah (cache), profil, progres per kata, XP harian, istiqamah.
 // Terbuka untuk semua orang yang masuk; progres hanya milik pemiliknya.
-import { ATURAN_MUFRADAT, istiqamah, jatuhTempo, lulusPenempatan, tingkatSesudah, xpUntuk } from '../src/lib/mufradat/jadwal.js'
+import { ATURAN_MUFRADAT, istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk } from '../src/lib/mufradat/jadwal.js'
 import { AL_FATIHAH, cariBagian } from '../src/lib/mufradat/jalur.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
 import { ambilSurah, TanpaKunci, SumberGagal } from './sumberQuran.js'
@@ -20,7 +20,7 @@ async function dataSurah(env, surah) {
 export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
   const hariIni = tanggalLokal(waktu, orang.zona)
   const profil = await env.UTAMA.prepare('SELECT target, dengar, pilihan FROM mufradat_profil WHERE orang_id = ?').bind(orang.id).first()
-  const { results: kata } = await env.UTAMA.prepare('SELECT kunci, lokasi, tingkat, jatuh_tempo FROM mufradat_kata WHERE orang_id = ?').bind(orang.id).all()
+  const { results: kata } = await env.UTAMA.prepare('SELECT kunci, lokasi, tingkat, jatuh_tempo, terakhir FROM mufradat_kata WHERE orang_id = ?').bind(orang.id).all()
   const { results: hari } = await env.UTAMA.prepare('SELECT tanggal, SUM(xp) AS xp FROM mufradat_riwayat WHERE orang_id = ? GROUP BY tanggal ORDER BY tanggal DESC LIMIT 400').bind(orang.id).all()
   const { results: pel } = await env.UTAMA.prepare("SELECT DISTINCT pelajaran FROM mufradat_riwayat WHERE orang_id = ? AND jenis = 'pelajaran'").bind(orang.id).all()
   const { results: tuntas } = await env.UTAMA.prepare('SELECT bagian FROM mufradat_bagian WHERE orang_id = ?').bind(orang.id).all()
@@ -30,7 +30,7 @@ export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
     profil: profil ? { target: profil.target, dengar: !!profil.dengar, pilihan: profil.pilihan, target_xp: ATURAN_MUFRADAT.target[profil.target] } : null,
     xp_hari_ini: hari.find((h) => h.tanggal === hariIni)?.xp ?? 0,
     istiqamah: istiqamah(hari.map((h) => h.tanggal), hariIni),
-    kata: Object.fromEntries(kata.map((k) => [k.kunci, { t: k.tingkat, j: k.jatuh_tempo, l: k.lokasi }])),
+    kata: Object.fromEntries(kata.map((k) => [k.kunci, { t: k.tingkat, j: k.jatuh_tempo, l: k.lokasi, w: k.terakhir }])),
     selesai: pel.map((p) => p.pelajaran),
     tuntas: tuntas.map((t) => t.bagian),
     penempatan: tes ? { benar: tes.benar, jumlah: tes.jumlah, waktu: tes.waktu } : null,
@@ -67,11 +67,11 @@ async function catatSelesai(env, orang, b) {
   const stmt = [env.UTAMA.prepare('INSERT INTO mufradat_riwayat (kunci, orang_id, waktu, tanggal, jenis, pelajaran, xp, benar, jumlah) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(b.kunci, orang.id, iso, tanggal, b.jenis, b.jenis === 'pelajaran' ? b.pelajaran : null, xpUntuk(b.jenis, adaSalah), skor.filter((k) => k.benar).length, skor.length)]
   for (const k of kata) {
-    const lama = await env.UTAMA.prepare('SELECT tingkat, terakhir FROM mufradat_kata WHERE orang_id = ? AND kunci = ?').bind(orang.id, k.kunci).first()
+    const lama = await env.UTAMA.prepare('SELECT tingkat, jatuh_tempo, terakhir FROM mufradat_kata WHERE orang_id = ? AND kunci = ?').bind(orang.id, k.kunci).first()
     if (lama && lama.terakhir > iso) continue // jawaban lama yang terlambat tidak menimpa yang lebih baru
-    const t = tingkatSesudah(lama?.tingkat ?? 0, k.benar)
+    const { t, j } = jadwalSesudah(lama && { t: lama.tingkat, j: lama.jatuh_tempo }, k.benar, tanggal)
     stmt.push(env.UTAMA.prepare('INSERT INTO mufradat_kata (orang_id, kunci, lokasi, tingkat, jatuh_tempo, terakhir) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (orang_id, kunci) DO UPDATE SET tingkat = excluded.tingkat, jatuh_tempo = excluded.jatuh_tempo, terakhir = excluded.terakhir')
-      .bind(orang.id, k.kunci, k.lokasi, t, jatuhTempo(tanggal, t, k.benar), iso))
+      .bind(orang.id, k.kunci, k.lokasi, t, j, iso))
   }
   if (bagianTuntas && cariBagian(bagianTuntas)) stmt.push(env.UTAMA.prepare('INSERT OR IGNORE INTO mufradat_bagian (orang_id, bagian, tuntas) VALUES (?, ?, ?)').bind(orang.id, bagianTuntas, iso))
   await env.UTAMA.batch(stmt)

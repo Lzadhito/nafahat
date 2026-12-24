@@ -1,7 +1,7 @@
 import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js'
 import { saya } from '../api.js'
 import { pergi } from '../rute.js'
-import { ATURAN_MUFRADAT, lulusPenempatan, TINGKAT } from '../lib/mufradat/jadwal.js'
+import { ATURAN_MUFRADAT, lulusPenempatan, pilihMurajaah, TINGKAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
 import { audioKata, cocokKetik } from '../lib/mufradat/kata.js'
 import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
@@ -106,19 +106,22 @@ export default function MufradatPelajaran(props) {
   const [cek, setCek] = createSignal(null) // 'benar' | 'salah'
   const [hasil, setHasil] = createSignal(null)
   const catatan = []
+  const murajaah = () => props.id === 'murajaah' || props.id === 'murajaah-sekarang'
+  const asal = () => (props.id === 'murajaah-sekarang' ? '/kata/kenal' : '/kata')
 
   async function siapkan() {
     const r = ringkasan() ?? (await muatRingkasan().catch(() => null))
     const status = Object.fromEntries(Object.entries(r?.kata ?? {}).map(([k, v]) => [k, v.t]))
-    if (props.id === 'murajaah') {
-      const jatuh = Object.entries(r?.kata ?? {}).filter(([, v]) => v.j <= r.hari_ini).sort((a, b) => a[1].j.localeCompare(b[1].j)).slice(0, 12)
-      const surah = [...new Set(jatuh.map(([, v]) => Number(v.l.split(':')[0])))]
+    if (murajaah()) {
+      if (!r) throw new Error('Data belajar belum bisa dimuat. Periksa sambungan, lalu coba lagi.')
+      const dipilih = pilihMurajaah(r.kata, r.hari_ini, props.id === 'murajaah-sekarang')
+      const surah = [...new Set(dipilih.map((kunci) => Number(r.kata[kunci].l.split(':')[0])))]
       const data = new Map()
       for (const s of surah) data.set(s, await muatSurah(s))
       const kolam = [...data.values()].flatMap((d) => kataSurah(d))
-      const target = jatuh.map(([kunci, v]) => kolam.find((k) => k.lokasi === v.l && k.kunci === kunci)).filter(Boolean)
+      const target = dipilih.map((kunci) => kolam.find((k) => k.lokasi === r.kata[kunci].l && k.kunci === kunci)).filter(Boolean)
       if (!target.length) { setGalat('Tidak ada kata yang perlu diulang sekarang.'); return }
-      setSesi({ jenis: 'murajaah', target, data, soal: susunMurajaah({ kata: target, kolam, status, benih: r.hari_ini }) })
+      setSesi({ jenis: 'murajaah', target, data, soal: susunMurajaah({ kata: target, kolam, status, benih: `${r.hari_ini}-${r.xp_hari_ini}` }) })
       return
     }
     if (props.id === 'penempatan') {
@@ -177,7 +180,7 @@ export default function MufradatPelajaran(props) {
 
   return (
     <div class="mufradat space-y-4 pb-36">
-      <Show when={galat()}><div role="alert" class="alert alert-warning text-sm">{galat()}<button class="btn btn-xs" onClick={() => pergi('/kata')}>Kembali</button></div></Show>
+      <Show when={galat()}><div role="alert" class="alert alert-warning text-sm">{galat()}<button class="btn btn-xs" onClick={() => pergi(asal())}>Kembali</button></div></Show>
       <Show when={hasil()} fallback={
         <Show when={soal()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}><For each={[soal()]}>{(s) => (
           <>
@@ -276,7 +279,7 @@ export default function MufradatPelajaran(props) {
               </div></li>
             )}</For>
           </ul>
-          <button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>Lanjut</button>
+          <button class="btn btn-primary w-full" onClick={() => pergi(asal())}>Lanjut</button>
         </div>
         }><HasilPenempatan h={h()} /></Show>
       )}</Show>

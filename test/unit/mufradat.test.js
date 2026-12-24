@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { AL_FATIHAH, bagianAktif, bagianJuz, bagianSesudah, jalurBawaan, uraiBagian } from '../../src/lib/mufradat/jalur.js'
 import { cocokKetik, kerangka, kunciKata, variasiArti } from '../../src/lib/mufradat/kata.js'
-import { istiqamah, jatuhTempo, lulusPenempatan, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
+import { istiqamah, jadwalSesudah, jatuhTempo, lulusPenempatan, pilihMurajaah, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
 import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah, susunPenempatan } from '../../src/lib/mufradat/pelajaran.js'
 
 // Data uji: huruf polos dan arti buatan, bukan teks atau terjemahan Al-Qur'an.
@@ -68,6 +68,21 @@ describe('Jadwal', () => {
     expect(jatuhTempo('2027-01-01', 2, false)).toBe('2027-01-02')
     expect(xpUntuk('pelajaran', false)).toBe(15)
     expect(xpUntuk('pelajaran', true)).toBe(10)
+  })
+  it('benar sebelum jatuh tempo tidak menaikkan tingkat dan tidak menggeser jadwal; salah tetap turun', () => {
+    const lama = { t: 2, j: '2027-01-04' }
+    expect(jadwalSesudah(lama, true, '2027-01-03')).toEqual(lama)
+    expect(jadwalSesudah(lama, false, '2027-01-03')).toEqual({ t: 1, j: '2027-01-04' })
+    expect(jadwalSesudah(lama, true, '2027-01-04')).toEqual({ t: 3, j: '2027-01-11' })
+    expect(jadwalSesudah(null, true, '2027-01-03')).toEqual({ t: 1, j: '2027-01-04' })
+  })
+  it('murajaah: jatuh tempo dulu; "sekarang" diisi kata yang paling lama tidak dijawab, maks 12', () => {
+    const kata = { a: { j: '2027-01-09', w: '2027-01-02' }, b: { j: '2027-01-03', w: '2027-01-01' }, c: { j: '2027-01-05', w: '2027-01-03' }, d: { j: '2027-01-01', w: '2026-12-31' } }
+    expect(pilihMurajaah(kata, '2027-01-03')).toEqual(['d', 'b'])
+    expect(pilihMurajaah(kata, '2027-01-03', true)).toEqual(['d', 'b', 'a', 'c'])
+    expect(pilihMurajaah(kata, '2026-12-01')).toEqual([])
+    const banyak = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`k${i}`, { j: '2027-02-01', w: `2027-01-${10 + i}` }]))
+    expect(pilihMurajaah(banyak, '2027-01-31', true)).toEqual(Array.from({ length: 12 }, (_, i) => `k${i}`))
   })
   it('istiqamah berakhir hari ini atau kemarin', () => {
     expect(istiqamah(['2027-01-01', '2027-01-02', '2027-01-03'], '2027-01-03')).toBe(3)

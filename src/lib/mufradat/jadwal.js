@@ -22,6 +22,30 @@ export function jatuhTempo(tanggal, tingkatBaru, benar) {
   return tambahHari(tanggal, benar ? ATURAN_MUFRADAT.jarakHari[tingkatBaru] : 1)
 }
 
+/**
+ * Tingkat dan jatuh tempo kata sesudah dijawab. Dipakai server dan perangkat agar hasilnya sama.
+ * Benar sebelum jatuh tempo: tingkat dan jadwal tetap, supaya tingkat hanya naik bila kata diingat setelah jedanya.
+ * Salah tetap menurunkan tingkat, kapan pun kata itu diulang.
+ * @param {{t: number, j: string} | null} lama
+ */
+export function jadwalSesudah(lama, benar, tanggal) {
+  if (lama && benar && lama.j > tanggal) return { t: lama.t, j: lama.j }
+  const t = tingkatSesudah(lama?.t ?? 0, benar)
+  return { t, j: jatuhTempo(tanggal, t, benar) }
+}
+
+/**
+ * Kunci kata untuk satu sesi murajaah: yang jatuh tempo dulu (terlama lewat). Dengan `sekarang`, sisa tempat diisi
+ * kata yang belum jatuh tempo, mulai dari yang paling lama tidak dijawab, sehingga sesi berikutnya berganti kata.
+ */
+export function pilihMurajaah(kata, hariIni, sekarang = false) {
+  const banding = (a, b) => (a < b ? -1 : a > b ? 1 : 0)
+  const semua = Object.entries(kata)
+  const jatuh = semua.filter(([, v]) => v.j <= hariIni).sort((a, b) => banding(a[1].j, b[1].j))
+  const belum = sekarang ? semua.filter(([, v]) => v.j > hariIni).sort((a, b) => banding(a[1].w ?? '', b[1].w ?? '')) : []
+  return [...jatuh, ...belum].slice(0, ATURAN_MUFRADAT.maksMurajaah).map(([kunci]) => kunci)
+}
+
 export function xpUntuk(jenis, adaSalah) {
   if (jenis === 'murajaah') return ATURAN_MUFRADAT.xpMurajaah
   if (jenis === 'penempatan') return ATURAN_MUFRADAT.xpPenempatan

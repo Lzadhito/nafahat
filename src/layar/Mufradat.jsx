@@ -166,6 +166,11 @@ export default function Mufradat() {
               <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">🔁</span><div class="flex-1"><b>Murajaah {jatuh()} kata</b><p class="text-sm">Ulangi kata yang sudah waktunya diulang.</p></div><span class="text-2xl opacity-70">›</span></div>
             </button>
           </Show>
+          <Show when={Object.keys(r().kata).length}>{(n) => (
+            <button class="card w-full bg-base-100 text-start" onClick={() => pergi('/kata/kenal')}>
+              <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">📖</span><div class="flex-1"><b>Kata yang kukenal</b><p class="text-sm opacity-70">{n()} kata · murajaah kapan saja</p></div><span class="text-2xl opacity-70" aria-hidden="true">›</span></div>
+            </button>
+          )}</Show>
           <Show when={bagianAktif(r().tuntas, r().profil.pilihan)} fallback={<div class="card bg-base-100"><div class="card-body p-4">Masya Allah, semua bagian sudah tuntas.</div></div>}>{(b) => (
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
