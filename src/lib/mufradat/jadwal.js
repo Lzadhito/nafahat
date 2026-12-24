@@ -9,6 +9,7 @@ export const ATURAN_MUFRADAT = {
   xpMurajaah: 10,
   target: { ringan: 10, rutin: 20, tekun: 30, intens: 50 },
   kataPerPelajaran: 4,
+  soalContoh: 2,              // soal kata seakar di ayat lain per pelajaran [Asumsi]
   maksMurajaah: 12,
   penempatan: { soal: 10, lulus: 8 }, // tes penempatan Al-Fatihah: lulus ≥ 8 dari 10 benar [Asumsi]
   xpPenempatan: 10,
@@ -23,7 +24,6 @@ export function jatuhTempo(tanggal, tingkatBaru, benar) {
 }
 
 export function xpUntuk(jenis, adaSalah) {
-  if (jenis === 'bonus') return 0
   if (jenis === 'murajaah') return ATURAN_MUFRADAT.xpMurajaah
   if (jenis === 'penempatan') return ATURAN_MUFRADAT.xpPenempatan
   return ATURAN_MUFRADAT.xpPelajaran + (adaSalah ? 0 : ATURAN_MUFRADAT.xpSempurna)

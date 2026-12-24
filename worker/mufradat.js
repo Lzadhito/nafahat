@@ -53,23 +53,13 @@ export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
   }
 }
 
-/** Kata bonus yang diambil: masuk murajaah mulai besok sebagai Kenal. Tanpa XP; kata yang sudah dikenal tidak diubah. */
-async function ambilBonus(env, orang, kata) {
-  if (!kata.length) return { ok: true }
-  const kini = new Date()
-  const tempo = jatuhTempo(tanggalLokal(kini.getTime(), orang.zona), 1, true)
-  await env.UTAMA.batch(kata.map((k) => env.UTAMA.prepare('INSERT OR IGNORE INTO mufradat_kata (orang_id, kunci, lokasi, tingkat, jatuh_tempo, terakhir) VALUES (?, ?, ?, 1, ?, ?)')
-    .bind(orang.id, k.kunci, k.lokasi, tempo, kini.toISOString())))
-  return { ok: true }
-}
-
 /**
  * Catat satu pelajaran/murajaah/tes penempatan selesai. Idempoten menurut `kunci`.
  * Tes penempatan hanya untuk Al-Fatihah: bila lulus, kata yang diuji masuk jadwal murajaah dan Al-Fatihah tuntas;
  * bila tidak, hanya skornya yang dicatat (kata dipelajari lewat pelajaran biasa).
  */
 async function catatSelesai(env, orang, b) {
-  if (!b || !KUNCI_SAH.test(b.kunci ?? '') || !['pelajaran', 'murajaah', 'penempatan', 'bonus'].includes(b.jenis) || !Array.isArray(b.kata) || b.kata.length > 60) return { galat: 'Isian tidak sah' }
+  if (!b || !KUNCI_SAH.test(b.kunci ?? '') || !['pelajaran', 'murajaah', 'penempatan'].includes(b.jenis) || !Array.isArray(b.kata) || b.kata.length > 60) return { galat: 'Isian tidak sah' }
   if (b.jenis === 'pelajaran' && !/^s\d{1,3}a\d{1,3}-\d{1,3}~\d{1,4}$/.test(b.pelajaran ?? '')) return { galat: 'Pelajaran tidak sah' }
   if (b.jenis === 'penempatan' && b.kata.length > ATURAN_MUFRADAT.penempatan.soal) return { galat: 'Isian tidak sah' }
   let kata = b.kata.filter((k) => typeof k?.kunci === 'string' && k.kunci.length <= 200 && LOKASI_SAH.test(k.lokasi ?? '') && typeof k.benar === 'boolean')
@@ -82,7 +72,6 @@ async function catatSelesai(env, orang, b) {
     skor = kata
     if (!lulus) kata = []
   }
-  if (b.jenis === 'bonus') return ambilBonus(env, orang, kata)
   if (await env.UTAMA.prepare('SELECT 1 FROM mufradat_riwayat WHERE kunci = ?').bind(b.kunci).first()) return { ulang: true }
   // Kiriman tertunda (luring) memakai waktu aslinya, maks. 7 hari ke belakang dan tidak di masa depan.
   const kini = Date.now()
@@ -131,7 +120,7 @@ export async function ruteMufradat(request, env, p, orang) {
       return r
     } catch (e) { return galatSumber(e) }
   }
-  // Kata bonus untuk satu pelajaran: ?kata=surah:ayat:kata,…
+  // Kata seakar baru untuk satu pelajaran: ?kata=surah:ayat:kata,…
   if (p[1] === 'bonus' && m === 'GET') {
     const lokasi = (new URL(request.url).searchParams.get('kata') ?? '').split(',')
     if (lokasi.length > 8 || !lokasi.every(lokasiAda)) return galat(400, 'Lokasi kata tidak sah')

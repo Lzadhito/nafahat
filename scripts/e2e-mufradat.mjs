@@ -93,7 +93,7 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
     jenis.add(judul)
     const arabBesar = async () => (await p.locator('.arab-quran.text-5xl').first().innerText()).trim()
     const artiDari = (ar) => artiKe.get(kerangka(ar))
-    if (judul === 'Kata baru') { if (langkah === 0) await foto('2-kata-baru'); await p.getByRole('button', { name: 'Lanjut' }).click(); continue }
+    if (judul === 'Kata baru' || judul === 'Kata seakar baru') { if (langkah === 0) await foto('2-kata-baru'); await p.getByRole('button', { name: 'Lanjut' }).click(); continue }
     if (judul === 'Pasangkan kata dengan artinya') {
       await foto('4-pasangkan')
       const kiri = p.locator('.grid.grid-cols-2 > .grid').first().locator('button:not([disabled])')
@@ -101,6 +101,11 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
         const b = kiri.first(); const ar = (await b.innerText()).trim(); await b.click()
         await p.locator('.grid.grid-cols-2 > .grid').nth(1).getByRole('button', { name: artiDari(ar), exact: true }).click()
       }
+    } else if (judul === 'Di ayat lain, apa arti kata yang ditandai?') {
+      const benar = artiDari((await p.locator('.rounded-box .arab-quran.rounded').innerText()).trim())
+      await foto('15-soal-ayat-lain')
+      await p.getByRole('radio').filter({ hasText: new RegExp(`${benar}$`) }).click()
+      await p.getByRole('button', { name: 'Periksa' }).click()
     } else if (judul === 'Pilih arti kata ini') {
       const benar = artiDari(await arabBesar())
       if (!sudahSalah) { await p.getByRole('radio').filter({ hasNotText: new RegExp(`${benar}$`) }).first().click(); sudahSalah = true } else await p.getByRole('radio').filter({ hasText: new RegExp(`${benar}$`) }).click()
@@ -169,15 +174,9 @@ try {
   catat(jenis.size >= 6, 'pelajaran 1 memuat beragam soal tanpa latihan bicara', [...jenis].join(', '))
   const xp = await p.getByText(/^\+\d+ XP$/).innerText()
   catat(xp === '+10 XP', 'satu jawaban salah: XP tanpa bonus', xp)
-  // Kata bonus: dua kata seakar; satu diambil, satu dilewati.
-  const bonus = p.getByRole('region', { name: 'Kata bonus' })
-  await bonus.getByRole('button', { name: /^Ambil/ }).first().waitFor()
-  catat(await bonus.getByRole('button', { name: /^Ambil/ }).count() === 2, 'akhir pelajaran: 2 kata bonus seakar')
+  catat(jenis.has('Di ayat lain, apa arti kata yang ditandai?') && jenis.has('Kata seakar baru'), 'pelajaran menanyakan contoh di ayat lain dan kata seakar baru')
+  catat(await p.getByText('kata seakar baru', { exact: true }).count() === 2, 'hasil: 2 kata seakar ikut dipelajari')
   await foto('9-selesai')
-  await bonus.getByRole('button', { name: /^Ambil/ }).first().click()
-  await bonus.getByText('✓ Diambil').waitFor()
-  await bonus.scrollIntoViewIfNeeded()
-  await foto('9b-bonus')
   await p.getByRole('button', { name: /^Buka kartu kata/ }).first().click()
   await p.getByRole('dialog').getByText(/^Akar/).waitFor()
   catat(true, 'Kartu Kata terbuka dari hasil pelajaran')

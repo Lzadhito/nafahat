@@ -108,25 +108,16 @@ describe('Kartu Kata dan kata bonus', () => {
     expect(r.headers.get('cache-control') ?? '').not.toMatch(/max-age/)
     expect(await r.json()).toMatchObject({ akar: 'نزع', kurang: true })
   })
-  it('bonus: ditawarkan dari akar yang sama, lalu tidak lagi setelah diambil', async () => {
+  it('kata seakar: ditawarkan dari akar yang sama, lalu tidak lagi setelah dipelajari', async () => {
     expect((await dito('/api/mufradat/bonus?kata=x')).status).toBe(400)
     const minta = async () => (await (await dito('/api/mufradat/bonus?kata=79:2:1')).json()).bonus
     const [b, ...lain] = await minta()
     expect(lain).toEqual([])
     expect(b).toMatchObject({ lokasi: '79:2:2', arti: 'arti 2b', dari: '79:2:1' })
-    const sebelum = await saya(dito)
-    await selesai(dito, { jenis: 'bonus', kata: [{ kunci: b.kunci, lokasi: b.lokasi, benar: true }] })
+    await selesai(dito, { jenis: 'pelajaran', pelajaran: 's79a1-2~1', kata: [{ kunci: b.kunci, lokasi: b.lokasi, benar: true }] })
     const s = await saya(dito)
     expect(s.kata[b.kunci]).toMatchObject({ t: 1, l: '79:2:2' })
     expect(s.kata[b.kunci].j > s.hari_ini).toBe(true)
-    expect(s.xp_hari_ini).toBe(sebelum.xp_hari_ini)
     expect(await minta()).toEqual([])
-  })
-  it('mengambil bonus tidak menurunkan kata yang sudah dikenal', async () => {
-    const k = { kunci: 'bonus|uji', lokasi: '79:2:2', benar: true }
-    await selesai(dito, { jenis: 'murajaah', kata: [k] })
-    await selesai(dito, { jenis: 'murajaah', kata: [k] })
-    await selesai(dito, { jenis: 'bonus', kata: [k] })
-    expect((await saya(dito)).kata['bonus|uji'].t).toBe(2)
   })
 })
