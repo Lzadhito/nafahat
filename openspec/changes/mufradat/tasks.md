@@ -9,4 +9,5 @@
 - [x] 4b. Halaman "Kata yang kukenal"; satu tombol "Belajar" dengan kata lama disisipkan; jawaban benar sebelum jatuh tempo tidak menaikkan tingkat
 - [ ] 5. Pasang kunci Quran Foundation (`wrangler secret put QF_CLIENT_ID` / `QF_CLIENT_SECRET`) dan periksa arti per kata asli untuk Al-Fatihah (butuh Dito)
 - [ ] 6. Gerbang: Dito mencoba Al-Fatihah + satu surah Juz 30 di HP asli (butuh manusia)
-- [ ] 7. Lanjutan (belum dibuat): cek cepat Al-Fatihah saat onboarding, akar/pecahan kata dari Quranic Arabic Corpus, laporan arti kurang tepat
+- [ ] 7. Lanjutan (belum dibuat): cek cepat Al-Fatihah saat onboarding, laporan arti kurang tepat
+- [x] 8. Kartu Kata (`src/komponen/KartuKata.jsx`, `GET /api/mufradat/kartu/:lokasi`): akar dan sampai 3 contoh di ayat lain; kata seakar dan contoh ayat ditanyakan di dalam pelajaran (soal E10, `GET /api/mufradat/bonus`). Indeks akar `worker/data/akar.js` dibuat oleh `scripts/buat-akar.mjs`

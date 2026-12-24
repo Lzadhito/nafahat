@@ -9,6 +9,7 @@ export const ATURAN_MUFRADAT = {
   xpMurajaah: 10,
   target: { ringan: 10, rutin: 20, tekun: 30, intens: 50 },
   kataPerPelajaran: 4,
+  soalContoh: 2,              // soal kata seakar di ayat lain per pelajaran [Asumsi]
   sisipan: { min: 4, maks: 6 }, // kata lama yang disisipkan di antara kata baru dalam satu sesi [Asumsi]
   maksMurajaah: 12,             // jatuh tempo sebanyak ini: sesi berisi kata lama saja, supaya tidak menumpuk [Asumsi]
   penempatan: { soal: 10, lulus: 8 }, // tes penempatan Al-Fatihah: lulus ≥ 8 dari 10 benar [Asumsi]

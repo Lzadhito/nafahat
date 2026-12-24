@@ -1,5 +1,6 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
+import KartuKata from '../komponen/KartuKata.jsx'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
 import { bagiPelajaran } from '../lib/mufradat/pelajaran.js'
@@ -65,7 +66,8 @@ const angkaArab = (n) => n.toLocaleString('ar-EG')
 
 /**
  * Peta pelajaran "Mushaf bercahaya": teks ayat bagian aktif. Kata dari pelajaran yang selesai menyala,
- * kata pelajaran berikutnya berbingkai, sisanya redup. Tap kata yang menyala/berbingkai untuk membuka pelajarannya.
+ * kata pelajaran berikutnya berbingkai, sisanya redup. Tap kata yang menyala untuk membuka
+ * Kartu Kata, tap kata berbingkai untuk memulai pelajarannya.
  */
 function MushafBercahaya(props) {
   /** kunci kata → pelajaran pertama yang memperkenalkannya. */
@@ -79,6 +81,7 @@ function MushafBercahaya(props) {
   const jumlahKata = () => props.pl.daftar.reduce((n, p) => n + p.kata.length, 0)
   const kataPaham = () => props.pl.daftar.reduce((n, p) => n + (props.selesai.has(p.id) ? p.kata.length : 0), 0)
   const pBerikut = () => props.pl.daftar[props.berikut] ?? null
+  const [kartu, setKartu] = createSignal(null) // kata yang Kartu Kata-nya terbuka
   let wadah
   // Gulirkan halaman mushaf agar kata berikutnya terlihat.
   createEffect(() => pBerikut()?.id, (id) => {
@@ -104,7 +107,7 @@ function MushafBercahaya(props) {
                         data-pelajaran={t().p.id}
                         title={st() === 'selesai' ? k.arti : undefined}
                         aria-label={`${k.ar}: pelajaran ${t().p.no} (${st() === 'selesai' ? `selesai, artinya ${k.arti}` : 'berikutnya'})`}
-                        onClick={() => pergi(`/kata/belajar/${st() === 'berikut' ? 'lanjut' : t().p.id}`)}
+                        onClick={() => (st() === 'selesai' ? setKartu({ ...k, lokasi: `${props.pl.bagian.surah}:${ay.a}:${k.p}`, kunci: kunciKata(k) }) : pergi('/kata/belajar/lanjut'))}
                       >{k.ar}</button>
                     </Show>{' '}
                   </>
@@ -116,10 +119,11 @@ function MushafBercahaya(props) {
         </p>
       </div>
       <div class="flex justify-center gap-4 text-xs opacity-70" aria-hidden="true">
-        <span><i class="legenda mkata-selesai" /> sudah dipahami</span>
+        <span><i class="legenda mkata-selesai" /> sudah dipahami, tap untuk kartunya</span>
         <span><i class="legenda mkata-berikut" /> berikutnya</span>
         <span><i class="legenda mkata-terkunci" /> belum</span>
       </div>
+      <Show when={kartu()} keyed>{(k) => <KartuKata kata={k} tutup={() => setKartu(null)} />}</Show>
     </div>
   )
 }

@@ -45,3 +45,18 @@ Sistem SHALL menyediakan satu tombol "Belajar" dan SHALL NOT meminta pengguna me
 
 ### Requirement: Target harian dan istiqamah
 Sistem SHALL menampilkan XP hari ini terhadap target pilihan pengguna dan jumlah hari beruntun yang memenuhi minimal satu pelajaran atau murajaah.
+
+### Requirement: Kartu Kata
+Mengetuk kata yang sudah dipelajari SHALL membuka Kartu Kata berisi arti, ayat asal, akar kata, dan paling banyak tiga ayat lain yang memakai akar yang sama beserta terjemahan Kemenag. Semua isinya MUST berasal dari sumber terbitan.
+
+#### Scenario: Akar hanya ada di satu ayat
+- **WHEN** akar kata tidak dipakai di ayat lain
+- **THEN** kartu menampilkan ayat asal dan mengatakan bahwa tidak ada contoh lain
+
+### Requirement: Kata seakar dipelajari dan ditanyakan
+Pelajaran baru SHALL memuat paling banyak dua kata lain dari akar yang sama yang belum dikenal, memperkenalkan lalu mengujinya, dan memasukkannya ke jadwal murajaah. Pelajaran SHALL juga menanyakan arti kata seakar di ayat lain (paling banyak dua soal) tanpa mengubah tingkat kata asal.
+
+#### Scenario: Sumber tambahan gagal dimuat
+- **WHEN** contoh atau kata seakar tidak bisa dimuat
+- **THEN** pelajaran tetap berjalan tanpa soal tambahan itu
+
