@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest'
+import { tambahHari, tanggalLokal } from '../../src/lib/waktu.js'
 import { buatKartuLengkap, idBaru, kirimJson, sebagai } from './bantu.js'
 
 const dito = sebagai('dito'), ustadz = sebagai('ustadz'), lain = sebagai('lain'), admin = sebagai('admin'), korea = sebagai('korea')
@@ -36,8 +37,7 @@ describe('Jadwal ulang', () => {
     let r = (await (await jawab(dito, k, 'ingat')).json()).hasil[0]
     expect(r.tingkat).toBe(1)
     const jatuh = async () => (await env.UTAMA.prepare('SELECT tingkat, jatuh_tempo FROM jadwal WHERE orang_id = ? AND kartu_id = ?').bind('dito', k).first())
-    const hari = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10)
-    expect((await jatuh()).jatuh_tempo).toBe(hari(1)) // WIB: tanggal lokal hari ini + 1 (selisih zona ≤ 1 hari terhadap UTC; lihat uji zona di bawah)
+    expect((await jatuh()).jatuh_tempo).toBe(tambahHari(tanggalLokal(Date.now(), 'Asia/Jakarta'), 1)) // besok menurut tanggal WIB, bukan UTC
     r = (await (await jawab(dito, k, 'ingat')).json()).hasil[0]
     expect(r.tingkat).toBe(2)
     r = (await (await jawab(dito, k, 'ingat')).json()).hasil[0]
