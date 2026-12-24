@@ -222,13 +222,14 @@ try {
   {
     const { ctx, p } = await halaman('dito', '/kelas/orang')
     const kartuLain = p.locator('.card', { has: p.getByText('Lain', { exact: true }) })
-    await kartuLain.getByRole('button', { name: 'Jadikan ustadz' }).click()
-    await kartuLain.getByRole('button', { name: 'Kembalikan ke murid' }).waitFor()
-    const jadiUstadz = (await api('lain')('/api/saya')).peran.join(',') === 'ustadz'
+    const pilih = () => p.getByLabel('Peran Lain')
+    const tunggu = async (peran) => { for (let i = 0; i < 20; i++) { if ((await api('lain')('/api/saya')).peran.join(',') === peran) return true; await tidur(250) } return false }
+    await pilih().selectOption('ustadz')
+    const jadiUstadz = await tunggu('ustadz')
+    await tidur(800) // tunggu animasi lembar selesai
     await p.screenshot({ path: join(tmp, '07b-pengguna.png'), fullPage: true })
-    await kartuLain.getByRole('button', { name: 'Kembalikan ke murid' }).click()
-    await kartuLain.getByRole('button', { name: 'Jadikan ustadz' }).waitFor()
-    catat(jadiUstadz && (await api('lain')('/api/saya')).peran.join(',') === 'peserta', 'Admin: menjadikan murid ustadz dan mengembalikannya ke murid')
+    await pilih().selectOption('murid')
+    catat(jadiUstadz && await tunggu('peserta'), 'Admin: mengubah peran murid ke ustadz dan kembali lewat pilihan')
     await ctx.close()
   }
   // 8. Latihan harian

@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest'
 import { buatKartuLengkap, idBaru, kirimJson, sebagai } from './bantu.js'
+import { tanggalLokal } from '../../src/lib/waktu.js'
 
 const dito = sebagai('dito'), ustadz = sebagai('ustadz'), lain = sebagai('lain'), admin = sebagai('admin'), korea = sebagai('korea')
 const jawab = (siapa, kartuId, hasil, waktu, kunci = idBaru()) => kirimJson(siapa, '/api/latihan/jawab', 'POST', { kunci, kartu_id: kartuId, hasil, ...(waktu ? { waktu } : {}) })
@@ -36,8 +37,8 @@ describe('Jadwal ulang', () => {
     let r = (await (await jawab(dito, k, 'ingat')).json()).hasil[0]
     expect(r.tingkat).toBe(1)
     const jatuh = async () => (await env.UTAMA.prepare('SELECT tingkat, jatuh_tempo FROM jadwal WHERE orang_id = ? AND kartu_id = ?').bind('dito', k).first())
-    const hari = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10)
-    expect((await jatuh()).jatuh_tempo).toBe(hari(1)) // WIB: tanggal lokal hari ini + 1 (selisih zona ≤ 1 hari terhadap UTC; lihat uji zona di bawah)
+    const hari = (n) => tanggalLokal(Date.now() + n * 86400000, 'Asia/Jakarta')
+    expect((await jatuh()).jatuh_tempo).toBe(hari(1)) // tanggal WIB hari ini + 1, bukan tanggal UTC
     r = (await (await jawab(dito, k, 'ingat')).json()).hasil[0]
     expect(r.tingkat).toBe(2)
     r = (await (await jawab(dito, k, 'ingat')).json()).hasil[0]

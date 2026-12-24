@@ -5,7 +5,7 @@
 #   QF_CLIENT_ID, QF_CLIENT_SECRET   untuk fitur mufradat (Quran Foundation API)
 #   GOOGLE_CLIENT_ID       Client ID OAuth "Web application" untuk tombol Masuk dengan Google
 #   ADMIN_EMAIL            email Google admin pertama (masuk dengan Google)
-#   ADMIN_TOKEN            tautan rahasia admin pertama (opsional bila ADMIN_EMAIL diisi)
+#   ADMIN_TOKEN            tidak dipakai lagi bila GOOGLE_CLIENT_ID diisi (tautan pribadi ditolak)
 #   ADMIN_NAMA             nama admin pertama (opsional)
 # Repo ini publik: log Actions terbaca siapa saja, jadi tidak ada rahasia yang dicetak.
 name: Pasang ke Cloudflare

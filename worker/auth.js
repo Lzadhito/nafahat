@@ -61,6 +61,8 @@ export async function rutePublik(request, env, p) {
   if (await terkunci(env, kunci)) return galat(429, 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.')
   const body = await bacaJson(request)
   if (p[0] === 'masuk') {
+    // Tautan pribadi hanya untuk lokal/uji. Begitu Google disiapkan (produksi), Google satu-satunya jalan masuk.
+    if (env.GOOGLE_CLIENT_ID) return galat(410, 'Tautan pribadi tidak dipakai lagi. Masuk dengan Google.')
     const token = typeof body?.token === 'string' ? body.token.trim() : ''
     const t = token && await env.UTAMA.prepare('SELECT t.orang_id FROM tautan t JOIN orang o ON o.id = t.orang_id WHERE t.sha256 = ? AND t.dicabut IS NULL AND o.aktif = 1').bind(await sha256(token)).first()
     if (!t) { await catatGagal(env, kunci); return galat(401, 'Tautan tidak berlaku. Minta tautan baru kepada admin.') }

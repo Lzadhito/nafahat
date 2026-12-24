@@ -1,6 +1,6 @@
 import { env, SELF } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest'
-import { masukAkunGoogle } from '../../worker/auth.js'
+import { masukAkunGoogle, rutePublik } from '../../worker/auth.js'
 import { BASIS, dengan, kirimJson, sebagai } from './bantu.js'
 
 const publik = (path, isi, ip = '1.1.1.1') => SELF.fetch(BASIS + path, { method: 'POST', body: JSON.stringify(isi), headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip } })
@@ -125,6 +125,10 @@ describe('Masuk dengan Google', () => {
   it('tanpa GOOGLE_CLIENT_ID: konfig kosong dan rute menolak dengan jelas', async () => {
     expect(await (await SELF.fetch(BASIS + '/api/konfig')).json()).toEqual({ google_client_id: null })
     expect((await publik('/api/masuk-google', { credential: 'x' }, '3.3.3.3')).status).toBe(503)
+  })
+  it('bila Google sudah disiapkan, tautan pribadi ditolak', async () => {
+    const req = new Request(BASIS + '/api/masuk', { method: 'POST', body: JSON.stringify({ token: 'tautan-lain' }) })
+    expect((await rutePublik(req, { ...env, GOOGLE_CLIENT_ID: 'klien' }, ['masuk'])).status).toBe(410)
   })
   it('akun Google baru otomatis menjadi murid dan masuk; masuk ulang memakai akun yang sama', async () => {
     const r = await masukAkunGoogle(env, { email: 'baru@contoh.id', nama: 'Fulan Baru' })
