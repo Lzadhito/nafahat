@@ -13,6 +13,7 @@ const ALIAS = [
   [/^\/admin\/matn$/, '/kelas/matn'],
   [/^\/admin\/matn\/(.+)$/, '/kelas/matn/$1'],
   [/^\/pengaturan$/, '/akun'],
+  [/^\/kata\/belajar\/murajaah$/, '/kata/belajar/lanjut'],
 ]
 export const arahkan = (j) => { for (const [re, ke] of ALIAS) if (re.test(j)) return j.replace(re, ke); return j }
 
@@ -33,7 +34,7 @@ export function lembar(j) {
   if (j === '/setor') return { judul: 'Setor bacaan', induk: '/' }
   if (j === '/latihan') return { judul: 'Latihan harian', induk: '/' }
   if (j === '/akun') return { judul: 'Akun', induk: '/' }
-  if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2].startsWith('murajaah') ? 'Murajaah' : b[2] === 'penempatan' ? 'Tes penempatan' : 'Pelajaran', induk: b[2] === 'murajaah-sekarang' ? '/kata/kenal' : '/kata' }
+  if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? 'Belajar' : b[2] === 'penempatan' ? 'Tes penempatan' : 'Pelajaran', induk: '/kata' }
   if (j === '/kata/pilih') return { judul: 'Pilih surah atau juz', induk: '/kata' }
   if (j === '/kata/kenal') return { judul: 'Kata yang kukenal', induk: '/kata' }
   if (j === '/kata/atur') return { judul: 'Pengaturan belajar', induk: '/kata' }

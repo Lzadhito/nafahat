@@ -30,11 +30,18 @@ Sistem SHALL mencatat tingkat penguasaan per lema (Baru, Kenal, Ingat, Paham, Mu
 - **THEN** tingkat dan tanggal jatuh temponya tidak berubah
 
 ### Requirement: Kata yang kukenal
-Sistem SHALL menampilkan semua kata yang dikenal pengguna menurut tingkat (Kenal sampai Mutqin) dan menyediakan murajaah kapan saja, termasuk saat tidak ada kata yang jatuh tempo.
+Sistem SHALL menampilkan semua kata yang dikenal pengguna menurut tingkat (Kenal sampai Mutqin).
 
-#### Scenario: Murajaah sekarang
-- **WHEN** pengguna menekan "Murajaah sekarang"
-- **THEN** sesi berisi paling banyak 12 kata: yang jatuh tempo dulu, lalu yang paling lama tidak dijawab
+### Requirement: Satu tombol belajar
+Sistem SHALL menyediakan satu tombol "Belajar" dan SHALL NOT meminta pengguna memilih antara belajar kata baru dan murajaah.
+
+#### Scenario: Kata lama disisipkan
+- **WHEN** pengguna menekan "Belajar" dan kurang dari 12 kata jatuh tempo
+- **THEN** pelajaran berikutnya dibuka dengan 4 sampai 6 kata lama disisipkan: yang jatuh tempo dulu, lalu yang paling lama tidak dijawab
+
+#### Scenario: Kata lama menumpuk
+- **WHEN** 12 kata atau lebih jatuh tempo, atau semua bagian sudah tuntas
+- **THEN** sesi berisi paling banyak 12 kata lama tanpa kata baru
 
 ### Requirement: Target harian dan istiqamah
 Sistem SHALL menampilkan XP hari ini terhadap target pilihan pengguna dan jumlah hari beruntun yang memenuhi minimal satu pelajaran atau murajaah.

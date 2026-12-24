@@ -7,7 +7,7 @@ import { kirimTertunda, muatRingkasan, muatSurah, ringkasan } from '../lib/mufra
 
 const TINGKAT_KENAL = [1, 2, 3, 4]
 
-/** Semua kata yang dikenal menurut tingkat, dengan murajaah yang selalu tersedia. */
+/** Semua kata yang dikenal menurut tingkat. */
 export default function MufradatKenal() {
   const [galat, setGalat] = createSignal(null)
   const [isi, setIsi] = createSignal(new Map()) // "lokasi kunci" → kata dari data surah
@@ -50,10 +50,6 @@ export default function MufradatKenal() {
             <button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>Mulai belajar</button>
           </div></div>
         }>
-          <div class="space-y-2">
-            <button class="btn btn-primary btn-lg w-full" onClick={() => pergi('/kata/belajar/murajaah-sekarang')}>Murajaah sekarang</button>
-            <p class="text-center text-sm opacity-70">Tingkat kata hanya naik bila diulang pada waktunya.</p>
-          </div>
           <div class="grid grid-cols-4 gap-2" role="tablist" aria-label="Tingkat">
             <For each={TINGKAT_KENAL}>{(t) => (
               <button type="button" role="tab" aria-selected={aktif() === t ? 'true' : 'false'} class={`btn pilihan h-auto min-h-16 flex-col gap-0 px-1 ${aktif() === t ? 'pilihan-aktif' : ''}`} onClick={() => setDipilih(t)}>
