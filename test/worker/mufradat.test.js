@@ -49,12 +49,23 @@ describe('Profil dan progres', () => {
   })
   it('bagian tuntas tercatat; jawaban lama tidak menimpa yang baru', async () => {
     await selesai(korea, { jenis: 'murajaah', kata: [{ kunci: 'x|y', lokasi: '1:1:1', benar: true }], bagian_tuntas: 's1a1-7' })
+    await env.UTAMA.prepare("UPDATE mufradat_kata SET jatuh_tempo = '2020-01-01' WHERE orang_id = 'korea' AND kunci = 'x|y'").run()
     await selesai(korea, { jenis: 'murajaah', kata: [{ kunci: 'x|y', lokasi: '1:1:1', benar: true }] })
     await selesai(korea, { jenis: 'murajaah', waktu: new Date(Date.now() - 86400000).toISOString(), kata: [{ kunci: 'x|y', lokasi: '1:1:1', benar: false }] })
     const s = await saya(korea)
     expect(s.tuntas).toEqual(['s1a1-7'])
     expect(s.kata['x|y'].t).toBe(2)
     expect(s.xp_hari_ini).toBe(20)
+  })
+  it('murajaah sebelum jatuh tempo: benar tidak menaikkan tingkat, salah menurunkan', async () => {
+    const sebelum = (await saya(korea)).kata['x|y']
+    expect(sebelum.j > (await saya(korea)).hari_ini).toBe(true)
+    await selesai(korea, { jenis: 'murajaah', kata: [{ kunci: 'x|y', lokasi: '1:1:1', benar: true }] })
+    const sesudah = (await saya(korea)).kata['x|y']
+    expect(sesudah).toMatchObject({ t: sebelum.t, j: sebelum.j })
+    expect(sesudah.w >= sebelum.w).toBe(true)
+    await selesai(korea, { jenis: 'murajaah', kata: [{ kunci: 'x|y', lokasi: '1:1:1', benar: false }] })
+    expect((await saya(korea)).kata['x|y'].t).toBe(sebelum.t - 1)
   })
   it('isian tidak sah ditolak', async () => {
     expect((await selesai(dito, { jenis: 'pelajaran', pelajaran: '../x', kata: [] })).status).toBe(400)

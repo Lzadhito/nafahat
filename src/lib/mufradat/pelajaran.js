@@ -140,6 +140,21 @@ export function susunPenempatan({ data, bagian, n = ATURAN_MUFRADAT.penempatan.s
   return { target, soal }
 }
 
+/**
+ * Sisipkan soal kata lama merata di antara soal pelajaran. Kartu perkenalan (E1) tidak dipisahkan dari soal pertamanya.
+ */
+export function sisipkanLama(soalBaru, soalLama) {
+  const hasil = []
+  const sisa = [...soalLama]
+  const jarak = soalBaru.length / (soalLama.length + 1)
+  soalBaru.forEach((s, i) => {
+    hasil.push(s)
+    const seharusnya = Math.min(soalLama.length, Math.floor((i + 1) / jarak))
+    if (s.jenis !== 'E1') while (soalLama.length - sisa.length < seharusnya) hasil.push(sisa.shift())
+  })
+  return [...hasil, ...sisa]
+}
+
 /** Murajaah: kata jatuh tempo; jenis soal makin sulit menurut tingkat. */
 export function susunMurajaah({ kata, kolam, status = {}, benih = 'murajaah' }) {
   const acak = acakBerbenih(benih)

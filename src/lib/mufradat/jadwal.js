@@ -10,7 +10,8 @@ export const ATURAN_MUFRADAT = {
   target: { ringan: 10, rutin: 20, tekun: 30, intens: 50 },
   kataPerPelajaran: 4,
   soalContoh: 2,              // soal kata seakar di ayat lain per pelajaran [Asumsi]
-  maksMurajaah: 12,
+  sisipan: { min: 4, maks: 6 }, // kata lama yang disisipkan di antara kata baru dalam satu sesi [Asumsi]
+  maksMurajaah: 12,             // jatuh tempo sebanyak ini: sesi berisi kata lama saja, supaya tidak menumpuk [Asumsi]
   penempatan: { soal: 10, lulus: 8 }, // tes penempatan Al-Fatihah: lulus ≥ 8 dari 10 benar [Asumsi]
   xpPenempatan: 10,
 }
@@ -22,6 +23,34 @@ export function tingkatSesudah(tingkat, benar) {
 export function jatuhTempo(tanggal, tingkatBaru, benar) {
   return tambahHari(tanggal, benar ? ATURAN_MUFRADAT.jarakHari[tingkatBaru] : 1)
 }
+
+/**
+ * Tingkat dan jatuh tempo kata sesudah dijawab. Dipakai server dan perangkat agar hasilnya sama.
+ * Benar sebelum jatuh tempo: tingkat dan jadwal tetap, supaya tingkat hanya naik bila kata diingat setelah jedanya.
+ * Salah tetap menurunkan tingkat, kapan pun kata itu diulang.
+ * @param {{t: number, j: string} | null} lama
+ */
+export function jadwalSesudah(lama, benar, tanggal) {
+  if (lama && benar && lama.j > tanggal) return { t: lama.t, j: lama.j }
+  const t = tingkatSesudah(lama?.t ?? 0, benar)
+  return { t, j: jatuhTempo(tanggal, t, benar) }
+}
+
+/**
+ * Kunci kata lama untuk satu sesi belajar: yang jatuh tempo dulu (terlama lewat), lalu yang paling lama tidak dijawab,
+ * sehingga sesi berikutnya berganti kata. `kecuali` = kata yang sudah ada di pelajaran itu sendiri.
+ */
+export function pilihLama(kata, hariIni, maks, kecuali = []) {
+  const banding = (a, b) => (a < b ? -1 : a > b ? 1 : 0)
+  const lewati = new Set(kecuali)
+  const semua = Object.entries(kata).filter(([kunci]) => !lewati.has(kunci))
+  const jatuh = semua.filter(([, v]) => v.j <= hariIni).sort((a, b) => banding(a[1].j, b[1].j))
+  const belum = semua.filter(([, v]) => v.j > hariIni).sort((a, b) => banding(a[1].w ?? '', b[1].w ?? ''))
+  return [...jatuh, ...belum].slice(0, maks).map(([kunci]) => kunci)
+}
+
+/** Berapa kata lama yang disisipkan di antara kata baru, menurut banyaknya kata yang jatuh tempo. */
+export const jumlahSisipan = (jatuh) => Math.min(Math.max(jatuh, ATURAN_MUFRADAT.sisipan.min), ATURAN_MUFRADAT.sisipan.maks)
 
 export function xpUntuk(jenis, adaSalah) {
   if (jenis === 'murajaah') return ATURAN_MUFRADAT.xpMurajaah
