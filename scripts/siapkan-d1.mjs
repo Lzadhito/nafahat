@@ -7,7 +7,8 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const berkas = new URL('../wrangler.jsonc', import.meta.url)
-const konfig = JSON.parse(readFileSync(berkas, 'utf8'))
+// wrangler.jsonc boleh berkomentar (baris //), sedangkan JSON.parse tidak.
+const konfig = JSON.parse(readFileSync(berkas, 'utf8').replace(/^\s*\/\/.*$/gm, ''))
 const wrangler = (...a) => execFileSync('pnpm', ['exec', 'wrangler', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
 
 function cariId(nama) {

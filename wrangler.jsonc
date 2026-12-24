@@ -3,6 +3,9 @@
   "name": "nafahat",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // Domain sendiri; zona lzadhito.com harus aktif di akun Cloudflare ini. Alamat workers.dev tetap hidup.
+  "routes": [{ "pattern": "nafahat.lzadhito.com", "custom_domain": true }],
+  "workers_dev": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
