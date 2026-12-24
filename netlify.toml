@@ -1,0 +1,7 @@
+# nafahat.lzadhito.com disajikan Netlify (halaman statis saja). API tetap di Worker Cloudflare,
+# jadi /api/* diteruskan ke sana. Tanpa aturan ini semua panggilan API dijawab halaman HTML.
+[[redirects]]
+  from = "/api/*"
+  to = "https://nafahat.masjido.workers.dev/api/:splat"
+  status = 200
+  force = true

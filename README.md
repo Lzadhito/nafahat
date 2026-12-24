@@ -76,6 +76,8 @@ Butuh akun Cloudflare (paket gratis, tanpa kartu kredit). Pemasangan berjalan ot
 4. Jalankan workflow. Ia menguji, membuat database D1 `nafahat-utama` dan `nafahat-audio` bila belum ada, menjalankan migrasi, build, deploy, lalu memasukkan admin pertama (hanya sidik SHA-256 token yang dikirim).
 5. Buka `https://nafahat.<subdomain>.workers.dev/#t=<ADMIN_TOKEN>` di perangkat mana pun, lalu tambahkan orang lain dari Admin > Peserta.
 
+Domain sendiri: `https://nafahat.lzadhito.com` disajikan Netlify dari `master`; `netlify.toml` meneruskan `/api/*` ke Worker Cloudflare. Untuk masuk dengan Google, alamat ini harus ada di *Authorized JavaScript origins* pada OAuth client.
+
 Repo ini publik, jadi log Actions terbaca siapa saja: skrip pemasangan tidak pernah mencetak rahasia. `database_id` di `wrangler.jsonc` sengaja tetap `GANTI-…`; `scripts/siapkan-d1.mjs` mengisinya di salinan kerja CI berdasarkan nama database. Mengganti `ADMIN_TOKEN` membuat admin baru dengan tautan baru; cabut yang lama dari layar Admin > Peserta.
 
 Pemasangan manual dari komputer tetap bisa:
