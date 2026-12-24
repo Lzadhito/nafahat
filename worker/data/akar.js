@@ -1,7 +1,31 @@
 // DIBUAT OTOMATIS oleh scripts/buat-akar.mjs; jangan disunting langsung.
-// Quranic Arabic Corpus (Version 0.4), Copyright (C) 2011 Kais Dukes, GNU General Public License, https://corpus.quran.com
-// diperbaiki di https://github.com/mustafa0x/quran-morphology (commit 8f38b39016824284f9ed16ae15069ff9102c4acf).
-// Diubah untuk Nafahat: hanya akar, lema, dan lokasi kata yang diambil, lalu diurutkan ulang.
+// Karya turunan, bukan salinan utuh: hanya akar, lema, dan lokasi kata yang diambil lalu diurutkan ulang, dari versi
+// perbaikan https://github.com/mustafa0x/quran-morphology (commit 8f38b39016824284f9ed16ae15069ff9102c4acf). Pemberitahuan sumber asli:
+//
+// Quranic Arabic Corpus (Version 0.4)
+// Copyright (C) 2011 Kais Dukes
+// License: GNU General Public License
+//
+// The Quranic Arabic Corpus includes syntactic and morphological
+// annotation of the Quran, and builds on the verified Arabic text
+// distributed by the Tanzil project.
+//
+// TERMS OF USE:
+//
+// - Permission is granted to copy and distribute verbatim copies
+//   of this file, but CHANGING IT IS NOT ALLOWED.
+//
+// - This annotation can be used in any website or application,
+//   provided its source (the Quranic Arabic Corpus) is clearly
+//   indicated, and a link is made to http://corpus.quran.com to enable
+//   users to keep track of changes.
+//
+// - This copyright notice shall be included in all verbatim copies
+//   of the text, and shall be reproduced appropriately in all works
+//   derived from or containing substantial portion of this file.
+//
+// Please check updates at: http://corpus.quran.com/download
+//
 // Satu baris per akar: akar TAB lema,lema TAB " surah:ayat:kata:nomor-lema[*] …"; * = wakil lema (untuk kata bonus).
 export const AKAR = `
 أبب	أَبّ	 80:31:2:0* 

@@ -193,8 +193,6 @@ try {
   catat(await dialog.locator('[data-arti-contoh]').count() === 3 && await dialog.getByText('terjemah uji').count() === 4, 'Kartu Kata: ayat asal + 3 contoh dengan terjemahan')
   catat(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth) && await urutanRtl('dialog p[dir=rtl]', p), 'Kartu Kata pas di layar HP; ayat kanan-ke-kiri')
   await foto('14-kartu-kata')
-  await dialog.getByRole('button', { name: 'Ulangi pelajaran ini' }).scrollIntoViewIfNeeded()
-  await foto('14b-kartu-kata-bawah')
   await dialog.getByRole('button', { name: 'Tutup kartu kata' }).click()
   await dialog.waitFor({ state: 'detached' })
   catat(!(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible()), 'tawaran tes hilang setelah pelajaran Al-Fatihah dimulai')
