@@ -11,6 +11,7 @@ import KoreksiUstadz from './layar/KoreksiUstadz.jsx'
 import Latihan from './layar/Latihan.jsx'
 import Masuk from './layar/Masuk.jsx'
 import Mufradat, { AturMufradat } from './layar/Mufradat.jsx'
+import MufradatKenal from './layar/MufradatKenal.jsx'
 import MufradatPelajaran from './layar/MufradatPelajaran.jsx'
 import MufradatPilih from './layar/MufradatPilih.jsx'
 import MufradatSumber from './layar/MufradatSumber.jsx'
@@ -84,6 +85,7 @@ export default function App() {
                 <Match when={jalur() === '/uji'}><Uji /></Match>
                 <Match when={bagianJalur()[0] === 'kata' && bagianJalur()[1] === 'belajar'}><MufradatPelajaran id={bagianJalur()[2]} /></Match>
                 <Match when={jalur() === '/kata/pilih'}><MufradatPilih /></Match>
+                <Match when={jalur() === '/kata/kenal'}><MufradatKenal /></Match>
                 <Match when={jalur() === '/kata/atur'}><AturMufradat selesai={() => pergi('/kata')} /></Match>
                 <Match when={jalur() === '/kata/sumber'}><MufradatSumber /></Match>
                 <Match when={jalur() === '/koreksi'}><BukuKoreksi /></Match>

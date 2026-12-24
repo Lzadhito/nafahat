@@ -1,6 +1,6 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
-import { ATURAN_MUFRADAT, jatuhTempoHariIni } from '../lib/mufradat/jadwal.js'
+import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
 import { bagiPelajaran } from '../lib/mufradat/pelajaran.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
@@ -104,7 +104,7 @@ function MushafBercahaya(props) {
                         data-pelajaran={t().p.id}
                         title={st() === 'selesai' ? k.arti : undefined}
                         aria-label={`${k.ar}: pelajaran ${t().p.no} (${st() === 'selesai' ? `selesai, artinya ${k.arti}` : 'berikutnya'})`}
-                        onClick={() => pergi(`/kata/belajar/${t().p.id}`)}
+                        onClick={() => pergi(`/kata/belajar/${st() === 'berikut' ? 'lanjut' : t().p.id}`)}
                       >{k.ar}</button>
                     </Show>{' '}
                   </>
@@ -120,9 +120,6 @@ function MushafBercahaya(props) {
         <span><i class="legenda mkata-berikut" /> berikutnya</span>
         <span><i class="legenda mkata-terkunci" /> belum</span>
       </div>
-      <Show when={pBerikut()}>{(p) => (
-        <button class="btn btn-primary btn-lg w-full" onClick={() => pergi(`/kata/belajar/${p().id}`)}>Pelajari {p().kata.length} kata berikutnya</button>
-      )}</Show>
     </div>
   )
 }
@@ -143,7 +140,6 @@ export default function Mufradat() {
   onSettled(() => {
     kirimTertunda().then(muatRingkasan).then(muatBagian).catch((e) => { if (ringkasan()) muatBagian(ringkasan()); else setGalat(e.message) })
   })
-  const jatuh = () => jatuhTempoHariIni(ringkasan()?.kata ?? {}, ringkasan()?.hari_ini ?? '').length
   const selesai = () => new Set(ringkasan()?.selesai ?? [])
   /** Indeks pelajaran pertama yang belum selesai (yang "berikutnya"). */
   const berikut = () => pelajaran()?.daftar.findIndex((p) => !selesai().has(p.id)) ?? -1
@@ -161,11 +157,12 @@ export default function Mufradat() {
           </div>
         }>
           <Statistik r={r()} />
-          <Show when={jatuh() > 0}>
-            <button class="card w-full bg-secondary text-secondary-content text-start" onClick={() => pergi('/kata/belajar/murajaah')}>
-              <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">🔁</span><div class="flex-1"><b>Murajaah {jatuh()} kata</b><p class="text-sm">Ulangi kata yang sudah waktunya diulang.</p></div><span class="text-2xl opacity-70">›</span></div>
+          <button class="btn btn-primary btn-lg w-full" onClick={() => pergi('/kata/belajar/lanjut')}>Belajar</button>
+          <Show when={Object.keys(r().kata).length}>{(n) => (
+            <button class="card w-full bg-base-100 text-start" onClick={() => pergi('/kata/kenal')}>
+              <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">📖</span><div class="flex-1"><b>Kata yang kukenal</b><p class="text-sm opacity-70">{n()} kata</p></div><span class="text-2xl opacity-70" aria-hidden="true">›</span></div>
             </button>
-          </Show>
+          )}</Show>
           <Show when={bagianAktif(r().tuntas, r().profil.pilihan)} fallback={<div class="card bg-base-100"><div class="card-body p-4">Masya Allah, semua bagian sudah tuntas.</div></div>}>{(b) => (
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">

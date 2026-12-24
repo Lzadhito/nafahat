@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { AL_FATIHAH, bagianAktif, bagianJuz, bagianSesudah, jalurBawaan, uraiBagian } from '../../src/lib/mufradat/jalur.js'
 import { cocokKetik, kerangka, kunciKata, variasiArti } from '../../src/lib/mufradat/kata.js'
-import { istiqamah, jatuhTempo, lulusPenempatan, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
-import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah, susunPenempatan } from '../../src/lib/mufradat/pelajaran.js'
+import { istiqamah, jadwalSesudah, jatuhTempo, jumlahSisipan, lulusPenempatan, pilihLama, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
+import { bagiPelajaran, hasilPerKata, kataSurah, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../../src/lib/mufradat/pelajaran.js'
 
 // Data uji: huruf polos dan arti buatan, bukan teks atau terjemahan Al-Qur'an.
 const HURUF = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'
@@ -69,6 +69,20 @@ describe('Jadwal', () => {
     expect(xpUntuk('pelajaran', false)).toBe(15)
     expect(xpUntuk('pelajaran', true)).toBe(10)
   })
+  it('benar sebelum jatuh tempo tidak menaikkan tingkat dan tidak menggeser jadwal; salah tetap turun', () => {
+    const lama = { t: 2, j: '2027-01-04' }
+    expect(jadwalSesudah(lama, true, '2027-01-03')).toEqual(lama)
+    expect(jadwalSesudah(lama, false, '2027-01-03')).toEqual({ t: 1, j: '2027-01-04' })
+    expect(jadwalSesudah(lama, true, '2027-01-04')).toEqual({ t: 3, j: '2027-01-11' })
+    expect(jadwalSesudah(null, true, '2027-01-03')).toEqual({ t: 1, j: '2027-01-04' })
+  })
+  it('kata lama: jatuh tempo dulu, lalu yang paling lama tidak dijawab; kata pelajaran itu sendiri dilewati', () => {
+    const kata = { a: { j: '2027-01-09', w: '2027-01-02' }, b: { j: '2027-01-03', w: '2027-01-01' }, c: { j: '2027-01-05', w: '2027-01-03' }, d: { j: '2027-01-01', w: '2026-12-31' } }
+    expect(pilihLama(kata, '2027-01-03', 12)).toEqual(['d', 'b', 'a', 'c'])
+    expect(pilihLama(kata, '2027-01-03', 2, ['d'])).toEqual(['b', 'a'])
+    expect(pilihLama({}, '2027-01-03', 4)).toEqual([])
+    expect([0, 5, 11].map(jumlahSisipan)).toEqual([4, 5, 6])
+  })
   it('istiqamah berakhir hari ini atau kemarin', () => {
     expect(istiqamah(['2027-01-01', '2027-01-02', '2027-01-03'], '2027-01-03')).toBe(3)
     expect(istiqamah(['2027-01-01', '2027-01-02'], '2027-01-03')).toBe(2)
@@ -104,6 +118,18 @@ describe('Pelajaran', () => {
     const sudahKenal = Object.fromEntries(p.kata.map((k) => [k.kunci, 2]))
     expect(susunLatihan({ pelajaran: p, data, status: sudahKenal }).some((s) => s.jenis === 'E1')).toBe(false)
     expect(susunLatihan({ pelajaran: p, data, dengar: true }).some((s) => s.jenis === 'E4')).toBe(true)
+  })
+  it('kata lama tersisip merata; perkenalan tidak terpisah dari soal pertamanya', () => {
+    const [p] = bagiPelajaran(data, bagian)
+    const baru = susunLatihan({ pelajaran: p, data })
+    const lama = Array.from({ length: 6 }, (_, i) => ({ jenis: 'E2', lama: i }))
+    const s = sisipkanLama(baru, lama)
+    expect(s.filter((x) => x.lama === undefined)).toEqual(baru)
+    expect(s.filter((x) => x.lama !== undefined)).toEqual(lama)
+    s.forEach((x, i) => { if (x.jenis === 'E1') expect(s[i + 1]).toMatchObject({ jenis: 'E2', kata: x.kata }) })
+    expect(s.findIndex((x) => x.lama === 0)).toBeLessThan(baru.length / 2)
+    expect(s.at(-1).lama).toBeUndefined()
+    expect(sisipkanLama(baru, [])).toEqual(baru)
   })
   it('murajaah dan hasil per kata', () => {
     const kata = kataSurah(data).slice(1, 6)

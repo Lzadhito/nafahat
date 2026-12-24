@@ -1,10 +1,10 @@
 import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js'
 import { saya } from '../api.js'
 import { pergi } from '../rute.js'
-import { ATURAN_MUFRADAT, lulusPenempatan, TINGKAT } from '../lib/mufradat/jadwal.js'
+import { ATURAN_MUFRADAT, jatuhTempoHariIni, jumlahSisipan, lulusPenempatan, pilihLama, TINGKAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
 import { audioKata, cocokKetik } from '../lib/mufradat/kata.js'
-import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
+import { bagiPelajaran, hasilPerKata, kataSurah, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
 import { catatSelesai, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
 
 const PETUNJUK = {
@@ -95,7 +95,7 @@ function HasilPenempatan(props) {
   )
 }
 
-/** Lembar pelajaran (atau murajaah): soal satu per satu, tombol Periksa, umpan balik, ringkasan akhir. */
+/** Lembar pelajaran: soal satu per satu, tombol Periksa, umpan balik, ringkasan akhir. */
 export default function MufradatPelajaran(props) {
   const [galat, setGalat] = createSignal(null)
   const [sesi, setSesi] = createSignal(null) // { soal: [], target: [], data: Map, jenis, pelajaran, bagianTuntas }
@@ -107,36 +107,51 @@ export default function MufradatPelajaran(props) {
   const [hasil, setHasil] = createSignal(null)
   const catatan = []
 
+  /** Soal kata lama. Surah yang gagal dimuat dilewati supaya pelajaran tetap bisa berjalan. */
+  async function siapkanLama(r, status, dipilih, benih) {
+    const surah = [...new Set(dipilih.map((kunci) => Number(r.kata[kunci].l.split(':')[0])))]
+    const dimuat = await Promise.allSettled(surah.map(muatSurah))
+    const data = new Map(dimuat.flatMap((h, i) => (h.status === 'fulfilled' ? [[surah[i], h.value]] : [])))
+    const kolam = [...data.values()].flatMap((d) => kataSurah(d))
+    const target = dipilih.map((kunci) => kolam.find((k) => k.lokasi === r.kata[kunci].l && k.kunci === kunci)).filter(Boolean)
+    return { target, data, soal: susunMurajaah({ kata: target, kolam, status, benih }) }
+  }
+  async function sesiLamaSaja(r, status, benih) {
+    const lama = await siapkanLama(r, status, pilihLama(r.kata, r.hari_ini, ATURAN_MUFRADAT.maksMurajaah), benih)
+    if (!lama.target.length) { setGalat('Kata yang perlu diulang belum bisa dimuat. Periksa sambungan, lalu coba lagi.'); return }
+    setSesi({ jenis: 'murajaah', ...lama })
+  }
+
   async function siapkan() {
     const r = ringkasan() ?? (await muatRingkasan().catch(() => null))
     const status = Object.fromEntries(Object.entries(r?.kata ?? {}).map(([k, v]) => [k, v.t]))
-    if (props.id === 'murajaah') {
-      const jatuh = Object.entries(r?.kata ?? {}).filter(([, v]) => v.j <= r.hari_ini).sort((a, b) => a[1].j.localeCompare(b[1].j)).slice(0, 12)
-      const surah = [...new Set(jatuh.map(([, v]) => Number(v.l.split(':')[0])))]
-      const data = new Map()
-      for (const s of surah) data.set(s, await muatSurah(s))
-      const kolam = [...data.values()].flatMap((d) => kataSurah(d))
-      const target = jatuh.map(([kunci, v]) => kolam.find((k) => k.lokasi === v.l && k.kunci === kunci)).filter(Boolean)
-      if (!target.length) { setGalat('Tidak ada kata yang perlu diulang sekarang.'); return }
-      setSesi({ jenis: 'murajaah', target, data, soal: susunMurajaah({ kata: target, kolam, status, benih: r.hari_ini }) })
-      return
-    }
     if (props.id === 'penempatan') {
       const d = await muatSurah(AL_FATIHAH.surah)
       const { target, soal } = susunPenempatan({ data: d, bagian: AL_FATIHAH })
       setSesi({ jenis: 'penempatan', target, data: new Map([[AL_FATIHAH.surah, d]]), soal })
       return
     }
-    const bagian = cariBagian(props.id.split('~')[0])
+    // Satu tombol "Belajar": pelajaran berikutnya dengan kata lama disisipkan. Bila terlalu banyak kata jatuh tempo,
+    // atau semua bagian sudah tuntas, sesi berisi kata lama saja.
+    const lanjut = props.id === 'lanjut'
+    if (lanjut && !r) throw new Error('Data belajar belum bisa dimuat. Periksa sambungan, lalu coba lagi.')
+    const benih = lanjut ? `${r.hari_ini}-${r.xp_hari_ini}` : ''
+    const jatuh = lanjut ? jatuhTempoHariIni(r.kata, r.hari_ini).length : 0
+    const bagian = lanjut ? bagianAktif(r.tuntas, r.profil?.pilihan) : cariBagian(props.id.split('~')[0])
+    if (lanjut && (!bagian || jatuh >= ATURAN_MUFRADAT.maksMurajaah)) return sesiLamaSaja(r, status, benih)
     if (!bagian) { setGalat('Pelajaran tidak ditemukan.'); return }
     const d = await muatSurah(bagian.surah)
     const daftar = bagiPelajaran(d, bagian)
-    const pel = daftar.find((p) => p.id === props.id)
-    if (!pel) { setGalat('Pelajaran tidak ditemukan.'); return }
     const sudah = new Set(r?.selesai ?? [])
+    const pel = lanjut ? daftar.find((p) => !sudah.has(p.id)) ?? daftar.at(-1) : daftar.find((p) => p.id === props.id)
+    if (!pel) { setGalat('Pelajaran tidak ditemukan.'); return }
     const tuntas = daftar.every((p) => p.id === pel.id || sudah.has(p.id))
-    setSesi({ jenis: 'pelajaran', pelajaran: pel.id, target: pel.kata, data: new Map([[bagian.surah, d]]), bagianTuntas: tuntas ? bagian.id : null,
-      soal: susunLatihan({ pelajaran: pel, data: d, status, dengar: !!r?.profil?.dengar }) })
+    const soalBaru = susunLatihan({ pelajaran: pel, data: d, status, dengar: !!r?.profil?.dengar })
+    const lama = lanjut
+      ? await siapkanLama(r, status, pilihLama(r.kata, r.hari_ini, jumlahSisipan(jatuh), pel.kata.map((k) => k.kunci)), benih)
+      : { target: [], data: new Map(), soal: [] }
+    setSesi({ jenis: 'pelajaran', pelajaran: pel.id, target: [...pel.kata, ...lama.target], data: new Map([...lama.data, [bagian.surah, d]]), bagianTuntas: tuntas ? bagian.id : null,
+      soal: sisipkanLama(soalBaru, lama.soal.filter((s) => s.jenis !== 'E5')) })
   }
   onSettled(() => { siapkan().catch((e) => setGalat(e.message)) })
 
@@ -263,7 +278,7 @@ export default function MufradatPelajaran(props) {
         <Show when={sesi().jenis === 'penempatan'} fallback={
         <div class="space-y-4 text-center">
           <p class="text-5xl" aria-hidden="true">🎉</p>
-          <h2 class="text-2xl font-extrabold">{sesi().jenis === 'murajaah' ? 'Murajaah selesai' : 'Pelajaran selesai'}</h2>
+          <h2 class="text-2xl font-extrabold">Pelajaran selesai</h2>
           <div class="mx-auto grid max-w-xs grid-cols-2 gap-3">
             <div class="kotak-stat" style={{ '--warna': 'var(--color-accent)' }}><div>Total XP</div><div><span aria-hidden="true">⚡ </span><span>+{h().xp} XP</span></div></div>
             <div class="kotak-stat" style={{ '--warna': 'var(--color-secondary)' }}><div>Kata</div><div>📖 {h().kata.length}</div></div>
