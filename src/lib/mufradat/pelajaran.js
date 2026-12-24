@@ -99,7 +99,7 @@ function soalE7(t, data, kolam, acak) {
  * @param {{pelajaran, data, status: Record<string, number>, kolam: object[], dengar: boolean}} o
  *   status = tingkat penguasaan per kunci (0/absen = Baru); kolam = kata lain untuk pengecoh.
  */
-export function susunLatihan({ pelajaran, data, status = {}, kolam, dengar = false }) {
+export function susunLatihan({ pelajaran, data, status = {}, kolam, dengar = false, contoh = [], seakar = [] }) {
   const acak = acakBerbenih(pelajaran.id)
   const T = pelajaran.kata
   const kol = kolam ?? kataSurah(data)
@@ -115,6 +115,11 @@ export function susunLatihan({ pelajaran, data, status = {}, kolam, dengar = fal
   if (e6) hasil.push(e6)
   const e7 = soalE7(T[0], data, kol, acak)
   if (e7) hasil.push(e7)
+  // Kata di ayat lain (dari Kartu Kata): ditanyakan, tetapi tidak mengubah tingkat kata asal karena bentuk dan artinya bisa beda.
+  for (const c of contoh.slice(0, ATURAN_MUFRADAT.soalContoh)) hasil.push({ jenis: 'E10', kata: c.kata, ayat: c.ayat, pilihan: pilihArti(c.kata, kol, acak), benar: c.kata.arti, kunci: [], tanpaNilai: true })
+  // Kata baru seakar: diperkenalkan lalu diuji dua arah, dan ikut dinilai seperti kata pelajaran.
+  for (const t of seakar) hasil.push({ jenis: 'E1', kata: t, kunci: [t.kunci], tanpaNilai: true }, soalE2(t, kol, acak))
+  for (const t of seakar) hasil.push(soalE3(t, kol, acak))
   for (const t of T.filter((_, i) => i % 2 === 0)) hasil.push(soalE8(t))
   return hasil
 }
@@ -133,6 +138,21 @@ export function susunPenempatan({ data, bagian, n = ATURAN_MUFRADAT.penempatan.s
   const target = Array.from({ length: m }, (_, i) => unik[Math.floor((i * unik.length) / m)])
   const soal = target.map((t, i) => (i % 2 === 0 ? soalE2(t, kolam, acak) : soalE3(t, kolam, acak)))
   return { target, soal }
+}
+
+/**
+ * Sisipkan soal kata lama merata di antara soal pelajaran. Kartu perkenalan (E1) tidak dipisahkan dari soal pertamanya.
+ */
+export function sisipkanLama(soalBaru, soalLama) {
+  const hasil = []
+  const sisa = [...soalLama]
+  const jarak = soalBaru.length / (soalLama.length + 1)
+  soalBaru.forEach((s, i) => {
+    hasil.push(s)
+    const seharusnya = Math.min(soalLama.length, Math.floor((i + 1) / jarak))
+    if (s.jenis !== 'E1') while (soalLama.length - sisa.length < seharusnya) hasil.push(sisa.shift())
+  })
+  return [...hasil, ...sisa]
 }
 
 /** Murajaah: kata jatuh tempo; jenis soal makin sulit menurut tingkat. */

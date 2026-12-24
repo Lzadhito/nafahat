@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getSurahMeta } from 'quran-meta/hafs'
+import { susunLatihan } from '../../src/lib/mufradat/pelajaran.js'
 import { calonBonus, calonContoh, cariAkar } from '../../src/lib/mufradat/akar.js'
 import { AKAR } from '../../worker/data/akar.js'
 import { kartuKata, kataBonus } from '../../worker/kartuKata.js'
@@ -85,5 +86,22 @@ describe('Kata bonus', () => {
     expect(b[0].arti).toMatch(/^arti /)
     const lagi = await kataBonus(muat, ['79:1:1'], [b[0]])
     expect(lagi.map((x) => x.kunci)).not.toContain(b[0].kunci)
+  })
+})
+
+describe('Soal dari contoh dan kata seakar', () => {
+  const kata = (i, arti) => ({ p: i, a: 1, ar: teks(i * 111), arti, kunci: `k${i}`, lokasi: `1:1:${i}` })
+  const data = { surah: 1, ayat: [{ a: 1, terjemah: 't', kata: [1, 2, 3, 4, 5, 6].map((i) => kata(i, `arti ${i}`)) }] }
+  const pelajaran = { id: 's1a1-7~1', kata: data.ayat[0].kata.slice(0, 4) }
+  const seakar = [kata(7, 'arti tujuh')]
+  const contoh = [8, 9, 10].map((i) => ({ kata: { ar: teks(i * 111), arti: `arti ${i}` }, ayat: { a: 1, surah: 2 } }))
+  const soal = susunLatihan({ pelajaran, data, seakar, contoh })
+  it('contoh ditanyakan paling banyak 2 dan tidak menilai kata asal', () => {
+    const e9 = soal.filter((s) => s.jenis === 'E10')
+    expect(e9).toHaveLength(2)
+    for (const s of e9) { expect(s.tanpaNilai).toBe(true); expect(s.pilihan).toContain(s.benar); expect(s.pilihan).toHaveLength(4) }
+  })
+  it('kata seakar diperkenalkan lalu diuji dua arah', () => {
+    expect(soal.filter((s) => s.kata?.kunci === 'k7').map((s) => s.jenis)).toEqual(['E1', 'E2', 'E3'])
   })
 })

@@ -1,7 +1,7 @@
 // Data mufradat di perangkat: cache surah (Cache API, supaya bisa luring), ringkasan progres, antrean kiriman.
 import { createSignal } from 'solid-js'
 import { api, kirim } from '../../api.js'
-import { istiqamah, jatuhTempo, lulusPenempatan, tingkatSesudah, xpUntuk, ATURAN_MUFRADAT } from './jadwal.js'
+import { istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk, ATURAN_MUFRADAT } from './jadwal.js'
 import { AL_FATIHAH } from './jalur.js'
 import { tanggalLokal } from '../waktu.js'
 
@@ -50,17 +50,12 @@ export const jumlahTertunda = () => baca().length
 function terapkanLokal(r, x, zona) {
   const hariIni = tanggalLokal(Date.now(), zona)
   const kata = { ...r.kata }
-  if (x.jenis === 'bonus') { // sama dengan server: Kenal, mulai besok; kata yang sudah dikenal tidak diubah
-    for (const k of x.kata) kata[k.kunci] ??= { t: 1, j: jatuhTempo(hariIni, 1, true), l: k.lokasi }
-    return { ...r, kata }
-  }
   // Tes penempatan: kata dan status tuntas hanya berlaku bila lulus (sama dengan aturan server).
   const tes = x.jenis === 'penempatan'
   const lulus = tes && lulusPenempatan(x.kata)
   const bagianTuntas = tes ? (lulus ? AL_FATIHAH.id : null) : x.bagian_tuntas
   for (const k of tes && !lulus ? [] : x.kata) {
-    const t = tingkatSesudah(kata[k.kunci]?.t ?? 0, k.benar)
-    kata[k.kunci] = { t, j: jatuhTempo(hariIni, t, k.benar), l: kata[k.kunci]?.l ?? k.lokasi }
+    kata[k.kunci] = { ...jadwalSesudah(kata[k.kunci], k.benar, hariIni), w: x.waktu, l: kata[k.kunci]?.l ?? k.lokasi }
   }
   const xp = r.xp_hari_ini + xpUntuk(x.jenis, x.kata.some((k) => !k.benar))
   return {

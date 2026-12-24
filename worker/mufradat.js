@@ -1,6 +1,6 @@
 // Belajar mufradat: data surah (cache), profil, progres per kata, XP harian, istiqamah.
 // Terbuka untuk semua orang yang masuk; progres hanya milik pemiliknya.
-import { ATURAN_MUFRADAT, istiqamah, jatuhTempo, lulusPenempatan, tingkatSesudah, xpUntuk } from '../src/lib/mufradat/jadwal.js'
+import { ATURAN_MUFRADAT, istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk } from '../src/lib/mufradat/jadwal.js'
 import { AL_FATIHAH, cariBagian } from '../src/lib/mufradat/jalur.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
 import { ambilSurah, TanpaKunci, SumberGagal } from './sumberQuran.js'
@@ -36,7 +36,7 @@ function galatSumber(e) {
 export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
   const hariIni = tanggalLokal(waktu, orang.zona)
   const profil = await env.UTAMA.prepare('SELECT target, dengar, pilihan FROM mufradat_profil WHERE orang_id = ?').bind(orang.id).first()
-  const { results: kata } = await env.UTAMA.prepare('SELECT kunci, lokasi, tingkat, jatuh_tempo FROM mufradat_kata WHERE orang_id = ?').bind(orang.id).all()
+  const { results: kata } = await env.UTAMA.prepare('SELECT kunci, lokasi, tingkat, jatuh_tempo, terakhir FROM mufradat_kata WHERE orang_id = ?').bind(orang.id).all()
   const { results: hari } = await env.UTAMA.prepare('SELECT tanggal, SUM(xp) AS xp FROM mufradat_riwayat WHERE orang_id = ? GROUP BY tanggal ORDER BY tanggal DESC LIMIT 400').bind(orang.id).all()
   const { results: pel } = await env.UTAMA.prepare("SELECT DISTINCT pelajaran FROM mufradat_riwayat WHERE orang_id = ? AND jenis = 'pelajaran'").bind(orang.id).all()
   const { results: tuntas } = await env.UTAMA.prepare('SELECT bagian FROM mufradat_bagian WHERE orang_id = ?').bind(orang.id).all()
@@ -46,21 +46,11 @@ export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
     profil: profil ? { target: profil.target, dengar: !!profil.dengar, pilihan: profil.pilihan, target_xp: ATURAN_MUFRADAT.target[profil.target] } : null,
     xp_hari_ini: hari.find((h) => h.tanggal === hariIni)?.xp ?? 0,
     istiqamah: istiqamah(hari.map((h) => h.tanggal), hariIni),
-    kata: Object.fromEntries(kata.map((k) => [k.kunci, { t: k.tingkat, j: k.jatuh_tempo, l: k.lokasi }])),
+    kata: Object.fromEntries(kata.map((k) => [k.kunci, { t: k.tingkat, j: k.jatuh_tempo, l: k.lokasi, w: k.terakhir }])),
     selesai: pel.map((p) => p.pelajaran),
     tuntas: tuntas.map((t) => t.bagian),
     penempatan: tes ? { benar: tes.benar, jumlah: tes.jumlah, waktu: tes.waktu } : null,
   }
-}
-
-/** Kata bonus yang diambil: masuk murajaah mulai besok sebagai Kenal. Tanpa XP; kata yang sudah dikenal tidak diubah. */
-async function ambilBonus(env, orang, kata) {
-  if (!kata.length) return { ok: true }
-  const kini = new Date()
-  const tempo = jatuhTempo(tanggalLokal(kini.getTime(), orang.zona), 1, true)
-  await env.UTAMA.batch(kata.map((k) => env.UTAMA.prepare('INSERT OR IGNORE INTO mufradat_kata (orang_id, kunci, lokasi, tingkat, jatuh_tempo, terakhir) VALUES (?, ?, ?, 1, ?, ?)')
-    .bind(orang.id, k.kunci, k.lokasi, tempo, kini.toISOString())))
-  return { ok: true }
 }
 
 /**
@@ -69,7 +59,7 @@ async function ambilBonus(env, orang, kata) {
  * bila tidak, hanya skornya yang dicatat (kata dipelajari lewat pelajaran biasa).
  */
 async function catatSelesai(env, orang, b) {
-  if (!b || !KUNCI_SAH.test(b.kunci ?? '') || !['pelajaran', 'murajaah', 'penempatan', 'bonus'].includes(b.jenis) || !Array.isArray(b.kata) || b.kata.length > 60) return { galat: 'Isian tidak sah' }
+  if (!b || !KUNCI_SAH.test(b.kunci ?? '') || !['pelajaran', 'murajaah', 'penempatan'].includes(b.jenis) || !Array.isArray(b.kata) || b.kata.length > 60) return { galat: 'Isian tidak sah' }
   if (b.jenis === 'pelajaran' && !/^s\d{1,3}a\d{1,3}-\d{1,3}~\d{1,4}$/.test(b.pelajaran ?? '')) return { galat: 'Pelajaran tidak sah' }
   if (b.jenis === 'penempatan' && b.kata.length > ATURAN_MUFRADAT.penempatan.soal) return { galat: 'Isian tidak sah' }
   let kata = b.kata.filter((k) => typeof k?.kunci === 'string' && k.kunci.length <= 200 && LOKASI_SAH.test(k.lokasi ?? '') && typeof k.benar === 'boolean')
@@ -82,7 +72,6 @@ async function catatSelesai(env, orang, b) {
     skor = kata
     if (!lulus) kata = []
   }
-  if (b.jenis === 'bonus') return ambilBonus(env, orang, kata)
   if (await env.UTAMA.prepare('SELECT 1 FROM mufradat_riwayat WHERE kunci = ?').bind(b.kunci).first()) return { ulang: true }
   // Kiriman tertunda (luring) memakai waktu aslinya, maks. 7 hari ke belakang dan tidak di masa depan.
   const kini = Date.now()
@@ -94,11 +83,11 @@ async function catatSelesai(env, orang, b) {
   const stmt = [env.UTAMA.prepare('INSERT INTO mufradat_riwayat (kunci, orang_id, waktu, tanggal, jenis, pelajaran, xp, benar, jumlah) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(b.kunci, orang.id, iso, tanggal, b.jenis, b.jenis === 'pelajaran' ? b.pelajaran : null, xpUntuk(b.jenis, adaSalah), skor.filter((k) => k.benar).length, skor.length)]
   for (const k of kata) {
-    const lama = await env.UTAMA.prepare('SELECT tingkat, terakhir FROM mufradat_kata WHERE orang_id = ? AND kunci = ?').bind(orang.id, k.kunci).first()
+    const lama = await env.UTAMA.prepare('SELECT tingkat, jatuh_tempo, terakhir FROM mufradat_kata WHERE orang_id = ? AND kunci = ?').bind(orang.id, k.kunci).first()
     if (lama && lama.terakhir > iso) continue // jawaban lama yang terlambat tidak menimpa yang lebih baru
-    const t = tingkatSesudah(lama?.tingkat ?? 0, k.benar)
+    const { t, j } = jadwalSesudah(lama && { t: lama.tingkat, j: lama.jatuh_tempo }, k.benar, tanggal)
     stmt.push(env.UTAMA.prepare('INSERT INTO mufradat_kata (orang_id, kunci, lokasi, tingkat, jatuh_tempo, terakhir) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (orang_id, kunci) DO UPDATE SET tingkat = excluded.tingkat, jatuh_tempo = excluded.jatuh_tempo, terakhir = excluded.terakhir')
-      .bind(orang.id, k.kunci, k.lokasi, t, jatuhTempo(tanggal, t, k.benar), iso))
+      .bind(orang.id, k.kunci, k.lokasi, t, j, iso))
   }
   if (bagianTuntas && cariBagian(bagianTuntas)) stmt.push(env.UTAMA.prepare('INSERT OR IGNORE INTO mufradat_bagian (orang_id, bagian, tuntas) VALUES (?, ?, ?)').bind(orang.id, bagianTuntas, iso))
   await env.UTAMA.batch(stmt)
@@ -137,7 +126,7 @@ export async function ruteMufradat(request, env, p, orang) {
     if (lokasi.length > 30 || !lokasi.every(lokasiAda)) return galat(400, 'Lokasi kata tidak sah')
     return json({ pasangan: miripSesi(lokasi) })
   }
-  // Kata bonus untuk satu pelajaran: ?kata=surah:ayat:kata,…
+  // Kata seakar baru untuk satu pelajaran: ?kata=surah:ayat:kata,…
   if (p[1] === 'bonus' && m === 'GET') {
     const lokasi = (new URL(request.url).searchParams.get('kata') ?? '').split(',')
     if (lokasi.length > 8 || !lokasi.every(lokasiAda)) return galat(400, 'Lokasi kata tidak sah')
