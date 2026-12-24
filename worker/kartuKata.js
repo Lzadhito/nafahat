@@ -39,6 +39,12 @@ export async function kartuKata(muat, lokasi) {
   return kartu
 }
 
+/** Pasangan kata mirip untuk kata-kata satu sesi: [{untuk: lokasi kata sesi, kata: [kata ini, kata mirip]}]. */
+export const miripSesi = (lokasi) => lokasi.flatMap((untuk) => {
+  const b = cariAkar(AKAR, untuk)
+  return b ? pasanganMirip(DATA_MIRIP, b.akar, b.lema[b.ini.l]).map((kata) => ({ untuk, kata })) : []
+})
+
 /** Dua kata bonus yang belum dikenal. `dikenal` = [{kunci, lokasi}] milik pengguna. */
 export async function kataBonus(muat, lokasiPelajaran, dikenal) {
   const kunciAda = new Set(dikenal.map((k) => k.kunci))

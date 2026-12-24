@@ -13,6 +13,7 @@ import { parseArgs } from 'node:util'
 import { getSurahMeta } from 'quran-meta/hafs'
 import { calonBonus, calonContoh, cariAkar } from '../src/lib/mufradat/akar.js'
 import { AKAR } from '../worker/data/akar.js'
+import PASANGAN from '../data/mufradat/pasangan.json' with { type: 'json' }
 import { kerangka } from '../src/lib/mufradat/kata.js'
 import { chromium } from './pw.mjs'
 
@@ -137,6 +138,15 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
       await p.getByPlaceholder(/Ketik artinya/).fill(artiDari(await arabBesar()).toUpperCase() + '!')
       await foto('7-ketik-arti')
       await p.getByRole('button', { name: 'Periksa' }).click()
+    } else if (judul === 'Kenali bedanya') { await foto('16-kenali-beda'); await p.getByRole('button', { name: 'Lanjut' }).click(); continue
+    } else if (judul === 'Kata mana yang dimaksud tafsir ini?') {
+      const kutipan = (await p.locator('[data-kutipan-e9]').innerText()).replace(/[“”]/g, '')
+      const benar = PASANGAN.pasangan.flat().find((k) => k.kutipan === kutipan)
+      await p.getByRole('radio').filter({ hasText: benar.ar }).click()
+      await foto('17-soal-mirip')
+      await p.getByRole('button', { name: 'Periksa' }).click()
+      await p.locator('[data-kata-mirip]').waitFor()
+      await foto('18-soal-mirip-benar')
     } else throw new Error(`Soal tak dikenal: ${judul}`)
     const umpan = await p.getByRole('status').innerText()
     if (/Belum tepat/.test(umpan)) await foto('8-belum-tepat')
@@ -198,7 +208,8 @@ try {
   catat(!(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible()), 'tawaran tes hilang setelah pelajaran Al-Fatihah dimulai')
   catat(await p.getByText('⚡ 10 XP').isVisible() && await p.getByText('🔥 1').isVisible(), 'XP harian dan istiqamah tampil')
   await p.getByRole('button', { name: /Pelajari \d kata berikutnya/ }).click()
-  await jalaniPelajaran()
+  const jenis2 = await jalaniPelajaran()
+  catat(jenis2.has('Kenali bedanya') && jenis2.has('Kata mana yang dimaksud tafsir ini?'), 'pelajaran 2: beda rabb dan ilāh dikenalkan lalu diujikan')
   catat(await p.getByText('+15 XP').isVisible(), 'pelajaran tanpa salah: bonus XP')
   await p.getByRole('button', { name: 'Lanjut' }).click()
   await p.locator('.mushaf .mkata-selesai').first().waitFor()

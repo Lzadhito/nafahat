@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import data from '../../data/mufradat/pasangan.json'
 import { cariAkar } from '../../src/lib/mufradat/akar.js'
-import { pasanganMirip } from '../../src/lib/mufradat/mirip.js'
+import { pasanganMirip, susunMirip } from '../../src/lib/mufradat/mirip.js'
+import { miripSesi } from '../../worker/kartuKata.js'
 import { AKAR } from '../../worker/data/akar.js'
 
 describe('pasangan kata mirip', () => {
@@ -36,6 +37,23 @@ describe('pasangan kata mirip', () => {
     expect(cari('1:2:3')[0].map((k) => k.lokasi)).toEqual(['79:19:3', '114:3:1']) // rabb di Al-Fatihah
     expect(cari('1:1:3')).toEqual([])
     expect(pasanganMirip(data, null, null)).toEqual([])
+  })
+
+  it('soal: kutipan milik jawaban benar, pasangan tidak ganda, paling banyak dua', () => {
+    const p = miripSesi(['79:1:1', '79:2:1', '80:33:3', '1:1:3'])
+    expect(p.map((x) => x.untuk)).toEqual(['79:1:1', '79:2:1', '80:33:3', '80:33:3'])
+    const ditanya = new Set()
+    for (let i = 0; i < 20; i++) {
+      const soal = susunMirip({ pasangan: p, baru: new Set(['79:1:1']), benih: `b${i}` })
+      expect(soal.map((s) => !!s.perkenalan)).toEqual([true, false, false])
+      for (const s of soal.slice(1)) {
+        expect(s.pilihan.map((o) => o.lokasi).sort()).toEqual(s.pasangan.map((k) => k.lokasi).sort())
+        expect(s.kutipan).toBe(s.pasangan.find((k) => k.lokasi === s.benar).kutipan)
+        expect(s.kunci).toEqual([])
+      }
+      ditanya.add(soal[1].benar)
+    }
+    expect(ditanya.size).toBe(2)
   })
 
   it('menyebut sumber dan nomor versi', () => {

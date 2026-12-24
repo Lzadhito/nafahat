@@ -42,6 +42,10 @@ Kartu Kata SHALL menampilkan kata lain yang artinya mirip berdampingan dengan ka
 - **WHEN** kata tidak ada di daftar pasangan
 - **THEN** bagian ini tidak ditampilkan
 
+#### Scenario: Beda kata diujikan
+- **WHEN** sesi belajar memuat kata yang punya pasangan
+- **THEN** di akhir sesi muncul soal yang meminta memilih kata menurut kutipan tafsir, paling banyak dua pasangan, didahului perkenalan bila katanya baru; jawaban soal ini tidak mengubah tingkat kata
+
 ### Requirement: Kata bonus
 Di akhir pelajaran sistem SHALL menawarkan paling banyak dua kata lain dari akar yang sama yang belum dikenal, dan kata itu MUST boleh dilewati.
 

@@ -104,6 +104,12 @@ describe('Kartu Kata dan kata bonus', () => {
     expect(k).toMatchObject({ arti: 'arti 2a', terjemah: 'terjemah uji 2', akar: 'نشط', contoh: [], kurang: false })
     expect(k.mirip[0].map((x) => x.lokasi)).toEqual(['79:2:1', '79:1:1'])
   })
+  it('mirip: perlu masuk, lokasi diperiksa, pasangan untuk kata sesi', async () => {
+    expect((await tanpa('/api/mufradat/mirip?kata=79:2:1')).status).toBe(401)
+    expect((await dito('/api/mufradat/mirip?kata=x')).status).toBe(400)
+    const { pasangan } = await (await dito('/api/mufradat/mirip?kata=79:2:1,1:1:3')).json()
+    expect(pasangan.map((x) => [x.untuk, ...x.kata.map((k) => k.lokasi)])).toEqual([['79:2:1', '79:2:1', '79:1:1']])
+  })
   it('contoh belum bisa dimuat (tanpa kunci): kartu tetap tampil dan tidak disimpan di cache', async () => {
     const r = await dito('/api/mufradat/kartu/79:1:1')
     expect(r.status).toBe(200)
