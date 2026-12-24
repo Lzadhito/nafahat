@@ -81,7 +81,7 @@ function MushafBercahaya(props) {
   const jumlahKata = () => props.pl.daftar.reduce((n, p) => n + p.kata.length, 0)
   const kataPaham = () => props.pl.daftar.reduce((n, p) => n + (props.selesai.has(p.id) ? p.kata.length : 0), 0)
   const pBerikut = () => props.pl.daftar[props.berikut] ?? null
-  const [kartu, setKartu] = createSignal(null) // { kata, pelajaran }
+  const [kartu, setKartu] = createSignal(null) // kata yang Kartu Kata-nya terbuka
   let wadah
   // Gulirkan halaman mushaf agar kata berikutnya terlihat.
   createEffect(() => pBerikut()?.id, (id) => {
@@ -107,7 +107,7 @@ function MushafBercahaya(props) {
                         data-pelajaran={t().p.id}
                         title={st() === 'selesai' ? k.arti : undefined}
                         aria-label={`${k.ar}: pelajaran ${t().p.no} (${st() === 'selesai' ? `selesai, artinya ${k.arti}` : 'berikutnya'})`}
-                        onClick={() => (st() === 'selesai' ? setKartu({ kata: { ...k, lokasi: `${props.pl.bagian.surah}:${ay.a}:${k.p}`, kunci: kunciKata(k) }, pelajaran: t().p.id }) : pergi(`/kata/belajar/${t().p.id}`))}
+                        onClick={() => (st() === 'selesai' ? setKartu({ ...k, lokasi: `${props.pl.bagian.surah}:${ay.a}:${k.p}`, kunci: kunciKata(k) }) : pergi(`/kata/belajar/${t().p.id}`))}
                       >{k.ar}</button>
                     </Show>{' '}
                   </>
@@ -126,7 +126,7 @@ function MushafBercahaya(props) {
       <Show when={pBerikut()}>{(p) => (
         <button class="btn btn-primary btn-lg w-full" onClick={() => pergi(`/kata/belajar/${p().id}`)}>Pelajari {p().kata.length} kata berikutnya</button>
       )}</Show>
-      <Show when={kartu()} keyed>{(k) => <KartuKata kata={k.kata} pelajaran={k.pelajaran} tutup={() => setKartu(null)} />}</Show>
+      <Show when={kartu()} keyed>{(k) => <KartuKata kata={k} tutup={() => setKartu(null)} />}</Show>
     </div>
   )
 }

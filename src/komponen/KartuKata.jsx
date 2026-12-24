@@ -1,5 +1,4 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
-import { pergi } from '../rute.js'
 import { TINGKAT } from '../lib/mufradat/jadwal.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { muatKartu, ringkasan } from '../lib/mufradat/toko.js'
@@ -7,7 +6,7 @@ import { Arab, KonteksAyat, TombolDengar } from './AyatKata.jsx'
 
 /**
  * Kartu Kata: arti, ayat asal, akar, dan sampai 3 contoh di ayat lain. Lembar bawah di atas layar yang sedang terbuka.
- * props.kata = {ar, arti, lokasi, kunci}; props.pelajaran = id pelajaran untuk diulang (opsional); props.tutup().
+ * props.kata = {ar, arti, lokasi, kunci}; props.tutup().
  */
 export default function KartuKata(props) {
   const [isi, setIsi] = createSignal(null)
@@ -44,7 +43,6 @@ export default function KartuKata(props) {
             <p class="text-xs opacity-60">Arti per kata: Quran Foundation · Terjemahan: Kemenag RI · Akar: Quranic Arabic Corpus</p>
           </div>
         )}</Show>
-        <Show when={props.pelajaran}><button type="button" class="btn w-full" onClick={() => pergi(`/kata/belajar/${props.pelajaran}`)}>Ulangi pelajaran ini</button></Show>
       </div>
     </dialog>
   )
