@@ -1,37 +1,18 @@
 import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js'
 import { saya } from '../api.js'
+import { Arab, KonteksAyat, TombolDengar } from '../komponen/AyatKata.jsx'
+import KartuKata from '../komponen/KartuKata.jsx'
+import KataBonus from '../komponen/KataBonus.jsx'
 import { pergi } from '../rute.js'
 import { ATURAN_MUFRADAT, lulusPenempatan, TINGKAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
-import { audioKata, cocokKetik } from '../lib/mufradat/kata.js'
+import { cocokKetik } from '../lib/mufradat/kata.js'
 import { bagiPelajaran, hasilPerKata, kataSurah, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
 import { catatSelesai, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
 
 const PETUNJUK = {
   E1: 'Kata baru', E2: 'Pilih arti kata ini', E3: 'Pilih kata Arab untuk arti ini', E4: 'Dengarkan, lalu pilih artinya',
   E5: 'Pasangkan kata dengan artinya', E6: 'Lengkapi ayat ini', E7: 'Susun arti potongan ayat ini', E8: 'Ketik arti kata ini',
-}
-
-const Arab = (props) => <span class={`arab-quran ${props.class ?? ''}`} lang="ar" dir="rtl">{props.children}</span>
-
-function TombolDengar(props) {
-  let audio
-  const putar = () => { audio?.pause(); audio = new Audio(audioKata(props.lokasi)); audio.play().catch(() => {}) }
-  return <button type="button" class={`btn btn-secondary btn-square tombol-dengar ${props.besar ? 'size-24 text-4xl' : 'btn-sm'}`} aria-label="Putar bacaan kata" onClick={putar}>🔊</button>
-}
-
-/** Ayat dengan kata target ditandai, plus terjemahan Kemenag. */
-function KonteksAyat(props) {
-  const ay = () => props.data?.ayat.find((a) => a.a === props.kata.a)
-  return (
-    <Show when={ay()}>{(a) => (
-      <div class="rounded-box bg-base-200 p-3 text-center">
-        <p class="mb-3 text-xs font-bold opacity-60">QS. {props.namaSurah}: {a().a}</p>
-        <p class="leading-loose" dir="rtl" lang="ar"><For each={a().kata}>{(k) => <><Arab class={`text-2xl ${k.p === props.kata.p ? 'rounded bg-accent/40 px-1' : 'opacity-80'}`}>{k.ar}</Arab>{' '}</>}</For></p>
-        <Show when={a().terjemah}><p class="mt-1 text-sm opacity-80">{a().terjemah}</p></Show>
-      </div>
-    )}</Show>
-  )
 }
 
 function SoalPasangan(props) {
@@ -105,6 +86,7 @@ export default function MufradatPelajaran(props) {
   const [susun, setSusun] = createSignal([])
   const [cek, setCek] = createSignal(null) // 'benar' | 'salah'
   const [hasil, setHasil] = createSignal(null)
+  const [kartu, setKartu] = createSignal(null) // kata yang Kartu Kata-nya terbuka
   const catatan = []
 
   async function siapkan() {
@@ -188,7 +170,7 @@ export default function MufradatPelajaran(props) {
                 <div class="space-y-3 text-center">
                   <div class="flex items-center justify-center gap-3"><Arab class="text-5xl leading-relaxed">{s.kata.ar}</Arab><TombolDengar lokasi={s.kata.lokasi} /></div>
                   <p class="text-2xl font-bold">{s.kata.arti}</p>
-                  <KonteksAyat kata={s.kata} data={dataUntuk(s.kata)} namaSurah={nama(s.kata)} />
+                  <KonteksAyat ayat={dataUntuk(s.kata)?.ayat.find((a) => a.a === s.kata.a)} p={s.kata.p} namaSurah={nama(s.kata)} />
                   <p class="text-xs opacity-60">Arti per kata: Quran Foundation · Terjemahan: Kemenag RI</p>
                 </div>
               </Match>
@@ -270,13 +252,15 @@ export default function MufradatPelajaran(props) {
           </div>
           <ul class="space-y-2 text-start">
             <For each={h().kata}>{(k) => (
-              <li class="card bg-base-100"><div class="card-body flex-row items-center gap-3 p-3">
+              <li class="card bg-base-100"><button type="button" class="card-body flex-row items-center gap-3 p-3 text-start" aria-label={`Buka kartu kata ${k.ar}, ${k.arti}`} onClick={() => setKartu(k)}>
                 <Arab class="text-3xl">{k.ar}</Arab><span class="flex-1">{k.arti}</span>
                 <span class={`badge ${k.benar ? 'badge-success' : 'badge-warning'}`}>{k.benar ? TINGKAT[Math.min(4, (ringkasan()?.kata[k.kunci]?.t ?? 1))] : 'diulang besok'}</span>
-              </div></li>
+              </button></li>
             )}</For>
           </ul>
+          <Show when={sesi().jenis === 'pelajaran'}><KataBonus kata={h().kata} buka={setKartu} /></Show>
           <button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>Lanjut</button>
+          <Show when={kartu()} keyed>{(k) => <KartuKata kata={k} tutup={() => setKartu(null)} />}</Show>
         </div>
         }><HasilPenempatan h={h()} /></Show>
       )}</Show>

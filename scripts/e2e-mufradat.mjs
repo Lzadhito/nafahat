@@ -5,10 +5,14 @@
 // Pemakaian: pnpm build && node scripts/e2e-mufradat.mjs [--gambar folder]
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdirSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { getSurahMeta } from 'quran-meta/hafs'
+import { calonBonus, calonContoh, cariAkar } from '../src/lib/mufradat/akar.js'
+import { AKAR } from '../worker/data/akar.js'
 import { kerangka } from '../src/lib/mufradat/kata.js'
 import { chromium } from './pw.mjs'
 
@@ -39,13 +43,25 @@ function dataUji(surah) {
   return { surah, ayat, sumber: { kata: 'uji' } }
 }
 
+// Al-Fatihah dan Al-Ikhlas utuh untuk pelajaran; surah lain hanya ayat yang menjadi contoh Kartu Kata atau wakil
+// kata bonus pelajaran 1 (satu pernyataan SQL di D1 dibatasi 100 KB).
+const KATA_PELAJARAN_1 = ['1:1:1', '1:1:2', '1:1:3', '1:1:4']
+const ayatPerlu = new Map([[1, null], [112, null]])
+for (const k of [...KATA_PELAJARAN_1.flatMap((l) => calonContoh(cariAkar(AKAR, l)).slice(0, 6)), ...calonBonus(AKAR, KATA_PELAJARAN_1, []).slice(0, 6)]) {
+  if (ayatPerlu.get(k.s) === null) continue
+  ayatPerlu.set(k.s, (ayatPerlu.get(k.s) ?? new Set()).add(k.a))
+}
+const isiSurah = (s) => { const d = dataUji(s), perlu = ayatPerlu.get(s); return perlu ? { ...d, ayat: d.ayat.filter((x) => perlu.has(x.a)) } : d }
+
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
 wr('d1', 'migrations', 'apply', 'nafahat-audio', '--local')
 const sql = [`INSERT INTO orang (id, nama, peran) VALUES ('dito', 'Dito', 'peserta,admin')`, `INSERT INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-dito')}', 'dito')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-dito')}', 'dito')`,
   `INSERT INTO orang (id, nama, peran) VALUES ('ani', 'Ani', 'peserta')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-ani')}', 'ani')`]
-for (const s of [1, 112]) sql.push(`INSERT INTO mufradat_surah (surah, data) VALUES (${s}, '${JSON.stringify(dataUji(s)).replace(/'/g, "''")}')`)
-wr('d1', 'execute', 'nafahat-utama', '--local', '--command', sql.join('; '))
+for (const s of ayatPerlu.keys()) sql.push(`INSERT INTO mufradat_surah (surah, data) VALUES (${s}, '${JSON.stringify(isiSurah(s)).replace(/'/g, "''")}')`)
+const berkasSql = join(mkdtempSync(join(tmpdir(), 'nafahat-')), 'isi.sql') // terlalu panjang untuk baris perintah
+writeFileSync(berkasSql, sql.join(';\n') + ';')
+wr('d1', 'execute', 'nafahat-utama', '--local', '--file', berkasSql)
 const ALAMAT = 'http://localhost:8787'
 const server = spawn('pnpm', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
 for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
@@ -153,10 +169,34 @@ try {
   catat(jenis.size >= 6, 'pelajaran 1 memuat beragam soal tanpa latihan bicara', [...jenis].join(', '))
   const xp = await p.getByText(/^\+\d+ XP$/).innerText()
   catat(xp === '+10 XP', 'satu jawaban salah: XP tanpa bonus', xp)
+  // Kata bonus: dua kata seakar; satu diambil, satu dilewati.
+  const bonus = p.getByRole('region', { name: 'Kata bonus' })
+  await bonus.getByRole('button', { name: /^Ambil/ }).first().waitFor()
+  catat(await bonus.getByRole('button', { name: /^Ambil/ }).count() === 2, 'akhir pelajaran: 2 kata bonus seakar')
   await foto('9-selesai')
+  await bonus.getByRole('button', { name: /^Ambil/ }).first().click()
+  await bonus.getByText('✓ Diambil').waitFor()
+  await bonus.scrollIntoViewIfNeeded()
+  await foto('9b-bonus')
+  await p.getByRole('button', { name: /^Buka kartu kata/ }).first().click()
+  await p.getByRole('dialog').getByText(/^Akar/).waitFor()
+  catat(true, 'Kartu Kata terbuka dari hasil pelajaran')
+  await p.getByRole('button', { name: 'Tutup kartu kata' }).click()
+  await p.getByRole('dialog').waitFor({ state: 'detached' })
   await p.getByRole('button', { name: 'Lanjut' }).click()
   await p.locator('.mushaf .mkata-selesai').first().waitFor()
   catat((await pelajaranDi('.mkata-berikut')).has([...berikut0][0].replace('~1', '~2')), 'kata pelajaran 1 menyala; pelajaran 2 berbingkai')
+  // Kartu Kata dari mushaf: kata ketiga (akar r-ḥ-m) punya contoh di ayat lain.
+  await p.locator('.mushaf button.mkata-selesai').nth(2).click()
+  const dialog = p.getByRole('dialog')
+  await dialog.getByRole('heading', { name: 'Contoh di ayat lain' }).waitFor()
+  catat(await dialog.locator('[data-arti-contoh]').count() === 3 && await dialog.getByText('terjemah uji').count() === 4, 'Kartu Kata: ayat asal + 3 contoh dengan terjemahan')
+  catat(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth) && await urutanRtl('dialog p[dir=rtl]', p), 'Kartu Kata pas di layar HP; ayat kanan-ke-kiri')
+  await foto('14-kartu-kata')
+  await dialog.getByRole('button', { name: 'Ulangi pelajaran ini' }).scrollIntoViewIfNeeded()
+  await foto('14b-kartu-kata-bawah')
+  await dialog.getByRole('button', { name: 'Tutup kartu kata' }).click()
+  await dialog.waitFor({ state: 'detached' })
   catat(!(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible()), 'tawaran tes hilang setelah pelajaran Al-Fatihah dimulai')
   catat(await p.getByText('⚡ 10 XP').isVisible() && await p.getByText('🔥 1').isVisible(), 'XP harian dan istiqamah tampil')
   await p.getByRole('button', { name: /Pelajari \d kata berikutnya/ }).click()
