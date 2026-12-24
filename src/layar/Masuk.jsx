@@ -26,7 +26,9 @@ export default function Masuk(props) {
   onSettled(() => {
     (async () => {
       try {
-        const { google_client_id: clientId } = await (await fetch('/api/konfig')).json()
+        const konfig = await fetch('/api/konfig').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+        if (!konfig) throw new Error('Server Nafahat tidak bisa dihubungi. Periksa internet lalu muat ulang.')
+        const clientId = konfig.google_client_id
         if (!clientId) { setTidakSiap(true); return }
         await muatSkrip()
         const id = window.google.accounts.id
