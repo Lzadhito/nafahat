@@ -1,5 +1,5 @@
 import { beforeAll, expect, it } from 'vitest'
-import { emailDariTokenGoogle } from '../../worker/google.js'
+import { akunDariTokenGoogle, emailDariTokenGoogle } from '../../worker/google.js'
 
 const CLIENT = 'klien-uji.apps.googleusercontent.com'
 const b64 = (u8) => Buffer.from(u8).toString('base64url')
@@ -19,6 +19,10 @@ const ambil = async () => jwks
 
 it('token Google yang sah menghasilkan email huruf kecil', async () => {
   expect(await emailDariTokenGoogle(await token(isiSah()), CLIENT, ambil)).toBe('dito@contoh.id')
+})
+it('nama dari token ikut dikembalikan untuk pendaftaran otomatis', async () => {
+  expect(await akunDariTokenGoogle(await token({ ...isiSah(), name: '  Dito Salto ' }), CLIENT, ambil)).toEqual({ email: 'dito@contoh.id', nama: 'Dito Salto' })
+  expect((await akunDariTokenGoogle(await token(isiSah()), CLIENT, ambil)).nama).toBe('')
 })
 it('menolak aud lain, kedaluwarsa, email belum terverifikasi, kid asing, dan tanda tangan palsu', async () => {
   expect(await emailDariTokenGoogle(await token({ ...isiSah(), aud: 'lain' }), CLIENT, ambil)).toBeNull()

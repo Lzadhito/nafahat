@@ -218,6 +218,20 @@ try {
     catat(det.kartu.every((c) => c.bentuk_status === 'lengkap'), 'Ustadz: persetujuan menjadikan kartu lengkap (siap dilatih)')
     await ctx.close()
   }
+  // 7b. Admin menjadikan murid ustadz lalu mengembalikannya ke murid (Kelola kelas > Orang)
+  {
+    const { ctx, p } = await halaman('dito', '/kelas/orang')
+    const kartuLain = p.locator('.card', { has: p.getByText('Lain', { exact: true }) })
+    const pilih = () => p.getByLabel('Peran Lain')
+    const tunggu = async (peran) => { for (let i = 0; i < 20; i++) { if ((await api('lain')('/api/saya')).peran.join(',') === peran) return true; await tidur(250) } return false }
+    await pilih().selectOption('ustadz')
+    const jadiUstadz = await tunggu('ustadz')
+    await tidur(800) // tunggu animasi lembar selesai
+    await p.screenshot({ path: join(tmp, '07b-pengguna.png'), fullPage: true })
+    await pilih().selectOption('murid')
+    catat(jadiUstadz && await tunggu('peserta'), 'Admin: mengubah peran murid ke ustadz dan kembali lewat pilihan')
+    await ctx.close()
+  }
   // 8. Latihan harian
   if (process.env.LATIHAN !== '0') await (await import('./e2e-latihan.mjs')).default({ halaman, klik, catat, tidur, ustadz, dito, tmp, ALAMAT })
 } catch (e) {
