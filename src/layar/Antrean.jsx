@@ -4,6 +4,7 @@ import HarakatComposer from '../komponen/Harakat.jsx'
 import { pergi } from '../rute.js'
 import { tampilLokal } from '../lib/waktu.js'
 import { saya } from '../api.js'
+import { labelLetak } from '../lib/matn/letak.js'
 
 const jam = (ms) => { const d = Math.round((ms ?? 0) / 1000); return `${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}` }
 
@@ -34,7 +35,7 @@ export default function Antrean() {
           <b>Bentuk benar menunggu persetujuan</b>
           <For each={menunggu()}>{(k) => (
             <div class="space-y-1 border-t border-base-200 pt-2">
-              <p>{k.peserta} · nomor {k.konteks.letak}</p>
+              <p>{k.peserta} · {labelLetak(k.konteks.letak)}</p>
               <p class="arab text-center" lang="ar">{k.gundul.join(' ')} → {(k.usulan ?? []).join(' ')}</p>
               <div class="flex gap-2">
                 <button class="btn btn-sm btn-success" onClick={() => setujui(k)}>Setujui</button>

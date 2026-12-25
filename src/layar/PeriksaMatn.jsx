@@ -1,5 +1,6 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { api, saya } from '../api.js'
+import { labelLetak } from '../lib/matn/letak.js'
 
 const LABEL = { 'cocok': 'cocok', 'cocok-longgar': 'usulan', 'tidak-cocok': 'tidak cocok', 'kosong-bukan-ayat': 'bukan ayat', 'kosong-rujukan': 'rujukan bermasalah' }
 const KELAS = { 'cocok': '', 'cocok-longgar': 'kata-usulan', 'tidak-cocok': 'kata-masalah', 'kosong-bukan-ayat': 'kata-kosong', 'kosong-rujukan': 'kata-masalah' }
@@ -44,7 +45,7 @@ export default function PeriksaMatn(props) {
           </Show>
           <For each={d().butir}>{(b) => (
             <div class="card bg-base-100"><div class="card-body gap-1 p-3">
-              <b class="text-sm">{b.letak === 'Judul' ? 'Judul subbab' : `Nomor ${b.letak}`}</b>
+              <b class="text-sm">{labelLetak(b.letak)}</b>
               <For each={b.bagian}>{(g) => (
                 <div>
                   <Show when={g.jenis === 'kutipan'}>

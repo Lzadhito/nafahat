@@ -36,3 +36,15 @@ export function pecahKata(teks) {
     .split(/\s+/)
     .filter((t) => kunciKetat(t) !== '')
 }
+
+const HANYA_LAMBANG = /^[\uFD40-\uFD4F\uFDFA-\uFDFF]\S*$/ // ﷺ, ﷿, dll.
+
+/** Seperti pecahKata, tetapi lambang seperti ﷺ tidak dibuang: ditempelkan ke kata sebelumnya. Untuk teks bukan ayat. */
+export function pecahKalimat(teks) {
+  const hasil = []
+  for (const t of nfc(teks).split(/\s+/)) {
+    if (kunciKetat(t) !== '') hasil.push(t)
+    else if (HANYA_LAMBANG.test(t) && hasil.length) hasil[hasil.length - 1] += `\u00A0${t}`
+  }
+  return hasil
+}

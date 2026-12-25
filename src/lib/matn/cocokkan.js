@@ -1,6 +1,6 @@
 // Mengisi lapis berharakat kata ayat dari mushaf dan menandai sisanya.
 // Aturan: hanya status "cocok" yang mengisi lapis berharakat. Tidak ada tebakan.
-import { gundul, pecahKata } from './kunci.js'
+import { gundul, pecahKalimat, pecahKata } from './kunci.js'
 import { sejajarkan } from './sejajar.js'
 import { uraiRujukan } from './turath.js'
 
@@ -18,10 +18,10 @@ import { uraiRujukan } from './turath.js'
 export function cocokkanButir(butir, mushaf, namaSurah) {
   return butir.map((b) => {
     if (b.jenis === 'judul') {
-      return { ...b, kata: pecahKata(b.teks).map((t) => kosong(t, 'kosong-bukan-ayat')) }
+      return { ...b, kata: pecahKalimat(b.teks).map((t) => kosong(t, 'kosong-bukan-ayat')) }
     }
     const bagian = b.bagian.map((bg) => {
-      if (bg.jenis === 'kalimat') return { ...bg, kata: pecahKata(bg.teks).map((t) => kosong(t, 'kosong-bukan-ayat')) }
+      if (bg.jenis === 'kalimat') return { ...bg, kata: pecahKalimat(bg.teks).map((t) => kosong(t, 'kosong-bukan-ayat')) }
       const rujukan = uraiRujukan(bg.rujukanTeks, namaSurah)
       const { kata, galat } = cocokkanKutipan(pecahKata(bg.teks), rujukan, mushaf)
       return { ...bg, rujukan, ...(galat ? { galat } : {}), kata }

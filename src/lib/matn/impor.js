@@ -1,6 +1,7 @@
 // Dari halaman turath.io ke baris kata untuk database. Pembaca turath dan pencocokan dipakai ulang dari fase 0.
 // Dari teks turath hanya bentuk GUNDUL yang disimpan. Harakat edisi turath untuk teks bukan ayat sengaja tidak
 // dipakai (menunggu persetujuan ustadz); lapis berharakat hanya terisi dari mushaf (status "cocok") atau manusia.
+import { TANPA_NOMOR } from './letak.js'
 import { cocokkanButir } from './cocokkan.js'
 import { ambilArtikel, bacaHalaman } from './turath.js'
 
@@ -18,13 +19,17 @@ export function bacaRujukanTulis(t) {
  * @returns {{baris: object[], peringatan: string[], cetak: number[]}}
  */
 export function imporHalaman(halamanHtml, mushaf, namaSurah) {
-  const halaman = halamanHtml.map((h) => ({ ...ambilArtikel(h.html), halamanWeb: h.halamanWeb }))
-  const { butir, peringatan } = bacaHalaman(halaman)
+  return imporArtikel(halamanHtml.map((h) => ({ ...ambilArtikel(h.html), halamanWeb: h.halamanWeb })), mushaf, namaSurah)
+}
+
+/** Sama dengan imporHalaman, dari artikel yang sudah diambil. `opsi` diteruskan ke bacaHalaman. */
+export function imporArtikel(halaman, mushaf, namaSurah, opsi) {
+  const { butir, peringatan } = bacaHalaman(halaman, opsi)
   const hasil = cocokkanButir(butir, mushaf, namaSurah)
   const baris = []
   let urut = 0
   hasil.forEach((b, bi) => {
-    const letak = b.jenis === 'judul' ? 'Judul' : String(b.nomor)
+    const letak = b.jenis === 'judul' ? 'Judul' : String(b.nomor ?? TANPA_NOMOR)
     const bagian = b.jenis === 'judul' ? [{ jenis: 'judul', kata: b.kata }] : b.bagian
     bagian.forEach((bg, gi) => bg.kata.forEach((k) => {
       baris.push({
