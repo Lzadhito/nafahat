@@ -1,5 +1,6 @@
 // Penugasan (ustadz memilih halaman tiap peserta) dan setoran (peserta mengirim rekaman bacaan).
 import { batasBawaan, kamisPekan, tanggalLokal, ZONA_WIB } from '../src/lib/waktu.js'
+import { pernahBuka } from './cek.js'
 import { adalah } from './izin.js'
 import { pesanPenugasan } from './pengingat.js'
 import { hapusAudio } from './rekaman.js'
@@ -54,7 +55,11 @@ export async function rutePenugasan(request, env, p, orang) {
       const batas = t.batas ? new Date(t.batas).toISOString() : batasBawaan(pekan)
       const ada = await env.UTAMA.prepare('SELECT p.id, p.halaman_id, s.id AS setoran FROM penugasan p LEFT JOIN setoran s ON s.penugasan_id = p.id WHERE p.pekan = ? AND p.orang_id = ?').bind(pekan, pes.id).first()
       if (ada?.setoran && ada.halaman_id !== hal.id) return galat(409, 'Peserta ini sudah menyetor; halamannya tidak bisa diganti')
-      if (ada) { await env.UTAMA.prepare('UPDATE penugasan SET halaman_id = ?, batas = ? WHERE id = ?').bind(hal.id, batas, ada.id).run(); hasil.push({ orang_id: pes.id, id: ada.id, baru: false }) }
+      if (ada) {
+        await env.UTAMA.prepare('UPDATE penugasan SET halaman_id = ?, batas = ? WHERE id = ?').bind(hal.id, batas, ada.id).run()
+        if (ada.halaman_id !== hal.id) await env.UTAMA.prepare('DELETE FROM cek_bacaan WHERE penugasan_id = ?').bind(ada.id).run() // tanda ragu milik halaman lama
+        hasil.push({ orang_id: pes.id, id: ada.id, baru: false })
+      }
       else {
         const id = idAcak('t')
         await env.UTAMA.prepare('INSERT INTO penugasan (id, pekan, orang_id, halaman_id, batas, ditetapkan_oleh) VALUES (?, ?, ?, ?, ?, ?)').bind(id, pekan, pes.id, hal.id, batas, orang.id).run()
@@ -69,7 +74,10 @@ export async function rutePenugasan(request, env, p, orang) {
     const ada = await env.UTAMA.prepare('SELECT p.id, s.id AS setoran FROM penugasan p LEFT JOIN setoran s ON s.penugasan_id = p.id WHERE p.id = ?').bind(p[1]).first()
     if (!ada) return galat(404, 'Penugasan tidak ada')
     if (ada.setoran) return galat(409, 'Sudah ada setoran; penugasan tidak bisa dihapus')
-    await env.UTAMA.prepare('DELETE FROM penugasan WHERE id = ?').bind(p[1]).run()
+    await env.UTAMA.batch([
+      env.UTAMA.prepare('DELETE FROM cek_bacaan WHERE penugasan_id = ?').bind(p[1]),
+      env.UTAMA.prepare('DELETE FROM penugasan WHERE id = ?').bind(p[1]),
+    ])
     return json({ dihapus: p[1] })
   }
 
@@ -94,16 +102,18 @@ export async function rutePenugasan(request, env, p, orang) {
     if (dipakai) return galat(409, 'Rekaman ini sudah dipakai')
     const durasi = (JSON.parse(rek.bagian ?? '[]')).reduce((n, x) => n + (x.durasiMs ?? 0), 0) || null
     const telat = Date.now() > Date.parse(t.batas) ? 1 : 0
+    const sesudahHarakat = (await pernahBuka(env, orang.id, t.halaman_id)) ? 1 : 0
     const ada = await env.UTAMA.prepare('SELECT * FROM setoran WHERE penugasan_id = ?').bind(t.id).first()
     if (ada) {
       if (ada.status !== 'sudah-setor') return galat(409, 'Ustadz sudah mulai mengoreksi; setoran tidak bisa diganti')
-      await env.UTAMA.prepare("UPDATE setoran SET rekaman_id = ?, durasi_ms = ?, dikirim = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), telat = ?, diganti = diganti + 1 WHERE id = ?").bind(rek.id, durasi, telat, ada.id).run()
+      await env.UTAMA.prepare("UPDATE setoran SET rekaman_id = ?, durasi_ms = ?, dikirim = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), telat = ?, sesudah_harakat = ?, diganti = diganti + 1 WHERE id = ?").bind(rek.id, durasi, telat, sesudahHarakat, ada.id).run()
+      await env.UTAMA.prepare("UPDATE cek_bacaan SET meleset = '[]', selesai = NULL WHERE penugasan_id = ?").bind(t.id).run() // tanda meleset milik rekaman lama
       await hapusAudio(env, ada.rekaman_id)
       await env.UTAMA.prepare('DELETE FROM rekaman WHERE id = ?').bind(ada.rekaman_id).run()
       return json({ id: ada.id, telat: !!telat, diganti: true })
     }
     const id = idAcak('s')
-    await env.UTAMA.prepare('INSERT INTO setoran (id, penugasan_id, rekaman_id, durasi_ms, telat) VALUES (?, ?, ?, ?, ?)').bind(id, t.id, rek.id, durasi, telat).run()
+    await env.UTAMA.prepare('INSERT INTO setoran (id, penugasan_id, rekaman_id, durasi_ms, telat, sesudah_harakat) VALUES (?, ?, ?, ?, ?, ?)').bind(id, t.id, rek.id, durasi, telat, sesudahHarakat).run()
     return json({ id, telat: !!telat, diganti: false }, 201)
   }
   // Antrean setoran untuk ustadz

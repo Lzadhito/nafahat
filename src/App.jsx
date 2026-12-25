@@ -4,6 +4,7 @@ import { bagianJalur, jalur, lembar, pergi, tabAktif, tabUntuk } from './rute.js
 import { bisaTampilMurid, setTampilMurid, tampilMurid } from './lib/tampilan.js'
 import Akun from './layar/Akun.jsx'
 import BukuKoreksi from './layar/BukuKoreksi.jsx'
+import CekBacaan from './layar/CekBacaan.jsx'
 import HariIni from './layar/HariIni.jsx'
 import Kelas from './layar/Kelas.jsx'
 import KoreksiHasil from './layar/KoreksiHasil.jsx'
@@ -80,6 +81,7 @@ export default function App() {
             <Lembar info={info()}>
               <Switch>
                 <Match when={jalur() === '/setor'}><Setor /></Match>
+                <Match when={bagianJalur()[0] === 'cek'}><CekBacaan id={bagianJalur()[1]} /></Match>
                 <Match when={jalur() === '/latihan'}><Latihan /></Match>
                 <Match when={jalur() === '/akun'}><Akun /></Match>
                 <Match when={jalur() === '/uji'}><Uji /></Match>

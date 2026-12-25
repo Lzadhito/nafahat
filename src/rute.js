@@ -32,6 +32,7 @@ export const bagianJalur = () => jalur().split('/').filter(Boolean)
 export function lembar(j) {
   const b = j.split('/').filter(Boolean)
   if (j === '/setor') return { judul: 'Setor bacaan', induk: '/' }
+  if (b[0] === 'cek' && b[1]) return { judul: 'Cek bacaanmu', induk: '/setor' }
   if (j === '/latihan') return { judul: 'Latihan harian', induk: '/' }
   if (j === '/akun') return { judul: 'Akun', induk: '/' }
   if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? 'Belajar' : b[2] === 'penempatan' ? 'Tes penempatan' : 'Pelajaran', induk: '/kata' }
