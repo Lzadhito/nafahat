@@ -91,3 +91,8 @@ jobs:
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           ADMIN_NAMA: ${{ secrets.ADMIN_NAMA }}
         run: node scripts/admin-awal.mjs
+
+      # Hanya halaman yang belum ada yang diisi. Teks diambil dari turath.io dan harus sama dengan sidik yang sudah diperiksa.
+      - name: Isi matn Al-Wasithiyyah
+        if: steps.cek.outputs.siap == '1'
+        run: node scripts/isi-matn.mjs --remote

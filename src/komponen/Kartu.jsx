@@ -2,6 +2,7 @@ import { createSignal, For, Show } from 'solid-js'
 import { api } from '../api.js'
 import { mainkanPotongan, mainkanSuara } from '../lib/audio.js'
 import HarakatComposer from './Harakat.jsx'
+import { labelLetak } from '../lib/matn/letak.js'
 
 export const KATEGORI_LABEL = { 'irab': "I'rab", 'sukun-berlebih': 'Sukun berlebihan', 'sharaf-wazan': 'Sharaf: wazan', 'sharaf-jenis': 'Sharaf: jenis kata', 'makna': 'Makna/mufradat', 'huruf': 'Huruf/partikel', 'lain': 'Lain-lain' }
 
@@ -25,7 +26,7 @@ export default function Kartu(props) {
   return (
     <div class="card bg-base-100"><div class="card-body gap-2 p-3">
       <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs opacity-80">
-        <span>Nomor {k().konteks.letak}{k().nama_surah ? ` · ${k().nama_surah}: ${k().ayat}` : ''}</span>
+        <span>{labelLetak(k().konteks.letak)}{k().nama_surah ? ` · ${k().nama_surah}: ${k().ayat}` : ''}</span>
         <Show when={k().kategori}><span class="badge badge-sm">{KATEGORI_LABEL[k().kategori]}</span></Show>
       </div>
       <Show when={k().bentuk_status === 'lengkap'} fallback={

@@ -62,6 +62,15 @@ Mengambil hlm. cetak 62–63 dari turath.io (buku 22665, `?page=9` dan `?page=10
 
 Aturan: lapis berharakat hanya diisi bila kata cocok persis (kunci ketat) dengan mushaf. "Cocok longgar" hanya usulan; "tidak cocok" dan bukan ayat dibiarkan kosong. Nama surah baru ditambahkan di `data/matn/nama-surah.json`.
 
+## Mengisi matn Al-Wasithiyyah
+
+```sh
+pnpm isi-matn --local              # seluruh kitab ke database lokal; --remote dipakai pemasangan otomatis
+pnpm isi-matn --catat              # tulis ulang data/matn/al-wasithiyyah.json setelah teks diperiksa ulang
+```
+
+Mengambil 72 halaman web turath.io (buku 22665) dan mengisi 57 halaman setoran berstatus siap (hlm. cetak 53–134). Kalimat yang terpotong pergantian halaman digabung (mis. 62–63); enam halaman yang hanya berisi daftar isi bab dilewati. Repo hanya menyimpan **sidik** tiap halaman, bukan teksnya: bila teks sumber berubah, skrip berhenti tanpa menulis. Halaman yang sudah ada di database tidak disentuh, jadi aman dijalankan pada setiap pemasangan.
+
 ## Memasang ke Cloudflare (workers.dev, gratis)
 
 Butuh akun Cloudflare (paket gratis, tanpa kartu kredit). Pemasangan berjalan otomatis lewat GitHub Actions (`.github/workflows/pasang.yml`) setiap kali `master` berubah, atau manual dari tab **Actions → Pasang ke Cloudflare → Run workflow**. Semuanya bisa disiapkan dari browser HP.
