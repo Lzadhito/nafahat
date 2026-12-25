@@ -57,10 +57,11 @@ async function halaman(siapa, jalur = '/') {
   p.on('pageerror', (e) => console.log('  [pageerror]', e.message))
   p.on('console', (m) => { if (m.type() === 'error') console.log('  [console.error]', m.text().slice(0, 200)) })
   await p.goto(`${ALAMAT}/#t=tautan-${siapa}`)
-  await p.getByText(/Assalamu/).waitFor()
+  await p.getByText(/Assalamu/).first().waitFor()
   if (jalur !== '/') await p.evaluate((j) => { location.hash = '#' + j }, jalur)
   return { ctx, p }
 }
+const berlatar = (l) => l.first().evaluate((e) => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)')
 const klik = (p, nama, opsi = {}) => p.getByRole('button', { name: nama, ...opsi })
 
 try {
@@ -125,9 +126,12 @@ try {
   {
     const { ctx, p } = await halaman('dito', '/setor')
     await p.getByText(/Batas setor/).waitFor()
+    await p.locator('.arab').first().waitFor()
     catat(await p.locator('.arab').count() > 0, 'Peserta: teks gundul halaman tampil')
     catat(!/[\u064B-\u0652]/.test(await p.locator('main').innerText()), 'Peserta: tidak ada harakat di layar setor')
-    await p.getByTestId?.('x')
+    await p.locator('button.kata').nth(1).click()
+    await p.getByText(/1 ditandai/).waitFor()
+    catat(await p.locator('.kata-ragu').count() === 1 && await berlatar(p.locator('.kata-ragu')) && await p.locator('[data-uji=buka-cek]').count() === 0, 'Peserta: kata ragu ditandai; harakat belum bisa dibuka sebelum setor')
     await p.locator('[data-uji=mulai-rekam]').click()
     await p.getByText('● Merekam').waitFor()
     await tidur(8000)
@@ -136,6 +140,16 @@ try {
     await p.locator('[data-uji=pesan-kirim]').waitFor({ timeout: 60000 })
     catat(/Terkirim/.test(await p.locator('[data-uji=pesan-kirim]').innerText()), 'Peserta: setoran terkirim')
     await p.screenshot({ path: join(tmp, 'setor.png') })
+    // Cek sendiri: harakat terbuka sesudah terkirim
+    await p.locator('[data-uji=buka-cek]').click()
+    await p.locator('.kata-pudar').first().waitFor()
+    catat(/[\u064B-\u0652]/.test(await p.locator('main').innerText()), 'Peserta: harakat terbuka sesudah setoran terkirim')
+    await p.waitForFunction(() => document.querySelector('audio')?.readyState >= 1, null, { timeout: 15000 })
+    await p.locator('button.kata:not(.kata-pudar)').nth(1).click()
+    await p.screenshot({ path: join(tmp, 'cek.png') })
+    await p.getByRole('button', { name: /Selesai · 1 kata/ }).click()
+    await p.getByText(/Assalamu/).first().waitFor()
+    catat(true, 'Peserta: kata meleset ditandai dan cek selesai')
     await ctx.close()
   }
 
@@ -147,6 +161,7 @@ try {
     const { ctx, p } = await halaman('ustadz', '/ustadz/antrean')
     await klik(p, 'Mulai koreksi').first().click()
     await p.getByText(/Ketuk kata yang salah/).waitFor()
+    catat(await p.locator('button.kata-murid-meleset').count() === 1 && await p.locator('button.kata-murid-ragu').count() === 1, 'Ustadz: tanda ragu dan meleset dari murid terlihat')
     koreksiId = (await p.evaluate(() => location.hash)).split('/').pop()
     await p.waitForFunction(() => document.querySelector('audio')?.readyState >= 1, null, { timeout: 15000 })
     await klik(p, 'Putar').click()
@@ -156,6 +171,7 @@ try {
     await kata.nth(Math.min(2, n - 1)).click() // satu ketukan = satu kartu
     await p.getByText(/Batalkan kartu/).waitFor()
     const masihMain = await p.evaluate(() => !document.querySelector('audio').paused)
+    catat(await berlatar(p.locator('button.kata-tanda')), 'Ustadz: kata yang diketuk berlatar warna')
     catat(masihMain, 'Ustadz: pemutaran tidak berhenti karena ketukan')
     await p.getByRole('button', { name: "I'rab" }).click()
     await p.waitForFunction(() => document.querySelector('.btn-primary.btn-xs'))

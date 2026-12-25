@@ -4,6 +4,7 @@
 import { pesanKoreksi } from './pengingat.js'
 import namaSurah from '../data/matn/nama-surah.json'
 import { kunciKetat, nfc } from '../src/lib/matn/kunci.js'
+import { ambilCek } from './cek.js'
 import { adalah } from './izin.js'
 import { bacaJson, galat, idAcak, json } from './util.js'
 
@@ -33,7 +34,7 @@ async function buatSnapshot(env, kataIds) {
   }
 }
 
-const ambilKoreksi = (env, id) => env.UTAMA.prepare(`SELECT k.*, s.id AS s_id, s.status AS s_status, s.rekaman_id, s.durasi_ms, p.orang_id AS peserta_id, p.halaman_id, o.nama AS peserta_nama
+const ambilKoreksi = (env, id) => env.UTAMA.prepare(`SELECT k.*, s.id AS s_id, s.status AS s_status, s.rekaman_id, s.durasi_ms, s.sesudah_harakat, s.penugasan_id, p.orang_id AS peserta_id, p.halaman_id, o.nama AS peserta_nama
   FROM koreksi k JOIN setoran s ON s.id = k.setoran_id JOIN penugasan p ON p.id = s.penugasan_id JOIN orang o ON o.id = p.orang_id WHERE k.id = ?`).bind(id).first()
 
 /** Bentuk kartu untuk dikirim ke klien. `pemilik` = peserta pemilik setoran: usulan hanya miliknya dan ustadz. */
@@ -71,6 +72,7 @@ async function muatKoreksi(env, kor, orang) {
     dikirim: kor.dikirim, dibuka: kor.dibuka,
     catatan_teks: kor.catatan_teks, catatan_rekaman_id: kor.catatan_rekaman_id,
     rekaman: { id: kor.rekaman_id, ada, bagian: ada ? JSON.parse(rek.bagian ?? '[]').map((b) => ({ durasiMs: b.durasiMs, format: b.format })) : [] },
+    ...(istimewa ? { cek: { ...(await ambilCek(env, kor.penugasan_id)), sesudah_harakat: !!kor.sesudah_harakat } } : {}),
     butir: await halamanUntuk(env, kor.halaman_id, istimewa),
     kartu: results.map((c) => bentukKartu(c, ada, ada ? JSON.parse(rek.bagian ?? '[]').map((b) => b.durasiMs) : [])),
   }

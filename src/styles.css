@@ -134,18 +134,27 @@ b, strong { font-weight: 800; }
 
 /* Font Mushaf Madinah (KFGQPC HAFS Uthmanic Script), dipakai mushaf Madinah cetakan Indonesia.
    Berkas di-host sendiri tanpa diubah; lisensi di src/fonts/LISENSI-KFGQPC.txt. */
-@font-face { font-family: "KFGQPC Hafs"; src: url("./fonts/UthmanicHafs1Ver18.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "KFGQPC Hafs"; src: url("./fonts/UthmanicHafs1Ver18.woff2") format("woff2"); font-display: swap;
+  /* Tanpa koma, titik koma, dan tanda tanya Arab (U+060C, U+061B, U+061F): di font ini digambar sebagai hiasan bulat; pakai font cadangan. */
+  unicode-range: U+0-60B, U+60D-61A, U+61C-61E, U+620-10FFFF; }
 
 /* Teks Arab: besar, longgar, harakat terbaca. Ukuran bisa diatur (variabel --ukuran-arab). */
 :root { --ukuran-arab: 1.75rem; }
 .arab { font-family: "KFGQPC Hafs", "Noto Naskh Arabic", "Scheherazade New", "Geeza Pro", "Traditional Arabic", serif; font-size: var(--ukuran-arab); line-height: 2.6; direction: rtl; unicode-bidi: isolate; }
 .kata { display: inline-block; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .5rem; margin: .1rem; border-radius: .5rem; text-align: center; cursor: default; }
-button.kata { cursor: pointer; background: transparent; }
+/* :where: kekhususan sama dengan .kata, supaya latar .kata-tanda, .kata-ragu, dst. tetap tampak di tombol. */
+:where(button).kata { cursor: pointer; background: transparent; }
 button.kata:active { background: var(--color-base-300); }
 .kata-tanda { background: color-mix(in oklab, var(--color-warning) 35%, transparent); }
 .kata-tanda-aktif { outline: 2px solid var(--color-primary); }
 .kata-kosong { background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
 .kata-masalah { background: color-mix(in oklab, var(--color-error) 25%, transparent); }
+.kata-ragu { background: color-mix(in oklab, var(--color-accent) 35%, transparent); }
+.kata-meleset { background: color-mix(in oklab, var(--color-error) 25%, transparent); }
+.kata-pudar { opacity: .5; }
+/* Tanda murid di layar koreksi ustadz: garis bawah, supaya tidak tertukar dengan ketukan ustadz (latar). */
+.kata-murid-meleset, .kata-murid-ragu { border-bottom: 3px dotted var(--color-error); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.kata-murid-ragu { border-bottom-color: var(--color-secondary); }
 .kata-usulan { background: color-mix(in oklab, var(--color-warning) 30%, transparent); }
 
 /* Lembar layar penuh muncul dari bawah, seperti bottom sheet. */

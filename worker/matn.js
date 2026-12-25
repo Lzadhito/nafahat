@@ -1,5 +1,6 @@
 // Perpustakaan matn (F2): kitab -> halaman -> nomor -> kata, dua lapis (gundul, berharakat).
-// Lapis berharakat tidak pernah keluar ke peserta lewat API ini (peserta hanya melihatnya di kartu miliknya).
+// Lapis berharakat tidak pernah keluar ke peserta lewat API ini (peserta hanya melihatnya di
+// kartu miliknya, dan di worker/cek.js sesudah setorannya terkirim).
 import namaSurah from '../data/matn/nama-surah.json'
 import jumlahAyat from '../data/quran/jumlah-ayat.json'
 import tanzil from 'ar.tanzil.quran-simple.txt/content.json'

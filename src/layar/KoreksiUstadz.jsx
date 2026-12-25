@@ -14,6 +14,7 @@ export default function KoreksiUstadz(props) {
   const [kirimOk, setKirimOk] = createSignal(false)
   let kendali = null
   const tanda = () => new Set((d()?.kartu ?? []).flatMap((c) => c.kata_ids))
+  const tandaMurid = (k) => { const c = d()?.cek; return c?.meleset.includes(k.id) ? 'kata-murid-meleset' : c?.ragu.includes(k.id) ? 'kata-murid-ragu' : '' }
   const kartuAktif = () => d()?.kartu.find((c) => c.id === aktif())
   const muat = async () => { try { setD(await api(`/api/koreksi/${props.id}`)) } catch (e) { setPesan(e.message) } }
   onSettled(() => {
@@ -49,8 +50,12 @@ export default function KoreksiUstadz(props) {
             <PemutarKoreksi rekamanId={k().rekaman.id} bagian={k().rekaman.bagian} kendali={(x) => { kendali = x }} />
           </Show>
           <p class="text-xs opacity-70">Ketuk kata yang salah; kartu langsung dibuat dan bacaan tidak berhenti. Ketuk kata bertanda untuk membuka kartunya.</p>
+          <Show when={k().cek?.sesudah_harakat}><p class="text-sm font-semibold text-warning">Rekaman ini dikirim setelah murid melihat harakat halaman ini.</p></Show>
+          <Show when={k().cek?.meleset.length || k().cek?.ragu.length}>
+            <p class="text-xs opacity-70" data-uji="tanda-murid">Garis titik dari murid: <span class="kata-murid-meleset">merah</span> sudah sadar meleset ({k().cek.meleset.length}), <span class="kata-murid-ragu">biru</span> ragu saat membaca ({k().cek.ragu.length}).</p>
+          </Show>
           <div>
-            <For each={k().butir}>{(b) => <Butir butir={b} lapis="gundul" tanda={tanda()} aktif={kartuAktif()?.kata_ids?.[0]} onKata={ketuk} />}</For>
+            <For each={k().butir}>{(b) => <Butir butir={b} lapis="gundul" tanda={tanda()} kelas={tandaMurid} aktif={kartuAktif()?.kata_ids?.[0]} onKata={ketuk} />}</For>
           </div>
         </>
       )}</Show>

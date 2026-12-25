@@ -62,6 +62,10 @@ Mengambil hlm. cetak 62–63 dari turath.io (buku 22665, `?page=9` dan `?page=10
 
 Aturan: lapis berharakat hanya diisi bila kata cocok persis (kunci ketat) dengan mushaf. "Cocok longgar" hanya usulan; "tidak cocok" dan bukan ayat dibiarkan kosong. Nama surah baru ditambahkan di `data/matn/nama-surah.json`.
 
+## Cek sendiri
+
+Harakat halaman setoran terbuka untuk murid hanya sesudah setorannya terkirim (`worker/cek.js`). Yang tampil hanya kata berharakat dari mushaf atau yang sudah disetujui ustadz. Spesifikasi: `openspec/changes/cek-sendiri/`.
+
 ## Mengisi matn Al-Wasithiyyah
 
 ```sh
