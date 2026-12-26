@@ -205,7 +205,21 @@ try {
   await dialog.getByRole('button', { name: 'Tutup kartu kata' }).click()
   await dialog.waitFor({ state: 'detached' })
   catat(!(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible()), 'tawaran tes hilang setelah pelajaran Al-Fatihah dimulai')
-  catat(await p.getByText('⚡ 10 XP').isVisible() && await p.getByText('🔥 1').isVisible(), 'XP harian dan istiqamah tampil')
+  catat(await p.getByText('🔥 1').isVisible() && await p.getByText(/XP/).count() === 0, 'istiqamah tampil; XP tidak tampil di halaman')
+  const letak = await p.evaluate(() => {
+    const kotak = (el) => el.getBoundingClientRect()
+    const cari = (sel, teks) => [...document.querySelectorAll(sel)].find((e) => e.textContent.includes(teks))
+    const m = document.querySelector('.mushaf'), judul = cari('h2', 'Al-Fatihah'), api = document.querySelector('[data-istiqamah]')
+    const kenal = cari('button', 'Kata yang kukenal'), isi = document.querySelector('.mufradat')
+    return {
+      terbentang: m.scrollHeight <= m.clientHeight && getComputedStyle(m).overflowY === 'visible',
+      kiri: kotak(api).right <= kotak(judul).left && kotak(api).top < kotak(judul).bottom,
+      bawah: isi.lastElementChild.textContent === 'Belajar' && isi.lastElementChild.previousElementSibling === kenal && kotak(kenal).top > kotak(m).bottom,
+      ringkas: api.textContent.trim() === '🔥 1',
+      lebar: document.documentElement.scrollWidth <= innerWidth,
+    }
+  })
+  catat(Object.values(letak).every(Boolean), 'ayat terbentang; istiqamah di kiri judul; Kata yang kukenal lalu Belajar paling bawah', JSON.stringify(letak))
   await p.getByRole('button', { name: 'Belajar', exact: true }).click()
   const jenis2 = await jalaniPelajaran()
   catat(jenis2.has('Kenali bedanya') && jenis2.has('Kata mana yang dimaksud tafsir ini?'), 'pelajaran 2: beda rabb dan ilāh dikenalkan lalu diujikan')

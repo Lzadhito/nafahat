@@ -96,4 +96,3 @@ export function kirimTertunda() {
   return tugas
 }
 
-export const targetXp = (r) => r?.profil?.target_xp ?? ATURAN_MUFRADAT.target.rutin
