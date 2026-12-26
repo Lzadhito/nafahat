@@ -1,4 +1,4 @@
-import { createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import KartuKata from '../komponen/KartuKata.jsx'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
@@ -74,11 +74,18 @@ function MushafBercahaya(props) {
   const ayat = () => props.pl.data.ayat.filter((ay) => ay.a >= props.pl.bagian.dari && ay.a <= props.pl.bagian.sampai)
   const jumlahKata = () => props.pl.daftar.reduce((n, p) => n + p.kata.length, 0)
   const kataPaham = () => props.pl.daftar.reduce((n, p) => n + (props.selesai.has(p.id) ? p.kata.length : 0), 0)
+  const pBerikut = () => props.pl.daftar[props.berikut] ?? null
   const [kartu, setKartu] = createSignal(null) // kata yang Kartu Kata-nya terbuka
+  let wadah
+  // Gulirkan halaman mushaf agar kata berikutnya terlihat.
+  createEffect(() => pBerikut()?.id, (id) => {
+    const el = id && wadah?.querySelector(`[data-pelajaran="${id}"]`)
+    if (el && el.offsetTop + el.offsetHeight > wadah.clientHeight) wadah.scrollTo({ top: Math.max(0, el.offsetTop - wadah.clientHeight / 3) })
+  })
   return (
     <div class="space-y-3">
       <p class="text-sm opacity-70">{kataPaham()} dari {jumlahKata()} kata sudah kamu pahami</p>
-      <div class="mushaf" aria-label={`Ayat ${props.pl.bagian.judul}`}>
+      <div ref={wadah} class="mushaf" aria-label={`Ayat ${props.pl.bagian.judul}`}>
         <p class="arab-quran mushaf-teks">
           <For each={ayat()}>{(ay) => (
             <>

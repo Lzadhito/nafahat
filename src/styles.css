@@ -206,7 +206,7 @@ button.kata:active { background: var(--color-base-300); }
   .kotak-stat > :first-child { color: #fff; font-size: .7rem; font-weight: 800; text-transform: uppercase; padding: .2rem; }
   .kotak-stat > :last-child { background: #fff; border-radius: .8rem; color: var(--warna); font-size: 1.25rem; font-weight: 900; padding: .5rem; }
 }
-.mushaf { border-radius: 1rem; border: 2px solid var(--color-base-300); border-bottom-width: 4px; background: var(--color-base-100); padding: 1rem .75rem; }
+.mushaf { position: relative; max-height: 45vh; overflow-y: auto; border-radius: 1rem; border: 2px solid var(--color-base-300); border-bottom-width: 4px; background: var(--color-base-100); padding: 1rem .75rem; scroll-behavior: smooth; }
 .mushaf-teks { font-size: 1.55rem; line-height: 2.6; text-align: justify; text-align-last: center; color: var(--judul); }
 .mkata { display: inline-block; line-height: 1.9; vertical-align: middle; border-radius: .75rem; padding: 0 .3rem; font: inherit; border: 2px solid transparent; transition: background-color .3s, color .3s, translate .1s; }
 .mkata-selesai { background: #d7ffb8; border-color: #a5ed6e; border-bottom-width: 4px; color: var(--hijau-gelap); cursor: pointer; }
