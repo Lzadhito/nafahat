@@ -209,12 +209,13 @@ try {
   const letak = await p.evaluate(() => {
     const kotak = (el) => el.getBoundingClientRect()
     const cari = (sel, teks) => [...document.querySelectorAll(sel)].find((e) => e.textContent.includes(teks))
-    const m = document.querySelector('.mushaf'), judul = cari('h2', 'Al-Fatihah'), api = cari('.card', 'hari istiqamah')
+    const m = document.querySelector('.mushaf'), judul = cari('h2', 'Al-Fatihah'), api = document.querySelector('[data-istiqamah]')
     const kenal = cari('button', 'Kata yang kukenal'), isi = document.querySelector('.mufradat')
     return {
       terbentang: m.scrollHeight <= m.clientHeight && getComputedStyle(m).overflowY === 'visible',
       kiri: kotak(api).right <= kotak(judul).left && kotak(api).top < kotak(judul).bottom,
       bawah: isi.lastElementChild.textContent === 'Belajar' && isi.lastElementChild.previousElementSibling === kenal && kotak(kenal).top > kotak(m).bottom,
+      ringkas: api.textContent.trim() === '🔥 1',
       lebar: document.documentElement.scrollWidth <= innerWidth,
     }
   })

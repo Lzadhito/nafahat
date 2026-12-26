@@ -50,9 +50,8 @@ export function AturMufradat(props) {
 
 function Istiqamah(props) {
   return (
-    <div class="card shrink-0 bg-base-100 px-2 py-1 text-center">
-      <div class="text-lg font-black text-[var(--oranye-gelap)]">🔥 {props.hari}</div>
-      <div class="text-xs leading-tight opacity-70">hari istiqamah</div>
+    <div class="card shrink-0 bg-base-100 px-3 py-2 text-lg font-black text-[var(--oranye-gelap)]" role="img" aria-label={`${props.hari} hari istiqamah`} data-istiqamah>
+      🔥 {props.hari}
     </div>
   )
 }
