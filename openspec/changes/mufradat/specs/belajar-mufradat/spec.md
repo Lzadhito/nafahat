@@ -44,7 +44,7 @@ Sistem SHALL menyediakan satu tombol "Belajar" dan SHALL NOT meminta pengguna me
 - **THEN** sesi berisi paling banyak 12 kata lama tanpa kata baru
 
 ### Requirement: Istiqamah dan susunan halaman
-Halaman Mufradat SHALL menampilkan jumlah hari beruntun yang memenuhi minimal satu pelajaran atau murajaah sebagai ikon api dan angka saja di kiri judul bagian aktif, tanpa XP. Teks ayat bagian aktif SHALL terbentang penuh di halaman tanpa gulir sendiri. "Kata yang kukenal" lalu tombol Belajar SHALL menjadi dua isi terbawah halaman.
+Halaman Mufradat SHALL menampilkan jumlah hari beruntun yang memenuhi minimal satu pelajaran atau murajaah sebagai ikon api dan angka saja di kiri judul bagian aktif, tanpa XP. Teks ayat bagian aktif SHALL berada dalam kotak yang bisa digulir sendiri, dan kata berikutnya digulirkan agar terlihat. "Kata yang kukenal" lalu tombol Belajar SHALL menjadi dua isi terbawah halaman.
 
 ### Requirement: Kartu Kata
 Mengetuk kata yang sudah dipelajari SHALL membuka Kartu Kata berisi arti, ayat asal, akar kata, dan paling banyak tiga ayat lain yang memakai akar yang sama beserta terjemahan Kemenag. Semua isinya MUST berasal dari sumber terbitan.
