@@ -1,11 +1,11 @@
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import KartuKata from '../komponen/KartuKata.jsx'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
 import { bagiPelajaran } from '../lib/mufradat/pelajaran.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
-import { kirimTertunda, muatRingkasan, muatSurah, ringkasan, simpanProfil, targetXp } from '../lib/mufradat/toko.js'
+import { kirimTertunda, muatRingkasan, muatSurah, ringkasan, simpanProfil } from '../lib/mufradat/toko.js'
 
 const PILIHAN_TARGET = [
   { k: 'ringan', t: 'Ringan', m: 'sekitar 5 menit' },
@@ -48,16 +48,11 @@ export function AturMufradat(props) {
   )
 }
 
-function Statistik(props) {
-  const r = () => props.r
-  const persen = () => Math.min(100, Math.round((100 * r().xp_hari_ini) / targetXp(r())))
+function Istiqamah(props) {
   return (
-    <div class="grid grid-cols-3 gap-2 text-center">
-      <div class="card bg-base-100 p-2"><div class="text-xl font-black text-[var(--oranye-gelap)]">🔥 {r().istiqamah}</div><div class="text-xs opacity-70">hari istiqamah</div></div>
-      <div class="card bg-base-100 p-2 col-span-2">
-        <div class="flex items-baseline justify-between"><span class="font-black text-[var(--kuning-gelap)]">⚡ {r().xp_hari_ini} XP</span><span class="text-xs opacity-70">target {targetXp(r())}</span></div>
-        <progress class="progress progress-accent mt-1 w-full" value={persen()} max="100" aria-label={`${r().xp_hari_ini} dari ${targetXp(r())} XP hari ini`} />
-      </div>
+    <div class="card shrink-0 bg-base-100 px-2 py-1 text-center">
+      <div class="text-lg font-black text-[var(--oranye-gelap)]">🔥 {props.hari}</div>
+      <div class="text-xs leading-tight opacity-70">hari istiqamah</div>
     </div>
   )
 }
@@ -80,18 +75,11 @@ function MushafBercahaya(props) {
   const ayat = () => props.pl.data.ayat.filter((ay) => ay.a >= props.pl.bagian.dari && ay.a <= props.pl.bagian.sampai)
   const jumlahKata = () => props.pl.daftar.reduce((n, p) => n + p.kata.length, 0)
   const kataPaham = () => props.pl.daftar.reduce((n, p) => n + (props.selesai.has(p.id) ? p.kata.length : 0), 0)
-  const pBerikut = () => props.pl.daftar[props.berikut] ?? null
   const [kartu, setKartu] = createSignal(null) // kata yang Kartu Kata-nya terbuka
-  let wadah
-  // Gulirkan halaman mushaf agar kata berikutnya terlihat.
-  createEffect(() => pBerikut()?.id, (id) => {
-    const el = id && wadah?.querySelector(`[data-pelajaran="${id}"]`)
-    if (el && el.offsetTop + el.offsetHeight > wadah.clientHeight) wadah.scrollTo({ top: Math.max(0, el.offsetTop - wadah.clientHeight / 3) })
-  })
   return (
     <div class="space-y-3">
       <p class="text-sm opacity-70">{kataPaham()} dari {jumlahKata()} kata sudah kamu pahami</p>
-      <div ref={wadah} class="mushaf" aria-label={`Ayat ${props.pl.bagian.judul}`}>
+      <div class="mushaf" aria-label={`Ayat ${props.pl.bagian.judul}`}>
         <p class="arab-quran mushaf-teks">
           <For each={ayat()}>{(ay) => (
             <>
@@ -160,21 +148,17 @@ export default function Mufradat() {
             <AturMufradat tombol="Mulai belajar" selesai={() => muatBagian(ringkasan())} />
           </div>
         }>
-          <Statistik r={r()} />
-          <button class="btn btn-primary btn-lg w-full" onClick={() => pergi('/kata/belajar/lanjut')}>Belajar</button>
-          <Show when={Object.keys(r().kata).length}>{(n) => (
-            <button class="card w-full bg-base-100 text-start" onClick={() => pergi('/kata/kenal')}>
-              <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">📖</span><div class="flex-1"><b>Kata yang kukenal</b><p class="text-sm opacity-70">{n()} kata</p></div><span class="text-2xl opacity-70" aria-hidden="true">›</span></div>
-            </button>
-          )}</Show>
-          <Show when={bagianAktif(r().tuntas, r().profil.pilihan)} fallback={<div class="card bg-base-100"><div class="card-body p-4">Masya Allah, semua bagian sudah tuntas.</div></div>}>{(b) => (
+          <Show when={bagianAktif(r().tuntas, r().profil.pilihan)} fallback={
+            <div class="flex items-center gap-3"><Istiqamah hari={r().istiqamah} /><p class="font-bold">Masya Allah, semua bagian sudah tuntas.</p></div>
+          }>{(b) => (
             <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div>
+              <div class="flex items-center gap-3">
+                <Istiqamah hari={r().istiqamah} />
+                <div class="min-w-0 flex-1">
                   <p class="text-xs font-bold uppercase tracking-wide opacity-60">Juz {b().juz}{r().profil.pilihan === b().id ? ' · pilihanmu' : ''}</p>
                   <h2 class="text-xl font-extrabold">{b().judul}<Show when={b().rentang}><span class="text-base font-semibold opacity-70"> · {b().rentang}</span></Show></h2>
                 </div>
-                <button class="btn btn-sm" onClick={() => pergi('/kata/pilih')}>Ganti</button>
+                <button class="btn btn-sm shrink-0" onClick={() => pergi('/kata/pilih')}>Ganti</button>
               </div>
               <Show when={b().id === AL_FATIHAH.id && !r().penempatan && !r().selesai.some((p) => p.startsWith(AL_FATIHAH.id + '~'))}>
                 <div class="kartu-tes"><div class="flex items-start gap-3">
@@ -196,6 +180,12 @@ export default function Mufradat() {
             <button class="btn btn-ghost btn-sm" onClick={() => pergi('/kata/atur')}>Pengaturan belajar</button>
             <button class="btn btn-ghost btn-sm" onClick={() => pergi('/kata/sumber')}>Sumber</button>
           </div>
+          <Show when={Object.keys(r().kata).length}>{(n) => (
+            <button class="card w-full bg-base-100 text-start" onClick={() => pergi('/kata/kenal')}>
+              <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">📖</span><div class="flex-1"><b>Kata yang kukenal</b><p class="text-sm opacity-70">{n()} kata</p></div><span class="text-2xl opacity-70" aria-hidden="true">›</span></div>
+            </button>
+          )}</Show>
+          <button class="btn btn-primary btn-lg w-full" onClick={() => pergi('/kata/belajar/lanjut')}>Belajar</button>
         </Show>
       )}</Show>
     </div>
