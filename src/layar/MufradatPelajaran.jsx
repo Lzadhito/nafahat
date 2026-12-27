@@ -9,7 +9,6 @@ import { pergi } from '../rute.js'
 import { bunyikan } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT, jatuhTempoHariIni, jumlahSisipan, lulusPenempatan, pilihLama, TINGKAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
-import { cocokKetik } from '../lib/mufradat/kata.js'
 import { susunMirip } from '../lib/mufradat/mirip.js'
 import { pahamiBerikut, pahamiJatuhTempo, pahamiUntuk, susunPahami } from '../lib/mufradat/pahami.js'
 import { cariDikenal, hasilPerKata, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
@@ -18,7 +17,7 @@ import { catatSelesai, muatBonus, muatKartu, muatMirip, muatRingkasan, muatSurah
 
 const PETUNJUK = {
   E1: 'Kata baru', E2: 'Pilih arti kata ini', E3: 'Pilih kata Arab untuk arti ini', E4: 'Dengarkan, lalu pilih artinya',
-  E5: 'Pasangkan kata dengan artinya', E6: 'Lengkapi ayat ini', E7: 'Susun arti potongan ayat ini', E8: 'Ketik arti kata ini',
+  E5: 'Pasangkan kata dengan artinya', E6: 'Lengkapi ayat ini', E7: 'Susun arti potongan ayat ini', E8: 'Jangan tertukar: apa arti kata ini?',
   E9: 'Kata mana yang dimaksud tafsir ini?',
   E10: 'Di ayat lain, apa arti kata yang ditandai?',
   E11: 'Apa arti bagian yang ditandai?',
@@ -120,7 +119,6 @@ export default function MufradatPelajaran(props) {
   const [sesi, setSesi] = createSignal(null) // { soal: [], target: [], data: Map, jenis, pelajaran, bagianTuntas }
   const [no, setNo] = createSignal(0)
   const [jawab, setJawab] = createSignal(null)
-  const [ketik, setKetik] = createSignal('')
   const [susun, setSusun] = createSignal([])
   const [cek, setCek] = createSignal(null) // 'benar' | 'salah'
   const [hasil, setHasil] = createSignal(null)
@@ -208,7 +206,6 @@ export default function MufradatPelajaran(props) {
   const siapPeriksa = () => {
     const s = soal()
     if (!s) return false
-    if (s.jenis === 'E8') return ketik().trim().length > 0
     if (s.jenis === 'E7') return susun().length > 0
     return jawab() != null
   }
@@ -221,13 +218,12 @@ export default function MufradatPelajaran(props) {
   function periksa() {
     const s = soal()
     if (hanyaDibaca(s)) return lanjut()
-    const benar = s.jenis === 'E8' ? cocokKetik(ketik(), s.kata.arti)
-      : s.jenis === 'E7' ? susun().length === s.benar.length && susun().every((x, i) => s.ubin[x] === s.benar[i])
+    const benar = s.jenis === 'E7' ? susun().length === s.benar.length && susun().every((x, i) => s.ubin[x] === s.benar[i])
       : jawab() === s.benar
     catat(s, benar)
   }
   function lanjut() {
-    setJawab(null); setKetik(''); setSusun([]); setCek(null)
+    setJawab(null); setSusun([]); setCek(null)
     if (no() + 1 < sesi().soal.length) { setNo(no() + 1); return }
     bunyikan('selesai')
     const per = hasilPerKata(catatan)
@@ -335,7 +331,14 @@ export default function MufradatPelajaran(props) {
               </Match>
               <Match when={s.jenis === 'E8'}>
                 <div class="py-4 text-center"><Arab class="text-5xl leading-relaxed">{s.kata.ar}</Arab></div>
-                <input class="input input-lg w-full" placeholder="Ketik artinya dalam bahasa Indonesia" value={ketik()} disabled={!!cek()} onInput={(e) => setKetik(e.currentTarget.value)} onKeyDown={(e) => { if (e.key === 'Enter' && siapPeriksa() && !cek()) periksa() }} autocomplete="off" autocapitalize="off" />
+                <div class="grid gap-2" role="radiogroup">
+                  <For each={s.pilihan}>{(o, i) => (
+                    <button type="button" role="radio" aria-checked={jawab() === o.arti} disabled={!!cek()} class={`btn pilihan h-auto min-h-14 justify-start text-start ${kelasPilihan(jawab() === o.arti, o.arti === s.benar)}`} onClick={() => setJawab(o.arti)}>
+                      <span class="nomor-pilihan">{i() + 1}</span><span class="flex-1">{o.arti}</span>
+                      <Show when={cek()}><Arab class={`text-2xl font-normal ${o.arti === s.benar || jawab() === o.arti ? '' : 'text-base-content'}`}>{o.ar}</Arab></Show>
+                    </button>
+                  )}</For>
+                </div>
               </Match>
             </Switch>
 

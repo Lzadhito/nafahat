@@ -167,10 +167,13 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
       if (!cekRtl.has('E7')) { cekRtl.add('E7'); catat(await urutanRtl('p.text-center[dir=rtl]', p), 'susun arti: potongan ayat tersusun kanan-ke-kiri') }
       for (const ar of (await p.locator('p.text-center .arab-quran').allInnerTexts()).map((t) => t.trim())) await p.locator('.flex-wrap.justify-center').getByRole('button', { name: artiUtuh(ar), exact: true }).click()
       await p.getByRole('button', { name: 'Periksa' }).click()
-    } else if (judul === 'Ketik arti kata ini') {
-      await p.getByPlaceholder(/Ketik artinya/).fill(artiDari(await arabBesar()).split(';')[0].toUpperCase() + '!')
-      await foto('7-ketik-arti')
+    } else if (judul === 'Jangan tertukar: apa arti kata ini?') {
+      const benar = artiDari(await arabBesar())
+      if (!cekRtl.has('E8')) { cekRtl.add('E8'); catat(await p.getByRole('radio').count() === 4 && await p.getByRole('textbox').count() === 0 && await p.getByRole('radio').locator('.arab-quran').count() === 0, 'arti kata: empat pilihan, tanpa isian ketik; kata Arab pilihan baru tampil sesudah diperiksa') }
+      await p.getByRole('radio').filter({ hasText: pola(benar) }).click()
+      await foto('7-jangan-tertukar')
       await p.getByRole('button', { name: 'Periksa' }).click()
+      await foto('7-jangan-tertukar-benar')
     } else if (judul === 'Kenali bedanya') { await foto('16-kenali-beda'); await p.getByRole('button', { name: 'Lanjut' }).click(); continue
     } else if (judul === 'Kata mana yang dimaksud tafsir ini?') {
       const kutipan = (await p.locator('[data-kutipan-e9]').innerText()).replace(/[“”]/g, '')

@@ -11,7 +11,7 @@ Peserta ingin memahami arti kata demi kata dari bacaan yang mereka hafal, bukan 
   - E1 Kata baru: kata dalam ayatnya, arti per kata, pecahan kata, akar, frekuensi dalam Al-Qur'an.
   - E2 Pilih arti kata Arab; E3 Pilih kata Arab untuk sebuah arti.
   - E5 Pasangkan kata dengan artinya; E6 Lengkapi ayat (pilih kata yang hilang).
-  - E7 Susun arti potongan ayat; E8 Ketik arti kata (toleran harakat/huruf besar).
+  - E7 Susun arti potongan ayat; E8 Pilih arti di antara kata yang bentuknya mirip (mengganti soal ketik arti, 27 Des 2026: arti bisa ditulis dengan banyak cara).
   - E4 Dengar lalu pilih arti: opsional, bisa dimatikan. **Tidak ada latihan berbicara atau mikrofon.**
 - **Penguasaan dan murajaah**: tingkat Baru, Kenal, Ingat, Paham, Mutqin per kata (lema); kata jatuh tempo diulang dengan jarak bertahap.
 - **Motivasi**: target XP harian (ringan/rutin/tekun/intens), istiqamah (hari beruntun), ringkasan selesai pelajaran.

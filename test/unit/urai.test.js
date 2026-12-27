@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import INTI from '../../data/mufradat/inti.json'
 import { AL_FATIHAH, jalurBawaan, jumlahAyat } from '../../src/lib/mufradat/jalur.js'
-import { cocokKetik, kerangka, kunciKata, maknaArti } from '../../src/lib/mufradat/kata.js'
+import { kerangka, kunciKata, maknaArti } from '../../src/lib/mufradat/kata.js'
 import { cariDikenal, kataSurah, keadaanBagian, susunLatihan, susunMurajaah, susunPenempatan } from '../../src/lib/mufradat/pelajaran.js'
+import { artiBerdekatan } from '../../src/lib/mufradat/pengecoh.js'
 import { bagianKata, satuanSurah } from '../../src/lib/mufradat/urai.js'
 import { tempelUrai, uraiKata, uraiSurah } from '../../worker/urai.js'
 import tanzil from 'ar.tanzil.quran-simple.txt/content.json'
@@ -64,7 +65,7 @@ describe('Uraian kata', () => {
   it('potongan kata dan bentuk kata inti tampil tanpa mim kecil', () => {
     for (let s = 1; s <= 114; s++) expect(uraiSurah(s).flat(2).some((b) => /[\u06E2\u06ED]/.test(`${b.ar ?? ''}${b.dasar ?? ''}`)), `surah ${s}`).toBe(false)
   })
-  it('daftar arti: tidak kosong, rapi, dan bisa dijawab dengan mengetik salah satu maknanya', () => {
+  it('daftar arti: tidak kosong, rapi, dan punya makna', () => {
     for (const [lema, [arti, ar]] of Object.entries(INTI.kata)) {
       expect(lema.normalize('NFC'), lema).toBe(lema)
       expect(arti.trim(), lema).toBe(arti)
@@ -72,10 +73,30 @@ describe('Uraian kata', () => {
       expect(/[\u0600-\u06FF]/.test(arti), lema).toBe(false)
       if (ar) expect(kerangka(ar).length, lema).toBeGreaterThan(0)
       else expect(/[:@+]/.test(lema), lema).toBe(false)
-      expect(maknaArti(arti).every((m) => cocokKetik(m, arti)), lema).toBe(true)
     }
-    expect(cocokKetik('sesat', 'orang yang sesat')).toBe(true)
-    expect(cocokKetik('gunung', 'gunung-gunung; bukit')).toBe(true)
+  })
+})
+
+describe('Soal arti di antara kata yang mirip (E8)', () => {
+  const soalSurah = (surah) => {
+    const kolam = satuanSurah(surahUji(surah)), kata = [...new Map(kolam.filter((k) => !k.imbuhan && k.satuan).map((k) => [k.kunci, k])).values()]
+    return susunMurajaah({ kata, kolam, status: Object.fromEntries(kata.map((k) => [k.kunci, 3])), benih: `uji-${surah}` }).filter((s) => s.jenis === 'E8')
+  }
+  it('arti yang bisa sama-sama benar dikenali', () => {
+    for (const [a, b] of [['takut', 'yang sangat takut'], ['hati', 'jantung'], ['goncangan', 'tiupan pertama yang mengguncang'], ['mengingkari', 'kafir; ingkar']]) expect(artiBerdekatan(a, b), `${a} | ${b}`).toBe(true)
+    for (const [a, b] of [['hati', 'gunung'], ['yang sangat takut', 'yang sangat besar'], ['mata', 'unta']]) expect(artiBerdekatan(a, b), `${a} | ${b}`).toBe(false)
+  })
+  it('kata yang dulu diketik kini empat pilihan, dan tak satu pun pengecohnya bisa ikut benar', () => {
+    const soal = soalSurah(79)
+    for (const arti of ['hati', 'tiupan pertama yang mengguncang', 'yang sangat takut']) expect(soal.some((s) => s.benar === arti), arti).toBe(true)
+    for (const s of soal) {
+      expect(new Set(s.pilihan.map((o) => o.arti)).size).toBe(4)
+      expect(s.pilihan.map((o) => o.arti)).toContain(s.benar)
+      for (const o of s.pilihan) if (o.arti !== s.benar) expect(artiBerdekatan(o.arti, s.benar), `${s.benar} | ${o.arti}`).toBe(false)
+    }
+  })
+  it('surah pendek pun mendapat pengecoh', () => {
+    for (let surah = 78; surah <= 114; surah++) for (const s of soalSurah(surah)) expect(s.pilihan.length, `${surah} ${s.benar}`).toBe(4)
   })
 })
 
@@ -111,7 +132,7 @@ describe('Belajar per kata inti', () => {
     expect(k.statusKata(5, data.ayat[4].kata[0])).toBe('selesai') // إِيَّاكَ: kata inti yang sama
     expect(k.dikenal).toMatchObject([{ arti: 'hanya engkau; hanya kepada-Mu', kunci: lama.kunci }])
   })
-  it('soal: arti bagian kata ada, soal dalam ayat dan soal dengar memakai kata utuh, imbuhan tidak diketik', () => {
+  it('soal: arti bagian kata ada, soal dalam ayat dan soal dengar memakai kata utuh, imbuhan tidak masuk soal kata mirip', () => {
     for (const p of pelajaran) {
       const soal = susunLatihan({ pelajaran: p, data, dengar: true })
       for (const s of soal.filter((x) => x.jenis === 'E11')) expect(s.benar).toBe(s.kata.arti)

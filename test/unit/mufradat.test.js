@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AL_FATIHAH, bagianAktif, bagianJuz, bagianSesudah, jalurBawaan, uraiBagian } from '../../src/lib/mufradat/jalur.js'
-import { cocokKetik, ejaanMufradat, kerangka, kunciKata, variasiArti } from '../../src/lib/mufradat/kata.js'
+import { ejaanMufradat, kerangka, kunciKata } from '../../src/lib/mufradat/kata.js'
 import { istiqamah, jadwalSesudah, jatuhTempo, jumlahSisipan, lulusPenempatan, pilihLama, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
 import { hasilPerKata, kataSurah, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../../src/lib/mufradat/pelajaran.js'
 
@@ -48,13 +48,6 @@ describe('Kata', () => {
   it('kerangka mengabaikan harakat dan bentuk alif', () => {
     expect(kerangka('ٱلْحَمْدُ')).toBe(kerangka('الحمد'))
     expect(kunciKata({ ar: 'بِسۡمِ', arti: 'Dengan nama' })).toBe(kunciKata({ ar: 'بسم', arti: 'dengan  nama!' }))
-  })
-  it('jawaban ketik toleran', () => {
-    expect(variasiArti('(dengan) nama / sebutan')).toEqual(expect.arrayContaining(['dengan nama sebutan', 'nama', 'sebutan', 'dengan nama']))
-    expect(cocokKetik('Nama', '(dengan) nama')).toBe(true)
-    expect(cocokKetik('penyayang', 'Maha Penyayang')).toBe(false)
-    expect(cocokKetik('maha penyayng', 'Maha Penyayang')).toBe(true)
-    expect(cocokKetik('', 'apa')).toBe(false)
   })
 })
 
