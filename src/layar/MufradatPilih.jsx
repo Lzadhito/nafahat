@@ -15,7 +15,7 @@ export default function MufradatPilih() {
   }
   const Baris = (props) => (
     <li>
-      <button class={`flex w-full items-center gap-3 rounded-box px-3 py-2 text-start ${ringkasan()?.profil?.pilihan === props.b.id ? 'border-2 border-[#84d8ff] bg-[#ddf4ff] text-[var(--biru-gelap)]' : 'hover:bg-base-200'}`} onClick={() => (tuntas().has(props.b.id) ? pergi(`/kata/belajar/${props.b.id}`) : pilih(props.b.id))}>
+      <button class={`flex w-full items-center gap-3 rounded-box px-3 py-2 text-start ${ringkasan()?.profil?.pilihan === props.b.id ? 'border-2 border-[var(--biru-tepi)] bg-secondary text-secondary-content' : 'hover:bg-base-200'}`} onClick={() => (tuntas().has(props.b.id) ? pergi(`/kata/belajar/${props.b.id}`) : pilih(props.b.id))}>
         <span class="w-8 text-center text-sm opacity-60">{props.b.surah}</span>
         <span class="flex-1"><b>{props.b.judul}</b> <span class="text-sm opacity-70">{props.b.rentang ?? artiNamaSurah(props.b.surah)}</span><Show when={tuntas().has(props.b.id)}><span class="block text-sm font-bold text-primary">Pelajari lagi per kata inti</span></Show></span>
         <Show when={tuntas().has(props.b.id)}><span class="text-success" aria-label="tuntas">✓</span></Show>

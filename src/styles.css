@@ -1,135 +1,176 @@
 @import "tailwindcss";
 @import "@fontsource-variable/nunito/wght.css";
+@import "@fontsource/gloock/latin.css";
+@import "@fontsource/gloock/latin-ext.css";
 @plugin "daisyui" {
   themes: false;
 }
 
 /*
- * Tema "nafahat": terang, ceria, bergaya aplikasi belajar bahasa (warna cerah, tombol tebal "3D",
- * sudut bulat besar, huruf Nunito). Hanya gaya umum; tidak memakai logo, maskot, atau aset merek mana pun.
+ * Tema "nafahat": surat kertas dalam amplop. Palet pilihan Dito (27 Des 2026):
+ *   Dusty Blue #BFD2E5 = kancing amplop dan rona muda; amplopnya sendiri (kepala layar, tab bawah, pilihan aktif) memakai
+ *     turunan yang lebih tua #5a758f supaya teks putih di atasnya terbaca (4,7:1; di atas #BFD2E5 hanya 1,5:1)
+ *   Cocoa Brown #78513D = tinta (judul, tombol utama)
+ *   Soft Ivory #F7F3EC = kertas surat (latar isi)
+ *   Warm Beige #E9DFD1 = garis dan hiasan
+ * Warna lain hanya turunan: tinta lebih tua untuk teks kecil, serta hijau/oker/bata teredam untuk makna benar/perlu perhatian/salah.
+ * Aturan: di dalam biru, tulisan dan ikon selalu putih, tidak pernah cokelat. Latar hijau selalu berpasangan dengan teks putih.
  */
 @plugin "daisyui/theme" {
   name: "nafahat";
   default: true;
   prefersdark: false;
   color-scheme: light;
-  --color-base-100: #ffffff;
-  --color-base-200: #f7f7f7;
-  --color-base-300: #e5e5e5;
-  --color-base-content: #4b4b4b;
-  --color-primary: #58cc02;
+  --color-base-100: #f7f3ec;
+  --color-base-200: #fffcf7;
+  --color-base-300: #e9dfd1;
+  --color-base-content: #4a3327;
+  --color-primary: #78513d;
   --color-primary-content: #ffffff;
-  --color-secondary: #1cb0f6;
+  --color-secondary: #5a758f;
   --color-secondary-content: #ffffff;
-  --color-accent: #ffc800;
-  --color-accent-content: #4b3a00;
-  --color-neutral: #4b4b4b;
-  --color-neutral-content: #ffffff;
-  --color-info: #1cb0f6;
+  --color-accent: #d9a95b;
+  --color-accent-content: #3b281e;
+  --color-neutral: #4a3327;
+  --color-neutral-content: #f7f3ec;
+  --color-info: #5a758f;
   --color-info-content: #ffffff;
-  --color-success: #58cc02;
+  --color-success: #4a7352;
   --color-success-content: #ffffff;
-  --color-warning: #ff9600;
+  --color-warning: #99601a;
   --color-warning-content: #ffffff;
-  --color-error: #ff4b4b;
+  --color-error: #a94236;
   --color-error-content: #ffffff;
   --radius-selector: 2rem;
-  --radius-field: 1rem;
-  --radius-box: 1.25rem;
+  --radius-field: .875rem;
+  --radius-box: 1.125rem;
   --size-selector: 0.25rem;
   --size-field: 0.3rem;
-  --border: 2px;
+  --border: 1.5px;
   --depth: 0;
   --noise: 0;
 }
 
-/* Warna gelap untuk tepi bawah "3D" dan teks berwarna di atas putih (kontras lebih baik dari warna cerahnya). */
+/* Turunan palet: tepi kertas, tepi bawah tombol, dan teks berwarna yang kontrasnya cukup (≥ 4,5:1) di atas kertas. */
 :root {
-  --tepi: #d5d5d5;
-  --hijau-gelap: #46a302;
-  --biru-gelap: #1899d6;
-  --merah-gelap: #ea2b2b;
-  --oranye-gelap: #e08500;
-  --kuning-gelap: #e0ac00;
-  --judul: #3c3c3c;
+  --tepi: #d8c8b1;
+  --cokelat-gelap: #563828;
+  --hijau-gelap: #355640;
+  --biru-tepi: #456079;
+  --biru-gelap: #2f4c69;
+  --biru-muda: #e3ecf5;
+  --merah-gelap: #862f25;
+  --merah-muda: #f6ddd7;
+  --oranye-gelap: #8f5a14;
+  --tinta-pudar: #a8957f;
+  --judul: #4a3327;
+  --bayang-kertas: 0 1px 2px rgb(86 56 40 / .1), 0 3px 10px rgb(86 56 40 / .07);
+  /* Serat kertas halus: ubin derau kecil yang digambar sekali lalu diulang. */
+  --serat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .47 0 0 0 0 .32 0 0 0 0 .24 0 0 0 .3 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23s)'/%3E%3C/svg%3E");
 }
-html { font-family: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif; font-weight: 500; color: var(--color-base-content); }
+html { font-family: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif; font-weight: 500; color: var(--color-base-content); background: var(--color-secondary) var(--serat); }
+/* Tanpa ini daisyUI menyisakan pita kosong biru di kanan saat Kartu Kata terbuka di layar lebar. */
+:root:has(.modal[open]) { scrollbar-gutter: auto; }
 h1, h2, h3, .card-title { color: inherit; font-weight: 800; letter-spacing: -.01em; }
 b, strong { font-weight: 800; }
-.text-primary { color: var(--hijau-gelap); }
-.merek { color: var(--color-primary); font-weight: 900; letter-spacing: -.02em; }
+.text-primary { color: var(--color-primary); }
+/* Judul besar memakai huruf serif tebal seperti kepala surat; hanya ada satu ketebalan. */
+h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock", Georgia, serif; font-weight: 400 !important; font-synthesis: none; letter-spacing: 0; }
+.kepala-lembar h1 { font-size: 1.2rem; }
+
+/* Lembar surat: kertas gading yang muncul dari amplop biru. */
+.kertas { background: var(--color-base-100) var(--serat); }
+.surat { border-radius: 1.75rem 1.75rem 0 0; box-shadow: 0 -2px 10px rgb(47 76 105 / .18); }
+
+/* Semua yang menempel langsung di biru berwarna putih, termasuk tombol polos di kepala layar. */
+.di-biru { color: var(--color-secondary-content); }
+.di-biru .btn-ghost { color: inherit; }
+.di-biru .btn-ghost:is(:hover, :active, :focus-visible) { background-color: rgb(255 255 255 / .18); }
+:is(.pilihan-aktif, .bg-secondary) :is(.text-primary, .text-success) { color: inherit; }
+:is(.pilihan-aktif, .bg-secondary) :is(.opacity-60, .opacity-70) { opacity: 1; }
+
+/* Amplop bertali: tutup kertas di atas badan biru, dikunci dua kancing dan tali. Dipakai hanya untuk satu ajakan terpenting per layar dan layar masuk. */
+.amplop { position: relative; overflow: hidden; color: var(--color-secondary-content); background: var(--color-secondary) var(--serat); }
+.tutup-amplop { position: relative; color: var(--color-base-content); background: var(--color-base-200) var(--serat); border-radius: 0 0 2.25rem 2.25rem; box-shadow: 0 2px 6px rgb(47 76 105 / .35); }
+.tutup-amplop h1, .tutup-amplop h2 { color: var(--color-primary); }
+.tutup-amplop::after {
+  content: ""; position: absolute; left: 50%; top: 100%; width: 3rem; height: 6rem; translate: -50% -1.5rem;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 96'%3E%3Cpath fill='none' stroke='%23fffcf7' stroke-width='2' stroke-linecap='round' d='M15 30v40M33 30v40M17 38l14 18M31 38L17 56'/%3E%3Cg fill='%23bfd2e5' stroke='%23fffcf7' stroke-width='1.5'%3E%3Ccircle cx='24' cy='24' r='17'/%3E%3Ccircle cx='24' cy='74' r='17'/%3E%3C/g%3E%3Cg fill='%235a758f' stroke='%23fffcf7' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Ccircle cx='24' cy='74' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
 
 /*
  * Penimpa komponen daisyUI. Ditulis di lapisan utilities langsung (daisyUI ada di sublapisannya, jadi kalah),
  * dengan :where() supaya kelas utilitas Tailwind di JSX (bg-primary, border-warning, …) tetap menang.
  */
 @layer utilities {
-  /* Tombol: tebal, kapital, tepi bawah 4px yang "turun" saat ditekan. */
-  :where(.btn) { font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+  /* Tombol: tebal, tepi bawah 3px yang "turun" saat ditekan. */
+  :where(.btn) { font-weight: 800; }
   :where(.btn:not(.btn-ghost, .btn-link, .btn-outline, .btn-soft, .btn-circle, .btn-disabled, :disabled, [disabled])) {
-    --btn-bg: var(--btn-color, var(--color-base-100));
-    --btn-border: var(--btn-tepi, var(--color-base-300));
+    --btn-bg: var(--btn-color, var(--color-base-200));
+    --btn-border: var(--btn-tepi, var(--tepi));
     --btn-shadow: 0 0 0 0 #0000;
-    border-bottom-width: 4px;
+    border-bottom-width: 3px;
   }
   :where(.btn:not(.btn-ghost, .btn-link, .btn-outline, .btn-soft, .btn-circle, .btn-disabled, :disabled, [disabled]):active) {
-    translate: 0 2px; border-bottom-width: 2px;
+    translate: 0 1.5px; border-bottom-width: 1.5px;
   }
-  :where(.btn-primary, .btn-success) { --btn-tepi: var(--hijau-gelap); }
-  :where(.btn-secondary, .btn-info) { --btn-tepi: var(--biru-gelap); }
+  :where(.btn-primary) { --btn-tepi: var(--cokelat-gelap); }
+  :where(.btn-success) { --btn-tepi: var(--hijau-gelap); }
+  :where(.btn-secondary, .btn-info) { --btn-tepi: var(--biru-tepi); }
   :where(.btn-error) { --btn-tepi: var(--merah-gelap); }
   :where(.btn-warning) { --btn-tepi: var(--oranye-gelap); }
-  :where(.btn-accent) { --btn-tepi: var(--kuning-gelap); }
-  :where(.btn-neutral) { --btn-tepi: #2b2b2b; }
+  :where(.btn-accent) { --btn-tepi: #b98a3e; }
+  :where(.btn-neutral) { --btn-tepi: #2e1f17; }
   /* Tombol tanpa warna yang sedang aktif (mis. sedang diputar): biru muda bertepi biru. */
   :where(.btn-active:not(.btn-primary, .btn-secondary, .btn-accent, .btn-neutral, .btn-info, .btn-success, .btn-warning, .btn-error)) {
-    --btn-bg: color-mix(in oklab, var(--color-secondary) 12%, white);
-    --btn-border: var(--color-secondary);
+    --btn-bg: var(--biru-muda);
+    --btn-border: var(--biru-tepi);
     color: var(--biru-gelap);
   }
-  :where(.btn-ghost, .btn-circle) { text-transform: none; letter-spacing: 0; }
-  :where(.btn-outline) { border-bottom-width: 4px; }
-  :where(.btn:is(.btn-disabled, :disabled, [disabled]):not(.btn-ghost, .btn-link)) { border-bottom-width: 4px; --btn-border: var(--color-base-300); }
+  :where(.btn-outline) { border-bottom-width: 3px; }
+  :where(.btn:is(.btn-disabled, :disabled, [disabled]):not(.btn-ghost, .btn-link)) { border-bottom-width: 3px; --btn-border: var(--color-base-300); }
 
-  /* Kartu: putih/abu muda, tepi 2px, bulat besar. Kartu yang bisa diketuk punya tepi bawah 4px. */
-  :where(.card) { border: 2px solid var(--color-base-300); }
-  :where(button.card, a.card) { border-bottom-width: 4px; transition: translate .1s, border-bottom-width .1s; }
-  :where(button.card, a.card):active { translate: 0 2px; border-bottom-width: 2px; }
-  :where(.card.bg-primary) { border-color: var(--hijau-gelap); }
-  :where(.card.bg-secondary) { border-color: var(--biru-gelap); }
-  :where(.list.rounded-box) { border: 2px solid var(--color-base-300); }
+  /* Kartu: secarik kertas yang lebih terang dari lembar surat. Kartu yang bisa diketuk punya tepi bawah 3px. */
+  :where(.card) { border: 1.5px solid var(--color-base-300); box-shadow: var(--bayang-kertas); }
+  .card.bg-base-100, .collapse.bg-base-100 { background-color: var(--color-base-200); }
+  :where(button.card, a.card) { border-bottom-width: 3px; border-bottom-color: var(--tepi); transition: translate .1s, border-bottom-width .1s; }
+  :where(button.card, a.card):active { translate: 0 1.5px; border-bottom-width: 1.5px; }
+  :where(.card.amplop) { border-color: var(--biru-tepi); padding-bottom: 5rem; }
+  :where(.list.rounded-box) { border: 1.5px solid var(--color-base-300); box-shadow: var(--bayang-kertas); }
   :where(.list-row)::after { border-color: var(--color-base-300); }
 
-  /* Isian: abu muda bertepi 2px, fokus biru. */
-  :where(.input, .select, .textarea) { --input-color: var(--color-base-300); background-color: var(--color-base-200); font-weight: 600; }
-  :where(.input, .select, .textarea):focus, :where(.input, .select, .textarea):focus-within { --input-color: var(--color-secondary); background-color: var(--color-base-100); outline: none; box-shadow: none; }
+  /* Isian: kertas terang bertepi jelas, fokus biru. */
+  :where(.input, .select, .textarea) { --input-color: var(--tinta-pudar); background-color: var(--color-base-200); font-weight: 600; }
+  :where(.input, .select, .textarea):focus, :where(.input, .select, .textarea):focus-within { --input-color: var(--biru-gelap); outline: none; box-shadow: none; }
 
   /* Lencana: tebal dan bulat penuh. */
   :where(.badge) { font-weight: 800; }
 
   /* Peringatan: latar lembut + tepi berwarna, teks tetap gelap agar mudah dibaca. */
-  :where(.alert) { --alert-border-color: var(--alert-color, var(--color-base-300)); background-color: color-mix(in oklab, var(--alert-color, var(--color-base-200)) 14%, white); color: var(--judul); font-weight: 600; }
-  :where(.alert-success) { color: #2f6f00; }
-  :where(.alert-error) { color: #b3261e; }
-  :where(.alert-warning) { color: #8a4b00; }
-  :where(.alert-info) { color: #0b6e9b; }
+  :where(.alert) { --alert-border-color: var(--alert-color, var(--color-base-300)); background-color: color-mix(in oklab, var(--alert-color, var(--color-base-300)) 14%, var(--color-base-200)); color: var(--judul); font-weight: 600; }
+  :where(.alert-success) { color: var(--hijau-gelap); }
+  :where(.alert-error) { color: var(--merah-gelap); }
+  :where(.alert-warning) { color: #774a10; }
+  :where(.alert-info) { color: var(--biru-gelap); background-color: var(--biru-muda); }
 
   /* Bilah kemajuan: tebal dan bulat. */
   :where(.progress) { height: .9rem; border-radius: 999px; background-color: var(--color-base-300); }
 
-  /* Segmen (tabs-box): wadah abu bertepi, segmen aktif putih bertepi bawah. */
-  :where(.tabs-box) { background-color: var(--color-base-200); border: 2px solid var(--color-base-300); border-radius: 1rem; padding: .25rem; box-shadow: none; }
+  /* Segmen (tabs-box): wadah biru amplop, segmen aktif kertas. */
+  :where(.tabs-box) { background-color: var(--color-secondary); border: 0; border-radius: 1rem; padding: .25rem; box-shadow: none; }
+  .tabs-box .tab:not(.tab-active) { color: var(--color-secondary-content); }
   :where(.tabs-box .tab) { font-weight: 800; border-radius: .75rem; }
-  :where(.tabs-box .tab-active) { background-color: var(--color-base-100); border: 2px solid var(--color-base-300); border-bottom-width: 4px; color: var(--biru-gelap); box-shadow: none; }
+  :where(.tabs-box .tab-active) { background-color: var(--color-base-200); color: var(--color-primary); box-shadow: var(--bayang-kertas); }
 
-  /* Tab bawah: ikon tebal, tab aktif berupa kotak biru muda bertepi biru. */
-  :where(.dock) { border-top: 2px solid var(--color-base-300); gap: .5rem; padding-inline: .75rem; }
-  :where(.dock > *) { font-weight: 800; border-radius: 1rem; border: 2px solid transparent; margin-block: .375rem; }
-  :where(.dock > .dock-active) { background-color: color-mix(in oklab, var(--color-secondary) 12%, white); border-color: var(--color-secondary); color: var(--biru-gelap); }
+  /* Tab bawah: saku depan amplop; tab aktif berupa secarik kertas. */
+  :where(.dock) { background: var(--color-secondary) var(--serat); border-top: 0; border-radius: 1.25rem 1.25rem 0 0; box-shadow: 0 -2px 10px rgb(47 76 105 / .25); gap: .5rem; padding-inline: .75rem; }
+  :where(.dock > *) { font-weight: 800; border-radius: 1rem; margin-block: .375rem; color: var(--color-secondary-content); }
+  :where(.dock > .dock-active) { background-color: var(--color-base-200); color: var(--color-primary); box-shadow: var(--bayang-kertas); }
   .dock > .dock-active::after { display: none; }
   :where(.dock svg) { stroke-width: 2.5; }
 
-  :where(.toggle, .checkbox) { --input-color: var(--color-base-300); }
+  :where(.toggle, .checkbox) { --input-color: var(--tinta-pudar); }
+  :where(.toggle-primary:checked) { --input-color: var(--color-primary); }
 }
 
 /* Font Mushaf Madinah (KFGQPC HAFS Uthmanic Script), dipakai mushaf Madinah cetakan Indonesia.
@@ -145,16 +186,16 @@ b, strong { font-weight: 800; }
 /* :where: kekhususan sama dengan .kata, supaya latar .kata-tanda, .kata-ragu, dst. tetap tampak di tombol. */
 :where(button).kata { cursor: pointer; background: transparent; }
 button.kata:active { background: var(--color-base-300); }
-.kata-tanda { background: color-mix(in oklab, var(--color-warning) 35%, transparent); }
+.kata-tanda { background: color-mix(in oklab, var(--color-accent) 50%, transparent); }
 .kata-tanda-aktif { outline: 2px solid var(--color-primary); }
 .kata-kosong { background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
 .kata-masalah { background: color-mix(in oklab, var(--color-error) 25%, transparent); }
-.kata-ragu { background: color-mix(in oklab, var(--color-accent) 35%, transparent); }
+.kata-ragu { background: var(--color-secondary); color: var(--color-secondary-content); }
 .kata-meleset { background: color-mix(in oklab, var(--color-error) 25%, transparent); }
 .kata-pudar { opacity: .5; }
 /* Tanda murid di layar koreksi ustadz: garis bawah, supaya tidak tertukar dengan ketukan ustadz (latar). */
 .kata-murid-meleset, .kata-murid-ragu { border-bottom: 3px dotted var(--color-error); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.kata-murid-ragu { border-bottom-color: var(--color-secondary); }
+.kata-murid-ragu { border-bottom-color: var(--biru-gelap); }
 .kata-usulan { background: color-mix(in oklab, var(--color-warning) 30%, transparent); }
 
 /* Lembar layar penuh muncul dari bawah, seperti bottom sheet. */
@@ -166,55 +207,59 @@ button.kata:active { background: var(--color-base-300); }
 .di-bawah-kepala { top: calc(3.5rem + env(safe-area-inset-top) + .25rem); }
 
 /*
- * Mufradat: memakai tema "nafahat" (gaya aplikasi belajar bahasa): kartu pilihan putih bertepi bawah 4px,
- * pilihan terpilih biru muda, umpan balik hijau/merah muda di bilah bawah, peta "Mushaf bercahaya" (kata menyala hijau, kata berikutnya berbingkai biru).
+ * Mufradat: pilihan berupa kartu kertas, pilihan terpilih biru amplop, umpan balik hijau/bata pekat berteks putih di bilah bawah,
+ * peta "Mushaf bercahaya": kata yang dipahami bertinta cokelat di atas beige, kata berikutnya berbingkai biru, sisanya tinta pudar.
  */
 .arab-quran { font-family: "KFGQPC Hafs", "Noto Naskh Arabic", serif; direction: rtl; unicode-bidi: isolate; }
 @layer utilities {
   /* Kartu pilihan jawaban. Ditulis sebagai properti biasa supaya tetap terbaca saat dinonaktifkan sesudah diperiksa. */
   .pilihan {
-    background-color: var(--color-base-100); border: 2px solid var(--color-base-300); border-bottom-width: 4px;
-    color: var(--judul); font-weight: 700; text-transform: none; letter-spacing: 0; box-shadow: none;
+    background-color: var(--color-base-200); border: 1.5px solid var(--tepi); border-bottom-width: 3px;
+    color: var(--judul); font-weight: 700; box-shadow: none;
   }
   .pilihan:disabled { pointer-events: none; }
-  .pilihan:not(:disabled):active { translate: 0 2px; border-bottom-width: 2px; }
-  .pilihan-aktif { background-color: #ddf4ff; border-color: #84d8ff; border-bottom-color: var(--color-secondary); color: var(--biru-gelap); }
-  .pilihan-benar { background-color: #d7ffb8; border-color: #a5ed6e; border-bottom-color: var(--color-primary); color: var(--hijau-gelap); }
-  .pilihan-salah { background-color: #ffdfe0; border-color: #ffb2b2; border-bottom-color: var(--color-error); color: var(--merah-gelap); }
-  .pilihan-padam { background-color: var(--color-base-100); border-color: var(--color-base-300); color: #c4c4c4; }
+  .pilihan:not(:disabled):active { translate: 0 1.5px; border-bottom-width: 1.5px; }
+  .pilihan-aktif { background-color: var(--color-secondary); border-color: var(--biru-tepi); border-bottom-color: var(--biru-gelap); color: var(--color-secondary-content); }
+  .pilihan-benar { background-color: var(--color-success); border-color: var(--color-success); border-bottom-color: var(--hijau-gelap); color: #fff; }
+  .pilihan-salah { background-color: var(--merah-muda); border-color: #dfa99f; border-bottom-color: var(--color-error); color: var(--merah-gelap); }
+  .pilihan-padam { background-color: var(--color-base-100); border-color: var(--color-base-300); color: var(--tinta-pudar); }
   .pilihan-padam .arab-quran { opacity: .45; }
   /* Kotak nomor tombol pintas di kiri pilihan. */
-  .nomor-pilihan { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; border: 2px solid currentColor; border-radius: .5rem; font-size: .8rem; font-weight: 800; opacity: .55; }
+  .nomor-pilihan { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; border: 1.5px solid currentColor; border-radius: .5rem; font-size: .8rem; font-weight: 800; opacity: .55; }
   .pilihan-aktif .nomor-pilihan { opacity: 1; }
   /* Ubin kata untuk latihan susun. */
-  .ubin { background-color: var(--color-base-100); border: 2px solid var(--color-base-300); border-bottom-width: 4px; border-radius: .9rem; padding: .35rem .8rem; font-weight: 700; color: var(--judul); }
-  .ubin:not(:disabled):active { translate: 0 2px; border-bottom-width: 2px; }
+  .ubin { background-color: var(--color-base-200); border: 1.5px solid var(--tepi); border-bottom-width: 3px; border-radius: .9rem; padding: .35rem .8rem; font-weight: 700; color: var(--judul); }
+  .ubin:not(:disabled):active { translate: 0 1.5px; border-bottom-width: 1.5px; }
   .ubin-terpakai { background-color: var(--color-base-300); border-color: var(--color-base-300); color: transparent; }
   /* Bilah tombol bawah dan umpan balik. */
-  .bilah-periksa { background-color: var(--color-base-100); border-top: 2px solid var(--color-base-300); }
-  .bilah-benar { background-color: #d7ffb8; border-top-color: transparent; color: var(--hijau-gelap); }
-  .bilah-salah { background-color: #ffdfe0; border-top-color: transparent; color: var(--merah-gelap); }
-  .lencana-umpan { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: #fff; font-size: 1.25rem; font-weight: 900; }
-  /* Tombol nonaktif: abu, seperti tombol "Periksa" sebelum ada jawaban. */
-  .mufradat .btn:is(:disabled, [disabled]):not(.btn-ghost, .btn-link, .pilihan) { background-color: var(--color-base-300); border-color: var(--color-base-300); color: #afafaf; }
+  .bilah-periksa { background-color: var(--color-base-200); border-top: 1.5px solid var(--color-base-300); }
+  .bilah-benar { background-color: var(--color-success); border-top-color: transparent; color: #fff; }
+  .bilah-salah { background-color: var(--color-error); border-top-color: transparent; color: #fff; }
+  /* Di atas bilah berwarna pekat, tombol Lanjut menjadi kertas. */
+  .bilah-benar .btn, .bilah-salah .btn { background-color: var(--color-base-200); border-color: rgb(0 0 0 / .25); color: var(--hijau-gelap); }
+  .bilah-salah .btn { color: var(--merah-gelap); }
+  .lencana-umpan { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: var(--color-base-200); color: var(--merah-gelap); font-size: 1.25rem; font-weight: 900; }
+  :is(.bilah-benar, .pilihan-benar) .lencana-umpan { color: var(--hijau-gelap); }
+  /* Tombol nonaktif: beige, seperti tombol "Periksa" sebelum ada jawaban. */
+  .mufradat .btn:is(:disabled, [disabled]):not(.btn-ghost, .btn-link, .pilihan) { background-color: var(--color-base-300); border-color: var(--color-base-300); color: #7d6a58; }
   /* Tombol dengar: kotak biru bertepi bawah. */
   .tombol-dengar { border-radius: 1rem; }
   /* Kartu ajakan tes penempatan: biru muda bertepi bawah, senada pilihan aktif. */
-  .kartu-tes { background-color: #ddf4ff; border: 2px solid #84d8ff; border-bottom: 4px solid var(--color-secondary); border-radius: 1rem; padding: 1rem; color: var(--biru-gelap); }
+  .kartu-tes { background-color: var(--biru-muda); border: 1.5px solid var(--color-secondary); border-bottom: 3px solid var(--biru-tepi); border-radius: 1rem; padding: 1rem; color: var(--biru-gelap); }
   /* Kotak statistik hasil pelajaran. */
-  .kotak-stat { border: 2px solid var(--warna); border-radius: 1rem; background: var(--warna); overflow: hidden; }
-  .kotak-stat > :first-child { color: #fff; font-size: .7rem; font-weight: 800; text-transform: uppercase; padding: .2rem; }
-  .kotak-stat > :last-child { background: #fff; border-radius: .8rem; color: var(--warna); font-size: 1.25rem; font-weight: 900; padding: .5rem; }
+  .kotak-stat { border: 1.5px solid var(--warna); border-radius: 1rem; background: var(--warna); overflow: hidden; }
+  .kotak-stat > :first-child { color: var(--warna-teks, #fff); font-size: .7rem; font-weight: 800; text-transform: uppercase; padding: .2rem; }
+  .kotak-stat > :last-child { background: var(--color-base-200); border-radius: .8rem; font-size: 1.25rem; font-weight: 900; padding: .5rem; }
 }
-.mushaf { position: relative; max-height: 45vh; overflow-y: auto; border-radius: 1rem; border: 2px solid var(--color-base-300); border-bottom-width: 4px; background: var(--color-base-100); padding: 1rem .75rem; scroll-behavior: smooth; }
+.mushaf { position: relative; max-height: 45vh; overflow-y: auto; border-radius: 1rem; border: 1.5px solid var(--color-base-300); border-bottom-width: 3px; background: var(--color-base-200) var(--serat); box-shadow: var(--bayang-kertas); padding: 1rem .75rem; scroll-behavior: smooth; }
 .mushaf-teks { font-size: 1.55rem; line-height: 2.6; text-align: justify; text-align-last: center; color: var(--judul); }
 .mkata { display: inline-block; line-height: 1.9; vertical-align: middle; border-radius: .75rem; padding: 0 .3rem; font: inherit; border: 2px solid transparent; transition: background-color .3s, color .3s, translate .1s; }
-.mkata-selesai { background: #d7ffb8; border-color: #a5ed6e; border-bottom-width: 4px; color: var(--hijau-gelap); cursor: pointer; }
-.mkata-berikut { background: #ddf4ff; border-color: #84d8ff; border-bottom: 4px solid var(--color-secondary); color: var(--biru-gelap); cursor: pointer; animation: kata-denyut 1.6s ease-in-out infinite; }
-.mkata-terkunci, .mkata-tanpa { color: #c4c4c4; }
-.mkata:is(button):active { translate: 0 2px; border-bottom-width: 2px; animation: none; }
-@keyframes kata-denyut { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-secondary) 30%, transparent); } }
+.mkata-selesai { background: var(--color-base-300); border-color: var(--tepi); border-bottom-width: 3px; color: var(--color-primary); cursor: pointer; }
+.mkata-berikut { background: var(--color-secondary); border-color: var(--biru-tepi); border-bottom: 3px solid var(--biru-gelap); color: var(--color-secondary-content); cursor: pointer; animation: kata-denyut 1.6s ease-in-out infinite; }
+.mkata-terkunci, .mkata-tanpa { color: var(--tinta-pudar); }
+.mkata:is(button):active { translate: 0 1.5px; border-bottom-width: 1.5px; animation: none; }
+@keyframes kata-denyut { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-secondary) 55%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .mkata-berikut { animation: none; } }
-.nomor-ayat { font-size: 1rem; font-weight: 700; color: var(--kuning-gelap); }
+.nomor-ayat { font-size: 1rem; font-weight: 700; color: var(--oranye-gelap); }
 .legenda { display: inline-block; width: .8rem; height: .8rem; border-radius: .25rem; vertical-align: -.1rem; margin-inline-end: .25rem; padding: 0; animation: none; border-width: 2px; }
-.legenda.mkata-terkunci { background: var(--color-base-300); }
+.legenda.mkata-terkunci { background: var(--color-base-200); border-color: var(--tepi); }

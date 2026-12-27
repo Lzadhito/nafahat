@@ -145,7 +145,7 @@ export default function Mufradat() {
       <Show when={ringkasan()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}>{(r) => (
         <Show when={r().profil} fallback={
           <div class="space-y-4">
-            <div class="card bg-primary text-primary-content"><div class="card-body p-4">
+            <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7">
               <h2 class="text-xl font-extrabold">Pahami bacaan Al-Qur'an, kata demi kata.</h2>
               <p class="text-sm">Mulai dari Al-Fatihah yang kamu baca setiap hari, lalu Juz 30, 29, dan seterusnya. Kamu juga bisa memilih surah sendiri.</p>
             </div></div>

@@ -67,8 +67,8 @@ function HasilPenempatan(props) {
       <p class="text-5xl" aria-hidden="true">{props.h.lulus ? '🏆' : '🌱'}</p>
       <h2 class="text-2xl font-black">{props.h.lulus ? 'Al-Fatihah dilewati!' : 'Kita mulai dari Al-Fatihah'}</h2>
       <div class="mx-auto grid max-w-xs grid-cols-2 gap-3">
-        <div class="kotak-stat" style={{ '--warna': props.h.lulus ? 'var(--color-primary)' : 'var(--color-secondary)' }}><div>Skor</div><div>🎯 {benar()}/{props.h.kata.length}</div></div>
-        <div class="kotak-stat" style={{ '--warna': 'var(--color-accent)' }}><div>Total XP</div><div><span aria-hidden="true">⚡ </span>+{props.h.xp} XP</div></div>
+        <div class="kotak-stat" style={{ '--warna': props.h.lulus ? 'var(--color-success)' : 'var(--color-primary)' }}><div>Skor</div><div>🎯 {benar()}/{props.h.kata.length}</div></div>
+        <div class="kotak-stat" style={{ '--warna': 'var(--color-primary)' }}><div>Total XP</div><div><span aria-hidden="true">⚡ </span>+{props.h.xp} XP</div></div>
       </div>
       <Show when={props.h.lulus} fallback={
         <p class="font-semibold">Perlu {ATURAN_MUFRADAT.penempatan.lulus} jawaban benar untuk melewati Al-Fatihah. Tidak apa-apa: kita pelajari kata demi kata dari pelajaran pertama.</p>
@@ -235,7 +235,7 @@ export default function MufradatPelajaran(props) {
     const xp = catatSelesai({ jenis: sesi().jenis === 'pahami' ? 'murajaah' : sesi().jenis, pahami: catatanPahami, pelajaran: sesi().pelajaran, bagian_tuntas: sesi().bagianTuntas, kata }, saya().zona)
     setHasil({ xp, salahPahami: catatanPahami.filter((x) => !x.benar).length, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })), lulus: sesi().jenis === 'penempatan' && lulusPenempatan(kata) })
   }
-  /** Kelas kartu pilihan: biru saat dipilih; sesudah diperiksa, jawaban benar hijau dan pilihan salah merah. */
+  /** Kelas kartu pilihan: biru saat dipilih; sesudah diperiksa, jawaban benar hijau pekat berteks putih dan pilihan salah merah bata. */
   const kelasPilihan = (dipilih, benarnya) => (cek() ? (benarnya ? 'pilihan-benar' : dipilih ? 'pilihan-salah' : 'pilihan-padam') : dipilih ? 'pilihan-aktif' : '')
   const kataDiAyat = (k) => dataUntuk(k)?.ayat.find((a) => a.a === k.a)?.kata.find((x) => x.p === k.p)
   const jawabanBenar = (s) => (s.jenis === 'P2' ? (s.arab ? <Arab>{s.benar}</Arab> : s.benar) : s.jenis === 'E11' ? <Arab>{s.bagian[s.benar].ar}</Arab> : ['E3', 'E6'].includes(s.jenis) ? <Arab>{s.kata.ar}</Arab> : s.jenis === 'E7' ? s.benar.join(' · ') : s.jenis === 'E9' ? <Arab>{s.pilihan.find((o) => o.lokasi === s.benar).ar}</Arab> : s.kata.arti)
@@ -355,7 +355,7 @@ export default function MufradatPelajaran(props) {
                 <Show when={cek() || hanyaDibaca(s)} fallback={
                   <Show when={s.jenis !== 'E5'}><button class="btn btn-primary w-full" disabled={!siapPeriksa()} onClick={periksa}>Periksa</button></Show>
                 }>
-                  <button class={`btn w-full ${cek() === 'salah' ? 'btn-error' : 'btn-success'}`} onClick={lanjut}>Lanjut</button>
+                  <button class={`btn w-full ${cek() === 'salah' ? 'btn-error' : cek() ? 'btn-success' : 'btn-primary'}`} onClick={lanjut}>Lanjut</button>
                 </Show>
               </div>
             </div>
@@ -367,8 +367,8 @@ export default function MufradatPelajaran(props) {
           <p class="text-5xl" aria-hidden="true">🎉</p>
           <h2 class="text-2xl font-extrabold">Pelajaran selesai</h2>
           <div class="mx-auto grid max-w-xs grid-cols-2 gap-3">
-            <div class="kotak-stat" style={{ '--warna': 'var(--color-accent)' }}><div>Total XP</div><div><span aria-hidden="true">⚡ </span><span>+{h().xp} XP</span></div></div>
-            <div class="kotak-stat" style={{ '--warna': 'var(--color-secondary)' }}><div>Kata</div><div>📖 {h().kata.length}</div></div>
+            <div class="kotak-stat" style={{ '--warna': 'var(--color-primary)' }}><div>Total XP</div><div><span aria-hidden="true">⚡ </span><span>+{h().xp} XP</span></div></div>
+            <div class="kotak-stat" style={{ '--warna': 'var(--color-secondary)', '--warna-teks': 'var(--color-secondary-content)' }}><div>Kata</div><div>📖 {h().kata.length}</div></div>
           </div>
           <ul class="space-y-2 text-start">
             <For each={h().kata}>{(k) => (
