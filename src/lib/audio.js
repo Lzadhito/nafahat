@@ -1,6 +1,7 @@
 // Mengambil audio rekaman dengan sesi di header, lalu memutarnya dari object URL lokal.
 // Alamat API tidak pernah dipakai langsung oleh <audio>, jadi alamat yang disalin tidak berguna bagi orang lain.
 import { kirim } from '../api.js'
+import { t } from '../bahasa/index.js'
 
 const cache = new Map()
 export async function urlAudio(rekamanId, bagian = 0) {
@@ -8,7 +9,7 @@ export async function urlAudio(rekamanId, bagian = 0) {
   if (!cache.has(kunci)) {
     cache.set(kunci, (async () => {
       const res = await kirim(`/api/rekaman/${rekamanId}/bagian/${bagian}/audio`)
-      if (!res.ok) { cache.delete(kunci); throw new Error(res.status === 410 ? 'Rekaman sudah dihapus karena masa simpan habis.' : `Audio tidak bisa diambil (HTTP ${res.status})`) }
+      if (!res.ok) { cache.delete(kunci); throw new Error(res.status === 410 ? t('Rekaman sudah dihapus karena masa simpan habis.') : t('Audio tidak bisa diambil (HTTP {status})', { status: res.status })) }
       return URL.createObjectURL(await res.blob())
     })())
   }

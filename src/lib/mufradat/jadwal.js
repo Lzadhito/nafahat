@@ -1,7 +1,8 @@
 // Penguasaan per kata dan target harian. Nilai [Asumsi] di satu tempat agar mudah diubah.
 import { selisihHari, tambahHari } from '../waktu.js'
+import { t } from '../../bahasa/index.js'
 
-export const TINGKAT = ['Baru', 'Kenal', 'Ingat', 'Paham', 'Mutqin']
+export const TINGKAT = [t('Baru'), t('Kenal'), t('Ingat'), t('Paham'), t('Mutqin')]
 export const ATURAN_MUFRADAT = {
   jarakHari: [0, 1, 3, 7, 30], // jarak ulang menurut tingkat sesudah menjawab (indeks = tingkat)
   xpPelajaran: 10,

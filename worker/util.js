@@ -1,6 +1,9 @@
 // Fungsi kecil bersama untuk Worker.
+import { isikan } from '../src/bahasa/index.js'
+
 export const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
-export const galat = (status, pesan) => json({ galat: pesan }, status)
+/** Galat untuk ditampilkan. Bagian yang berubah-ubah ditulis {nama} dan nilainya di `isi`, supaya perangkat bisa menerjemahkan kalimatnya. */
+export const galat = (status, pesan, isi) => json(isi ? { galat: isikan(pesan, isi), pola: pesan, isi } : { galat: pesan }, status)
 export const heks = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
 /** SHA-256 heksadesimal dari teks atau byte. */
 export const sha256 = async (data) => heks(await crypto.subtle.digest('SHA-256', typeof data === 'string' ? new TextEncoder().encode(data) : data))

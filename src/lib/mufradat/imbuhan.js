@@ -1,5 +1,6 @@
 // Imbuhan (bagian yang menempel pada kata inti) dan artinya. Kode dibuat oleh scripts/buat-urai.mjs.
 // Arti disusun dengan bantuan AI; daftarnya tertutup, jadi cukup diperiksa sekali.
+import { t } from '../../bahasa/index.js'
 import { kerangka } from './kata.js'
 
 const AWALAN = {
@@ -19,8 +20,8 @@ export const PELAKU = { '1S': 'aku', '1P': 'kami', '2MS': 'engkau', '2MP': 'kali
 
 /** Satu imbuhan → {ar, arti, kode}: `ar` bentuk belajar (akhiran diawali garis sambung). Akhiran ـتَ hanya pelaku, jadi tanpa "-mu". */
 export function imbuhan(kode, ar) {
-  if (AWALAN[kode]) return { kode, ar: AWALAN[kode][0], arti: AWALAN[kode][1] }
+  if (AWALAN[kode]) return { kode, ar: AWALAN[kode][0], arti: t(AWALAN[kode][1]) }
   const huruf = kerangka(ar)
   const arti = huruf.startsWith('ت') ? AKHIRAN[kode].replace(/, -\S+/, '') : AKHIRAN[kode]
-  return { kode: `${kode}:${huruf}`, ar: `ـ${ar}`, arti }
+  return { kode: `${kode}:${huruf}`, ar: `ـ${ar}`, arti: t(arti) }
 }

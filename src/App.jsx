@@ -2,6 +2,7 @@ import { For, Match, onSettled, Show, Switch } from 'solid-js'
 import { galatMasuk, mulaiSesi, saya, siap } from './api.js'
 import { bagianJalur, bolehTilawah, jalur, lembar, pergi, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
 import { bisaTampilMurid, setTampilMurid, tampilMurid } from './lib/tampilan.js'
+import { t } from './bahasa/index.js'
 import Akun from './layar/Akun.jsx'
 import BukuKoreksi from './layar/BukuKoreksi.jsx'
 import CekBacaan from './layar/CekBacaan.jsx'
@@ -42,9 +43,9 @@ const IKON = {
 function PilihTampilan() {
   const pilih = (murid) => { setTampilMurid(murid); pergi('/') }
   return (
-    <div class="join shrink-0" role="group" aria-label="Tampilan">
-      <button class={`btn btn-xs join-item ${tampilMurid() ? '' : 'btn-ghost border border-white/55'}`} aria-pressed={tampilMurid()} onClick={() => pilih(true)}>Murid</button>
-      <button class={`btn btn-xs join-item ${tampilMurid() ? 'btn-ghost border border-white/55' : ''}`} aria-pressed={!tampilMurid()} onClick={() => pilih(false)}>Admin</button>
+    <div class="join shrink-0" role="group" aria-label={t('Tampilan')}>
+      <button class={`btn btn-xs join-item ${tampilMurid() ? '' : 'btn-ghost border border-white/55'}`} aria-pressed={tampilMurid()} onClick={() => pilih(true)}>{t('Murid')}</button>
+      <button class={`btn btn-xs join-item ${tampilMurid() ? 'btn-ghost border border-white/55' : ''}`} aria-pressed={!tampilMurid()} onClick={() => pilih(false)}>{t('Admin')}</button>
     </div>
   )
 }
@@ -54,7 +55,7 @@ function Lembar(props) {
   return (
     <div class="lembar kertas mx-auto min-h-dvh max-w-xl">
       <header class="kepala-lembar sticky top-0 z-30 flex items-center gap-2 di-biru bg-secondary px-2">
-        <button class="btn btn-ghost btn-circle" aria-label="Tutup" onClick={() => pergi(props.info.induk)}>✕</button>
+        <button class="btn btn-ghost btn-circle" aria-label={t('Tutup')} onClick={() => pergi(props.info.induk)}>✕</button>
         <h1 class="font-semibold">{props.info.judul}</h1>
       </header>
       <main class="p-3">{props.children}</main>
@@ -74,7 +75,7 @@ export default function App() {
                 <h1 class="flex shrink-0 items-center gap-2"><img src="/ikon.svg" alt="" class="size-9" /><img src="/nafahat.svg" alt="Nafahat" class="h-5 brightness-0 invert" /></h1>
                 <div class="flex min-w-0 items-center gap-2">
                   <Show when={bisaTampilMurid(orang())}><PilihTampilan /></Show>
-                  <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-white/55" onClick={() => pergi('/akun')} aria-label="Akun dan pengaturan"><span class="truncate">{orang().nama}</span> ⚙︎</button>
+                  <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-white/55" onClick={() => pergi('/akun')} aria-label={t('Akun dan pengaturan')}><span class="truncate">{orang().nama}</span> ⚙︎</button>
                 </div>
               </header>
               <main class="kertas surat flex-1 p-4 pb-28">

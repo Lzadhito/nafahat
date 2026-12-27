@@ -1,6 +1,7 @@
 import { createEffect, createMemo, createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import KartuKata from '../komponen/KartuKata.jsx'
+import { t } from '../bahasa/index.js'
 import { bunyikan, bunyiNyala, setBunyi } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
@@ -10,10 +11,10 @@ import { satuanKata } from '../lib/mufradat/urai.js'
 import { kirimTertunda, muatRingkasan, muatSurah, ringkasan, simpanProfil } from '../lib/mufradat/toko.js'
 
 const PILIHAN_TARGET = [
-  { k: 'ringan', t: 'Ringan', m: 'sekitar 5 menit' },
-  { k: 'rutin', t: 'Rutin', m: 'sekitar 10 menit' },
-  { k: 'tekun', t: 'Tekun', m: 'sekitar 15 menit' },
-  { k: 'intens', t: 'Intens', m: 'sekitar 25 menit' },
+  { k: 'ringan', t: t('Ringan'), m: t('sekitar 5 menit') },
+  { k: 'rutin', t: t('Rutin'), m: t('sekitar 10 menit') },
+  { k: 'tekun', t: t('Tekun'), m: t('sekitar 15 menit') },
+  { k: 'intens', t: t('Intens'), m: t('sekitar 25 menit') },
 ]
 
 /** Pengaturan belajar: dipakai saat pertama kali dan dari lembar pengaturan. */
@@ -31,8 +32,8 @@ export function AturMufradat(props) {
   return (
     <div class="mufradat space-y-4">
       <div class="space-y-2">
-        <h2 class="text-lg font-bold">Berapa lama kamu ingin belajar setiap hari?</h2>
-        <p class="text-sm opacity-70">Bisa diubah kapan saja.</p>
+        <h2 class="text-lg font-bold">{t('Berapa lama kamu ingin belajar setiap hari?')}</h2>
+        <p class="text-sm opacity-70">{t('Bisa diubah kapan saja.')}</p>
         <div class="grid gap-2">
           <For each={PILIHAN_TARGET}>{(o) => (
             <button type="button" class={`btn pilihan h-auto min-h-14 w-full justify-between ${target() === o.k ? 'pilihan-aktif' : ''}`} aria-pressed={target() === o.k} onClick={() => setTarget(o.k)}>
@@ -42,22 +43,22 @@ export function AturMufradat(props) {
         </div>
       </div>
       <label class="flex items-center justify-between gap-3">
-        <span><b>Latihan dengar</b><br /><span class="text-sm opacity-70">Dengarkan bacaan kata, lalu pilih artinya. Tidak ada latihan berbicara.</span></span>
+        <span><b>{t('Latihan dengar')}</b><br /><span class="text-sm opacity-70">{t('Dengarkan bacaan kata, lalu pilih artinya. Tidak ada latihan berbicara.')}</span></span>
         <input type="checkbox" class="toggle toggle-primary" checked={dengar()} onChange={(e) => setDengar(e.currentTarget.checked)} />
       </label>
       <label class="flex items-center justify-between gap-3">
-        <span><b>Bunyi saat belajar</b><br /><span class="text-sm opacity-70">Nada pendek saat jawaban diperiksa dan pelajaran selesai. Langsung berlaku di perangkat ini.</span></span>
+        <span><b>{t('Bunyi saat belajar')}</b><br /><span class="text-sm opacity-70">{t('Nada pendek saat jawaban diperiksa dan pelajaran selesai. Langsung berlaku di perangkat ini.')}</span></span>
         <input type="checkbox" class="toggle toggle-primary" checked={bunyi()} onChange={(e) => { const nyala = e.currentTarget.checked; pilihBunyi(nyala); setBunyi(nyala); bunyikan('benar') }} />
       </label>
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
-      <button class="btn btn-primary w-full" disabled={simpan()} onClick={kirimAtur}>{props.tombol ?? 'Simpan'}</button>
+      <button class="btn btn-primary w-full" disabled={simpan()} onClick={kirimAtur}>{props.tombol ?? t('Simpan')}</button>
     </div>
   )
 }
 
 function Istiqamah(props) {
   return (
-    <div class="card shrink-0 bg-base-100 px-3 py-2 text-lg font-black text-[var(--oranye-gelap)]" role="img" aria-label={`${props.hari} hari istiqamah`} data-istiqamah>
+    <div class="card shrink-0 bg-base-100 px-3 py-2 text-lg font-black text-[var(--oranye-gelap)]" role="img" aria-label={t('{hari} hari istiqamah', { hari: props.hari })} data-istiqamah>
       🔥 {props.hari}
     </div>
   )
@@ -87,8 +88,8 @@ function MushafBercahaya(props) {
   })
   return (
     <div class="space-y-3">
-      <p class="text-sm opacity-70">{keadaan().dikenal.length} dari {keadaan().jumlah} kata sudah kamu pahami</p>
-      <div ref={wadah} class="mushaf" aria-label={`Ayat ${props.pl.bagian.judul}`}>
+      <p class="text-sm opacity-70">{t('{dikenal} dari {jumlah} kata sudah kamu pahami', { dikenal: keadaan().dikenal.length, jumlah: keadaan().jumlah })}</p>
+      <div ref={wadah} class="mushaf" aria-label={t('Ayat {judul}', { judul: props.pl.bagian.judul })}>
         <p class="arab-quran mushaf-teks">
           <For each={ayat()}>{(ay) => (
             <>
@@ -101,22 +102,22 @@ function MushafBercahaya(props) {
                         type="button"
                         class={`mkata mkata-${st()}`}
                         title={st() === 'selesai' ? k.arti : undefined}
-                        aria-label={`${k.ar}: ${st() === 'selesai' ? `sudah dipahami, artinya ${k.arti}` : 'pelajaran berikutnya'}`}
+                        aria-label={st() === 'selesai' ? t('{ar}: sudah dipahami, artinya {arti}', { ar: k.ar, arti: k.arti }) : t('{ar}: pelajaran berikutnya', { ar: k.ar })}
                         onClick={() => (st() === 'selesai' ? setKartu(kartuUntuk(ay, k)) : pergi('/kata/belajar/lanjut'))}
                       >{k.ar}</button>
                     </Show>{' '}
                   </>
                 )
               }}</For>
-              <span class="nomor-ayat" aria-label={`ayat ${ay.a}`}>{angkaArab(ay.a)}</span>{' '}
+              <span class="nomor-ayat" aria-label={t('ayat {a}', { a: ay.a })}>{angkaArab(ay.a)}</span>{' '}
             </>
           )}</For>
         </p>
       </div>
       <div class="flex justify-center gap-4 text-xs opacity-70" aria-hidden="true">
-        <span><i class="legenda mkata-selesai" /> sudah dipahami, tap untuk kartunya</span>
-        <span><i class="legenda mkata-berikut" /> berikutnya</span>
-        <span><i class="legenda mkata-terkunci" /> belum</span>
+        <span><i class="legenda mkata-selesai" /> {t('sudah dipahami, tap untuk kartunya')}</span>
+        <span><i class="legenda mkata-berikut" /> {t('berikutnya')}</span>
+        <span><i class="legenda mkata-terkunci" /> {t('belum')}</span>
       </div>
       <Show when={kartu()} keyed>{(k) => <KartuKata kata={k} tutup={() => setKartu(null)} />}</Show>
     </div>
@@ -146,50 +147,50 @@ export default function Mufradat() {
         <Show when={r().profil} fallback={
           <div class="space-y-4">
             <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7">
-              <h2 class="text-xl font-extrabold">Pahami bacaan Al-Qur'an, kata demi kata.</h2>
-              <p class="text-sm">Mulai dari Al-Fatihah yang kamu baca setiap hari, lalu Juz 30, 29, dan seterusnya. Kamu juga bisa memilih surah sendiri.</p>
+              <h2 class="text-xl font-extrabold">{t("Pahami bacaan Al-Qur'an, kata demi kata.")}</h2>
+              <p class="text-sm">{t('Mulai dari Al-Fatihah yang kamu baca setiap hari, lalu Juz 30, 29, dan seterusnya. Kamu juga bisa memilih surah sendiri.')}</p>
             </div></div>
-            <AturMufradat tombol="Mulai belajar" selesai={() => muatBagian(ringkasan())} />
+            <AturMufradat tombol={t('Mulai belajar')} selesai={() => muatBagian(ringkasan())} />
           </div>
         }>
           <Show when={bagianAktif(r().tuntas, r().profil.pilihan)} fallback={
-            <div class="flex items-center gap-3"><Istiqamah hari={r().istiqamah} /><p class="font-bold">Masya Allah, semua bagian sudah tuntas.</p></div>
+            <div class="flex items-center gap-3"><Istiqamah hari={r().istiqamah} /><p class="font-bold">{t('Masya Allah, semua bagian sudah tuntas.')}</p></div>
           }>{(b) => (
             <div class="space-y-3">
               <div class="flex items-center gap-3">
                 <Istiqamah hari={r().istiqamah} />
                 <div class="min-w-0 flex-1">
-                  <p class="text-xs font-bold uppercase tracking-wide opacity-60">Juz {b().juz}{r().profil.pilihan === b().id ? ' · pilihanmu' : ''}</p>
+                  <p class="text-xs font-bold uppercase tracking-wide opacity-60">{r().profil.pilihan === b().id ? t('Juz {juz} · pilihanmu', { juz: b().juz }) : t('Juz {juz}', { juz: b().juz })}</p>
                   <h2 class="text-xl font-extrabold">{b().judul}<Show when={b().rentang}><span class="text-base font-semibold opacity-70"> · {b().rentang}</span></Show></h2>
                 </div>
-                <button class="btn btn-sm shrink-0" onClick={() => pergi('/kata/pilih')}>Ganti</button>
+                <button class="btn btn-sm shrink-0" onClick={() => pergi('/kata/pilih')}>{t('Ganti')}</button>
               </div>
               <Show when={b().id === AL_FATIHAH.id && !r().penempatan && !r().selesai.some((p) => p.startsWith(AL_FATIHAH.id + '~'))}>
                 <div class="kartu-tes"><div class="flex items-start gap-3">
                   <span class="text-3xl" aria-hidden="true">🎯</span>
-                  <div class="flex-1 space-y-1"><p class="text-lg font-black">Sudah paham arti Al-Fatihah?</p>
-                  <p class="text-sm font-semibold">Ikuti tes penempatan {ATURAN_MUFRADAT.penempatan.soal} soal dari kata-kata Al-Fatihah. Benar {ATURAN_MUFRADAT.penempatan.lulus} atau lebih, kamu langsung lanjut ke Juz 30.</p></div>
+                  <div class="flex-1 space-y-1"><p class="text-lg font-black">{t('Sudah paham arti Al-Fatihah?')}</p>
+                  <p class="text-sm font-semibold">{t('Ikuti tes penempatan {soal} soal dari kata-kata Al-Fatihah. Benar {lulus} atau lebih, kamu langsung lanjut ke Juz 30.', { soal: ATURAN_MUFRADAT.penempatan.soal, lulus: ATURAN_MUFRADAT.penempatan.lulus })}</p></div>
                 </div>
-                  <button class="btn btn-secondary mt-3 w-full" onClick={() => pergi('/kata/belajar/penempatan')}>Ikut tes penempatan</button>
+                  <button class="btn btn-secondary mt-3 w-full" onClick={() => pergi('/kata/belajar/penempatan')}>{t('Ikut tes penempatan')}</button>
                 </div>
               </Show>
-              <Show when={galatData()}><div role="alert" class="alert alert-warning text-sm">{galatData()}<button class="btn btn-xs" onClick={() => muatBagian(ringkasan())}>Coba lagi</button></div></Show>
+              <Show when={galatData()}><div role="alert" class="alert alert-warning text-sm">{galatData()}<button class="btn btn-xs" onClick={() => muatBagian(ringkasan())}>{t('Coba lagi')}</button></div></Show>
               <Show when={pelajaran()?.bagian.id === b().id ? pelajaran() : null} fallback={<Show when={!galatData()}><span class="loading loading-dots" /></Show>}>{(pl) => (
                 <MushafBercahaya pl={pl()} kata={r().kata} />
               )}</Show>
-              <Show when={bagianSesudah(b().id, r().tuntas)}>{(n) => <p class="text-center text-xs opacity-60">Sesudah ini: {n().judul} (Juz {n().juz})</p>}</Show>
+              <Show when={bagianSesudah(b().id, r().tuntas)}>{(n) => <p class="text-center text-xs opacity-60">{t('Sesudah ini: {judul} (Juz {juz})', { judul: n().judul, juz: n().juz })}</p>}</Show>
             </div>
           )}</Show>
           <div class="flex justify-center gap-2 pt-2 text-sm">
-            <button class="btn btn-ghost btn-sm" onClick={() => pergi('/kata/atur')}>Pengaturan belajar</button>
-            <button class="btn btn-ghost btn-sm" onClick={() => pergi('/kata/sumber')}>Sumber</button>
+            <button class="btn btn-ghost btn-sm" onClick={() => pergi('/kata/atur')}>{t('Pengaturan belajar')}</button>
+            <button class="btn btn-ghost btn-sm" onClick={() => pergi('/kata/sumber')}>{t('Sumber')}</button>
           </div>
           <Show when={Object.keys(r().kata).length}>{(n) => (
             <button class="card w-full bg-base-100 text-start" onClick={() => pergi('/kata/kenal')}>
-              <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">📖</span><div class="flex-1"><b>Kata yang kukenal</b><p class="text-sm opacity-70">{n()} kata</p></div><span class="text-2xl opacity-70" aria-hidden="true">›</span></div>
+              <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">📖</span><div class="flex-1"><b>{t('Kata yang kukenal')}</b><p class="text-sm opacity-70">{t('{n} kata', { n: n() })}</p></div><span class="text-2xl opacity-70" aria-hidden="true">›</span></div>
             </button>
           )}</Show>
-          <button class="btn btn-primary btn-lg w-full" onClick={() => pergi('/kata/belajar/lanjut')}>Belajar</button>
+          <button class="btn btn-primary btn-lg w-full" onClick={() => pergi('/kata/belajar/lanjut')}>{t('Belajar')}</button>
         </Show>
       )}</Show>
     </div>

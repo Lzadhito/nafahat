@@ -1,6 +1,6 @@
 // Penyusun pelajaran: membagi satu bagian menjadi pelajaran pendek dan menyusun latihannya.
 // Murni dan deterministik (benih dari id pelajaran) supaya mudah diuji. Tanpa latihan berbicara.
-import { kunciKata, rapiArti, kerangka, maknaArti } from './kata.js'
+import { kunciKata, rapiArti, kerangka, maknaKata } from './kata.js'
 import { ATURAN_MUFRADAT } from './jadwal.js'
 import { pengecohMirip } from './pengecoh.js'
 import { satuanKata, satuanSurah } from './urai.js'
@@ -89,11 +89,11 @@ export function keadaanBagian(data, bagian, kata = {}) {
 
 /** Pengecoh: kata lain yang kerangkanya berbeda dan tidak berbagi makna dengan target maupun satu sama lain. */
 function pengecoh(target, kolam, n, acak) {
-  const dipakaiArti = new Set(maknaArti(target.arti))
+  const dipakaiArti = new Set(maknaKata(target))
   const dipakaiAr = new Set([kerangka(target.ar)])
   const hasil = []
   for (const k of n > 0 ? kocok(kolam, acak) : []) {
-    const makna = maknaArti(k.arti), kr = kerangka(k.ar)
+    const makna = maknaKata(k), kr = kerangka(k.ar)
     if (makna.some((m) => dipakaiArti.has(m)) || dipakaiAr.has(kr)) continue
     for (const m of makna) dipakaiArti.add(m)
     dipakaiAr.add(kr); hasil.push(k)
@@ -113,15 +113,15 @@ function soalE3(t, kolam, acak) { return { jenis: 'E3', kata: t, pilihan: pilihA
  */
 function soalE8(t, kolam, acak) {
   const mirip = pengecohMirip(t, kocok(kolam, acak), 3)
-  const makna = new Set(mirip.flatMap((k) => maknaArti(k.arti)))
-  const sisa = pengecoh(t, kolam.filter((k) => !maknaArti(k.arti).some((m) => makna.has(m))), 3 - mirip.length, acak)
+  const makna = new Set(mirip.flatMap((k) => maknaKata(k)))
+  const sisa = pengecoh(t, kolam.filter((k) => !maknaKata(k).some((m) => makna.has(m))), 3 - mirip.length, acak)
   return { jenis: 'E8', kata: t, pilihan: kocok([t, ...mirip, ...sisa], acak).map(({ ar, arti }) => ({ ar, arti })), benar: t.arti, kunci: [t.kunci] }
 }
 function soalE5(daftar, acak) {
   const unik = []
   const artiAda = new Set(), arAda = new Set()
   for (const k of daftar) {
-    const makna = maknaArti(k.arti), kr = kerangka(k.ar)
+    const makna = maknaKata(k), kr = kerangka(k.ar)
     if (makna.some((m) => artiAda.has(m)) || arAda.has(kr)) continue
     for (const m of makna) artiAda.add(m)
     arAda.add(kr); unik.push(k)
@@ -164,15 +164,15 @@ function soalE11(target, data, kolam, acak, dinilai) {
   const ay = data.ayat.find((x) => x.a === target.a)
   const k = ay?.kata.find((x) => x.p === target.p)
   if (!k?.u || k.u.length < 2) return null
-  const makna = new Set(maknaArti(target.arti))
+  const makna = new Set(maknaKata(target))
   const lain = []
   for (const s of satuanKata(data.surah, target.a, k)) {
-    const m = maknaArti(s.arti)
+    const m = maknaKata(s)
     if (s.bagian === target.bagian || tanpaMakna(s) || lain.length === 3 || m.some((x) => makna.has(x))) continue
     for (const x of m) makna.add(x)
     lain.push(s)
   }
-  const sisa = pengecoh(target, kolam.filter((x) => !tanpaMakna(x) && !maknaArti(x.arti).some((m) => makna.has(m))), 3 - lain.length, acak)
+  const sisa = pengecoh(target, kolam.filter((x) => !tanpaMakna(x) && !maknaKata(x).some((m) => makna.has(m))), 3 - lain.length, acak)
   return { jenis: 'E11', kata: target, ayat: ay, potongan: k.u.map((b) => b.ar), pilihan: kocok([target, ...lain, ...sisa].map((x) => x.arti), acak), benar: target.arti, kunci: dinilai ? [target.kunci] : [], tanpaNilai: !dinilai }
 }
 /** Sampai dua soal uraikan kata dari kata-kata gabungan pelajaran ini: sekali imbuhannya, sekali kata intinya. */

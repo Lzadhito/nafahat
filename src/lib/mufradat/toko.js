@@ -1,5 +1,6 @@
 // Data mufradat di perangkat: cache surah (Cache API, supaya bisa luring), ringkasan progres, antrean kiriman.
 import { createSignal } from 'solid-js'
+import { bahasa, teksGalat } from '../../bahasa/index.js'
 import { api, kirim } from '../../api.js'
 import { istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk, ATURAN_MUFRADAT } from './jadwal.js'
 import { AL_FATIHAH } from './jalur.js'
@@ -9,17 +10,19 @@ import { tanggalLokal } from '../waktu.js'
 const EJAAN = 3 // 3: kata disertai uraian imbuhan + kata inti
 const CACHE = `nafahat-mufradat-v${EJAAN}`
 if (typeof caches !== 'undefined') for (let v = 1; v < EJAAN; v++) caches.delete(`nafahat-mufradat-v${v}`).catch(() => {})
+// Arti kata menurut bahasa tampilan; bahasa Indonesia memakai alamat lama supaya cache yang ada tetap berlaku.
+const BAHASA = bahasa === 'id' ? '' : `b=${bahasa}`
 const memori = new Map()
 
 /** Data satu surah (kata, arti per kata, terjemahan). Memori → Cache API → server. */
 export async function muatSurah(n) {
   if (memori.has(n)) return memori.get(n)
-  const url = `/api/mufradat/surah/${n}?e=${EJAAN}`
+  const url = `/api/mufradat/surah/${n}?e=${EJAAN}${BAHASA && `&${BAHASA}`}`
   const tembolok = typeof caches !== 'undefined' ? await caches.open(CACHE).catch(() => null) : null
   let r = await tembolok?.match(url)
   if (!r) {
     r = await kirim(url)
-    if (!r.ok) throw new Error((await r.json().catch(() => null))?.galat ?? `HTTP ${r.status}`)
+    if (!r.ok) throw new Error(teksGalat(await r.json().catch(() => null), r.status))
     await tembolok?.put(url, r.clone()).catch(() => {})
   }
   const d = await r.json()
@@ -31,14 +34,15 @@ const kartu = new Map()
 /** Isi Kartu Kata (akar, contoh di ayat lain) untuk satu lokasi kata. */
 export async function muatKartu(lokasi) {
   if (!kartu.has(lokasi)) {
-    const k = await api(`/api/mufradat/kartu/${lokasi}`)
+    const k = await api(`/api/mufradat/kartu/${lokasi}?${BAHASA}`)
     if (k.kurang) return k // contoh belum lengkap karena sumber gagal: jangan disimpan
     kartu.set(lokasi, k)
   }
   return kartu.get(lokasi)
 }
-export const muatMirip = async (kata) => (await api(`/api/mufradat/mirip?kata=${kata.map((k) => k.lokasi).join(',')}`)).pasangan
-export const muatBonus = async (kata) => (await api(`/api/mufradat/bonus?kata=${kata.map((k) => k.lokasi).join(',')}`)).bonus
+// Kutipan tafsir pembeda kata mirip hanya ada dalam bahasa Indonesia.
+export const muatMirip = async (kata) => (bahasa !== 'id' ? [] : await api(`/api/mufradat/mirip?kata=${kata.map((k) => k.lokasi).join(',')}`)).pasangan
+export const muatBonus = async (kata) => (await api(`/api/mufradat/bonus?kata=${kata.map((k) => k.lokasi).join(',')}&${BAHASA}`)).bonus
 
 export const [ringkasan, setRingkasan] = createSignal(null)
 export const muatRingkasan = async () => { const r = await api('/api/mufradat/saya'); setRingkasan(r); return r }

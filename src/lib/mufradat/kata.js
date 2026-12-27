@@ -24,12 +24,14 @@ export const rapiArti = (s) => String(s ?? '').toLocaleLowerCase('id').normalize
 
 /**
  * Satuan ingatan: kerangka huruf + arti. Kata yang sama dengan arti berbeda (menurut konteks) dihitung terpisah,
- * karena yang dilatih adalah artinya.
+ * karena yang dilatih adalah artinya. Di bahasa lain `asal` menyimpan arti Indonesianya, supaya progres sama di semua bahasa.
  */
-export const kunciKata = (k) => `${kerangka(k.ar)}|${rapiArti(k.arti)}`
+export const kunciKata = (k) => `${kerangka(k.ar)}|${rapiArti(k.asal ?? k.arti)}`
 
 /** Makna-makna dalam satu arti ("hari; masa"), dirapikan. Dua arti yang berbagi makna tidak boleh menjadi pilihan di satu soal. */
 export const maknaArti = (arti) => String(arti ?? '').split(/[/;]/).map(rapiArti).filter(Boolean)
+/** Semua makna satu kata, termasuk arti Indonesianya bila `arti` berbahasa lain. */
+export const maknaKata = (k) => (k.asal ? [...maknaArti(k.arti), ...maknaArti(k.asal)] : maknaArti(k.arti))
 
 /** URL audio per kata dari CDN Quran Foundation. */
 export const audioKata = (lokasi) => {

@@ -68,7 +68,7 @@ export async function ruteMatn(request, env, p, orang) {
     if (!web.length || web.length > 4 || web.some((x) => !Number.isInteger(x) || x < 1)) return galat(400, 'halaman_web berisi 1–4 nomor halaman web')
     if (!Array.isArray(b.html) && !kitab.turath_buku) return galat(400, 'Kitab ini tidak punya nomor buku turath; kirim html halaman')
     let htmlList
-    try { htmlList = await Promise.all(web.map(async (w, i) => ({ halamanWeb: w, html: Array.isArray(b.html) ? String(b.html[i] ?? '') : await ambilTurath(kitab.turath_buku, w) }))) } catch (e) { return galat(502, `Gagal mengambil teks: ${e.message}`) }
+    try { htmlList = await Promise.all(web.map(async (w, i) => ({ halamanWeb: w, html: Array.isArray(b.html) ? String(b.html[i] ?? '') : await ambilTurath(kitab.turath_buku, w) }))) } catch (e) { return galat(502, 'Gagal mengambil teks: {sebab}', { sebab: e.message }) }
     let hasil
     try { hasil = imporHalaman(htmlList, mushaf(), namaSurah) } catch (e) { return galat(422, e.message) }
     const cetak = hasil.cetak.filter((x) => x != null)

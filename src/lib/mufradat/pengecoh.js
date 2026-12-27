@@ -65,7 +65,7 @@ function mungkinSeakar(a, b) {
 
 /**
  * Sampai `n` pengecoh dari `kolam`: kata inti yang bentuknya paling mirip dengan target, bukan yang seakar, dan artinya
- * tidak berdekatan dengan target maupun satu sama lain. `kolam` sudah dikocok pemanggil, sehingga yang sama mirip bergantian.
+ * tidak berdekatan dengan target maupun satu sama lain (dinilai dari arti Indonesianya). `kolam` sudah dikocok pemanggil, sehingga yang sama mirip bergantian.
  */
 export function pengecohMirip(target, kolam, n) {
   const hasil = [], tugas = kataTugas(target)
@@ -74,7 +74,7 @@ export function pengecohMirip(target, kolam, n) {
   const calon = unik.map((k) => ({ k, nilai: kemiripanBentuk(target.ar, k.ar) + (kataTugas(k) === tugas ? 1 : 0) })).sort((x, y) => y.nilai - x.nilai)
   for (const { k } of calon) {
     if (hasil.length === n) break
-    if (mungkinSeakar(target.ar, k.ar) || [target, ...hasil].some((h) => kerangka(h.ar) === kerangka(k.ar) || artiBerdekatan(h.arti, k.arti))) continue
+    if (mungkinSeakar(target.ar, k.ar) || [target, ...hasil].some((h) => kerangka(h.ar) === kerangka(k.ar) || artiBerdekatan(h.asal ?? h.arti, k.asal ?? k.arti) || (k.asal && maknaArti(k.arti).some((m) => maknaArti(h.arti).includes(m))))) continue
     hasil.push(k)
   }
   return hasil

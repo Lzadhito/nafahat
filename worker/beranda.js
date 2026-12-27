@@ -3,7 +3,7 @@ import { adalah } from './izin.js'
 import { sesiUntuk } from './latihan.js'
 import { json } from './util.js'
 
-/** Pengumpul tindakan; tiap fase menambah pengumpulnya. Masing-masing mengembalikan array {jenis, judul, teks, tautan}. */
+/** Pengumpul tindakan; tiap fase menambah pengumpulnya. Masing-masing mengembalikan array {jenis, judul, teks, isi?, tautan}; {nama} di `teks` diisi dari `isi` di perangkat, sesudah diterjemahkan. */
 export const PENGUMPUL = []
 
 export async function ruteBeranda(request, env, p, orang) {
@@ -19,14 +19,14 @@ PENGUMPUL.push(async (env, orang) => {
   const t = await env.UTAMA.prepare(`SELECT p.id, p.batas, h.cetak_awal, h.cetak_akhir FROM penugasan p JOIN halaman h ON h.id = p.halaman_id LEFT JOIN setoran s ON s.penugasan_id = p.id
     WHERE p.orang_id = ? AND s.id IS NULL ORDER BY p.pekan DESC LIMIT 1`).bind(orang.id).first()
   if (!t) return []
-  return [{ jenis: 'setor', judul: 'Setor bacaan', teks: `Halaman ${t.cetak_awal === t.cetak_akhir ? t.cetak_awal : `${t.cetak_awal}–${t.cetak_akhir}`} menunggu bacaanmu.`, batas: t.batas, tautan: '/setor' }]
+  return [{ jenis: 'setor', judul: 'Setor bacaan', teks: 'Halaman {hlm} menunggu bacaanmu.', isi: { hlm: t.cetak_awal === t.cetak_akhir ? t.cetak_awal : `${t.cetak_awal}–${t.cetak_akhir}` }, batas: t.batas, tautan: '/setor' }]
 })
 
 // Ustadz: setoran menunggu dikoreksi.
 PENGUMPUL.push(async (env, orang) => {
   if (!adalah(orang, 'ustadz')) return []
   const n = (await env.UTAMA.prepare("SELECT COUNT(*) AS n FROM setoran WHERE status IN ('sudah-setor', 'sedang-dikoreksi')").first()).n
-  return n ? [{ jenis: 'antrean', judul: 'Setoran menunggu', teks: `${n} setoran belum selesai dikoreksi.`, tautan: '/ustadz/antrean' }] : []
+  return n ? [{ jenis: 'antrean', judul: 'Setoran menunggu', teks: '{n} setoran belum selesai dikoreksi.', isi: { n }, tautan: '/ustadz/antrean' }] : []
 })
 
 // Peserta: koreksi baru yang belum dibuka tampil paling atas.
@@ -43,8 +43,8 @@ PENGUMPUL.push(async (env, orang) => {
   const a = (await env.UTAMA.prepare("SELECT COUNT(*) AS n FROM kartu WHERE dihapus = 0 AND bentuk_status = 'menunggu'").first()).n
   const b = (await env.UTAMA.prepare("SELECT COUNT(*) AS n FROM kata WHERE berharakat IS NOT NULL AND disetujui = 0 AND asal = 'admin'").first()).n
   const hasil = []
-  if (a) hasil.push({ jenis: 'persetujuan', judul: 'Bentuk benar menunggu', teks: `${a} bentuk benar dari peserta menunggu persetujuanmu.`, tautan: '/ustadz/antrean' })
-  if (b) hasil.push({ jenis: 'persetujuan-matn', judul: 'Harakat matn menunggu', teks: `${b} kata berharakat isian admin menunggu persetujuan.`, tautan: '/admin/matn' })
+  if (a) hasil.push({ jenis: 'persetujuan', judul: 'Bentuk benar menunggu', teks: '{n} bentuk benar dari peserta menunggu persetujuanmu.', isi: { n: a }, tautan: '/ustadz/antrean' })
+  if (b) hasil.push({ jenis: 'persetujuan-matn', judul: 'Harakat matn menunggu', teks: '{n} kata berharakat isian admin menunggu persetujuan.', isi: { n: b }, tautan: '/admin/matn' })
   return hasil
 })
 
@@ -52,5 +52,5 @@ PENGUMPUL.push(async (env, orang) => {
 PENGUMPUL.push(async (env, orang) => {
   if (!adalah(orang, 'peserta')) return []
   const s = await sesiUntuk(env, orang)
-  return s.kartu.length ? [{ jenis: 'latihan', judul: 'Latihan harian', teks: `${s.kartu.length} kartu, sekitar ${Math.max(1, Math.round(s.kartu.length / 2))} menit.`, tautan: '/latihan' }] : []
+  return s.kartu.length ? [{ jenis: 'latihan', judul: 'Latihan harian', teks: '{n} kartu, sekitar {menit} menit.', isi: { n: s.kartu.length, menit: Math.max(1, Math.round(s.kartu.length / 2)) }, tautan: '/latihan' }] : []
 })

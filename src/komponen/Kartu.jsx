@@ -3,8 +3,9 @@ import { api } from '../api.js'
 import { mainkanPotongan, mainkanSuara } from '../lib/audio.js'
 import HarakatComposer from './Harakat.jsx'
 import { labelLetak } from '../lib/matn/letak.js'
+import { t } from '../bahasa/index.js'
 
-export const KATEGORI_LABEL = { 'irab': "I'rab", 'sukun-berlebih': 'Sukun berlebihan', 'sharaf-wazan': 'Sharaf: wazan', 'sharaf-jenis': 'Sharaf: jenis kata', 'makna': 'Makna/mufradat', 'huruf': 'Huruf/partikel', 'lain': 'Lain-lain' }
+export const KATEGORI_LABEL = { 'irab': "I'rab", 'sukun-berlebih': t('Sukun berlebihan'), 'sharaf-wazan': t('Sharaf: wazan'), 'sharaf-jenis': t('Sharaf: jenis kata'), 'makna': t('Makna/mufradat'), 'huruf': t('Huruf/partikel'), 'lain': t('Lain-lain') }
 
 /** Satu kartu koreksi. Bagian yang tidak diisi ustadz tidak ditampilkan. */
 export default function Kartu(props) {
@@ -32,8 +33,8 @@ export default function Kartu(props) {
       <Show when={k().bentuk_status === 'lengkap'} fallback={
         <div class="rounded-box bg-warning/20 p-2 text-sm">
           <b class="arab block text-center">{k().konteks.idx.map((i) => k().konteks.gundul[i]).join(' ')}</b>
-          <Show when={k().bentuk_status === 'menunggu'} fallback={<p>Bentuk benar belum ada. Dengarkan penjelasan ustadz, lalu susun bentuk yang benar.</p>}>
-            <p>Usulanmu menunggu persetujuan ustadz. Kartu ini masuk latihan setelah disetujui.</p>
+          <Show when={k().bentuk_status === 'menunggu'} fallback={<p>{t('Bentuk benar belum ada. Dengarkan penjelasan ustadz, lalu susun bentuk yang benar.')}</p>}>
+            <p>{t('Usulanmu menunggu persetujuan ustadz. Kartu ini masuk latihan setelah disetujui.')}</p>
             <Show when={k().usulan}><p class="arab text-center">{k().usulan.map((u) => u ?? '').join(' ')}</p></Show>
           </Show>
         </div>
@@ -44,14 +45,14 @@ export default function Kartu(props) {
         <For each={k().konteks.gundul}>{(g, i) => <span class={k().konteks.idx.includes(i()) ? 'font-bold text-primary' : 'opacity-80'}>{k().konteks.harakat[i()] ?? g}{' '}</span>}</For>
       </p>
       <div class="flex flex-wrap gap-2">
-        <Show when={k().bacaan_ada && props.rekamanId}><button class={`btn btn-sm ${main() === 'bacaan' ? 'btn-active' : ''}`} onClick={() => putar('bacaan', () => mainkanPotongan(props.rekamanId, k().rekaman_bagian ?? props.bagian ?? [], k().waktu_ms, 12000))}>▶ Bacaanmu</button></Show>
-        <Show when={k().suara_id}><button class={`btn btn-sm ${main() === 'suara' ? 'btn-active' : ''}`} onClick={() => putar('suara', () => mainkanSuara(k().suara_id))}>▶ Penjelasan ustadz</button></Show>
+        <Show when={k().bacaan_ada && props.rekamanId}><button class={`btn btn-sm ${main() === 'bacaan' ? 'btn-active' : ''}`} onClick={() => putar('bacaan', () => mainkanPotongan(props.rekamanId, k().rekaman_bagian ?? props.bagian ?? [], k().waktu_ms, 12000))}>{t('▶ Bacaanmu')}</button></Show>
+        <Show when={k().suara_id}><button class={`btn btn-sm ${main() === 'suara' ? 'btn-active' : ''}`} onClick={() => putar('suara', () => mainkanSuara(k().suara_id))}>{t('▶ Penjelasan ustadz')}</button></Show>
       </div>
-      <Show when={k().dibaca}><p class="text-sm">Yang kamu baca: <span class="arab" lang="ar">{k().dibaca}</span></p></Show>
-      <Show when={k().teks}><p class="text-sm">Catatan: {k().teks}</p></Show>
+      <Show when={k().dibaca}><p class="text-sm">{t('Yang kamu baca:')} <span class="arab" lang="ar">{k().dibaca}</span></p></Show>
+      <Show when={k().teks}><p class="text-sm">{t('Catatan:')} {k().teks}</p></Show>
       <Show when={galat()}><p class="text-error text-xs">{galat()}</p></Show>
       <Show when={props.peserta && k().bentuk_status === 'belum'}>
-        <Show when={susun()} fallback={<button class="btn btn-sm btn-primary self-start" onClick={() => setSusun(true)}>Susun bentuk benar</button>}>
+        <Show when={susun()} fallback={<button class="btn btn-sm btn-primary self-start" onClick={() => setSusun(true)}>{t('Susun bentuk benar')}</button>}>
           <HarakatComposer gundul={k().konteks.idx.map((i) => k().konteks.gundul[i])} onSimpan={kirimUsulan} />
         </Show>
       </Show>

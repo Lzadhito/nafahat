@@ -1,4 +1,5 @@
 // Tanggal dan jam menurut zona waktu orang. Dipakai Worker dan tampilan.
+import { lokal } from '../bahasa/index.js'
 
 const bagian = (tanggal, zona) => {
   const f = new Intl.DateTimeFormat('en-GB', { timeZone: zona, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -43,6 +44,6 @@ export const ZONA_WIB = 'Asia/Jakarta'
 
 /** Tampilan instan dalam jam lokal zona itu, mis. "Sab, 19 Des, 01.59 (KST)". */
 export function tampilLokal(waktu, zona) {
-  const f = new Intl.DateTimeFormat('id-ID', { timeZone: zona, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short', hourCycle: 'h23' })
+  const f = new Intl.DateTimeFormat(lokal, { timeZone: zona, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short', hourCycle: 'h23' })
   return f.format(new Date(waktu))
 }

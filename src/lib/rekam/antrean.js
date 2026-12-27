@@ -1,3 +1,4 @@
+import { t } from '../../bahasa/index.js'
 // Antrean unggah: memecah tiap bagian rekaman menjadi potongan 512 KB, mengirim hanya
 // potongan yang belum diterima server, mengulang yang gagal, lalu menutup rekaman.
 // Tidak bergantung pada IndexedDB atau DOM supaya bisa diuji dengan jaringan palsu.
@@ -41,12 +42,12 @@ export async function unggahRekaman({ id, cara, info, jenis = 'setoran', bagian,
   }
   const panggil = async (path, init, terima = [200, 201]) => {
     let res
-    try { res = await kirim(path, init) } catch (e) { throw Object.assign(new Error(`Jaringan: ${e.message}`), { tetap: false }) }
+    try { res = await kirim(path, init) } catch (e) { throw Object.assign(new Error(t('Jaringan: {pesan}', { pesan: e.message })), { tetap: false }) }
     if (terima.includes(res.status)) return res
     const isi = await res.text().catch(() => '')
     // 4xx selain 408/409/422/429 tidak akan berubah dengan mengulang
     const tetap = res.status >= 400 && res.status < 500 && ![408, 409, 422, 429].includes(res.status)
-    throw Object.assign(new Error(`Server ${res.status}: ${isi}`), { tetap, status: res.status, isi })
+    throw Object.assign(new Error(t('Server {status}: {isi}', { status: res.status, isi })), { tetap, status: res.status, isi })
   }
 
   const rencana = []

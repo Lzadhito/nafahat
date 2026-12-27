@@ -3,6 +3,7 @@
 import { buatPerekamA, formatA } from './perekam-a.js'
 import { buatPerekamB, FORMAT_B, tersediaB } from './perekam-b.js'
 import { ambilMeta, hapusRekaman, jumlahSegmen, simpanMeta, tambahSegmen } from './simpan.js'
+import { t } from '../../bahasa/index.js'
 
 export const idBaru = () => {
   const b = crypto.getRandomValues(new Uint8Array(12))
@@ -22,10 +23,10 @@ export function dukungan() {
 export function pesanIzin(err) {
   const n = err?.name
   if (n === 'NotAllowedError' || n === 'SecurityError')
-    return 'Izin mikrofon ditolak. Di iPhone: Pengaturan > Safari > Mikrofon > Izinkan, atau ketuk "aA" di bilah alamat > Pengaturan Situs Web > Mikrofon. Di Android Chrome: ketuk ikon gembok di bilah alamat > Izin > Mikrofon > Izinkan. Lalu muat ulang halaman ini. Bila dibuka dari WhatsApp dan tetap ditolak, buka tautan yang sama di Safari atau Chrome.'
-  if (n === 'NotFoundError') return 'Mikrofon tidak ditemukan di perangkat ini.'
-  if (n === 'NotReadableError') return 'Mikrofon sedang dipakai aplikasi lain (mis. telepon atau perekam suara). Tutup aplikasi itu lalu coba lagi.'
-  return `Mikrofon tidak bisa dibuka (${n ?? err}). Coba buka halaman ini di Safari atau Chrome.`
+    return t('Izin mikrofon ditolak. Di iPhone: Pengaturan > Safari > Mikrofon > Izinkan, atau ketuk "aA" di bilah alamat > Pengaturan Situs Web > Mikrofon. Di Android Chrome: ketuk ikon gembok di bilah alamat > Izin > Mikrofon > Izinkan. Lalu muat ulang halaman ini. Bila dibuka dari WhatsApp dan tetap ditolak, buka tautan yang sama di Safari atau Chrome.')
+  if (n === 'NotFoundError') return t('Mikrofon tidak ditemukan di perangkat ini.')
+  if (n === 'NotReadableError') return t('Mikrofon sedang dipakai aplikasi lain (mis. telepon atau perekam suara). Tutup aplikasi itu lalu coba lagi.')
+  return t('Mikrofon tidak bisa dibuka ({galat}). Coba buka halaman ini di Safari atau Chrome.', { galat: n ?? err })
 }
 
 export class SesiRekam {
@@ -56,7 +57,7 @@ export class SesiRekam {
     const meta = await ambilMeta(id)
     if (!meta) return
     if (meta.status === 'merekam') { meta.status = 'terhenti'; await simpanMeta(meta) }
-    this.ubah({ meta, keadaan: meta.status === 'terhenti' ? 'terhenti' : 'siap', pesan: meta.status === 'terhenti' ? 'Perekaman sebelumnya terhenti. Bagian yang sudah terekam masih tersimpan.' : null })
+    this.ubah({ meta, keadaan: meta.status === 'terhenti' ? 'terhenti' : 'siap', pesan: meta.status === 'terhenti' ? t('Perekaman sebelumnya terhenti. Bagian yang sudah terekam masih tersimpan.') : null })
   }
 
   async mulai(cara, info) {
@@ -100,7 +101,7 @@ export class SesiRekam {
       this._lepasMikrofon()
       m.status = 'terhenti'
       await simpanMeta(m)
-      this.ubah({ keadaan: 'terhenti', pesan: `Perekam tidak bisa dimulai: ${err.message}` })
+      this.ubah({ keadaan: 'terhenti', pesan: t('Perekam tidak bisa dimulai: {pesan}', { pesan: err.message }) })
       return
     }
     this.mulaiPotong = performance.now()
@@ -131,7 +132,7 @@ export class SesiRekam {
   /** Gangguan: simpan yang ada dan tawarkan melanjutkan. */
   async gangguan(alasan) {
     if (this.keadaan !== 'merekam' && this.keadaan !== 'dijeda') return
-    await this._tutup('terhenti', `Perekaman terhenti (${alasan}). Bagian sebelum gangguan tersimpan. Ketuk "Lanjutkan" untuk meneruskan.`)
+    await this._tutup('terhenti', t('Perekaman terhenti ({alasan}). Bagian sebelum gangguan tersimpan. Ketuk "Lanjutkan" untuk meneruskan.', { alasan }))
   }
 
   async _tutup(status, pesan = null) {
@@ -146,7 +147,7 @@ export class SesiRekam {
     this.kunciLayar = null
     m.status = status
     await simpanMeta(m)
-    this.ubah({ keadaan: status, pesan: galat ? `${pesan ?? ''} Ada galat saat menyimpan: ${galat.message}` : pesan })
+    this.ubah({ keadaan: status, pesan: galat ? t('{pesan} Ada galat saat menyimpan: {galat}', { pesan: pesan ?? '', galat: galat.message }) : pesan })
   }
 
   async buang() {
@@ -156,12 +157,12 @@ export class SesiRekam {
   }
 
   async _tahanLayar() {
-    if (!('wakeLock' in navigator)) { this.pesanLayar = 'Perangkat ini tidak bisa menahan layar tetap menyala. Sentuh layar sesekali supaya tidak mati.'; return }
+    if (!('wakeLock' in navigator)) { this.pesanLayar = t('Perangkat ini tidak bisa menahan layar tetap menyala. Sentuh layar sesekali supaya tidak mati.'); return }
     try {
       this.kunciLayar = await navigator.wakeLock.request('screen')
       this.pesanLayar = null
     } catch {
-      this.pesanLayar = 'Layar tidak bisa ditahan menyala. Sentuh layar sesekali supaya tidak mati.'
+      this.pesanLayar = t('Layar tidak bisa ditahan menyala. Sentuh layar sesekali supaya tidak mati.')
     }
   }
 
@@ -172,12 +173,12 @@ export class SesiRekam {
 
   _pasangPengawas() {
     const dengar = (sasaran, jenis, fn) => { sasaran.addEventListener(jenis, fn); this._dengar.push(() => sasaran.removeEventListener(jenis, fn)) }
-    dengar(document, 'visibilitychange', () => { if (document.visibilityState === 'hidden') this.gangguan('aplikasi ke latar belakang atau layar terkunci') })
-    dengar(window, 'pagehide', () => this.gangguan('halaman ditutup'))
+    dengar(document, 'visibilitychange', () => { if (document.visibilityState === 'hidden') this.gangguan(t('aplikasi ke latar belakang atau layar terkunci')) })
+    dengar(window, 'pagehide', () => this.gangguan(t('halaman ditutup')))
     const track = this.stream.getAudioTracks()[0]
     if (track) {
-      dengar(track, 'ended', () => this.gangguan('mikrofon berhenti'))
-      dengar(track, 'mute', () => this.gangguan('mikrofon dipakai aplikasi lain, mis. telepon'))
+      dengar(track, 'ended', () => this.gangguan(t('mikrofon berhenti')))
+      dengar(track, 'mute', () => this.gangguan(t('mikrofon dipakai aplikasi lain, mis. telepon')))
     }
   }
 

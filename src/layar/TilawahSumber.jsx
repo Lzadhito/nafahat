@@ -1,16 +1,18 @@
+import { t } from '../bahasa/index.js'
+
 const SUMBER = [
-  { n: 'Tafsīr Ijmāliyy 30 Juz', t: "Nur Fajri Romadhon, Sepurnama Bersama Al-Qur'an. Kutipan bertanda nomor halaman berasal dari buku ini. Tanda … berarti ada bagian yang dilewati. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial." },
-  { n: 'Tafsir Al-Mukhtashar', t: 'Terjemahan Al-Mukhtaṣar fī Tafsīr Al-Qur`ān Al-Karīm Berbahasa Indonesia V1.0.0, lewat QuranEnc.com (indonesian_mokhtasar). Dipakai untuk tafsir setiap ayat, dan untuk kutipan di bagian yang tidak dibahas buku di atas. Isinya tidak diubah.', u: 'https://quranenc.com/id/browse/indonesian_mokhtasar' },
-  { n: 'Teks Arab dan terjemahan', t: 'Terjemahan Kementerian Agama RI V1.0.1 beserta teks Arabnya, lewat QuranEnc.com (indonesian_affairs). Nomor catatan kakinya tidak ditampilkan.', u: 'https://quranenc.com/id/browse/indonesian_affairs' },
+  { n: t('Tafsīr Ijmāliyy 30 Juz'), t: t("Nur Fajri Romadhon, Sepurnama Bersama Al-Qur'an. Kutipan bertanda nomor halaman berasal dari buku ini. Tanda … berarti ada bagian yang dilewati. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial.") },
+  { n: t('Tafsir Al-Mukhtashar'), t: t('Terjemahan Al-Mukhtaṣar fī Tafsīr Al-Qur`ān Al-Karīm Berbahasa Indonesia V1.0.0, lewat QuranEnc.com (indonesian_mokhtasar). Dipakai untuk tafsir setiap ayat, dan untuk kutipan di bagian yang tidak dibahas buku di atas. Isinya tidak diubah.'), u: 'https://quranenc.com/id/browse/indonesian_mokhtasar' },
+  { n: t('Teks Arab dan terjemahan'), t: t('Terjemahan Kementerian Agama RI V1.0.1 beserta teks Arabnya, lewat QuranEnc.com (indonesian_affairs). Nomor catatan kakinya tidak ditampilkan.'), u: 'https://quranenc.com/id/browse/indonesian_affairs' },
 ]
 
 /** Sumber tafsir dan bagian yang disusun AI. */
 export default function TilawahSumber() {
   return (
     <div class="space-y-4">
-      <div role="note" class="alert alert-warning text-sm">Judul, pertanyaan, pilihan kutipan, dan pengelompokan ayat disusun dengan bantuan AI dan belum diperiksa ustadz.</div>
+      <div role="note" class="alert alert-warning text-sm">{t('Judul, pertanyaan, pilihan kutipan, dan pengelompokan ayat disusun dengan bantuan AI dan belum diperiksa ustadz.')}</div>
       {SUMBER.map((s) => <div class="card bg-base-100"><div class="card-body gap-1 p-4"><h2 class="text-lg font-bold">{s.n}</h2><p>{s.t}</p>{s.u && <a class="link break-all" href={s.u} target="_blank" rel="noreferrer">{s.u.replace('https://', '')}</a>}</div></div>)}
-      <p>Setiap surah dibagi menjadi surat-surat yang bersambung, jadi semua ayat punya tafsir. Bila ayat pilihanmu berada di tengah satu pembahasan, seluruh pembahasan itu ikut dibuka.</p>
+      <p>{t('Setiap surah dibagi menjadi surat-surat yang bersambung, jadi semua ayat punya tafsir. Bila ayat pilihanmu berada di tengah satu pembahasan, seluruh pembahasan itu ikut dibuka.')}</p>
     </div>
   )
 }

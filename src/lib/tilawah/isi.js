@@ -1,6 +1,7 @@
 // Tilawah: ayat yang dipilih pembaca → surat tafsir yang mencakupnya. Tiap surah terbagi habis menjadi surat yang bersambung
 // (public/tilawah/<surah>.json), jadi tidak ada ayat yang terlewat.
 import KUANTITAS from '../../../data/quran/jumlah-ayat.json' with { type: 'json' }
+import { t } from '../../bahasa/index.js'
 
 export const jumlahAyat = (s) => KUANTITAS.jumlahAyat[s - 1]
 export const rentang = (a, b) => (a === b ? `${a}` : `${a}–${b}`)
@@ -40,9 +41,9 @@ export function berikut(p, akhir) {
 /** Ayat di luar pilihan yang ikut dibahas satu surat, sebagai teks; kosong bila tidak ada. */
 export function tambahan(x, p, nama) {
   const r = (x.kait ?? []).map(([s, n]) => `${nama(s)} ${n}`)
-  if (x.a < p.a) r.push(`ayat ${rentang(x.a, Math.min(x.b, p.a - 1))}`)
-  if (x.b > p.b) r.push(`ayat ${rentang(Math.max(x.a, p.b + 1), x.b)}`)
-  return r.join(' dan ')
+  if (x.a < p.a) r.push(t('ayat {rentang}', { n: Math.min(x.b, p.a - 1) - x.a + 1, rentang: rentang(x.a, Math.min(x.b, p.a - 1)) }))
+  if (x.b > p.b) r.push(t('ayat {rentang}', { n: x.b - Math.max(x.a, p.b + 1) + 1, rentang: rentang(Math.max(x.a, p.b + 1), x.b) }))
+  return r.join(` ${t('dan')} `)
 }
 
 /** Semua ayat satu surat: yang terkait dari surah lain lebih dulu, lalu seluruh ayat kelompoknya. */

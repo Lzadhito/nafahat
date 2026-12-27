@@ -116,6 +116,12 @@ ADMIN_EMAIL=email@anda node scripts/admin-awal.mjs   # admin pertama, masuk deng
 
 Tautan pribadi (`buat-admin.mjs`, `isi-demo`) hanya berlaku di lokal, yaitu saat `GOOGLE_CLIENT_ID` kosong. Di produksi satu-satunya jalan masuk adalah Google.
 
+## Bahasa
+
+Teks Indonesia di kode adalah kuncinya: `t('Simpan')`, `t('{n} kata', { n })`, atau `tj()` bila isinya elemen JSX. Padanan Inggrisnya di `src/bahasa/en/*.json` (`antarmuka`, `server`, `sirah`, `pahami`, `ayat`); `{n|word|words}` memilih bentuk tunggal atau jamak, dan teks tanpa padanan tampil dalam bahasa Indonesia. Bahasa bawaan di browser adalah Inggris; pilihannya di layar Masuk dan Akun, disimpan per perangkat. Uji e2e memilih bahasa Indonesia sendiri. Pesan dari Worker dikirim dalam bahasa Indonesia lalu diterjemahkan di perangkat. `node scripts/cari-teks.mjs` mencari teks yang belum lewat `t()` atau belum ada di kamus; `test/unit/bahasa.test.js` gagal bila ada yang terlewat.
+
+Mufradat dalam bahasa Inggris (`?b=en`): arti per kata dari Quran Foundation, terjemahan Saheeh International dari QuranEnc, arti kata inti dari `data/mufradat/inti-en.json`. Setiap kata membawa arti Indonesianya (`asal`) supaya progres tetap sama ketika bahasa diganti. Soal kata mirip dimatikan karena QuranEnc tidak punya Al-Mukhtashar berbahasa Inggris. Isi Tilawah dan pesan pengingat WhatsApp tetap berbahasa Indonesia. Teks Inggris Sirah, Pahami Surah, dan kata inti diterjemahkan dengan bantuan AI dan belum diperiksa ustadz.
+
 ## Struktur
 
 - `src/` aplikasi (Solid), `src/lib/rekam/` perekam A/B, penyimpanan IndexedDB, antrean unggah

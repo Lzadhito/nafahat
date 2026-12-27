@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest'
 import { tambahHari } from '../../src/lib/waktu.js'
+import { satuanSurah } from '../../src/lib/mufradat/urai.js'
 import { idBaru, kirimJson, sebagai } from './bantu.js'
 
 const dito = sebagai('dito'), ustadz = sebagai('ustadz'), korea = sebagai('korea'), tanpa = sebagai(null)
@@ -30,6 +31,17 @@ describe('Data surah', () => {
     await env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (112, ?)').bind(JSON.stringify(lama)).run()
     expect((await (await ustadz('/api/mufradat/surah/112?e=2')).json()).ayat[0].kata[0].ar).toBe('اب\u065E')
     await env.UTAMA.prepare('DELETE FROM mufradat_surah WHERE surah = 112').run()
+  })
+  it('bahasa Inggris: arti Inggris, arti Indonesia tetap ikut supaya kunci progres sama', async () => {
+    const en = { ...DATA, ayat: [{ a: 1, terjemah: 'test translation', kata: [{ p: 1, ar: 'ابت', arti: 'meaning one', asal: 'arti satu' }, { p: 2, ar: 'ثجح', arti: 'meaning two', asal: 'arti dua' }] }] }
+    await env.UTAMA.prepare("INSERT OR REPLACE INTO mufradat_surah_bahasa (surah, bahasa, data) VALUES (114, 'en', ?)").bind(JSON.stringify(en)).run()
+    const [id, d] = await Promise.all(['', '?b=en'].map(async (q) => (await ustadz('/api/mufradat/surah/114' + q)).json()))
+    expect(d.ayat[0]).toMatchObject({ terjemah: 'test translation', kata: [{ arti: 'meaning one', asal: 'arti satu' }, {}] })
+    expect(d.ayat[0].kata[0].u[0]).toMatchObject({ arti: 'to say', asal: 'berkata' })
+    expect(satuanSurah(d).map((s) => s.kunci)).toEqual(satuanSurah(id).map((s) => s.kunci))
+    expect(satuanSurah(d).map((s) => s.arti)).not.toEqual(satuanSurah(id).map((s) => s.arti))
+    const k = await (await ustadz('/api/mufradat/kartu/114:1:1?b=en')).json()
+    expect(JSON.stringify(k)).toContain('meaning one')
   })
 })
 

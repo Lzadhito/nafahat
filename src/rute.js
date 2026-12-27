@@ -3,6 +3,7 @@
 // Tab keempat, Tilawah, hanya untuk ustadz dan admin selama isinya belum diperiksa.
 // Sisanya lembar layar penuh (tanpa tab): kerja fokus, arsip (Buku koreksi), dan pengelolaan (Kelola kelas).
 import { createSignal } from 'solid-js'
+import { t } from './bahasa/index.js'
 import { namaSurah } from './lib/mufradat/jalur.js'
 import { perjalanan } from './lib/sirah/isi.js'
 import { bacaPilihan, jalurPilihan, rentang } from './lib/tilawah/isi.js'
@@ -45,26 +46,26 @@ export const bagianJalur = () => jalur().split('/').filter(Boolean)
 /** Lembar layar penuh: judul dan jalur induk (tujuan tombol ✕). Null bila jalur adalah tab. */
 export function lembar(j) {
   const b = j.split('/').filter(Boolean)
-  if (j === '/setor') return { judul: 'Setor bacaan', induk: '/' }
-  if (b[0] === 'cek' && b[1]) return { judul: 'Cek bacaanmu', induk: '/setor' }
-  if (j === '/latihan') return { judul: 'Latihan harian', induk: '/' }
-  if (j === '/akun') return { judul: 'Akun', induk: '/' }
-  if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? 'Belajar' : b[2] === 'penempatan' ? 'Tes penempatan' : 'Pelajaran', induk: '/kata' }
-  if (j === '/kata/pilih') return { judul: 'Pilih surah atau juz', induk: '/kata' }
-  if (j === '/kata/kenal') return { judul: 'Kata yang kukenal', induk: '/kata' }
-  if (j === '/kata/atur') return { judul: 'Pengaturan belajar', induk: '/kata' }
-  if (j === '/kata/sumber') return { judul: 'Sumber dan atribusi', induk: '/kata' }
-  if (j === '/sirah/sumber') return { judul: 'Sumber sirah', induk: '/sirah' }
+  if (j === '/setor') return { judul: t('Setor bacaan'), induk: '/' }
+  if (b[0] === 'cek' && b[1]) return { judul: t('Cek bacaanmu'), induk: '/setor' }
+  if (j === '/latihan') return { judul: t('Latihan harian'), induk: '/' }
+  if (j === '/akun') return { judul: t('Akun'), induk: '/' }
+  if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? t('Belajar') : b[2] === 'penempatan' ? t('Tes penempatan') : t('Pelajaran'), induk: '/kata' }
+  if (j === '/kata/pilih') return { judul: t('Pilih surah atau juz'), induk: '/kata' }
+  if (j === '/kata/kenal') return { judul: t('Kata yang kukenal'), induk: '/kata' }
+  if (j === '/kata/atur') return { judul: t('Pengaturan belajar'), induk: '/kata' }
+  if (j === '/kata/sumber') return { judul: t('Sumber dan atribusi'), induk: '/kata' }
+  if (j === '/sirah/sumber') return { judul: t('Sumber sirah'), induk: '/sirah' }
   const sirah = b[0] === 'sirah' && b[1] && perjalanan(b[1])
-  if (sirah) return b[2] ? { judul: `Surat ${b[2]}`, induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
-  if (j === '/tilawah/sumber') return { judul: 'Sumber tafsir', induk: '/tilawah' }
+  if (sirah) return b[2] ? { judul: t('Surat {nomor}', { nomor: b[2] }), induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
+  if (j === '/tilawah/sumber') return { judul: t('Sumber tafsir'), induk: '/tilawah' }
   const ayat = pilihanJalur(j)
   if (ayat) return { judul: `${namaSurah(ayat.s)} ${rentang(ayat.a, ayat.b)}`, induk: b[3] ? jalurPilihan(ayat) : '/tilawah' }
-  if (j === '/koreksi') return { judul: 'Buku koreksi', induk: '/' }
-  if (b[0] === 'koreksi' && b[1]) return { judul: 'Hasil koreksi', induk: '/koreksi' }
-  if (b[0] === 'ustadz' && b[1] === 'koreksi' && b[2]) return { judul: 'Koreksi setoran', induk: '/' }
-  if (b[0] === 'kelas' && b[1] === 'matn' && b[2]) return { judul: 'Periksa matn', induk: '/kelas/matn' }
-  if (b[0] === 'kelas') return { judul: 'Kelola kelas', induk: '/' }
+  if (j === '/koreksi') return { judul: t('Buku koreksi'), induk: '/' }
+  if (b[0] === 'koreksi' && b[1]) return { judul: t('Hasil koreksi'), induk: '/koreksi' }
+  if (b[0] === 'ustadz' && b[1] === 'koreksi' && b[2]) return { judul: t('Koreksi setoran'), induk: '/' }
+  if (b[0] === 'kelas' && b[1] === 'matn' && b[2]) return { judul: t('Periksa matn'), induk: '/kelas/matn' }
+  if (b[0] === 'kelas') return { judul: t('Kelola kelas'), induk: '/' }
   return null
 }
 
@@ -73,10 +74,10 @@ export const bolehTilawah = (peran) => peran.some((x) => x === 'admin' || x === 
 
 /** Tab bawah: satu per fitur utama. Peran hanya mengubah isi tab Matn dan menampilkan Tilawah. */
 export const tabUntuk = (peran) => [
-  { j: '/', t: 'Matn' },
-  { j: '/kata', t: 'Mufradat' },
-  { j: '/sirah', t: 'Sirah' },
-  ...(bolehTilawah(peran) ? [{ j: '/tilawah', t: 'Tilawah' }] : []),
+  { j: '/', t: t('Matn') },
+  { j: '/kata', t: t('Mufradat') },
+  { j: '/sirah', t: t('Sirah') },
+  ...(bolehTilawah(peran) ? [{ j: '/tilawah', t: t('Tilawah') }] : []),
 ]
 export const tabAktif = (j, tab) => (tab === '/' ? j === '/' : j === tab || j.startsWith(tab + '/'))
 
@@ -84,9 +85,9 @@ export const tabAktif = (j, tab) => (tab === '/' ? j === '/' : j === tab || j.st
 export const segmenKelas = (peran) => {
   const admin = peran.includes('admin')
   return [
-    { k: 'pekan', t: 'Pekan' },
-    ...(admin ? [{ k: 'orang', t: 'Orang' }] : []),
-    { k: 'matn', t: 'Matn' },
-    ...(admin ? [{ k: 'laporan', t: 'Laporan' }] : []),
+    { k: 'pekan', t: t('Pekan') },
+    ...(admin ? [{ k: 'orang', t: t('Orang') }] : []),
+    { k: 'matn', t: t('Matn') },
+    ...(admin ? [{ k: 'laporan', t: t('Laporan') }] : []),
   ]
 }

@@ -1,4 +1,5 @@
 import { createSignal, For, Show } from 'solid-js'
+import { t } from '../bahasa/index.js'
 
 // Tombol harakat per huruf (bukan mengetik). Huruf mengikuti teks gundul matn; hanya harakat yang ditambahkan.
 const HURUF = /[\u0621-\u064A\u0671]/
@@ -33,11 +34,11 @@ export default function HarakatComposer(props) {
       )}</For>
       <div class="flex flex-wrap justify-center gap-1" dir="ltr">
         <For each={HARAKAT}>{(x) => <button type="button" class="btn btn-sm arab !text-xl" aria-label={x.l} onClick={() => ubah((h) => ({ ...h, harakat: h.harakat === x.k ? null : x.k }))}>◌{x.k}</button>}</For>
-        <button type="button" class="btn btn-sm arab !text-xl" aria-label="syaddah" onClick={() => ubah((h) => ({ ...h, syaddah: !h.syaddah }))}>◌{SYADDAH}</button>
-        <button type="button" class="btn btn-sm" onClick={() => ubah((h) => ({ ...h, harakat: null, syaddah: false }))}>Hapus</button>
+        <button type="button" class="btn btn-sm arab !text-xl" aria-label={t('syaddah')} onClick={() => ubah((h) => ({ ...h, syaddah: !h.syaddah }))}>◌{SYADDAH}</button>
+        <button type="button" class="btn btn-sm" onClick={() => ubah((h) => ({ ...h, harakat: null, syaddah: false }))}>{t('Hapus')}</button>
       </div>
-      <button class="btn btn-primary btn-sm" disabled={!lengkap()} onClick={() => props.onSimpan(kata().map(rakitKata))}>{props.label ?? 'Kirim ke ustadz'}</button>
-      <Show when={!lengkap()}><p class="text-xs opacity-70">Ketuk huruf, lalu ketuk harakatnya. Setiap kata perlu minimal satu harakat.</p></Show>
+      <button class="btn btn-primary btn-sm" disabled={!lengkap()} onClick={() => props.onSimpan(kata().map(rakitKata))}>{props.label ?? t('Kirim ke ustadz')}</button>
+      <Show when={!lengkap()}><p class="text-xs opacity-70">{t('Ketuk huruf, lalu ketuk harakatnya. Setiap kata perlu minimal satu harakat.')}</p></Show>
     </div>
   )
 }
