@@ -1,6 +1,7 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
-import { petaSirah } from '../lib/sirah/gambar.js'
+import { PENA, petaSirah } from '../lib/sirah/gambar.js'
+import { siapkanKanvas } from '../lib/sirah/kanvas.js'
 import { PERJALANAN, perjalanan } from '../lib/sirah/isi.js'
 import { ambilBaru, muatSirah, terbuka } from '../lib/sirah/toko.js'
 
@@ -14,50 +15,78 @@ function Amplop(props) {
   )
 }
 
+/** Kotak satu ruas jalan, dengan ruang untuk tebal garisnya. */
+function ukuranRuas(garis, panjang) {
+  const t = Array.from({ length: 21 }, (_, i) => garis.getPointAtLength((panjang * i) / 20)), x = t.map((q) => q.x), y = t.map((q) => q.y)
+  const kiri = Math.min(...x) - 12, atas = Math.min(...y) - 12
+  return { x: kiri, y: atas, w: Math.max(...x) + 12 - kiri, h: Math.max(...y) + 12 - atas }
+}
+
 /** Peta satu perjalanan: jalan bertinta dan tanah berwarna mengikuti surat yang sudah disegel. */
 export default function SirahPeta(props) {
   const id = props.id, ini = perjalanan(id), SURAT = ini.daftar, N = SURAT.length
-  const { svg, segmen: SEGMEN, titik, tinggi } = petaSirah(id, SURAT)
+  const gambar = petaSirah(id, SURAT), { segmen: SEGMEN, titik, tinggi } = gambar
   const lanjutan = PERJALANAN.find((p) => p.no === ini.no + 1)
   const [menuju, setMenuju] = createSignal(null) // indeks tujuan selama jalan digoreskan
   const [capBaru, setCapBaru] = createSignal(null)
-  let peta, bingkai = 0, jeda = 0, hidup = true
+  let peta, kanvas, bercakan, tinta, pena, bingkai = 0, jeda = 0, hidup = true
   const diam = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const gulir = (y) => window.scrollTo({ top: peta.offsetTop + (y / tinggi) * peta.offsetHeight - innerHeight * 0.48 })
 
   onSettled(() => {
-    const cari = (k) => peta.querySelector(k)
-    const tinta = cari('.sirah-tinta'), pena = cari('.sirah-pena'), garis = [tinta, ...peta.querySelectorAll('.sirah-singkap')]
-    const total = tinta.getTotalLength()
+    // Ukuran dibaca sekali di awal gerakan, supaya tidak ada tata letak yang dihitung ulang di setiap bingkai.
+    const penggulir = () => { const atas = peta.offsetTop - innerHeight * 0.48, per = peta.offsetHeight / tinggi; return (y) => window.scrollTo(0, atas + y * per) }
+    let lapis = null
+    const siap = siapkanKanvas(kanvas, gambar).then((l) => { lapis = l }, () => {}) // tanpa warna pun peta tetap bisa dipakai
     const ukur = document.createElementNS('http://www.w3.org/2000/svg', 'path')
     let jumlah = 0
     const letak = [0, ...SEGMEN.map((d) => { ukur.setAttribute('d', d); return (jumlah += ukur.getTotalLength()) })]
-    const gores = (l) => garis.forEach((g) => g.setAttribute('stroke-dasharray', `${Math.max(l, 0.1)} ${total + 400}`))
     const lukis = () => {
       const n = terbuka(id)
-      gores(letak[Math.min(n, N - 1)])
-      cari('.sirah-penuh').setAttribute('opacity', n === N ? 1 : 0)
-      gulir(titik[Math.min(n, N - 1)].y)
+      lapis?.warnai(letak[Math.min(n, N - 1)], n === N)
+      penggulir()(titik[Math.min(n, N - 1)].y)
     }
     function jalan(ke) {
       const a = letak[ke - 1], b = letak[ke], lama = 1300 + (b - a) * 2.2
       let mulai
-      gores(a); gulir(titik[ke - 1].y); setMenuju(ke); pena.setAttribute('opacity', 1)
+      const gulir = penggulir(), skala = peta.offsetWidth / 400
+      gulir(titik[ke - 1].y); setMenuju(ke)
+      ukur.setAttribute('d', SEGMEN[ke - 1])
+      const bercak = []
+      // Tinta ruas ini goresan sendiri di atas kanvas, karena kanvasnya baru dilukis ulang sesudah pena berhenti.
+      // Kotaknya sebesar ruas itu saja, supaya lapisan yang digambar ulang tetap kecil.
+      tinta.setAttribute('d', SEGMEN[ke - 1])
+      const kotak = ukuranRuas(ukur, b - a), svg = tinta.parentNode
+      svg.setAttribute('viewBox', `${kotak.x} ${kotak.y} ${kotak.w} ${kotak.h}`)
+      Object.assign(svg.style, { left: `${kotak.x / 4}%`, top: `${(kotak.y / tinggi) * 100}%`, width: `${kotak.w / 4}%` })
+      const gores = (l) => tinta.setAttribute('stroke-dasharray', `${Math.max(l, 0.1)} 100000`)
+      siap.then(() => {
+        if (!hidup || !lapis) return
+        lapis.warnai(a)
+        const banyak = Math.ceil((b - a) / lapis.jarak)
+        for (let i = 1; i <= banyak; i++) {
+          const l = ((b - a) * i) / banyak, k = lapis.bercak(ukur.getPointAtLength(l), a)
+          bercak.push({ l, k }); bercakan.append(k)
+        }
+      })
       const langkah = (t) => {
         if (!hidup) return
         mulai ??= t
         const u = Math.min((t - mulai) / lama, 1), e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2
-        const l = a + (b - a) * e, q = tinta.getPointAtLength(l)
-        gores(l); pena.setAttribute('transform', `translate(${q.x} ${q.y})`); gulir(q.y)
-        if (u < 1) bingkai = requestAnimationFrame(langkah)
-        else { pena.setAttribute('opacity', 0); setMenuju(null) }
+        const l = (b - a) * e, q = ukur.getPointAtLength(l)
+        gores(l); pena.style.transform = `translate(${q.x * skala}px, ${q.y * skala}px)`; pena.style.opacity = 1; gulir(q.y)
+        while (bercak[0] && bercak[0].l - 40 <= l) bercak.shift().k.classList.add('tampak')
+        if (u < 1) { bingkai = requestAnimationFrame(langkah); return }
+        pena.style.opacity = 0; setMenuju(null)
+        // Sesudah semua bercak muncul penuh, kanvas utama mengambil alih dan bercaknya memudar.
+        jeda = setTimeout(() => { lapis?.warnai(b); bercakan.classList.add('usai'); jeda = setTimeout(() => { bercakan.replaceChildren(); tinta.removeAttribute('d') }, 500) }, 600)
       }
-      jeda = setTimeout(() => { bingkai = requestAnimationFrame(langkah) }, 650)
+      jeda = setTimeout(() => siap.then(() => { if (hidup) bingkai = requestAnimationFrame(langkah) }), 650)
     }
     const baru = ambilBaru(id)
     if (baru) setCapBaru(baru - 1)
     if (baru && baru < N && !diam) { jalan(baru); muatSirah() } else {
       lukis()
+      siap.then(() => hidup && lukis())
       const awal = terbuka(id)
       muatSirah().then(() => queueMicrotask(() => { if (hidup && terbuka(id) !== awal) lukis() }))
       queueMicrotask(() => hidup && lukis())
@@ -80,7 +109,13 @@ export default function SirahPeta(props) {
         </section>
       </Show>
       <div class="sirah-peta" ref={(el) => { peta = el }}>
-        <div innerHTML={svg} />
+        <div class="sirah-pudar" innerHTML={gambar.svg} />
+        <Show when={gambar.tulisan}>{(t) => <svg class="sirah-hias" viewBox={`0 0 400 ${tinggi}`} aria-hidden="true"><text transform={`translate(${t().x} ${t().y}) rotate(-90)`} text-anchor="middle" font-family="Gloock, Georgia, serif" font-size="19" fill="#b9a68d">{t().teks}</text></svg>}</Show>
+        <canvas class="sirah-kanvas" aria-hidden="true" ref={(el) => { kanvas = el }} />
+        <div class="sirah-bercak" aria-hidden="true" ref={(el) => { bercakan = el }} />
+        <svg class="sirah-tinta" viewBox="0 0 1 1" aria-hidden="true"><path fill="none" stroke="#4a3327" stroke-width="6" stroke-linecap="round" ref={(el) => { tinta = el }} /></svg>
+        <Show when={gambar.hias}>{(h) => <div class="sirah-hias" innerHTML={h()} />}</Show>
+        <div class="sirah-pena" innerHTML={PENA} ref={(el) => { pena = el }} />
         <For each={SURAT}>{(s, i) => (
           <button class={`sirah-henti ${keadaanHenti(i())} ${capBaru() === i() ? 'cap' : ''}`} style={{ left: `${titik[i()].x / 4}%`, top: `${(titik[i()].y / tinggi) * 100}%` }} disabled={keadaanHenti(i()) === 'kunci'} aria-label={s.nama + LABEL[keadaanHenti(i())]} onClick={() => pergi(`/sirah/${id}/${i() + 1}`)}>
             <span class="ik"><Show when={keadaanHenti(i()) === 'usai'} fallback={<Amplop siap={keadaanHenti(i()) === 'siap'} />}><span class="sirah-segel" lang="ar">{s.ar}</span></Show></span>

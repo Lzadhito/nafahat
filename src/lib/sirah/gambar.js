@@ -27,16 +27,13 @@ const isiPeta=`<rect width="400" height="1400" fill="var(--pasir)"/>`
 +`<g ${g}><rect x="216" y="902" width="36" height="38" fill="var(--gelap)"/><path d="M252 902l9-7v38l-9 7zM216 902l9-7h36l-9 7z" fill="var(--garis)"/><path d="M216 912h36l9-7" fill="none" stroke="var(--emasp)" stroke-width="3"/></g>`
 /* Tsaur */
 +T(0,112,1,gunung(322,1180,170,140)+P('M318 1132q4-26 24-24q20 4 18 28q-20 6-42-4z','var(--gelap)',g)+batu(232,1206,.8)+batu(374,1200,.9))+rumah(248,1128,38,32)+rumah(134,1112,30,26);
-const kompas=`<g transform="translate(362 40)"><circle r="21" fill="#fffcf7" stroke="#78513d" stroke-width="1.5"/><path d="M0-15L5 0H-5Z" fill="#a94236"/><path d="M0 15L5 0H-5Z" fill="#d8c8b1"/></g><text x="362" y="78" text-anchor="middle" font-weight="800" font-size="13" fill="#78513d">Utara</text>`;
-const LAUT='<text transform="translate(40 640) rotate(-90)" text-anchor="middle" font-family="Gloock, Georgia, serif" font-size="19" fill="var(--tulis)">Laut Merah</text>';
-/** Satu dunia digambar dua kali: pudar, lalu berwarna di balik topeng yang melebar mengikuti jalan. */
-const lukis=(isi,jalur,tinggi,hias='')=>`<svg viewBox="0 0 400 ${tinggi}" aria-hidden="true"><defs><g id="sirah-dunia">${isi}</g>
-<mask id="sirah-topeng" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="${tinggi}"><g fill="none" stroke="#fff" stroke-linecap="round">${[345,330,315,300,285,270,255].map((w,i)=>`<path class="sirah-singkap" d="${jalur}" stroke-width="${w}" opacity="${[.12,.16,.22,.3,.4,.6,1][i]}"/>`).join('')}</g><rect class="sirah-penuh" width="400" height="${tinggi}" fill="#fff" opacity="0" style="transition:opacity 1.4s"/></mask></defs>
-<use href="#sirah-dunia" class="sirah-pudar"/><g mask="url(#sirah-topeng)"><use href="#sirah-dunia" class="sirah-warna"/></g>
+const kompas=`<svg viewBox="0 0 400 1400" aria-hidden="true"><g transform="translate(362 40)"><circle r="21" fill="#fffcf7" stroke="#78513d" stroke-width="1.5"/><path d="M0-15L5 0H-5Z" fill="#a94236"/><path d="M0 15L5 0H-5Z" fill="#d8c8b1"/></g><text x="362" y="78" text-anchor="middle" font-weight="800" font-size="13" fill="#78513d">Utara</text></svg>`;
+/** Dunia satu peta beserta jalannya yang belum ditempuh. Digambar pudar di halaman, dan berwarna di kanvas (kanvas.js). */
+const lukis=(isi,jalur,tinggi)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 ${tinggi}" aria-hidden="true">${isi}
 <path d="${jalur}" fill="none" stroke="#fffcf7" stroke-width="15" stroke-linecap="round" opacity=".92"/>
-<path d="${jalur}" fill="none" stroke="#b9a68d" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
-<path class="sirah-tinta" d="${jalur}" fill="none" stroke="#4a3327" stroke-width="6" stroke-linecap="round"/>
-<g class="sirah-pena" opacity="0" style="transition:opacity .3s"><path d="M0 0L7-17L17-7Z" fill="#d9a95b" stroke="#4a3327" stroke-width="2" stroke-linejoin="round"/><path d="M7-17L38-48L48-38L17-7Z" fill="#a94236" stroke="#4a3327" stroke-width="2" stroke-linejoin="round"/></g>${hias}</svg>`;
+<path d="${jalur}" fill="none" stroke="#b9a68d" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/></svg>`;
+/** Pena yang berjalan di ujung tinta; ujungnya di titik (0, 0). */
+export const PENA='<svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><g transform="translate(1 49)"><path d="M0 0L7-17L17-7Z" fill="#d9a95b" stroke="#4a3327" stroke-width="2" stroke-linejoin="round"/><path d="M7-17L38-48L48-38L17-7Z" fill="#a94236" stroke="#4a3327" stroke-width="2" stroke-linejoin="round"/></g></svg>';
 
 /* Pemandangan di kepala surat */
 const bingkai=(langit,i,dasar='var(--pasir2)')=>`<svg class="sirah-gambar sirah-warna" viewBox="0 0 400 274" aria-hidden="true"><rect width="400" height="274" fill="${langit}"/>${i}<rect y="249" width="400" height="25" fill="${dasar}"/></svg>`;
@@ -88,7 +85,7 @@ yatsrib:()=>benteng(48,0,1.1)+rumah(-56,0,38,32)+rumah(-8,2,34,28)+[[-64,4,1],[-
 
 /** Peta satu perjalanan: SVG, ruas jalan antarsurat, titik pemberhentian, dan tinggi kotaknya. */
 export function petaSirah(id,surat){
-  if(id==='hijrah')return{svg:lukis(isiPeta+LAUT,jalan,1400,kompas),segmen:SEGMEN,titik:surat.map(({x,y})=>({x,y})),tinggi:1400};
+  if(id==='hijrah')return{svg:lukis(isiPeta,jalan,1400),jalur:jalan,hias:kompas,tulisan:{teks:'Laut Merah',x:40,y:640},segmen:SEGMEN,titik:surat.map(({x,y})=>({x,y})),tinggi:1400};
   const JARAK=176,tinggi=surat.length*JARAK+70;
   const titik=surat.map((_,i)=>({x:i%2?282:112,y:110+i*JARAK}));
   const segmen=titik.slice(1).map((b,i)=>{const a=titik[i];return`M${a.x} ${a.y}C${a.x} ${a.y+110} ${b.x} ${b.y-110} ${b.x} ${b.y}`});
@@ -97,7 +94,7 @@ export function petaSirah(id,surat){
     +titik.map((t,i)=>P(i%2?`M0 ${t.y-60}Q120 ${t.y-110} 210 ${t.y-20}T0 ${t.y+90}Z`:`M400 ${t.y-60}Q280 ${t.y-110} 190 ${t.y-20}T400 ${t.y+90}Z`,'var(--pasir2)')).join('')
     +titik.map((t,i)=>T(i%2?98:302,t.y+34,1.08,TENGARA[surat[i].gambar]())).join('')
     +titik.slice(1).map((t,i)=>i%2?kurma(376,t.y-62,.6)+batu(352,t.y-60,.7):batu(24,t.y-62,.8)+batu(46,t.y-56,.5)).join('');
-  return{svg:lukis(isi,jalur,tinggi),segmen,titik,tinggi};
+  return{svg:lukis(isi,jalur,tinggi),jalur,segmen,titik,tinggi};
 }
 
 const LANGIT_SIANG=['#cfdfec','#eab98a','#f6e2bd'];
