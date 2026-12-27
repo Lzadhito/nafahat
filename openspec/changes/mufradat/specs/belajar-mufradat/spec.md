@@ -72,7 +72,11 @@ Pelajaran baru SHALL memuat paling banyak dua kata lain dari akar yang sama yang
 - **THEN** pelajaran tetap berjalan tanpa soal tambahan itu
 
 ### Requirement: Kata gabungan dipelajari per bagian
-Di surah yang arti kata intinya tersedia (`data/mufradat/inti.json`), sistem SHALL mengajarkan dan menguji kata inti dan imbuhan sebagai satuan terpisah, masing-masing dikenalkan sekali. Di surah lain kata tetap dipelajari utuh, dan susunannya ditampilkan sebagai keterangan. Arti yang disusun dengan bantuan AI MUST diberi keterangan bahwa ustadz belum memeriksanya.
+Di semua surah, sistem SHALL mengajarkan dan menguji kata inti dan imbuhan sebagai satuan terpisah. Satuan yang sudah dikenal dari surah mana pun MUST NOT dikenalkan lagi. Kata tanpa kata inti (huruf pembuka surah) dipelajari utuh. Kunci progres MUST NOT memuat arti, supaya koreksi arti tidak menghapus progres. Arti yang disusun dengan bantuan AI MUST diberi keterangan bahwa ustadz belum memeriksanya.
+
+#### Scenario: Semua kata satu surah sudah dikenal
+- **WHEN** pengguna membuka bagian yang seluruh satuannya sudah dikenal dari surah lain
+- **THEN** sesi berisi ulangan kata-kata bagian itu, lalu bagian itu tuntas
 
 #### Scenario: Uraikan kata
 - **WHEN** pelajaran memuat kata gabungan
@@ -80,4 +84,4 @@ Di surah yang arti kata intinya tersedia (`data/mufradat/inti.json`), sistem SHA
 
 #### Scenario: Kata gabungan dari pelajaran lama
 - **WHEN** kata gabungan yang dulu dipelajari utuh diulang
-- **THEN** yang ditanyakan adalah kata intinya, dengan tingkat dan jadwal yang berlanjut
+- **THEN** yang ditanyakan adalah kata intinya, dengan tingkat dan jadwal yang berlanjut, dan kata itu tetap menyala di mushaf

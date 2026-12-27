@@ -9,7 +9,8 @@ import { ATURAN_MUFRADAT, jatuhTempoHariIni, jumlahSisipan, lulusPenempatan, pil
 import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
 import { cocokKetik } from '../lib/mufradat/kata.js'
 import { susunMirip } from '../lib/mufradat/mirip.js'
-import { bagiPelajaran, bahanSurah, cariDikenal, hasilPerKata, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
+import { cariDikenal, hasilPerKata, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
+import { satuanSurah } from '../lib/mufradat/urai.js'
 import { catatSelesai, muatBonus, muatKartu, muatMirip, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
 
 const PETUNJUK = {
@@ -87,10 +88,10 @@ function HasilPenempatan(props) {
 /** Bahan tambahan tidak boleh menahan pelajaran: gagal atau terlalu lama berarti dilewati. */
 const atauLewati = (janji, ms = 6000) => Promise.race([janji.catch(() => null), new Promise((r) => setTimeout(() => r(null), ms))])
 
-/** Contoh kata seakar di ayat lain (untuk soal) dan, pada pelajaran baru, sampai 2 kata seakar beserta surahnya. */
-async function bahanSeakar(semua, baru) {
+/** Contoh kata seakar di ayat lain (untuk soal) dan sampai 2 kata seakar baru beserta surahnya. */
+async function bahanSeakar(semua) {
   const kata = semua.filter((k) => !k.imbuhan)
-  const [bonus, ...kartu] = await Promise.all([atauLewati(baru && kata.length ? muatBonus(kata) : Promise.resolve([])), ...kata.map((k) => atauLewati(muatKartu(k.lokasi)))])
+  const [bonus, ...kartu] = await Promise.all([atauLewati(kata.length ? muatBonus(kata) : Promise.resolve([])), ...kata.map((k) => atauLewati(muatKartu(k.lokasi)))])
   const contoh = [], dipakai = new Set()
   for (const k of kartu) {
     const c = k?.contoh.find((x) => x.arti && !dipakai.has(`${x.surah}:${x.a}`))
@@ -127,7 +128,7 @@ export default function MufradatPelajaran(props) {
     const surah = [...new Set(dipilih.map((kunci) => Number(r.kata[kunci].l.split(':')[0])))]
     const dimuat = await Promise.allSettled(surah.map(muatSurah))
     const data = new Map(dimuat.flatMap((h, i) => (h.status === 'fulfilled' ? [[surah[i], h.value]] : [])))
-    const kolam = [...data.values()].flatMap((d) => bahanSurah(d))
+    const kolam = [...data.values()].flatMap((d) => satuanSurah(d))
     const target = dipilih.map((kunci) => { const { l } = r.kata[kunci], d = data.get(Number(l.split(':')[0])); return d && cariDikenal(d, l, kunci) }).filter(Boolean)
     return { target, data, soal: susunMurajaah({ kata: target, kolam, status, benih }) }
   }
@@ -135,6 +136,13 @@ export default function MufradatPelajaran(props) {
     const lama = await siapkanLama(r, status, pilihLama(r.kata, r.hari_ini, ATURAN_MUFRADAT.maksMurajaah), benih)
     if (!lama.target.length) { setGalat('Kata yang perlu diulang belum bisa dimuat. Periksa sambungan, lalu coba lagi.'); return }
     setSesi({ jenis: 'murajaah', ...lama })
+  }
+  /** Semua kata bagian ini sudah dikenal (misalnya dari surah lain): cukup mengulang kata-katanya, lalu bagian ini tuntas. */
+  function sesiUlangBagian(r, status, bagian, d, dikenal) {
+    const milik = new Map(dikenal.map((k) => [k.kunci, k]))
+    const dipilih = pilihLama(Object.fromEntries(Object.entries(r.kata).filter(([kunci]) => milik.has(kunci))), r.hari_ini, ATURAN_MUFRADAT.maksMurajaah)
+    const target = dipilih.map((kunci) => milik.get(kunci))
+    setSesi({ jenis: 'murajaah', target, data: new Map([[bagian.surah, d]]), bagianTuntas: bagian.id, soal: susunMurajaah({ kata: target, kolam: satuanSurah(d), status, benih: `${bagian.id}-${r.hari_ini}-${r.xp_hari_ini}` }) })
   }
 
   async function siapkan() {
@@ -156,17 +164,18 @@ export default function MufradatPelajaran(props) {
     if (lanjut && (!bagian || jatuh >= ATURAN_MUFRADAT.maksMurajaah)) return sesiLamaSaja(r, status, benih)
     if (!bagian) { setGalat('Pelajaran tidak ditemukan.'); return }
     const d = await muatSurah(bagian.surah)
-    const daftar = bagiPelajaran(d, bagian)
-    const sudah = new Set(r?.selesai ?? [])
-    const pel = lanjut || !props.id.includes('~') ? daftar.find((p) => !sudah.has(p.id)) ?? daftar.at(-1) : daftar.find((p) => p.id === props.id)
-    if (!pel) { setGalat('Pelajaran tidak ditemukan.'); return }
-    const tuntas = daftar.every((p) => p.id === pel.id || sudah.has(p.id))
+    const { berikut: pel, dikenal, tuntasSesudah } = keadaanBagian(d, bagian, r?.kata)
+    if (!pel) {
+      if (dikenal.length) sesiUlangBagian(r, status, bagian, d, dikenal)
+      else setGalat('Pelajaran tidak ditemukan.')
+      return
+    }
     const [{ contoh, seakar, data }, lama] = await Promise.all([
-      bahanSeakar(pel.kata, !sudah.has(pel.id)),
+      bahanSeakar(pel.kata),
       lanjut ? siapkanLama(r, status, pilihLama(r.kata, r.hari_ini, jumlahSisipan(jatuh), pel.kata.map((k) => k.kunci)), benih) : { target: [], data: new Map(), soal: [] },
     ])
     const soalBaru = susunLatihan({ pelajaran: pel, data: d, status, dengar: !!r?.profil?.dengar, contoh, seakar })
-    setSesi({ jenis: 'pelajaran', pelajaran: pel.id, target: [...pel.kata, ...seakar, ...lama.target], data: new Map([...lama.data, ...data, [bagian.surah, d]]), bagianTuntas: tuntas ? bagian.id : null,
+    setSesi({ jenis: 'pelajaran', pelajaran: pel.id, target: [...pel.kata, ...seakar, ...lama.target], data: new Map([...lama.data, ...data, [bagian.surah, d]]), bagianTuntas: tuntasSesudah ? bagian.id : null,
       soal: sisipkanLama(soalBaru, lama.soal.filter((s) => s.jenis !== 'E5')) })
   }
   /** Tambahkan soal beda kata yang mirip di akhir sesi. Bila gagal dimuat (mis. luring), sesi berjalan tanpa soal ini. */
@@ -230,7 +239,7 @@ export default function MufradatPelajaran(props) {
                   <div class="flex items-center justify-center gap-3"><Arab class="text-5xl leading-relaxed">{s.kata.ar}</Arab><Show when={!s.kata.satuan}><TombolDengar lokasi={s.kata.lokasi} /></Show></div>
                   <p class="text-2xl font-bold">{s.kata.arti}</p>
                   <Show when={s.kata.seakar}><p class="text-sm opacity-70">Kata seakar dengan <Arab class="text-xl">{s.kata.seakar}</Arab></p></Show>
-                  <UraiKata surah={Number(s.kata.lokasi.split(':')[0])} kata={kataDiAyat(s.kata)} tampilUtuh={s.kata.satuan} lokasi={s.kata.lokasi} />
+                  <UraiKata kata={kataDiAyat(s.kata)} tampilUtuh={s.kata.satuan} lokasi={s.kata.lokasi} />
                   <KonteksAyat ayat={dataUntuk(s.kata)?.ayat.find((a) => a.a === s.kata.a)} p={s.kata.p} namaSurah={nama(s.kata)} />
                   <p class="text-xs opacity-60">{s.kata.satuan ? '' : 'Arti per kata: Quran Foundation · '}Terjemahan: Kemenag RI</p>
                 </div>

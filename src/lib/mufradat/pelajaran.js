@@ -1,8 +1,8 @@
 // Penyusun pelajaran: membagi satu bagian menjadi pelajaran pendek dan menyusun latihannya.
 // Murni dan deterministik (benih dari id pelajaran) supaya mudah diuji. Tanpa latihan berbicara.
-import { kunciKata, rapiArti, kerangka } from './kata.js'
+import { kunciKata, rapiArti, kerangka, maknaArti } from './kata.js'
 import { ATURAN_MUFRADAT } from './jadwal.js'
-import { bagianKata, NOMOR_AWAL, perInti, satuanDi, satuanSurah } from './urai.js'
+import { bagianKata, satuanKata, satuanSurah } from './urai.js'
 
 /** Pembangkit acak berbenih (mulberry32). */
 export function acakBerbenih(teks) {
@@ -33,15 +33,12 @@ export function kataSurah(data, dari = 1, sampai = Infinity) {
   return hasil
 }
 
-/** Yang dipelajari dari satu surah: kata inti dan imbuhan bila artinya tersedia, selain itu kata utuh. */
-export const bahanSurah = (data, dari, sampai) => (perInti(data) ? satuanSurah(data, dari, sampai) : kataSurah(data, dari, sampai))
-
 /**
  * Kata yang pernah dipelajari (lokasi + kunci tersimpan) di data surahnya; null bila tidak ada. Kata gabungan yang dulu
  * dipelajari utuh kini ditanyakan kata intinya, dengan kunci lama supaya tingkat dan jadwalnya berlanjut.
  */
 export function cariDikenal(data, lokasi, kunci) {
-  const satuan = perInti(data) ? satuanSurah(data) : []
+  const satuan = satuanSurah(data)
   const s = satuan.find((k) => k.kunci === kunci)
   if (s) return s
   const utuh = kataSurah(data).find((k) => k.lokasi === lokasi && k.kunci === kunci)
@@ -49,27 +46,56 @@ export function cariDikenal(data, lokasi, kunci) {
   return inti ? { ...inti, kunci } : utuh ?? null
 }
 
-/** Bagi satu bagian menjadi pelajaran berisi ≤ 4 kata (kemunculan pertama di bagian itu), urut mushaf. */
-export function bagiPelajaran(data, bagian) {
-  const terlihat = new Set()
-  const baru = []
-  for (const k of bahanSurah(data, bagian.dari, bagian.sampai)) if (!terlihat.has(k.kunci)) { terlihat.add(k.kunci); baru.push(k) }
-  const n = ATURAN_MUFRADAT.kataPerPelajaran
-  const awal = perInti(data) ? NOMOR_AWAL : 1
-  const hasil = []
-  for (let i = 0; i < baru.length; i += n) hasil.push({ id: `${bagian.id}~${awal + hasil.length}`, bagian: bagian.id, no: hasil.length + 1, kata: baru.slice(i, i + n) })
-  return hasil
+/** Nomor pelajaran per kata inti mulai dari 101, supaya tidak tertukar dengan pelajaran kata utuh yang sudah tercatat. */
+const NOMOR_AWAL = 101
+
+/**
+ * Keadaan belajar satu bagian menurut kata yang sudah dikenal (`kata` = ringkasan progres, per kunci).
+ * Satuan yang sudah dikenal dari surah mana pun tidak dikenalkan lagi, dan kata yang dulu dipelajari utuh
+ * dihitung mengenal kata intinya.
+ * @returns {{
+ *   jumlah: number, dikenal: object[],
+ *   berikut: {id: string, bagian: string, kata: object[]} | null, tuntasSesudah: boolean,
+ *   statusKata: (a: number, k: object) => 'selesai' | 'berikut' | 'terkunci' | 'tanpa',
+ * }} dikenal = satuan yang sudah dikenal, dengan kunci tempat tingkatnya tersimpan; berikut = pelajaran sesudah ini (≤ 4 satuan).
+ */
+export function keadaanBagian(data, bagian, kata = {}) {
+  const pernahUtuh = (k) => !!k.arti && kunciKata(k) in kata
+  const lama = new Map() // kunci satuan → kunci kata utuh yang dulu dipelajari
+  for (const ay of data.ayat) for (const k of ay.kata) {
+    if (pernahUtuh(k)) for (const s of satuanKata(data.surah, ay.a, k)) if (!s.imbuhan && !lama.has(s.kunci)) lama.set(s.kunci, kunciKata(k))
+  }
+  const kenal = (s) => s.kunci in kata || lama.has(s.kunci)
+  const pertama = new Map() // kemunculan pertama tiap satuan, urut mushaf
+  for (const s of satuanSurah(data, bagian.dari, bagian.sampai)) if (!pertama.has(s.kunci)) pertama.set(s.kunci, s)
+  const satuan = [...pertama.values()]
+  const dikenal = satuan.filter(kenal).map((s) => (s.kunci in kata ? s : { ...s, kunci: lama.get(s.kunci) }))
+  const baru = satuan.filter((s) => !kenal(s))
+  const isi = baru.slice(0, ATURAN_MUFRADAT.kataPerPelajaran)
+  // Hanya tempat pertama satuan itu yang dibingkai: imbuhan seperti ال ada di mana-mana.
+  const tempatBerikut = new Set(isi.map((s) => s.lokasi))
+  return {
+    jumlah: satuan.length, dikenal, tuntasSesudah: baru.length === isi.length,
+    berikut: isi.length ? { id: `${bagian.id}~${NOMOR_AWAL + dikenal.length}`, bagian: bagian.id, kata: isi } : null,
+    statusKata(a, k) {
+      const s = satuanKata(data.surah, a, k)
+      if (!s.length) return 'tanpa'
+      if (pernahUtuh(k) || s.every(kenal)) return 'selesai'
+      return tempatBerikut.has(s[0].lokasi) ? 'berikut' : 'terkunci'
+    },
+  }
 }
 
-/** Pengecoh: kata lain yang arti dan kerangkanya berbeda dari target dan dari satu sama lain. */
+/** Pengecoh: kata lain yang kerangkanya berbeda dan tidak berbagi makna dengan target maupun satu sama lain. */
 function pengecoh(target, kolam, n, acak) {
-  const dipakaiArti = new Set([rapiArti(target.arti)])
+  const dipakaiArti = new Set(maknaArti(target.arti))
   const dipakaiAr = new Set([kerangka(target.ar)])
   const hasil = []
   for (const k of kocok(kolam, acak)) {
-    const ra = rapiArti(k.arti), kr = kerangka(k.ar)
-    if (dipakaiArti.has(ra) || dipakaiAr.has(kr)) continue
-    dipakaiArti.add(ra); dipakaiAr.add(kr); hasil.push(k)
+    const makna = maknaArti(k.arti), kr = kerangka(k.ar)
+    if (makna.some((m) => dipakaiArti.has(m)) || dipakaiAr.has(kr)) continue
+    for (const m of makna) dipakaiArti.add(m)
+    dipakaiAr.add(kr); hasil.push(k)
     if (hasil.length === n) break
   }
   return hasil
@@ -84,7 +110,12 @@ const soalE8 = (t) => ({ jenis: 'E8', kata: t, kunci: [t.kunci] })
 function soalE5(daftar, acak) {
   const unik = []
   const artiAda = new Set(), arAda = new Set()
-  for (const k of daftar) { const ra = rapiArti(k.arti), kr = kerangka(k.ar); if (!artiAda.has(ra) && !arAda.has(kr)) { artiAda.add(ra); arAda.add(kr); unik.push(k) } }
+  for (const k of daftar) {
+    const makna = maknaArti(k.arti), kr = kerangka(k.ar)
+    if (makna.some((m) => artiAda.has(m)) || arAda.has(kr)) continue
+    for (const m of makna) artiAda.add(m)
+    arAda.add(kr); unik.push(k)
+  }
   if (unik.length < 3) return null
   return { jenis: 'E5', pasangan: unik, kanan: kocok(unik.map((k) => k.kunci), acak), kunci: unik.map((k) => k.kunci) }
 }
@@ -119,8 +150,11 @@ function soalE7(t, data, kolam, acak) {
 function soalE11(target, data, dinilai) {
   const ay = data.ayat.find((x) => x.a === target.a)
   const k = ay?.kata.find((x) => x.p === target.p)
-  const bagian = bagianKata(data.surah, k)
+  const bagian = bagianKata(k)
   if (bagian.length < 2 || bagian.some((b) => !b.arti)) return null
+  // لَيَقُولَنَّ punya dua bagian berarti "sungguh": tidak ada satu jawaban yang benar.
+  const makna = maknaArti(bagian[target.bagian].arti)
+  if (bagian.some((b, i) => i !== target.bagian && maknaArti(b.arti).some((m) => makna.includes(m)))) return null
   return { jenis: 'E11', kata: target, ayat: ay, bagian, benar: target.bagian, kunci: dinilai ? [target.kunci] : [], tanpaNilai: !dinilai }
 }
 /** Sampai dua soal uraikan kata dari kata-kata gabungan pelajaran ini: sekali imbuhannya, sekali kata intinya. */
@@ -131,8 +165,8 @@ function soalUraikan(T, data) {
     if (hasil.length === 2) break
     if (dipakai.has(t.lokasi)) continue
     const ay = data.ayat.find((x) => x.a === t.a)
-    const satuan = satuanDi(data, t.a, ay.kata.find((x) => x.p === t.p))
-    // Hanya yang sudah dikenalkan: satuan pelajaran ini, atau awalan di depannya (awalan selalu dikenalkan lebih dulu).
+    const satuan = satuanKata(data.surah, t.a, ay.kata.find((x) => x.p === t.p))
+    // Hanya yang sudah dikenalkan: satuan pelajaran ini, atau awalan di depannya (dikenalkan lebih dulu karena urut mushaf).
     const boleh = satuan.filter((s) => kunci.has(s.kunci) || (s.imbuhan && s.bagian < t.bagian))
     const target = boleh.find((s) => s.imbuhan === (hasil.length === 0)) ?? boleh[0]
     const soal = target && soalE11(target, data, kunci.has(target.kunci))
@@ -149,19 +183,20 @@ function soalUraikan(T, data) {
 export function susunLatihan({ pelajaran, data, status = {}, kolam, dengar = false, contoh = [], seakar = [] }) {
   const acak = acakBerbenih(pelajaran.id)
   const T = pelajaran.kata
-  const kol = kolam ?? bahanSurah(data)
-  const inti = perInti(data)
-  const utuh = inti ? kataSurah(data) : kol // soal di dalam ayat memakai bentuk kata apa adanya
-  const diAyat = (t) => { const k = inti && utuh.find((x) => x.lokasi === t.lokasi); return k ? { ...k, kunci: t.kunci } : t }
+  const kol = kolam ?? satuanSurah(data)
+  const utuh = kataSurah(data) // soal di dalam ayat dan soal dengar memakai bentuk kata apa adanya
+  const diAyat = (t) => ({ ...utuh.find((x) => x.lokasi === t.lokasi) ?? t, kunci: t.kunci })
+  const iDengar = dengar ? T.findLastIndex((t) => !t.imbuhan) : -1
   const hasil = []
   for (const [i, t] of T.entries()) {
     if (!status[t.kunci]) hasil.push({ jenis: 'E1', kata: t, kunci: [t.kunci], tanpaNilai: true })
-    hasil.push(soalE2(t, kol, acak, dengar && i === 1 && !t.satuan ? 'E4' : 'E2'))
+    hasil.push(soalE2(t, kol, acak))
+    if (i === iDengar) hasil.push(soalE2(diAyat(t), utuh, acak, 'E4'))
   }
   const e5 = soalE5(T, acak)
   if (e5) hasil.push(e5)
   for (const t of T.slice(0, 2)) hasil.push(soalE3(t, kol, acak))
-  if (inti) hasil.push(...soalUraikan(T, data))
+  hasil.push(...soalUraikan(T, data))
   const e6 = soalE6(diAyat(T.findLast((t) => !t.imbuhan) ?? T.at(-1)), data, utuh, acak)
   if (e6) hasil.push(e6)
   const e7 = soalE7(diAyat(T[0]), data, utuh, acak)
@@ -181,7 +216,7 @@ export function susunLatihan({ pelajaran, data, status = {}, kolam, dengar = fal
  */
 export function susunPenempatan({ data, bagian, n = ATURAN_MUFRADAT.penempatan.soal }) {
   const acak = acakBerbenih(`penempatan-${bagian.id}`)
-  const kolam = bahanSurah(data, bagian.dari, bagian.sampai)
+  const kolam = satuanSurah(data, bagian.dari, bagian.sampai)
   const unik = []
   const ada = new Set()
   for (const k of kolam) if (!ada.has(k.kunci)) { ada.add(k.kunci); unik.push(k) }

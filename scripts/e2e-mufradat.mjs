@@ -29,12 +29,10 @@ const sidik = (t) => createHash('sha256').update(t).digest('hex')
 const wr = (...args) => execFileSync('pnpm', ['wrangler', ...args], { stdio: 'pipe', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } })
 
 // Data uji per surah: kata dari Tanzil; arti penanda unik per kerangka kata.
-const artiKe = new Map() // kerangka → arti uji
-const arKe = new Map()   // arti uji → teks Arab
-// Al-Fatihah dipelajari per kata inti: arti kata inti dan imbuhan memakai data sungguhan di repo.
-const kataTanzil = (s, a) => tanzil[getSurahMeta(s).firstAyahId + a - 2].split(' ')
-const satuan1 = satuanSurah(tempelUrai({ surah: 1, ayat: [1, 2, 3, 4, 5, 6, 7].map((a) => ({ a, kata: kataTanzil(1, a).map((ar, i) => ({ p: i + 1, ar })) })) }))
-for (const s of satuan1) { artiKe.set(kerangka(s.ar), s.arti); arKe.set(s.arti, s.ar) }
+const artiKe = new Map() // kerangka kata utuh → arti uji
+// Pelajaran per kata inti: arti kata inti dan imbuhan memakai data sungguhan di repo.
+const artiSatuan = new Map() // teks satuan → arti
+const arSatuan = new Map()   // arti → teks satuan
 function dataUji(surah) {
   const m = getSurahMeta(surah)
   const ayat = []
@@ -42,7 +40,6 @@ function dataUji(surah) {
     const kata = tanzil[m.firstAyahId + a - 2].split(' ').map((ar, i) => {
       const k = kerangka(ar)
       if (!artiKe.has(k)) artiKe.set(k, `arti uji ${artiKe.size + 1}`)
-      arKe.set(artiKe.get(k), ar)
       return { p: i + 1, ar, arti: artiKe.get(k) }
     })
     ayat.push({ a, terjemah: `terjemah uji ayat ${a}`, kata })
@@ -58,7 +55,8 @@ for (const k of [...KATA_PELAJARAN_1.flatMap((l) => calonContoh(cariAkar(AKAR, l
   if (ayatPerlu.get(k.s) === null) continue
   ayatPerlu.set(k.s, (ayatPerlu.get(k.s) ?? new Set()).add(k.a))
 }
-const isiSurah = (s) => { const d = dataUji(s), perlu = ayatPerlu.get(s); return perlu ? { ...d, ayat: d.ayat.filter((x) => perlu.has(x.a)) } : d }
+const catatSatuan = (d) => { for (const s of satuanSurah(tempelUrai(d))) if (s.satuan && !artiSatuan.has(s.ar)) { artiSatuan.set(s.ar, s.arti); arSatuan.set(s.arti, s.ar) } }
+const isiSurah = (s) => { const d = dataUji(s), perlu = ayatPerlu.get(s); const isi = perlu ? { ...d, ayat: d.ayat.filter((x) => perlu.has(x.a)) } : d; catatSatuan(isi); return isi }
 
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
@@ -77,6 +75,7 @@ const browser = await chromium.launch()
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
 const halaman = await ctx.newPage()
 const p = halaman
+p.setDefaultTimeout(10000)
 const galatHalaman = []
 p.on('pageerror', (e) => { galatHalaman.push(e.message); console.log('  [pageerror]', e.message) })
 const fotoLuar = async (nama) => { if (o.gambar) { await tidur(400); mkdirSync(o.gambar, { recursive: true }); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 80 }) } }
@@ -99,7 +98,9 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
     const judul = (await p.locator('h2').first().innerText()).replace(/^Ulangi: /, '')
     jenis.add(judul)
     const arabBesar = async () => (await p.locator('.arab-quran.text-5xl').first().innerText()).trim()
-    const artiDari = (ar) => artiKe.get(kerangka(ar))
+    const artiUtuh = (ar) => artiKe.get(kerangka(ar))
+    const artiDari = (ar) => artiSatuan.get(ar) ?? artiUtuh(ar)
+    const pola = (arti) => new RegExp(`${arti.replace(/[()[\]?.*+]/g, '\\$&')}$`)
     if (judul === 'Kata baru' || judul === 'Kata seakar baru' || judul === 'Imbuhan baru') { if (judul === 'Imbuhan baru' && !cekRtl.has('foto')) { cekRtl.add('foto'); await foto('19-imbuhan-baru') } if (langkah === 0) await foto('2-kata-baru'); await p.getByRole('button', { name: 'Lanjut' }).click(); continue }
     if (judul === 'Pasangkan kata dengan artinya') {
       await foto('4-pasangkan')
@@ -109,27 +110,27 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
         await p.locator('.grid.grid-cols-2 > .grid').nth(1).getByRole('button', { name: artiDari(ar), exact: true }).click()
       }
     } else if (judul === 'Di ayat lain, apa arti kata yang ditandai?') {
-      const benar = artiDari((await p.locator('.rounded-box .arab-quran.rounded').innerText()).trim())
+      const benar = artiUtuh((await p.locator('.rounded-box .arab-quran.rounded').innerText()).trim())
       await foto('15-soal-ayat-lain')
-      await p.getByRole('radio').filter({ hasText: new RegExp(`${benar}$`) }).click()
+      await p.getByRole('radio').filter({ hasText: pola(benar) }).click()
       await p.getByRole('button', { name: 'Periksa' }).click()
     } else if (judul === 'Uraikan kata yang ditandai') {
       const arti = /“(.+)”/.exec(await p.getByText(/^Bagian mana/).innerText())[1]
       const opsi = p.locator('[data-uraikan]').getByRole('radio')
       const teks = (await opsi.allInnerTexts()).map((t) => t.trim())
       if (!cekRtl.has('E11')) { cekRtl.add('E11'); const kiri = await opsi.evaluateAll((el) => el.map((e) => e.getBoundingClientRect().left)); catat(kiri.every((x, i) => i === 0 || x < kiri[i - 1]), 'uraikan kata: bagian tersusun kanan-ke-kiri', teks.join(' + ')) }
-      const cocok = tempelUrai(dataUji(1)).ayat.flatMap((ay) => ay.kata).map((k) => bagianKata(1, k)).find((b) => b.length === teks.length && b.every((x, i) => x.ar === teks[i]))
+      const cocok = [1, 112].flatMap((s) => tempelUrai(dataUji(s)).ayat).flatMap((ay) => ay.kata).map((k) => bagianKata(k)).find((b) => b.length === teks.length && b.every((x, i) => x.ar === teks[i]))
       await opsi.nth(cocok.findIndex((b) => b.arti === arti)).click()
       await p.getByRole('button', { name: 'Periksa' }).click()
       await foto('20-uraikan')
     } else if (judul === 'Pilih arti kata ini') {
       const benar = artiDari(await arabBesar())
-      if (!sudahSalah) { await p.getByRole('radio').filter({ hasNotText: new RegExp(`${benar}$`) }).first().click(); sudahSalah = true } else await p.getByRole('radio').filter({ hasText: new RegExp(`${benar}$`) }).click()
+      if (!sudahSalah) { await p.getByRole('radio').filter({ hasNotText: pola(benar) }).first().click(); sudahSalah = true } else await p.getByRole('radio').filter({ hasText: pola(benar) }).click()
       if (jenis.size <= 2) await foto('3-pilih-arti')
       await p.getByRole('button', { name: 'Periksa' }).click()
     } else if (judul === 'Pilih kata Arab untuk arti ini') {
       const arti = (await p.locator('p.text-2xl').first().innerText()).replace(/[“”]/g, '')
-      const kk = kerangka(arKe.get(arti))
+      const kk = kerangka(arSatuan.get(arti))
       const opsi = p.getByRole('radio'); const n = await opsi.count()
       for (let i = 0; i < n; i++) if (kerangka(await opsi.nth(i).innerText()) === kk) { await opsi.nth(i).click(); break }
       await p.getByRole('button', { name: 'Periksa' }).click()
@@ -152,10 +153,10 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
     } else if (judul === 'Susun arti potongan ayat ini') {
       await foto('6-susun-arti')
       if (!cekRtl.has('E7')) { cekRtl.add('E7'); catat(await urutanRtl('p.text-center[dir=rtl]', p), 'susun arti: potongan ayat tersusun kanan-ke-kiri') }
-      for (const ar of (await p.locator('p.text-center .arab-quran').allInnerTexts()).map((t) => t.trim())) await p.locator('.flex-wrap.justify-center').getByRole('button', { name: artiDari(ar), exact: true }).click()
+      for (const ar of (await p.locator('p.text-center .arab-quran').allInnerTexts()).map((t) => t.trim())) await p.locator('.flex-wrap.justify-center').getByRole('button', { name: artiUtuh(ar), exact: true }).click()
       await p.getByRole('button', { name: 'Periksa' }).click()
     } else if (judul === 'Ketik arti kata ini') {
-      await p.getByPlaceholder(/Ketik artinya/).fill(artiDari(await arabBesar()).toUpperCase() + '!')
+      await p.getByPlaceholder(/Ketik artinya/).fill(artiDari(await arabBesar()).split(';')[0].toUpperCase() + '!')
       await foto('7-ketik-arti')
       await p.getByRole('button', { name: 'Periksa' }).click()
     } else if (judul === 'Kenali bedanya') { await foto('16-kenali-beda'); await p.getByRole('button', { name: 'Lanjut' }).click(); continue
@@ -187,9 +188,9 @@ try {
   await p.getByRole('heading', { name: /Al-Fatihah/ }).waitFor()
   // Peta "Mushaf bercahaya": ayat Al-Fatihah; hanya kata pelajaran 1 berbingkai, lainnya redup.
   await p.locator('.mushaf .mkata').first().waitFor()
-  const pelajaranDi = async (kelas) => new Set(await p.locator(`.mushaf ${kelas}`).evaluateAll((el) => el.map((e) => e.dataset.pelajaran)))
-  const berikut0 = await pelajaranDi('.mkata-berikut')
-  catat(berikut0.size === 1 && [...berikut0][0].endsWith('~101') && (await pelajaranDi('.mkata-selesai')).size === 0 && await p.locator('.mushaf .mkata-terkunci').count() > 0 && await p.locator('.mushaf button.mkata-terkunci').count() === 0,
+  const jumlahDi = (kelas) => p.locator(`.mushaf ${kelas}`).count()
+  const paham = async () => (await p.getByText(/kata sudah kamu pahami/).innerText()).split(' kata')[0]
+  catat(await jumlahDi('.mkata-berikut') === 3 && await jumlahDi('.mkata-selesai') === 0 && await paham() === '0 dari 30' && await p.locator('.mushaf .mkata-terkunci').count() > 0 && await p.locator('.mushaf button.mkata-terkunci').count() === 0,
     'peta dimulai dari Al-Fatihah; hanya pelajaran pertama terbuka', `${await p.locator('.mushaf .mkata').count()} kata`)
   catat(await p.locator('.nomor-ayat').count() === 7, 'tujuh ayat Al-Fatihah tampil')
   catat(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible(), 'tawaran tes penempatan Al-Fatihah tampil di awal')
@@ -211,7 +212,7 @@ try {
   await p.getByRole('dialog').waitFor({ state: 'detached' })
   await p.getByRole('button', { name: 'Lanjut' }).click()
   await p.locator('.mushaf .mkata-selesai').first().waitFor()
-  catat((await pelajaranDi('.mkata-berikut')).has([...berikut0][0].replace('~101', '~102')), 'kata pelajaran 1 menyala; pelajaran 2 berbingkai')
+  catat(await paham() === '4 dari 30' && await jumlahDi('.mkata-selesai') === 2 && await jumlahDi('.mkata-berikut') > 0, 'kata pelajaran 1 menyala; pelajaran 2 berbingkai')
   // Kartu Kata dari mushaf: kata kedua (akar ʾ-l-h) punya contoh di ayat lain.
   await p.locator('.mushaf button.mkata-selesai').nth(1).click()
   const dialog = p.getByRole('dialog')
@@ -243,7 +244,7 @@ try {
   catat(await p.getByText('+15 XP').isVisible(), 'pelajaran tanpa salah: bonus XP')
   await p.getByRole('button', { name: 'Lanjut' }).click()
   await p.locator('.mushaf .mkata-selesai').first().waitFor()
-  catat((await pelajaranDi('.mkata-selesai')).size === 2, 'dua pelajaran menyala di mushaf')
+  catat(await paham() === '8 dari 30', 'dua pelajaran menyala di mushaf')
   await foto('1b-jalur-menyala')
   // Kata lama jatuh tempo: masih lewat tombol yang sama. 8 kata → disisipkan (maks. 6); 12 kata → kata lama saja.
   const majukan = () => wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_kata SET jatuh_tempo = '2020-01-01' WHERE orang_id = 'dito'")
@@ -258,10 +259,11 @@ try {
     return n
   }
   majukan()
-  catat(await belajar() === 10 && (await pelajaranDi('.mkata-selesai')).size === 3, '8 kata jatuh tempo: 4 kata baru + 6 kata lama')
+  catat(await belajar() === 10 && await paham() === '12 dari 30', '8 kata jatuh tempo: 4 kata baru + 6 kata lama')
   catat(await p.getByRole('button', { name: /murajaah/i }).count() === 0, 'tidak ada tombol murajaah terpisah')
   // Beda kata yang mirip: rabb (1:2:3) dipasangkan dengan ilāh, dengan kutipan tafsir.
-  await p.locator('.mushaf button.mkata-selesai').nth(6).click()
+  const menyala = p.locator('.mushaf button.mkata-selesai')
+  await menyala.nth((await menyala.allInnerTexts()).findIndex((t) => kerangka(t) === 'رب')).click()
   const mirip = p.locator('[data-kata-mirip]')
   await mirip.waitFor()
   catat(await mirip.getByText('“Tuhan yang telah menciptakanmu dan memeliharamu”').count() === 1 && await mirip.getByText('“sesembahan mereka yang hak”').count() === 1 && await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth), 'Kartu Kata: kata yang mirip berdampingan dengan kutipan tafsir')
@@ -270,7 +272,7 @@ try {
   await dialog.getByRole('button', { name: 'Tutup kartu kata' }).click()
   await dialog.waitFor({ state: 'detached' })
   majukan()
-  catat(await belajar() === 12 && (await pelajaranDi('.mkata-selesai')).size === 3, '12 kata jatuh tempo: sesi berisi kata lama saja')
+  catat(await belajar() === 12 && await paham() === '12 dari 30', '12 kata jatuh tempo: sesi berisi kata lama saja')
 
   // Kata yang kukenal: daftar menurut tingkat.
   await p.getByRole('button', { name: /Kata yang kukenal/ }).click()
@@ -286,6 +288,16 @@ try {
   await p.getByRole('button', { name: /Al-Ikhlas/ }).click()
   await p.getByRole('heading', { name: /Al-Ikhlas/ }).waitFor()
   catat(await p.getByText(/pilihanmu/).isVisible(), 'pilihan surah menggantikan bagian aktif')
+  // Surah selain Al-Fatihah juga per kata inti; اللَّه dan ال yang sudah dikenal tidak dikenalkan lagi.
+  await p.locator('.mushaf .mkata-berikut').first().waitFor()
+  const awal112 = await paham()
+  await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+  const jenis112 = await jalaniPelajaran()
+  const baru112 = (await p.locator('ul > li').allInnerTexts()).slice(0, 4).join(' ')
+  catat(jenis112.has('Kata baru') && /berkata/.test(baru112) && !/Allah/.test(baru112), 'Al-Ikhlas: pelajaran per kata inti, tanpa mengulang yang sudah dikenal', awal112)
+  await foto('21-al-ikhlas')
+  await p.getByRole('button', { name: 'Lanjut' }).click()
+  await p.locator('.mushaf .mkata-selesai').first().waitFor()
   await p.getByRole('button', { name: 'Ganti' }).click()
   await p.getByRole('button', { name: /Al-Falaq/ }).click()
   await p.getByText(/kunci Quran Foundation belum dipasang/).waitFor()
@@ -294,7 +306,7 @@ try {
   await p.getByRole('button', { name: 'Kembali ke jalur bawaan' }).click()
   await p.getByRole('heading', { name: /Al-Fatihah/ }).waitFor()
   await p.locator('.mushaf .mkata').first().waitFor()
-  catat((await pelajaranDi('.mkata-selesai')).size === 3, 'kembali ke jalur bawaan; progres tetap')
+  catat(await paham() === '12 dari 30', 'kembali ke jalur bawaan; progres tetap')
 
   // Tes penempatan (pengguna baru): jawab semua benar → Al-Fatihah dilewati.
   const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
@@ -314,7 +326,7 @@ try {
   // Al-Fatihah yang sudah tuntas tetap bisa dipelajari per kata inti lewat Ganti.
   await p2.getByRole('button', { name: 'Ganti' }).click()
   await p2.getByRole('button', { name: /Al-Fatihah.*Pelajari lagi per kata inti/ }).click()
-  await p2.getByRole('heading', { name: 'Uraikan kata yang ditandai' }).or(p2.getByRole('heading', { name: /Imbuhan baru|Pilih arti kata ini/ })).first().waitFor()
+  await p2.getByRole('heading', { name: 'Uraikan kata yang ditandai' }).or(p2.getByRole('heading', { name: /Imbuhan baru|Kata baru|Pilih arti kata ini/ })).first().waitFor()
   catat(true, 'Al-Fatihah yang sudah tuntas bisa dipelajari lagi per kata inti')
   await ctx2.close()
   catat(galatHalaman.length === 0, 'tanpa galat halaman')

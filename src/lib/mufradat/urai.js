@@ -1,46 +1,35 @@
 // Belajar per kata inti: kata gabungan (وَإِيَّاكَ) diurai menjadi imbuhan (وَ) dan kata inti, dan masing-masing
-// menjadi satu satuan belajar. Berlaku untuk surah yang arti kata intinya sudah tersedia di data/mufradat/inti.json;
-// surah lain tetap per kata utuh, dengan uraian sebagai keterangan. Murni, supaya mudah diuji.
-import INTI from '../../../data/mufradat/inti.json' with { type: 'json' }
+// menjadi satu satuan belajar. Uraian dan arti kata inti ditempelkan Worker pada tiap kata (`u`). Kata tanpa arti
+// kata inti (huruf pembuka surah seperti الم) menjadi satu satuan utuh. Murni, supaya mudah diuji.
 import { imbuhan, PELAKU } from './imbuhan.js'
 import { kunciKata } from './kata.js'
 
-// Kunci di inti.json berbentuk NFC; urutan harakat di sumber tidak selalu begitu (tasydid sebelum fathah).
-const artiInti = (surah, lema) => INTI.surah[surah]?.kata[(lema ?? '').normalize('NFC')] ?? null
-
-/** Nomor pelajaran per kata inti mulai dari 101, supaya tidak tertukar dengan pelajaran kata utuh yang sudah selesai. */
-export const NOMOR_AWAL = 101
-
-/** Surah ini dipelajari per kata inti? (arti tersedia dan server mengirim uraian katanya) */
-export const perInti = (data) => !!INTI.surah[data.surah] && data.ayat.some((a) => a.kata.some((k) => k.u))
-export const adaInti = (surah) => !!INTI.surah[surah]
-
 /**
- * Bagian-bagian satu kata untuk ditampilkan: [{ar, arti, imbuhan, pelaku}] menurut urutan baca. `arti` kata inti
- * hanya ada di surah yang artinya tersedia. Kosong bila kata tidak punya uraian.
+ * Bagian-bagian satu kata untuk ditampilkan: [{ar, arti, imbuhan, pelaku, pasif}] menurut urutan baca.
+ * Kosong bila kata tidak punya uraian.
  */
-export function bagianKata(surah, k) {
+export function bagianKata(k) {
   return (k?.u ?? []).map((b) => {
     if (b.k) { const i = imbuhan(b.k, b.ar); return { ar: i.ar.startsWith('ـ') ? i.ar : b.ar, arti: i.arti, imbuhan: true } }
-    return { ar: b.ar, arti: artiInti(surah, b.lema)?.arti ?? null, imbuhan: false, pelaku: PELAKU[b.pelaku] ?? null }
+    // Kata dasar yang artinya sudah "di…" tidak perlu keterangan pasif lagi.
+    return { ar: b.ar ?? k.ar, arti: b.arti ?? null, imbuhan: false, pelaku: PELAKU[b.pelaku] ?? null, pasif: !!b.pasif && !/^di\p{L}/u.test(b.arti ?? '') }
   })
 }
 
-/** Satuan belajar dalam satu kata, menurut urutan baca. */
-function satuanKata(data, a, k) {
-  const dasar = { a, p: k.p, lokasi: `${data.surah}:${a}:${k.p}` }
-  return (k.u ?? []).flatMap((b, bagian) => {
-    const isi = b.k ? imbuhan(b.k, b.ar) : artiInti(data.surah, b.lema) && { ar: b.lema, ...artiInti(data.surah, b.lema) }
-    if (!isi) return []
-    const s = { ...dasar, satuan: true, imbuhan: !!b.k, bagian, ar: isi.ar, arti: isi.arti }
-    return [{ ...s, kunci: kunciKata(s) }]
+/**
+ * Satuan belajar dalam satu kata, menurut urutan baca. Kuncinya memakai lema atau kode imbuhan, bukan artinya,
+ * supaya koreksi arti oleh ustadz tidak menghapus progres.
+ */
+export function satuanKata(surah, a, k) {
+  const tempat = { a, p: k.p, lokasi: `${surah}:${a}:${k.p}` }
+  const satuan = (k.u ?? []).flatMap((b, bagian) => {
+    if (b.k) { const i = imbuhan(b.k, b.ar); return [{ ...tempat, satuan: true, imbuhan: true, bagian, ar: i.ar, arti: i.arti, kunci: `imbuhan|${i.kode}` }] }
+    return b.arti ? [{ ...tempat, satuan: true, imbuhan: false, bagian, ar: b.dasar, arti: b.arti, kunci: `inti|${b.lema}` }] : []
   })
+  return satuan.length || !k.arti ? satuan : [{ ...k, ...tempat, kunci: kunciKata(k) }]
 }
 
 /** Semua kemunculan satuan belajar di rentang ayat, urut mushaf. */
 export function satuanSurah(data, dari = 1, sampai = Infinity) {
-  return data.ayat.filter((ay) => ay.a >= dari && ay.a <= sampai).flatMap((ay) => ay.kata.flatMap((k) => satuanKata(data, ay.a, k)))
+  return data.ayat.filter((ay) => ay.a >= dari && ay.a <= sampai).flatMap((ay) => ay.kata.flatMap((k) => satuanKata(data.surah, ay.a, k)))
 }
-
-/** Satuan belajar pada satu kata (untuk menentukan kata mana yang sudah dipahami di mushaf). */
-export const satuanDi = (data, a, k) => satuanKata(data, a, k)

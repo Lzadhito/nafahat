@@ -64,7 +64,7 @@ export default function MufradatKenal() {
           <ul class="space-y-2">
             <For each={daftar()} fallback={<li class="py-4 text-center text-sm opacity-70">Belum ada kata di tingkat {TINGKAT[aktif()]}.</li>}>{(k) => (
               <li class="card bg-base-100" data-kata><div class="card-body flex-row items-center gap-3 p-3">
-                <div class="min-w-0 flex-1"><p class="font-bold">{k.kata?.arti ?? k.kunci.split('|')[1]}</p><p class="text-xs opacity-70">{tempat(k.l)} · {kapan(k.j)}</p></div>
+                <div class="min-w-0 flex-1"><p class="font-bold">{k.kata?.arti ?? '…'}</p><p class="text-xs opacity-70">{tempat(k.l)} · {kapan(k.j)}</p></div>
                 <Show when={k.kata}><span class="arab-quran text-3xl" lang="ar" dir="rtl">{k.kata.ar}</span></Show>
               </div></li>
             )}</For>

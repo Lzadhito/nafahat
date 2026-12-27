@@ -1,21 +1,40 @@
-// Menempelkan uraian kata (imbuhan + kata inti) ke data surah saat dikirim; cache D1 tetap berisi data sumber apa adanya.
-import { URAI } from './data/urai.js'
+// Menempelkan uraian kata (imbuhan + kata inti dan artinya) ke data surah saat dikirim; cache D1 tetap berisi data sumber apa adanya.
+import INTI from '../data/mufradat/inti.json' with { type: 'json' }
+import { LEMA, URAI } from './data/urai.js'
 
-/** Uraian satu surah: Map "ayat:kata" → [{k, ar}] untuk imbuhan, [{ar, pelaku?, lema?}] untuk kata inti. */
-export function uraiSurah(surah) {
+/** Teks uraian satu surah per ayat; kosong bila surah tidak ada. */
+function ayatUrai(surah) {
   const i = URAI.indexOf(`\n${surah}\t`)
-  if (i < 0) return new Map()
-  const [, ...daftar] = URAI.slice(i + 1, URAI.indexOf('\n', i + 1)).split('\t')
-  return new Map(daftar.map((x) => {
-    const [lokasi, isi] = x.split(' ')
-    return [lokasi, isi.split('/').map((b) => {
-      const [kode, ar, lema] = b.split('=')
-      return kode.startsWith('*') ? { ar, ...(kode.length > 1 && { pelaku: kode.slice(1) }), ...(lema && { lema }) } : { k: kode, ar }
-    })]
-  }))
+  return i < 0 ? [] : URAI.slice(i + 1, URAI.indexOf('\n', i + 1)).split('\t').slice(1)
 }
 
+/** Satu kata → [{k, ar}] untuk imbuhan, [{ar?, pelaku?, pasif?, lema?, dasar?, arti?}] untuk kata inti (tanpa `ar` = sama dengan katanya; `dasar` = bentuk yang dipelajari). */
+const bacaKata = (isi) => isi.split('/').map((b) => {
+  const [kode, ar, no] = b.split('=')
+  if (kode[0] !== '*') return { k: kode, ar }
+  const hasil = {}
+  if (ar) hasil.ar = ar
+  const pasif = kode.endsWith('!'), pelaku = kode.slice(1, pasif ? -1 : undefined)
+  if (pelaku) hasil.pelaku = pelaku
+  if (pasif) hasil.pasif = true
+  if (no) {
+    const lema = LEMA[parseInt(no, 36)], [arti, dasar = lema] = INTI.kata[lema]
+    hasil.lema = lema; hasil.dasar = dasar; hasil.arti = arti
+  }
+  return hasil
+})
+
+/** Uraian satu surah: [ayat][kata], keduanya mulai dari 0. */
+export const uraiSurah = (surah) => ayatUrai(surah).map((x) => x.split(' ').map(bacaKata))
+
+/** Uraian satu kata; null bila tidak ada. */
+export function uraiKata(surah, a, p) {
+  const isi = ayatUrai(surah)[a - 1]?.split(' ')[p - 1]
+  return isi ? bacaKata(isi) : null
+}
+
+/** Data surah dengan uraian `u` di tiap kata. */
 export function tempelUrai(data) {
   const urai = uraiSurah(data.surah)
-  return { ...data, ayat: data.ayat.map((ay) => ({ ...ay, kata: ay.kata.map((k) => { const u = urai.get(`${ay.a}:${k.p}`); return u ? { ...k, u } : k }) })) }
+  return { ...data, ayat: data.ayat.map((ay) => ({ ...ay, kata: ay.kata.map((k) => { const u = urai[ay.a - 1]?.[k.p - 1]; return u ? { ...k, u } : k }) })) }
 }

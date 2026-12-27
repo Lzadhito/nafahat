@@ -4,10 +4,10 @@ import { Arab, TombolDengar } from './AyatKata.jsx'
 
 /**
  * Uraian satu kata di ayat: imbuhan dan kata inti berdampingan (kanan ke kiri), masing-masing dengan artinya.
- * props: surah, kata ({ar, u}), lokasi (untuk bacaan; boleh kosong), tampilUtuh.
+ * props: kata ({ar, u}), lokasi (untuk bacaan; boleh kosong), tampilUtuh.
  */
 export default function UraiKata(props) {
-  const bagian = () => bagianKata(props.surah, props.kata)
+  const bagian = () => bagianKata(props.kata)
   return (
     <Show when={bagian().length > 1 || (props.tampilUtuh && bagian().length === 1)}>
       <div class="rounded-box border-2 border-base-300 p-3 text-center" data-urai>
@@ -18,7 +18,8 @@ export default function UraiKata(props) {
           <For each={bagian()}>{(b) => (
             <div class={`min-w-16 max-w-32 rounded-xl px-3 py-1 ${b.imbuhan ? 'bg-base-200' : 'bg-accent/30'}`}>
               <Arab class="text-2xl">{b.ar}</Arab>
-              <p class="text-xs font-bold" dir="ltr">{b.arti ?? 'kata inti'}</p>
+              <p class="text-xs font-bold" dir="ltr">{b.arti ?? '–'}</p>
+              <Show when={b.pasif}><p class="text-xs opacity-70" dir="ltr">bentuk pasif (di…)</p></Show>
               <Show when={b.pelaku}><p class="text-xs opacity-70" dir="ltr">pelaku: {b.pelaku}</p></Show>
             </div>
           )}</For>
