@@ -273,8 +273,16 @@ button.kata:active { background: var(--color-base-300); }
 .sirah-gambar { display: block; width: 100%; height: auto; }
 .sirah-peta { position: relative; overflow: clip; }
 .sirah-peta svg { display: block; }
-.sirah-peta > div > svg { width: 100%; height: auto; }
+.sirah-peta > div:not(.sirah-pena) > svg { width: 100%; height: auto; }
 .sirah-peta { flex: none; }
+.sirah-kanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sirah-tinta { position: absolute; left: 0; top: 0; width: 0; pointer-events: none; will-change: transform; }
+.sirah-bercak { position: absolute; inset: 0; pointer-events: none; transition: opacity .45s; }
+.sirah-bercak canvas { position: absolute; opacity: 0; transition: opacity .5s; will-change: opacity; }
+.sirah-bercak .tampak { opacity: 1; }
+.sirah-bercak.usai { opacity: 0; }
+.sirah-hias { position: absolute; inset: 0; width: 100%; pointer-events: none; }
+.sirah-pena { position: absolute; left: -1px; top: -49px; opacity: 0; transition: opacity .3s; will-change: transform; pointer-events: none; }
 .sirah-henti { position: absolute; translate: -50% -50%; width: 7.4rem; display: grid; justify-items: center; gap: .25rem; cursor: pointer; }
 .sirah-henti .ik { width: 60px; height: 60px; display: grid; place-items: center; transition: scale .3s; }
 .sirah-henti .nm { background: var(--color-base-200); border: 1.5px solid var(--tepi); border-radius: .5rem; padding: .1rem .6rem; font-weight: 800; font-size: .9rem; line-height: 1.4; white-space: nowrap; box-shadow: var(--bayang-kertas); }
