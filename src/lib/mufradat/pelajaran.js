@@ -2,6 +2,7 @@
 // Murni dan deterministik (benih dari id pelajaran) supaya mudah diuji. Tanpa latihan berbicara.
 import { kunciKata, rapiArti, kerangka, maknaArti } from './kata.js'
 import { ATURAN_MUFRADAT } from './jadwal.js'
+import { pengecohMirip } from './pengecoh.js'
 import { satuanKata, satuanSurah } from './urai.js'
 
 /** Pembangkit acak berbenih (mulberry32). */
@@ -106,7 +107,16 @@ const pilihAr = (t, kolam, acak) => kocok([t, ...pengecoh(t, kolam, 3, acak)], a
 
 function soalE2(t, kolam, acak, jenis = 'E2') { return { jenis, kata: t, pilihan: pilihArti(t, kolam, acak), benar: t.arti, kunci: [t.kunci] } }
 function soalE3(t, kolam, acak) { return { jenis: 'E3', kata: t, pilihan: pilihAr(t, kolam, acak), benar: t.kunci, kunci: [t.kunci] } }
-const soalE8 = (t) => ({ jenis: 'E8', kata: t, kunci: [t.kunci] })
+/**
+ * Pilih arti di antara kata yang bentuknya mirip. Pengganti soal ketik arti: satu kata bisa diartikan dengan banyak cara,
+ * jadi jawaban ketikan yang masuk akal sering disalahkan. Kolam yang terlalu kecil dilengkapi pengecoh biasa.
+ */
+function soalE8(t, kolam, acak) {
+  const mirip = pengecohMirip(t, kocok(kolam, acak), 3)
+  const makna = new Set(mirip.flatMap((k) => maknaArti(k.arti)))
+  const sisa = pengecoh(t, kolam.filter((k) => !maknaArti(k.arti).some((m) => makna.has(m))), 3 - mirip.length, acak)
+  return { jenis: 'E8', kata: t, pilihan: kocok([t, ...mirip, ...sisa], acak).map(({ ar, arti }) => ({ ar, arti })), benar: t.arti, kunci: [t.kunci] }
+}
 function soalE5(daftar, acak) {
   const unik = []
   const artiAda = new Set(), arAda = new Set()
@@ -214,7 +224,7 @@ export function susunLatihan({ pelajaran, data, status = {}, kolam, dengar = fal
   // Kata baru seakar: diperkenalkan lalu diuji dua arah, dan ikut dinilai seperti kata pelajaran.
   for (const t of seakar) hasil.push({ jenis: 'E1', kata: t, kunci: [t.kunci], tanpaNilai: true }, soalE2(t, kol, acak))
   for (const t of seakar) hasil.push(soalE3(t, kol, acak))
-  for (const t of T.filter((t, i) => i % 2 === 0 && !t.imbuhan)) hasil.push(soalE8(t))
+  for (const t of T.filter((t, i) => i % 2 === 0 && !t.imbuhan)) hasil.push(soalE8(t, kol, acak))
   return hasil
 }
 
@@ -255,7 +265,7 @@ export function susunMurajaah({ kata, kolam, status = {}, benih = 'murajaah' }) 
   const hasil = []
   for (const t of kata) {
     const tk = status[t.kunci] ?? 1
-    hasil.push(tk >= 3 && !t.imbuhan ? soalE8(t) : tk >= 2 ? soalE3(t, kolam, acak) : soalE2(t, kolam, acak))
+    hasil.push(tk >= 3 && !t.imbuhan ? soalE8(t, kolam, acak) : tk >= 2 ? soalE3(t, kolam, acak) : soalE2(t, kolam, acak))
   }
   for (let i = 0; i + 3 <= kata.length; i += 4) { const e5 = soalE5(kata.slice(i, i + 4), acak); if (e5) hasil.push(e5) }
   return kocok(hasil, acak)
