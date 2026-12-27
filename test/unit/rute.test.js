@@ -34,10 +34,12 @@ describe('Router: sedikit layar untuk HP', () => {
     expect(rute.lembar('/kata/pilih').induk).toBe('/kata')
     expect(rute.lembar('/koreksi')).toEqual({ judul: 'Buku koreksi', induk: '/' })
     for (const k of ['/kelas', '/kelas/pekan', '/kelas/orang', '/kelas/matn', '/kelas/laporan']) expect(rute.lembar(k)).toEqual({ judul: 'Kelola kelas', induk: '/' })
-    for (const tab of ['/', '/kata']) expect(rute.lembar(tab)).toBeNull()
+    expect(rute.lembar('/sirah/hijrah')).toEqual({ judul: 'Perjalanan Hijrah', induk: '/sirah' })
+    expect(rute.lembar('/sirah/hijrah/3').induk).toBe('/sirah/hijrah')
+    for (const tab of ['/', '/kata', '/sirah']) expect(rute.lembar(tab)).toBeNull()
   })
-  it('tab bawah hanya dua fitur utama, sama untuk semua peran', () => {
-    expect(rute.tabUntuk().map((x) => [x.j, x.t])).toEqual([['/', 'Matn'], ['/kata', 'Mufradat']])
+  it('tab bawah hanya tiga fitur utama, sama untuk semua peran', () => {
+    expect(rute.tabUntuk().map((x) => [x.j, x.t])).toEqual([['/', 'Matn'], ['/kata', 'Mufradat'], ['/sirah', 'Sirah']])
     expect(rute.segmenKelas(['ustadz']).map((s) => s.k)).toEqual(['pekan', 'matn'])
     expect(rute.segmenKelas(['admin']).map((s) => s.k)).toEqual(['pekan', 'orang', 'matn', 'laporan'])
   })

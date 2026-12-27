@@ -1,5 +1,5 @@
 // Router hash sederhana: #/jalur/bagian. Tautan masuk (#t=…) ditangani di api.js sebelum router jalan.
-// Aplikasi hanya untuk HP. Dua tab untuk semua peran, satu per fitur utama: Matn (setoran) dan Mufradat.
+// Aplikasi hanya untuk HP. Tiga tab untuk semua peran, satu per fitur utama: Matn (setoran), Mufradat, dan Sirah.
 // Sisanya lembar layar penuh (tanpa tab): kerja fokus, arsip (Buku koreksi), dan pengelolaan (Kelola kelas).
 import { createSignal } from 'solid-js'
 
@@ -40,6 +40,8 @@ export function lembar(j) {
   if (j === '/kata/kenal') return { judul: 'Kata yang kukenal', induk: '/kata' }
   if (j === '/kata/atur') return { judul: 'Pengaturan belajar', induk: '/kata' }
   if (j === '/kata/sumber') return { judul: 'Sumber dan atribusi', induk: '/kata' }
+  if (j === '/sirah/sumber') return { judul: 'Sumber sirah', induk: '/sirah' }
+  if (b[0] === 'sirah' && b[1] === 'hijrah') return b[2] ? { judul: `Surat ${b[2]}`, induk: '/sirah/hijrah' } : { judul: 'Perjalanan Hijrah', induk: '/sirah' }
   if (j === '/uji') return { judul: 'Uji rekam (fase 0)', induk: '/akun' }
   if (j === '/koreksi') return { judul: 'Buku koreksi', induk: '/' }
   if (b[0] === 'koreksi' && b[1]) return { judul: 'Hasil koreksi', induk: '/koreksi' }
@@ -53,6 +55,7 @@ export function lembar(j) {
 export const tabUntuk = () => [
   { j: '/', t: 'Matn' },
   { j: '/kata', t: 'Mufradat' },
+  { j: '/sirah', t: 'Sirah' },
 ]
 export const tabAktif = (j, tab) => (tab === '/' ? j === '/' : j === tab || j.startsWith(tab + '/'))
 

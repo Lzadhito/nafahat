@@ -1,0 +1,250 @@
+{
+ "buku": {
+  "judul": "Ar-Rahiq Al-Makhtum",
+  "penulis": "Shafiyyurrahman Al-Mubarakfuri",
+  "tautan": "https://turath.io/book/9820"
+ },
+ "bagian": [
+  {
+   "judul": "Sebelum kenabian",
+   "perjalanan": [
+    {
+     "no": 1,
+     "judul": "Arab sebelum Islam",
+     "isi": "Suku, kekuasaan, agama, dan akhlak bangsa Arab",
+     "hlm": 9,
+     "page": 7
+    },
+    {
+     "no": 2,
+     "judul": "Empat puluh tahun pertama",
+     "isi": "Nasab, kelahiran, Khadijah, pembangunan Ka’bah",
+     "hlm": 39,
+     "page": 37
+    }
+   ]
+  },
+  {
+   "judul": "Masa Makkah",
+   "perjalanan": [
+    {
+     "no": 3,
+     "judul": "Wahyu pertama",
+     "isi": "Gua Hira, Jibril, dan perintah berdakwah",
+     "hlm": 55,
+     "page": 53
+    },
+    {
+     "no": 4,
+     "judul": "Dakwah diam-diam",
+     "isi": "Orang-orang pertama yang beriman",
+     "hlm": 65,
+     "page": 63
+    },
+    {
+     "no": 5,
+     "judul": "Dakwah terang-terangan",
+     "isi": "Bukit Shafa, Habasyah, Hamzah, dan Umar",
+     "hlm": 68,
+     "page": 66
+    },
+    {
+     "no": 6,
+     "judul": "Boikot dan tahun duka",
+     "isi": "Tiga tahun di lembah, wafatnya Abu Thalib dan Khadijah",
+     "hlm": 97,
+     "page": 95
+    },
+    {
+     "no": 7,
+     "judul": "Dakwah ke luar Makkah",
+     "isi": "Thaif, kabilah-kabilah, enam orang dari Yatsrib",
+     "hlm": 113,
+     "page": 111
+    },
+    {
+     "no": 8,
+     "judul": "Isra dan Mikraj",
+     "isi": "Waktu dan peristiwanya",
+     "hlm": 124,
+     "page": 122
+    },
+    {
+     "no": 9,
+     "judul": "Dua baiat Aqabah",
+     "isi": "Janji yang membuka jalan ke Madinah",
+     "hlm": 129,
+     "page": 127
+    },
+    {
+     "no": 10,
+     "judul": "Hijrah",
+     "isi": "Dari Makkah ke Madinah",
+     "hlm": 140,
+     "page": 138,
+     "id": "hijrah"
+    }
+   ]
+  },
+  {
+   "judul": "Madinah, sampai Hudaibiyah",
+   "perjalanan": [
+    {
+     "no": 11,
+     "judul": "Membangun masyarakat baru",
+     "isi": "Masjid Nabawi dan persaudaraan",
+     "hlm": 158,
+     "page": 156
+    },
+    {
+     "no": 12,
+     "judul": "Badar",
+     "isi": "Izin berperang dan perang besar pertama",
+     "hlm": 175,
+     "page": 172
+    },
+    {
+     "no": 13,
+     "judul": "Antara Badar dan Uhud",
+     "isi": "Bani Qainuqa dan ekspedisi lain",
+     "hlm": 211,
+     "page": 207
+    },
+    {
+     "no": 14,
+     "judul": "Uhud",
+     "isi": "Pasukan pemanah dan keadaan terjepit",
+     "hlm": 224,
+     "page": 220
+    },
+    {
+     "no": 15,
+     "judul": "Antara Uhud dan Khandaq",
+     "isi": "Raji’, Bi’r Ma’unah, Bani Nadhir",
+     "hlm": 264,
+     "page": 259
+    },
+    {
+     "no": 16,
+     "judul": "Khandaq dan Bani Quraizhah",
+     "isi": "Perang Ahzab dan sesudahnya",
+     "hlm": 275,
+     "page": 270
+    },
+    {
+     "no": 17,
+     "judul": "Bani Musthaliq",
+     "isi": "Kaum munafik dan berita bohong tentang Aisyah",
+     "hlm": 298,
+     "page": 291
+    },
+    {
+     "no": 18,
+     "judul": "Hudaibiyah",
+     "isi": "Baiat Ridwan dan perjanjian",
+     "hlm": 308,
+     "page": 301
+    }
+   ]
+  },
+  {
+   "judul": "Madinah, sampai Makkah dibuka",
+   "perjalanan": [
+    {
+     "no": 19,
+     "judul": "Surat kepada para raja",
+     "isi": "Najasyi, Kisra, Kaisar, dan lainnya",
+     "hlm": 319,
+     "page": 312
+    },
+    {
+     "no": 20,
+     "judul": "Khaibar",
+     "isi": "Benteng-benteng Khaibar",
+     "hlm": 331,
+     "page": 324
+    },
+    {
+     "no": 21,
+     "judul": "Umrah qadha",
+     "isi": "Kembali ke Makkah untuk umrah",
+     "hlm": 348,
+     "page": 341
+    },
+    {
+     "no": 22,
+     "judul": "Mu’tah",
+     "isi": "Tiga panglima dan Khalid bin Walid",
+     "hlm": 355,
+     "page": 348
+    },
+    {
+     "no": 23,
+     "judul": "Makkah dibuka",
+     "isi": "Ka’bah dibersihkan dari berhala",
+     "hlm": 362,
+     "page": 355
+    }
+   ]
+  },
+  {
+   "judul": "Madinah, sampai wafat",
+   "perjalanan": [
+    {
+     "no": 24,
+     "judul": "Hunain dan Thaif",
+     "isi": "Perang, pengepungan, dan pembagian ghanimah",
+     "hlm": 379,
+     "page": 372
+    },
+    {
+     "no": 25,
+     "judul": "Tabuk",
+     "isi": "Perjalanan jauh dan yang tidak ikut",
+     "hlm": 394,
+     "page": 387
+    },
+    {
+     "no": 26,
+     "judul": "Delegasi berdatangan",
+     "isi": "Kabilah-kabilah masuk Islam",
+     "hlm": 408,
+     "page": 401
+    },
+    {
+     "no": 27,
+     "judul": "Haji Wada’",
+     "isi": "Haji perpisahan",
+     "hlm": 420,
+     "page": 413
+    },
+    {
+     "no": 28,
+     "judul": "Wafatnya Nabi ﷺ",
+     "isi": "Pekan terakhir beliau",
+     "hlm": 426,
+     "page": 419
+    }
+   ]
+  },
+  {
+   "judul": "Penutup",
+   "perjalanan": [
+    {
+     "no": 29,
+     "judul": "Rumah tangga Nabi ﷺ",
+     "isi": "Para istri dan keluarga beliau",
+     "hlm": 434,
+     "page": 427
+    },
+    {
+     "no": 30,
+     "judul": "Sifat dan akhlak beliau",
+     "isi": "Rupa dan akhlak mulia",
+     "hlm": 440,
+     "page": 433
+    }
+   ]
+  }
+ ]
+}

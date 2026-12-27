@@ -66,6 +66,10 @@ Aturan: lapis berharakat hanya diisi bila kata cocok persis (kunci ketat) dengan
 
 Harakat halaman setoran terbuka untuk murid hanya sesudah setorannya terkirim (`worker/cek.js`). Yang tampil hanya kata berharakat dari mushaf atau yang sudah disetujui ustadz. Spesifikasi: `openspec/changes/cek-sendiri/`.
 
+## Sirah
+
+Tab Sirah: 30 perjalanan mengikuti urutan Ar-Rahiq Al-Makhtum (`data/sirah/perjalanan.json`), baru perjalanan 10 (Hijrah) yang berisi: 9 surat di `data/sirah/hijrah.json`. Setiap adegan wajib punya `jenis` dan halaman buku; `s` wajib punya nomor hadis dan `q` wajib punya ayat (dijaga `test/unit/sirah.test.js`). Teksnya ditulis ulang, bukan salinan buku, dan belum diperiksa ustadz. Gambar (`src/lib/sirah/gambar.js`) hanya memuat tempat dan benda. Uji alurnya: `pnpm build && pnpm test:sirah`. Spesifikasi: `openspec/changes/sirah/`.
+
 ## Mengisi matn Al-Wasithiyyah
 
 ```sh

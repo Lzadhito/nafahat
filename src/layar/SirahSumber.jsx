@@ -1,0 +1,28 @@
+import { For } from 'solid-js'
+import { BUKU, JENIS } from '../lib/sirah/isi.js'
+
+const ARTI = {
+  q: 'Ayat yang berkaitan dengan peristiwa itu. Teks dan terjemahan Kementerian Agama RI dari QuranEnc.com.',
+  s: 'Diceritakan ulang dari Sahih al-Bukhari, dengan nomor hadisnya.',
+  k: 'Dari Ar-Rahiq Al-Makhtum, dengan halamannya. Sanadnya belum diperiksa satu per satu.',
+  d: 'Kisah atau tanggal yang dinilai berbeda oleh para ulama. Perbedaannya disebutkan.',
+}
+
+/** Sumber sirah dan arti label pada setiap adegan. */
+export default function SirahSumber() {
+  return (
+    <div class="space-y-4">
+      <div role="note" class="alert alert-warning text-sm">Isi Sirah belum diperiksa ustadz.</div>
+      <div class="card bg-base-100"><div class="card-body gap-1 p-4">
+        <h2 class="text-lg font-bold">{BUKU.judul}</h2>
+        <p>Karya {BUKU.penulis}, cetakan Dar wa Maktabah Al-Hilal. Urutan perjalanan dan judul surat mengikuti bab-bab buku ini. Nomor halamannya bisa berbeda dari cetakan lain.</p>
+        <a class="link" href={BUKU.tautan} target="_blank" rel="noreferrer">Baca teks Arabnya di Turath</a>
+      </div></div>
+      <p>Ceritanya ditulis ulang dengan bantuan AI, bukan terjemahan kata demi kata. Ucapan dalam tanda petik adalah maknanya. Setiap adegan punya label dan tautan supaya bisa dicek langsung.</p>
+      <dl class="space-y-3">
+        <For each={Object.keys(JENIS)}>{(j) => <div><dt><span class={`sirah-cap sirah-${j}`}>{JENIS[j]}</span></dt><dd class="mt-1">{ARTI[j]}</dd></div>}</For>
+      </dl>
+      <p>Peta dan gambar hanya memuat tempat dan benda. Letak Jalur pesisir adalah perkiraan, dan jarak di sekitar Makkah diperbesar.</p>
+    </div>
+  )
+}
