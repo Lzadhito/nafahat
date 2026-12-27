@@ -124,13 +124,15 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
       await foto('15-soal-ayat-lain')
       await p.getByRole('radio').filter({ hasText: pola(benar) }).click()
       await p.getByRole('button', { name: 'Periksa' }).click()
-    } else if (judul === 'Uraikan kata yang ditandai') {
-      const arti = /“(.+)”/.exec(await p.getByText(/^Bagian mana/).innerText())[1]
-      const opsi = p.locator('[data-uraikan]').getByRole('radio')
-      const teks = (await opsi.allInnerTexts()).map((t) => t.trim())
-      if (!cekRtl.has('E11')) { cekRtl.add('E11'); const kiri = await opsi.evaluateAll((el) => el.map((e) => e.getBoundingClientRect().left)); catat(kiri.every((x, i) => i === 0 || x < kiri[i - 1]), 'uraikan kata: bagian tersusun kanan-ke-kiri', teks.join(' + ')) }
-      const cocok = [1, 112, 79].flatMap((s) => tempelUrai(dataUji(s)).ayat).flatMap((ay) => ay.kata).map((k) => bagianKata(k)).find((b) => b.length === teks.length && b.every((x, i) => x.ar === teks[i]))
-      await opsi.nth(cocok.findIndex((b) => b.arti === arti)).click()
+    } else if (judul === 'Apa arti bagian yang ditandai?') {
+      const tanda = p.locator('[data-ditandai]')
+      const teks = await tanda.innerText(), kataUtuh = await tanda.locator('..').innerText()
+      const k = [1, 112, 79].flatMap((s) => tempelUrai(dataUji(s)).ayat).flatMap((ay) => ay.kata).find((x) => x.u?.length > 1 && x.u.map((b) => b.ar).join('') === kataUtuh)
+      if (!k) throw new Error(`Kata bertanda tak dikenal: ${kataUtuh}`)
+      const benar = bagianKata(k)[k.u.findIndex((b) => b.ar === teks)].arti
+      if (!cekRtl.has('E11')) { cekRtl.add('E11'); catat(await tanda.count() === 1 && teks !== kataUtuh, 'arti bagian kata: hanya bagian yang ditanyakan ditandai di ayat', `${teks} di ${kataUtuh}`) }
+      await p.getByRole('radio').filter({ hasText: pola(benar) }).click()
+      await foto('20-uraikan-soal')
       await p.getByRole('button', { name: 'Periksa' }).click()
       await foto('20-uraikan')
     } else if (judul === 'Pilih arti kata ini') {
@@ -214,7 +216,7 @@ try {
   const jenis = await jalaniPelajaran({ salahSekali: true })
   catat(jenis.size >= 6, 'pelajaran 1 memuat beragam soal tanpa latihan bicara', [...jenis].join(', '))
   catat(jenis.has('Kenali bedanya') && jenis.has('Kata mana yang dimaksud tafsir ini?'), 'pelajaran 1: beda rabb dan ilāh (kata seakar) dikenalkan lalu diujikan')
-  catat(jenis.has('Imbuhan baru') && jenis.has('Uraikan kata yang ditandai'), 'pelajaran 1: imbuhan dikenalkan tersendiri, lalu kata gabungan diuraikan')
+  catat(jenis.has('Imbuhan baru') && jenis.has('Apa arti bagian yang ditandai?'), 'pelajaran 1: imbuhan dikenalkan tersendiri, lalu arti bagian kata di ayat ditanyakan')
   const xp = await p.getByText(/^\+\d+ XP$/).innerText()
   catat(xp === '+10 XP', 'satu jawaban salah: XP tanpa bonus', xp)
   catat(jenis.has('Di ayat lain, apa arti kata yang ditandai?') && jenis.has('Kata seakar baru'), 'pelajaran menanyakan contoh di ayat lain dan kata seakar baru')
@@ -352,7 +354,7 @@ try {
   // Al-Fatihah yang sudah tuntas tetap bisa dipelajari per kata inti lewat Ganti.
   await p2.getByRole('button', { name: 'Ganti' }).click()
   await p2.getByRole('button', { name: /Al-Fatihah.*Pelajari lagi per kata inti/ }).click()
-  await p2.getByRole('heading', { name: 'Uraikan kata yang ditandai' }).or(p2.getByRole('heading', { name: /Imbuhan baru|Kata baru|Pilih arti kata ini/ })).first().waitFor()
+  await p2.getByRole('heading', { name: 'Apa arti bagian yang ditandai?' }).or(p2.getByRole('heading', { name: /Imbuhan baru|Kata baru|Pilih arti kata ini/ })).first().waitFor()
   catat(true, 'Al-Fatihah yang sudah tuntas bisa dipelajari lagi per kata inti')
   await ctx2.close()
   // Pahami Surah: mufradat An-Nazi'at tuntas → tombol Belajar membuka bacaan dan soal makna; soal yang salah muncul lagi.

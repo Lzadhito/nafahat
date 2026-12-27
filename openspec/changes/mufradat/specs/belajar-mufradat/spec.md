@@ -102,7 +102,8 @@ Di semua surah, sistem SHALL mengajarkan dan menguji kata inti dan imbuhan sebag
 
 #### Scenario: Uraikan kata
 - **WHEN** pelajaran memuat kata gabungan
-- **THEN** pengguna diminta menunjuk bagian kata yang artinya ditanyakan, hanya untuk bagian yang sudah dikenalkan
+- **THEN** satu bagian kata ditandai di ayat dan pengguna memilih arti bagian itu, hanya untuk bagian yang sudah dikenalkan
+- **AND** yang ditandai hanya bagian yang ditanyakan, dan penanda ال tidak ditanyakan
 
 #### Scenario: Kata gabungan dari pelajaran lama
 - **WHEN** kata gabungan yang dulu dipelajari utuh diulang
