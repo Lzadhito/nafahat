@@ -1,0 +1,270 @@
+{
+ "perjalanan": 9,
+ "surat": [
+  {
+   "id": "aqabah-1",
+   "nama": "Baiat pertama",
+   "ar": "العقبة",
+   "judul": "Dua belas orang di Aqabah",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Setahun setelah enam pemuda itu pulang, dua belas orang datang ke Mina. Lima di antaranya dari enam yang pertama. Sepuluh dari Khazraj dan dua dari Aus, dua kabilah yang biasanya berperang.",
+     "hlm": 129
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka berbaiat: tidak menyekutukan Allah, tidak mencuri, tidak berzina, tidak membunuh anak, tidak membuat kebohongan, dan tidak membangkang dalam kebaikan.",
+     "hlm": 129,
+     "hadis": 3892
+    },
+    {
+     "jenis": "s",
+     "teks": "Yang menepatinya, pahalanya di sisi Allah. Yang melanggar dan dihukum di dunia, hukuman itu menjadi penghapus dosanya. Yang ditutupi Allah, urusannya kembali kepada Allah.",
+     "hlm": 129,
+     "sampai": 130,
+     "hadis": 3892
+    },
+    {
+     "jenis": "k",
+     "teks": "Baiat ini belum berisi perang. Isinya tentang iman dan akhlak.",
+     "hlm": 130
+    }
+   ],
+   "bawa": "Dua kabilah yang bermusuhan berjanji pada satu hal yang sama.",
+   "tebak": {
+    "tanya": "Beliau mengirim seorang guru bersama mereka. Siapa yang dipilih?",
+    "pilihan": [
+     "Utsman bin Affan",
+     "Bilal bin Rabah",
+     "Mush’ab bin Umair"
+    ],
+    "benar": 2,
+    "jawab": "Mush’ab bin Umair, pemuda yang dulu hidup mewah."
+   }
+  },
+  {
+   "id": "aqabah-2",
+   "nama": "Yatsrib",
+   "ar": "مصعب",
+   "judul": "Duta pertama",
+   "gambar": "yatsrib",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Mush’ab bin Umair pergi ke Yatsrib untuk mengajarkan Al-Quran dan agama. Ia dikenal sebagai Al-Muqri’, sang pembaca.",
+     "hlm": 130
+    },
+    {
+     "jenis": "k",
+     "teks": "Dulu Mush’ab termasuk pemuda yang paling nyaman hidupnya. Ketika ibunya tahu ia masuk Islam, ia dibiarkan lapar dan diusir dari rumah.",
+     "hlm": 78
+    },
+    {
+     "jenis": "k",
+     "teks": "Di Yatsrib ia tinggal di rumah As’ad bin Zurarah, salah satu dari enam pemuda. Suatu hari mereka duduk di sebuah kebun dekat sumur, dan orang-orang Muslim berkumpul di sekitarnya.",
+     "hlm": 130
+    },
+    {
+     "jenis": "k",
+     "teks": "Dua pemimpin kabilah itu, Sa’d bin Mu’adz dan Usaid bin Hudhair, mendengarnya. Keduanya masih musyrik. “Usir mereka,” kata Sa’d kepada Usaid. “As’ad sepupuku, jadi aku tidak enak.”",
+     "hlm": 130
+    }
+   ],
+   "bawa": "Seorang guru muda sendirian di kota yang baru.",
+   "tebak": {
+    "tanya": "Usaid datang membawa tombak dan memaki. Apa yang dikatakan Mush’ab?",
+    "pilihan": [
+     "“Duduklah dan dengarkan dulu.”",
+     "“Pergilah, kami tidak takut.”",
+     "“Kami akan segera pergi.”"
+    ],
+    "benar": 0,
+    "jawab": "“Duduklah dan dengarkan. Kalau suka, terimalah.”"
+   }
+  },
+  {
+   "id": "aqabah-3",
+   "nama": "Dua pemimpin",
+   "ar": "أسيد وسعد",
+   "judul": "Tombak yang ditancapkan",
+   "gambar": "yatsrib",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "“Maukah engkau duduk dan mendengar?” kata Mush’ab. “Kalau suka, terimalah. Kalau tidak, kami hentikan.” “Itu adil,” jawab Usaid. Ia menancapkan tombaknya dan duduk.",
+     "hlm": 130
+    },
+    {
+     "jenis": "k",
+     "teks": "Mush’ab membacakan Al-Quran. Wajah Usaid berubah cerah sebelum ia bicara. “Alangkah indahnya. Bagaimana cara masuk agama ini?” Ia mandi, bersyahadat, dan salat dua rakaat.",
+     "hlm": 130,
+     "sampai": 131
+    },
+    {
+     "jenis": "k",
+     "teks": "“Ada seorang lagi,” kata Usaid. “Kalau ia ikut, tidak ada kaumnya yang tertinggal.” Dengan siasat, ia membuat Sa’d bin Mu’adz datang sendiri. Sa’d datang marah, diajak duduk, dan kisahnya terulang.",
+     "hlm": 131
+    },
+    {
+     "jenis": "k",
+     "teks": "Sa’d pulang dan bertanya kepada kaumnya, “Apa kedudukanku di antara kalian?” “Pemimpin kami, dan yang terbaik pendapatnya.” “Aku tidak akan bicara dengan kalian sampai kalian beriman.”",
+     "hlm": 131
+    },
+    {
+     "jenis": "k",
+     "teks": "Sebelum malam, semua laki-laki dan perempuan Bani Abdul Asyhal masuk Islam, kecuali satu orang, Al-Ushairim. Ia baru masuk Islam pada hari Uhud, berperang, dan gugur sebelum sempat salat.",
+     "hlm": 131
+    },
+    {
+     "jenis": "k",
+     "teks": "Menjelang musim haji berikutnya, Mush’ab kembali ke Makkah membawa kabar gembira: hampir di setiap rumah Ansar sudah ada orang Islam.",
+     "hlm": 132
+    }
+   ],
+   "bawa": "Satu ajakan untuk duduk mengubah satu kabilah.",
+   "tebak": {
+    "tanya": "Tahun berikutnya mereka datang lagi untuk bertemu Nabi ﷺ. Berapa orang?",
+    "pilihan": [
+     "Dua belas",
+     "Lebih dari tujuh puluh",
+     "Tiga ratus"
+    ],
+    "benar": 1,
+    "jawab": "Tujuh puluh tiga laki-laki dan dua perempuan."
+   }
+  },
+  {
+   "id": "aqabah-4",
+   "nama": "Lembah Mina",
+   "ar": "الشعب",
+   "judul": "Bertemu di tengah malam",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Di jalan menuju Makkah, kaum Muslimin Yatsrib saling bertanya, “Sampai kapan kita membiarkan Rasulullah ﷺ diusir dan ketakutan di gunung-gunung Makkah?”",
+     "hlm": 133
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka berangkat bersama orang-orang Yatsrib yang masih musyrik, dan merahasiakan janji pertemuan. Ka’b bin Malik bercerita bahwa sepertiga malam mereka keluar dari tenda, pelan-pelan seperti burung.",
+     "hlm": 133
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka berkumpul di celah bukit dekat Aqabah: tujuh puluh tiga laki-laki dan dua perempuan, Nusaibah binti Ka’b dan Asma binti Amr.",
+     "hlm": 133
+    },
+    {
+     "jenis": "k",
+     "teks": "Nabi ﷺ datang bersama pamannya, Al-Abbas, yang belum masuk Islam. Ia ingin memastikan keponakannya aman: “Kalau kalian sanggup menepati janji, silakan. Kalau kelak akan menyerahkannya, tinggalkan dia sekarang.”",
+     "hlm": 134
+    },
+    {
+     "jenis": "k",
+     "teks": "“Kami sudah mendengar ucapanmu,” jawab mereka. “Berbicaralah, wahai Rasulullah. Ambillah janji yang engkau suka untuk dirimu dan Tuhanmu.”",
+     "hlm": 134
+    }
+   ],
+   "bawa": "Mereka tahu bahayanya, dan tetap datang.",
+   "tebak": {
+    "tanya": "“Kalau kami menepatinya, apa balasan untuk kami?” Apa jawaban beliau?",
+    "pilihan": [
+     "Kemenangan",
+     "Kekuasaan",
+     "Surga"
+    ],
+    "benar": 2,
+    "jawab": "Satu kata: surga."
+   }
+  },
+  {
+   "id": "aqabah-5",
+   "nama": "Baiat kedua",
+   "ar": "البيعة",
+   "judul": "Darahku darah kalian",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Isi janji itu lima: taat dalam keadaan semangat maupun malas, berinfak saat lapang maupun sempit, menyuruh kebaikan dan mencegah kemungkaran, membela agama Allah tanpa takut celaan, serta melindungi beliau seperti melindungi keluarga sendiri.",
+     "hlm": 134,
+     "sampai": 135,
+     "catatan": "Buku ini mengambil rincian lima janji dari riwayat Imam Ahmad dari Jabir."
+    },
+    {
+     "jenis": "k",
+     "teks": "Abul Haitsam bertanya, “Kami akan memutus hubungan dengan orang Yahudi. Kalau Allah memenangkanmu, apakah engkau akan pulang kepada kaummu dan meninggalkan kami?” Beliau tersenyum:",
+     "hlm": 135,
+     "sabda": "“Darah kalian darahku. Aku bagian dari kalian, dan kalian bagian dariku.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Al-Abbas bin Ubadah mengingatkan teman-temannya bahwa mereka sedang berjanji menghadapi perang. “Kalau harta habis dan pemimpin kita terbunuh, apakah kalian akan menyerahkannya?” Mereka tetap maju. “Apa balasannya, wahai Rasulullah?” “Surga.” “Ulurkan tanganmu.”",
+     "hlm": 135,
+     "sampai": 136
+    },
+    {
+     "jenis": "k",
+     "teks": "As’ad bin Zurarah, salah satu yang termuda, menahan tangan mereka: “Pelan-pelan. Membawa beliau berarti berpisah dengan seluruh Arab.” Mereka menjawab, “Lepaskan tanganmu. Kami tidak akan meninggalkan baiat ini.”",
+     "hlm": 136
+    },
+    {
+     "jenis": "k",
+     "teks": "Satu per satu mereka berjabat tangan dengan beliau. Dua perempuan berbaiat dengan ucapan, karena beliau tidak berjabat tangan dengan perempuan yang bukan mahramnya.",
+     "hlm": 136
+    }
+   ],
+   "bawa": "Balasan yang dijanjikan hanya surga, dan itu cukup.",
+   "tebak": {
+    "tanya": "Rahasia malam itu hampir terbongkar. Siapa yang mengejar rombongan Yatsrib?",
+    "pilihan": [
+     "Pasukan Persia",
+     "Para penunggang kuda Quraisy",
+     "Kaum mereka sendiri"
+    ],
+    "benar": 1,
+    "jawab": "Quraisy, setelah yakin baiat itu benar-benar terjadi."
+   }
+  },
+  {
+   "id": "aqabah-6",
+   "nama": "Dua belas pemimpin",
+   "ar": "النقباء",
+   "judul": "Rahasia yang bocor",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Beliau meminta mereka memilih dua belas orang sebagai penanggung jawab kaumnya. Terpilih sembilan dari Khazraj dan tiga dari Aus. As’ad bin Zurarah dan Usaid bin Hudhair ada di antaranya.",
+     "hlm": 137
+    },
+    {
+     "jenis": "k",
+     "teks": "Terdengar teriakan setan dari atas bukit, membocorkan pertemuan itu kepada Quraisy. Al-Abbas bin Ubadah berkata, “Kalau engkau mau, besok kami serang mereka.” Beliau menjawab:",
+     "hlm": 138,
+     "sabda": "“Kita belum diperintahkan untuk itu. Kembalilah ke tenda kalian.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Paginya Quraisy datang dan bertanya. Orang Yatsrib yang musyrik bersumpah tidak terjadi apa-apa, karena mereka memang tidak tahu. Kaum Muslimin saling berpandangan dan diam.",
+     "hlm": 138,
+     "sampai": 139
+    },
+    {
+     "jenis": "k",
+     "teks": "Setelah yakin, Quraisy mengejar rombongan yang sudah pulang. Sa’d bin Ubadah tertangkap, diikat, dan diseret ke Makkah. Al-Muth’im bin Adi dan Al-Harits bin Harb membebaskannya, karena Sa’d biasa melindungi kafilah mereka.",
+     "hlm": 139
+    },
+    {
+     "jenis": "k",
+     "teks": "Rombongan itu tiba di Madinah dengan selamat. Kini kaum Muslimin punya tempat untuk dituju.",
+     "hlm": 139
+    }
+   ],
+   "bawa": "Pintu Madinah terbuka. Perjalanan berikutnya: Hijrah."
+  }
+ ]
+}

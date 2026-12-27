@@ -1,0 +1,121 @@
+{
+ "perjalanan": 4,
+ "surat": [
+  {
+   "id": "diam-1",
+   "nama": "Orang pertama",
+   "ar": "خديجة",
+   "judul": "Empat orang di hari pertama",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Makkah adalah pusat berhala. Penjaga Ka’bah tinggal di sana. Kalau dakwah langsung diumumkan, seluruh kota akan bergejolak. Maka beliau mulai diam-diam.",
+     "hlm": 65
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau mulai dari orang yang paling dekat dan paling mengenal kejujurannya.",
+     "hlm": 65
+    },
+    {
+     "jenis": "k",
+     "teks": "Khadijah, istrinya. Zaid bin Haritsah, bekas budak yang dimerdekakannya. Ali bin Abi Thalib, sepupunya yang masih kecil. Abu Bakar, sahabatnya. Mereka masuk Islam di hari pertama dakwah.",
+     "hlm": 65
+    },
+    {
+     "jenis": "k",
+     "teks": "Tidak ada mukjizat besar yang diminta. Mereka percaya karena sudah lama tahu bahwa beliau tidak pernah berdusta.",
+     "hlm": 65
+    }
+   ],
+   "bawa": "Seorang istri, seorang bekas budak, seorang anak, dan seorang sahabat.",
+   "tebak": {
+    "tanya": "Salah satu dari mereka langsung mengajak teman-temannya. Siapa?",
+    "pilihan": [
+     "Zaid bin Haritsah",
+     "Ali bin Abi Thalib",
+     "Abu Bakar"
+    ],
+    "benar": 2,
+    "jawab": "Abu Bakar, pedagang yang disukai banyak orang."
+   }
+  },
+  {
+   "id": "diam-2",
+   "nama": "Ajakan Abu Bakar",
+   "ar": "أبو بكر",
+   "judul": "Satu orang membawa lima orang",
+   "gambar": "pasar",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Abu Bakar ramah, berakhlak baik, berilmu, dan jujur dalam berdagang. Orang-orang senang duduk bersamanya. Ia mengajak mereka yang ia percaya, satu per satu.",
+     "hlm": 65
+    },
+    {
+     "jenis": "k",
+     "teks": "Lima orang masuk Islam lewat ajakannya: Utsman bin Affan, Az-Zubair bin Al-Awwam, Abdurrahman bin Auf, Sa’d bin Abi Waqqash, dan Thalhah bin Ubaidillah.",
+     "hlm": 66
+    },
+    {
+     "jenis": "k",
+     "teks": "Menyusul Bilal, Abu Ubaidah, Abu Salamah, Al-Arqam, Utsman bin Mazh’un, Khabbab, Ibnu Mas’ud, dan Sa’id bin Zaid bersama istrinya, Fathimah, adik Umar bin Al-Khaththab.",
+     "hlm": 66
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka datang dari semua keluarga Quraisy. Ibnu Hisyam menghitung lebih dari empat puluh orang.",
+     "hlm": 66
+    }
+   ],
+   "bawa": "Iman menyebar lewat pertemanan dan kepercayaan.",
+   "tebak": {
+    "tanya": "Mereka belum bisa salat di Ka’bah dengan bebas. Di mana mereka salat?",
+    "pilihan": [
+     "Di celah-celah bukit",
+     "Di atap rumah",
+     "Di luar kota Makkah"
+    ],
+    "benar": 0,
+    "jawab": "Di celah-celah bukit, supaya tidak terlihat kaumnya."
+   }
+  },
+  {
+   "id": "diam-3",
+   "nama": "Celah bukit",
+   "ar": "الصلاة",
+   "judul": "Salat yang disembunyikan",
+   "gambar": "celah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Ayat-ayat yang turun waktu itu pendek dan indah bunyinya. Isinya tentang membersihkan jiwa, surga, dan neraka, seolah-olah terlihat di depan mata.",
+     "hlm": 66
+    },
+    {
+     "jenis": "d",
+     "teks": "Salat sudah dikerjakan sejak awal, pagi dan sore. Ulama berbeda pendapat apakah saat itu sudah wajib. Salat lima waktu baru diwajibkan pada malam Isra Mikraj.",
+     "hlm": 66,
+     "sampai": 67
+    },
+    {
+     "jenis": "k",
+     "teks": "Kalau waktu salat tiba, mereka pergi ke celah-celah bukit. Suatu kali Abu Thalib memergoki Nabi ﷺ dan Ali sedang salat. Setelah tahu apa itu, ia menyuruh mereka tetap teguh.",
+     "hlm": 67
+    },
+    {
+     "jenis": "k",
+     "teks": "Quraisy mendengar kabarnya, tetapi tidak peduli. Mereka mengira beliau seperti orang-orang lain yang suka bicara soal agama. Tiga tahun berlalu seperti itu.",
+     "hlm": 67
+    },
+    {
+     "jenis": "k",
+     "teks": "Dalam tiga tahun itu terbentuk sekelompok orang beriman yang bersaudara dan saling menolong. Lalu turun perintah untuk berbicara terang-terangan.",
+     "hlm": 67
+    }
+   ],
+   "bawa": "Tiga tahun yang sunyi membentuk barisan yang kuat."
+  }
+ ]
+}

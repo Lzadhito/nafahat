@@ -1,0 +1,542 @@
+{
+ "perjalanan": 10,
+ "surat": [
+  {
+   "id": "hijrah-1",
+   "nama": "Keluar Makkah",
+   "ar": "مكة",
+   "judul": "Rombongan pertama",
+   "x": 318,
+   "y": 872,
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Sesudah baiat Aqabah kedua, Nabi ﷺ mengizinkan kaum Muslimin berhijrah. Mereka tahu harganya: rumah dan harta ditinggalkan, dan nyawa bisa hilang di jalan.",
+     "hlm": 140
+    },
+    {
+     "jenis": "k",
+     "teks": "Abu Salamah berangkat paling awal bersama istri dan anaknya. Keluarga istrinya menahan Ummu Salamah. Keluarga Abu Salamah lalu merebut anaknya. Satu keluarga terpisah menjadi tiga.",
+     "hlm": 140,
+     "catatan": "Menurut Ibnu Ishaq, Abu Salamah berangkat setahun sebelum baiat Aqabah kedua."
+    },
+    {
+     "jenis": "k",
+     "teks": "Hampir setahun Ummu Salamah keluar setiap pagi dan menangis sampai sore. Akhirnya ia boleh pergi, dan anaknya kembali. Di Tan’im, Utsman bin Thalhah melihat ia berjalan tanpa teman, lalu mengantarnya sampai Quba.",
+     "hlm": 140
+    },
+    {
+     "jenis": "k",
+     "teks": "Quraisy menahan Shuhaib karena hartanya. “Kalau kuserahkan seluruh hartaku, kalian biarkan aku pergi?” Mereka setuju. Ketika mendengar kabar itu, Nabi ﷺ bersabda:",
+     "hlm": 141,
+     "sabda": "“Shuhaib beruntung, Shuhaib beruntung.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Ayyasy sudah sampai di Quba bersama Umar. Abu Jahl menyusul dan berkata bahwa ibunya bersumpah tidak akan menyisir rambut sampai melihatnya. Umar memperingatkan, tetapi Ayyasy tidak tega. Di jalan pulang, ia diikat dan ditahan.",
+     "hlm": 141
+    },
+    {
+     "jenis": "k",
+     "teks": "Rombongan demi rombongan tetap berangkat. Dua bulan lebih sesudah baiat, yang tersisa di Makkah hanya Nabi ﷺ, Abu Bakar, Ali, dan orang-orang yang ditahan.",
+     "hlm": 141
+    },
+    {
+     "jenis": "s",
+     "teks": "Abu Bakar juga sudah bersiap, tetapi Nabi ﷺ memintanya menunggu: beliau berharap akan diizinkan pula. Maka ia menunggu, dan memberi makan dua untanya selama empat bulan.",
+     "hlm": 142,
+     "hadis": 3905
+    }
+   ],
+   "tebak": {
+    "tanya": "Kaum Muslimin kini punya kota sendiri. Apa yang dilakukan para pemuka Quraisy?",
+    "pilihan": [
+     "Menawarkan perdamaian",
+     "Berkumpul untuk mengambil keputusan besar",
+     "Langsung menyerang Madinah"
+    ],
+    "benar": 1,
+    "jawab": "Mereka berkumpul di Darun Nadwah."
+   },
+   "bawa": "Hijrah dibayar mahal: keluarga, harta, dan kebebasan."
+  },
+  {
+   "id": "hijrah-2",
+   "nama": "Darun Nadwah",
+   "ar": "ندوة",
+   "judul": "Rapat para pemuka",
+   "x": 250,
+   "y": 972,
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Quraisy melihat kaum Muslimin pergi membawa keluarga dan harta. Mereka khawatir. Madinah terletak di dekat jalur dagang mereka ke Syam.",
+     "hlm": 143
+    },
+    {
+     "jenis": "k",
+     "teks": "Pada hari Kamis, 26 Safar, wakil kabilah-kabilah Quraisy berkumpul di Darun Nadwah. Yang dibahas hanya satu: cara menghentikan Nabi ﷺ.",
+     "hlm": 143,
+     "catatan": "Tanggal ini mengikuti perhitungan Al-Manshurfuri, seperti disebut di buku."
+    },
+    {
+     "jenis": "k",
+     "teks": "Di pintu berdiri seorang tua yang mengaku dari Najd. Ia ikut masuk dan mendengarkan. Sebenarnya ia adalah Iblis.",
+     "hlm": 144
+    },
+    {
+     "jenis": "k",
+     "teks": "“Usir saja dia,” kata seseorang. Orang tua itu menolak: tutur kata Muhammad akan memikat kabilah lain. “Kalau begitu, penjarakan.” Itu pun ditolak: para sahabatnya akan datang membebaskannya.",
+     "hlm": 144,
+     "sampai": 145
+    },
+    {
+     "jenis": "k",
+     "teks": "Lalu Abu Jahl mengusulkan: ambil satu pemuda dari setiap kabilah, dan semuanya memukul serentak. Darahnya akan terbagi ke semua kabilah, sehingga keluarganya tidak sanggup menuntut balas. Semua setuju.",
+     "hlm": 145
+    },
+    {
+     "jenis": "q",
+     "teks": "Al-Quran menyebut tiga rencana itu: menahan, membunuh, atau mengusir Nabi ﷺ.",
+     "hlm": 147,
+     "ayat": {
+      "ar": "وَيَمۡكُرُونَ وَيَمۡكُرُ ٱللَّهُۖ وَٱللَّهُ خَيۡرُ ٱلۡمَٰكِرِينَ",
+      "arti": "“Mereka membuat tipu daya dan Allah menggagalkan tipu daya itu. Allah adalah sebaik-baik pembalas tipu daya.”",
+      "surah": 8,
+      "ayat": 30,
+      "nama": "Al-Anfal",
+      "potongan": true
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Keputusan sudah diambil. Dari mana Nabi ﷺ mengetahuinya?",
+    "pilihan": [
+     "Seorang sahabat ikut mendengarkan",
+     "Jibril datang membawa kabar",
+     "Quraisy mengancam beliau langsung"
+    ],
+    "benar": 1,
+    "jawab": "Jibril datang membawa kabar dari Allah."
+   },
+   "bawa": "Quraisy sepakat membunuh Nabi ﷺ, tetapi Allah membalas tipu daya mereka."
+  },
+  {
+   "id": "hijrah-3",
+   "nama": "Rumah Nabi ﷺ",
+   "ar": "دار",
+   "judul": "Rumah yang dikepung",
+   "x": 186,
+   "y": 1062,
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Jibril mengabarkan rencana Quraisy, dan bahwa Allah sudah mengizinkan beliau pergi. Pesannya: jangan tidur di tempat tidurmu malam ini.",
+     "hlm": 146
+    },
+    {
+     "jenis": "s",
+     "teks": "Di tengah hari yang terik, beliau mendatangi rumah Abu Bakar dengan kepala tertutup kain, pada jam yang tidak biasa. “Pasti ada urusan besar,” kata Abu Bakar.",
+     "hlm": 146,
+     "hadis": 3905
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau memberi tahu bahwa izin berhijrah sudah turun. “Aku menemanimu, wahai Rasulullah?” tanya Abu Bakar. Beliau menjawab: “Ya.”",
+     "hlm": 146,
+     "hadis": 3905
+    },
+    {
+     "jenis": "k",
+     "teks": "Setelah semuanya disepakati, beliau pulang dan menunggu malam. Sementara itu Quraisy memilih sebelas pemuka untuk mengepung rumah beliau.",
+     "hlm": 146,
+     "sampai": 147
+    },
+    {
+     "jenis": "k",
+     "teks": "Malam pun gelap. Mereka berkumpul di depan pintu, menunggu beliau tidur. Abu Jahl masih sempat mengejek janji tentang surga dan neraka. Mereka yakin rencana ini pasti berhasil.",
+     "hlm": 147
+    }
+   ],
+   "tebak": {
+    "tanya": "Pintu sudah dikepung. Bagaimana Nabi ﷺ keluar?",
+    "pilihan": [
+     "Lewat atap",
+     "Menunggu mereka tertidur",
+     "Berjalan melewati mereka"
+    ],
+    "benar": 2,
+    "jawab": "Beliau berjalan melewati mereka, dan tidak ada yang melihat."
+   },
+   "bawa": "Izin Allah datang pada hari yang sama dengan rencana Quraisy."
+  },
+  {
+   "id": "hijrah-4",
+   "nama": "Rumah Abu Bakar",
+   "ar": "بيت",
+   "judul": "Lewat di depan para penjaga",
+   "x": 292,
+   "y": 1118,
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Nabi ﷺ berkata kepada Ali:",
+     "hlm": 147,
+     "sabda": "“Tidurlah di tempat tidurku, dan berselimutlah dengan kain hijauku ini. Tidak ada hal buruk dari mereka yang akan menimpamu.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau keluar melewati barisan mereka sambil menaburkan tanah ke atas kepala mereka. Allah menutup penglihatan mereka, sehingga tidak seorang pun melihat.",
+     "hlm": 148
+    },
+    {
+     "jenis": "q",
+     "teks": "Saat itu beliau membaca ayat ini.",
+     "hlm": 148,
+     "ayat": {
+      "ar": "وَجَعَلۡنَا مِنۢ بَيۡنِ أَيۡدِيهِمۡ سَدّٗا وَمِنۡ خَلۡفِهِمۡ سَدّٗا فَأَغۡشَيۡنَٰهُمۡ فَهُمۡ لَا يُبۡصِرُونَ",
+      "arti": "“Dan Kami jadikan di hadapan mereka sekat (dinding) dan di belakang mereka juga sekat, dan Kami tutup (mata) mereka sehingga mereka tidak dapat melihat.”",
+      "surah": 36,
+      "ayat": 9,
+      "nama": "Yasin"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Seseorang lewat dan bertanya, “Kalian menunggu siapa?” “Muhammad.” “Ia sudah melewati kalian, dan menaburkan tanah di kepala kalian!” Mereka mengibaskan tanah itu.",
+     "hlm": 148
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka mengintip dan melihat seseorang berselimut kain beliau, jadi mereka tetap menunggu sampai pagi. Yang bangun ternyata Ali. “Aku tidak tahu di mana beliau,” katanya.",
+     "hlm": 148
+    }
+   ],
+   "tebak": {
+    "tanya": "Madinah ada di utara. Ke mana Nabi ﷺ dan Abu Bakar pergi lebih dulu?",
+    "pilihan": [
+     "Ke utara, lewat jalan yang biasa",
+     "Ke selatan, menjauhi Madinah",
+     "Ke barat, langsung ke laut"
+    ],
+    "benar": 1,
+    "jawab": "Mereka ke selatan, menjauhi Madinah."
+   },
+   "bawa": "Penjagaan ketat tidak berarti apa-apa ketika Allah melindungi."
+  },
+  {
+   "id": "hijrah-5",
+   "nama": "Jalan ke selatan",
+   "ar": "يمن",
+   "judul": "Arah yang tidak disangka",
+   "x": 192,
+   "y": 1192,
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Pada malam 27 Safar, beliau tiba di rumah Abu Bakar. Keduanya keluar lewat pintu belakang, dan meninggalkan Makkah sebelum fajar.",
+     "hlm": 148
+    },
+    {
+     "jenis": "k",
+     "teks": "Quraisy pasti mencari di jalan utama ke utara. Maka beliau mengambil arah sebaliknya: jalan ke selatan, menuju Yaman.",
+     "hlm": 148
+    },
+    {
+     "jenis": "k",
+     "teks": "Kira-kira lima mil kemudian tampak Gunung Tsaur. Gunung itu tinggi, terjal, dan penuh batu. Kaki beliau sampai lecet.",
+     "hlm": 148
+    },
+    {
+     "jenis": "k",
+     "teks": "Abu Bakar menggendong beliau mendaki, sampai mereka tiba di sebuah gua di puncak gunung.",
+     "hlm": 149
+    }
+   ],
+   "tebak": {
+    "tanya": "Mereka tiba di mulut gua yang gelap. Siapa yang masuk lebih dulu?",
+    "pilihan": [
+     "Nabi ﷺ",
+     "Abu Bakar",
+     "Penunjuk jalan"
+    ],
+    "benar": 1,
+    "jawab": "Abu Bakar masuk lebih dulu untuk memastikan gua itu aman."
+   },
+   "bawa": "Bertawakal tetap memakai rencana: waktu, pintu, dan arah dipilih dengan cermat."
+  },
+  {
+   "id": "hijrah-6",
+   "nama": "Gua Tsaur",
+   "ar": "ثور",
+   "judul": "Tiga malam di dalam gua",
+   "x": 276,
+   "y": 1262,
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Abu Bakar masuk lebih dulu, membersihkan gua, dan menutup lubang-lubangnya dengan sobekan kain. Dua lubang ditutupnya dengan kaki. Ia tersengat, tetapi tidak bergerak supaya Nabi ﷺ tidak terbangun.",
+     "hlm": 149,
+     "catatan": "Buku mengambil kisah ini dari riwayat Razin di Misykat Al-Mashabih. Penilaian sanadnya belum diperiksa."
+    },
+    {
+     "jenis": "s",
+     "teks": "Tiga malam mereka bersembunyi di sana. Abdullah, putra Abu Bakar, datang setiap malam membawa kabar. Sebelum fajar ia sudah kembali ke Makkah, seolah-olah tidur di rumah.",
+     "hlm": 149,
+     "hadis": 3905
+    },
+    {
+     "jenis": "s",
+     "teks": "Setiap malam Amir bin Fuhairah menggiring kambing ke dekat gua, sehingga ada susu segar untuk mereka. Sebelum terang, ia sudah membawa kambing itu pergi.",
+     "hlm": 149,
+     "hadis": 3905
+    },
+    {
+     "jenis": "k",
+     "teks": "Amir juga menggiring kambingnya mengikuti jejak kaki Abdullah, sehingga jejak itu terhapus.",
+     "hlm": 149
+    },
+    {
+     "jenis": "k",
+     "teks": "Quraisy memukul Ali dan menampar Asma, tetapi tidak mendapat jawaban. Semua jalan keluar Makkah dijaga. Hadiahnya seratus unta untuk setiap orang yang ditemukan, hidup atau mati.",
+     "hlm": 149,
+     "sampai": 150
+    },
+    {
+     "jenis": "s",
+     "teks": "Para pencari sampai di mulut gua. “Kalau salah satu dari mereka melihat ke bawah, kita pasti terlihat,” kata Abu Bakar. Nabi ﷺ menjawab:",
+     "hlm": 150,
+     "hadis": 3653,
+     "sabda": "“Wahai Abu Bakar, bagaimana menurutmu tentang dua orang yang ketiganya adalah Allah?”"
+    },
+    {
+     "jenis": "q",
+     "teks": "Al-Quran mengabadikan ucapan beliau kepada sahabatnya.",
+     "hlm": 150,
+     "ayat": {
+      "ar": "لَا تَحۡزَنۡ إِنَّ ٱللَّهَ مَعَنَا",
+      "arti": "“Jangan engkau bersedih, sesungguhnya Allah bersama kita.”",
+      "surah": 9,
+      "ayat": 40,
+      "nama": "At-Taubah",
+      "potongan": true
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Abu Bakar menawarkan satu dari dua untanya. Apa jawaban Nabi ﷺ?",
+    "pilihan": [
+     "Menerimanya sebagai hadiah",
+     "Menolaknya",
+     "Mau, asalkan dibayar"
+    ],
+    "benar": 2,
+    "jawab": "Beliau mau, asalkan dibayar."
+   },
+   "bawa": "Usaha sudah lengkap, dan hati tetap bersandar kepada Allah."
+  },
+  {
+   "id": "hijrah-7",
+   "nama": "Jalur pesisir",
+   "ar": "ساحل",
+   "judul": "Pengejar yang pulang membawa surat",
+   "x": 150,
+   "y": 650,
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Setelah tiga malam, Abdullah bin Uraiqith datang membawa dua unta. Penunjuk jalan ini masih mengikuti agama Quraisy, tetapi mereka memercayainya. “Ambillah satu,” kata Abu Bakar. “Dengan dibayar,” jawab beliau.",
+     "hlm": 150,
+     "hadis": 3905,
+     "sampai": 151
+    },
+    {
+     "jenis": "s",
+     "teks": "Asma membawakan bekal, tetapi tidak ada talinya. Ia membelah ikat pinggangnya menjadi dua. Sejak itu ia dijuluki pemilik dua ikat pinggang.",
+     "hlm": 151,
+     "hadis": 3907
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka berjalan ke selatan dulu, lalu ke barat menuju laut. Setelah itu barulah mereka ke utara, lewat jalan yang jarang dilalui orang.",
+     "hlm": 151
+    },
+    {
+     "jenis": "s",
+     "teks": "Pada tengah hari, Abu Bakar menemukan batu besar yang teduh dan menggelar alas supaya Nabi ﷺ bisa tidur. Ia meminta susu dari seorang penggembala, lalu mendinginkannya dengan air untuk beliau.",
+     "hlm": 151,
+     "hadis": 3917,
+     "sampai": 152
+    },
+    {
+     "jenis": "s",
+     "teks": "“Siapa orang di depanmu?” tanya orang yang mengenal Abu Bakar. “Orang ini menunjukiku jalan,” jawabnya. Mereka mengira jalan perjalanan. Yang ia maksud adalah jalan kebaikan.",
+     "hlm": 152,
+     "hadis": 3911
+    },
+    {
+     "jenis": "s",
+     "teks": "Suraqah mendengar kabar tentang rombongan di pesisir, lalu diam-diam memacu kudanya demi hadiah. Ia sudah cukup dekat untuk mendengar bacaan Nabi ﷺ. Tiba-tiba kaki depan kudanya terbenam sampai lutut.",
+     "hlm": 152,
+     "hadis": 3906,
+     "catatan": "Al-Bukhari 3906 menyebut Nabi ﷺ tidak menoleh. Dalam al-Bukhari 3911, beliau menoleh dan berdoa."
+    },
+    {
+     "jenis": "s",
+     "teks": "Suraqah meminta aman dan menawarkan bekalnya. Beliau tidak mengambilnya, dan hanya berpesan supaya keberadaan mereka dirahasiakan. Ia lalu meminta surat jaminan keamanan, dan surat itu ditulis di selembar kulit.",
+     "hlm": 153,
+     "hadis": 3906
+    },
+    {
+     "jenis": "s",
+     "teks": "Di awal hari ia mengejar Nabi ﷺ. Di akhir hari, ia menjaga beliau dari para pengejar.",
+     "hlm": 153,
+     "hadis": 3911
+    },
+    {
+     "jenis": "d",
+     "teks": "Mereka singgah di tenda Ummu Ma’bad pada tahun paceklik. Nabi ﷺ mengusap domba yang kurus dan berdoa, lalu susunya mengalir sampai semua orang kenyang.",
+     "hlm": 153,
+     "catatan": "Al-Hakim menilai kisah ini sahih, sedangkan Adz-Dzahabi tidak setuju."
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka bertemu Az-Zubair dan rombongan pedagang Muslim yang pulang dari Syam. Az-Zubair memberi pakaian putih kepada Nabi ﷺ dan Abu Bakar.",
+     "hlm": 154,
+     "hadis": 3906
+    }
+   ],
+   "tebak": {
+    "tanya": "Di Madinah, kaum Muslimin menunggu setiap pagi. Siapa yang pertama melihat beliau tiba?",
+    "pilihan": [
+     "Seorang Yahudi di atas benteng",
+     "Anak-anak yang sedang bermain",
+     "Penjaga kebun kurma"
+    ],
+    "benar": 0,
+    "jawab": "Seorang Yahudi, dari atas bentengnya."
+   },
+   "bawa": "Yang datang mengejar, pulang sebagai penjaga."
+  },
+  {
+   "id": "hijrah-8",
+   "nama": "Quba",
+   "ar": "قباء",
+   "judul": "Dikira orang lain",
+   "x": 262,
+   "y": 372,
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Setiap pagi kaum Muslimin menunggu di tepi kota sampai panas memaksa mereka pulang. Suatu hari, baru saja mereka pulang, terdengar teriakan dari atas benteng: “Wahai orang-orang Arab, inilah yang kalian tunggu!”",
+     "hlm": 155,
+     "hadis": 3906
+    },
+    {
+     "jenis": "s",
+     "teks": "Kaum Muslimin bergegas mengambil senjata dan menyambut beliau di tepi kota.",
+     "hlm": 155,
+     "hadis": 3906
+    },
+    {
+     "jenis": "d",
+     "teks": "Hari itu Senin di bulan Rabiul Awal. Tanggalnya diperselisihkan: delapan menurut Ar-Rahiq Al-Makhtum, dua belas menurut Ibnu Katsir.",
+     "hlm": 154,
+     "catatan": "Tanggal dua belas dari Al-Fushul fi Siratir Rasul karya Ibnu Katsir, hlm. 117."
+    },
+    {
+     "jenis": "s",
+     "teks": "Banyak yang belum pernah melihat Nabi ﷺ, jadi mereka menyalami Abu Bakar. Ketika matahari mengenai beliau, Abu Bakar memayungi beliau dengan kainnya. Barulah semua orang tahu.",
+     "hlm": 155,
+     "hadis": 3906
+    },
+    {
+     "jenis": "k",
+     "teks": "Ali tinggal di Makkah tiga hari lagi untuk mengembalikan barang-barang yang dititipkan orang kepada Nabi ﷺ. Setelah itu ia menyusul ke Quba dengan berjalan kaki.",
+     "hlm": 155,
+     "sampai": 156
+    },
+    {
+     "jenis": "q",
+     "teks": "Di Quba, beliau mendirikan masjid dan salat di sana.",
+     "hlm": 156,
+     "ayat": {
+      "ar": "لَّمَسۡجِدٌ أُسِّسَ عَلَى ٱلتَّقۡوَىٰ مِنۡ أَوَّلِ يَوۡمٍ",
+      "arti": "“Sungguh, masjid yang didirikan atas dasar takwa, sejak hari pertama …”",
+      "surah": 9,
+      "ayat": 108,
+      "nama": "At-Taubah",
+      "potongan": true
+     },
+     "catatan": "Lama tinggal di Quba berbeda: empat hari menurut Ibnu Ishaq, yang dipilih buku ini, dan empat belas malam menurut al-Bukhari 3932."
+    }
+   ],
+   "tebak": {
+    "tanya": "Setiap keluarga ingin beliau tinggal bersama mereka. Bagaimana tempatnya ditentukan?",
+    "pilihan": [
+     "Dipilih pemuka kota",
+     "Dengan undian",
+     "Di tempat unta beliau berlutut"
+    ],
+    "benar": 2,
+    "jawab": "Tempatnya ditentukan oleh unta beliau."
+   },
+   "bawa": "Beliau tiba dengan selamat, dan Masjid Quba berdiri."
+  },
+  {
+   "id": "hijrah-9",
+   "nama": "Madinah",
+   "ar": "المدينة",
+   "judul": "Unta yang diperintah",
+   "x": 196,
+   "y": 178,
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Pada hari Jumat beliau berangkat dari Quba. Waktu Jumat tiba di perkampungan Bani Salim bin Auf, dan beliau salat di sana bersama seratus orang.",
+     "hlm": 156
+    },
+    {
+     "jenis": "k",
+     "teks": "Seluruh kota bergema dengan pujian kepada Allah. Sejak hari itu Yatsrib disebut Madinatur Rasul, kota Rasulullah ﷺ, atau Madinah.",
+     "hlm": 156
+    },
+    {
+     "jenis": "d",
+     "teks": "Anak-anak perempuan Ansar menyambut dengan syair tentang bulan purnama. Kapan syair itu dinyanyikan, ulama berbeda pendapat: Ibnul Qayyim menyebut saat beliau pulang dari Tabuk, sedangkan buku ini memilih saat hijrah.",
+     "hlm": 156
+    },
+    {
+     "jenis": "k",
+     "teks": "Setiap keluarga memegang tali unta beliau dan meminta beliau tinggal. Jawaban beliau selalu sama:",
+     "hlm": 156,
+     "sabda": "“Biarkan ia berjalan. Ia diperintah.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Unta itu berlutut di tempat yang sekarang menjadi Masjid Nabawi. Ia bangkit, berjalan sebentar, lalu kembali dan berlutut di tempat semula. Di situlah beliau turun.",
+     "hlm": 157
+    },
+    {
+     "jenis": "s",
+     "teks": "“Rumah keluarga kami yang mana yang paling dekat?” tanya beliau. “Rumahku, wahai Nabi Allah. Itu pintunya,” jawab Abu Ayyub. Maka beliau tinggal di sana.",
+     "hlm": 157,
+     "hadis": 3911
+    },
+    {
+     "jenis": "k",
+     "teks": "Beberapa hari kemudian keluarga menyusul: Saudah, Fathimah, dan Ummu Kultsum, bersama keluarga Abu Bakar, termasuk Aisyah.",
+     "hlm": 157
+    },
+    {
+     "jenis": "s",
+     "teks": "Abu Bakar dan Bilal jatuh sakit demam, dan Bilal merindukan Makkah. Mendengar itu, Nabi ﷺ berdoa:",
+     "hlm": 157,
+     "hadis": 3926,
+     "sabda": "“Ya Allah, jadikanlah kami mencintai Madinah seperti kami mencintai Makkah, atau lebih.”"
+    }
+   ],
+   "bawa": "Masa Makkah selesai, dan masa Madinah dimulai."
+  }
+ ]
+}

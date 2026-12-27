@@ -1,0 +1,598 @@
+{
+ "perjalanan": 5,
+ "surat": [
+  {
+   "id": "terang-1",
+   "nama": "Bani Hasyim",
+   "ar": "الأقربين",
+   "judul": "Keluarga lebih dulu",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "q",
+     "teks": "Perintah pertama untuk berdakwah terang-terangan adalah tentang keluarga.",
+     "hlm": 68,
+     "ayat": {
+      "ar": "وَأَنذِرۡ عَشِيرَتَكَ ٱلۡأَقۡرَبِينَ",
+      "arti": "“Dan berilah peringatan kepada kerabat-kerabatmu (Muhammad) yang terdekat,”",
+      "surah": 26,
+      "ayat": 214,
+      "nama": "Asy-Syu’ara"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Nabi ﷺ mengundang Bani Hasyim. Sekitar empat puluh lima orang datang. Belum sempat beliau bicara, Abu Lahab memotong: tidak ada orang yang membawa keburukan kepada keluarganya seperti engkau. Hari itu beliau diam.",
+     "hlm": 68
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau mengundang mereka sekali lagi, dan kali ini berbicara:",
+     "hlm": 69,
+     "sabda": "“Kalian akan mati seperti kalian tidur, dan dibangkitkan seperti kalian bangun.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Abu Thalib berkata, “Lakukan apa yang diperintahkan kepadamu. Aku akan selalu melindungimu. Hanya saja, aku tidak sanggup meninggalkan agama Abdul Muththalib.”",
+     "hlm": 69
+    },
+    {
+     "jenis": "k",
+     "teks": "“Hentikan dia sebelum orang lain menghentikannya!” kata Abu Lahab. Abu Thalib menjawab, “Demi Allah, kami akan membelanya selama kami hidup.”",
+     "hlm": 69
+    }
+   ],
+   "bawa": "Satu paman menjadi pelindung, satu paman menjadi penentang.",
+   "tebak": {
+    "tanya": "Beliau naik ke bukit Shafa dan memanggil seluruh Quraisy. Apa pertanyaan pertama beliau?",
+    "pilihan": [
+     "“Siapa yang mau ikut denganku?”",
+     "“Kalau aku bilang ada pasukan di balik lembah, kalian percaya?”",
+     "“Mengapa kalian menyembah batu?”"
+    ],
+    "benar": 1,
+    "jawab": "Beliau bertanya apakah mereka akan percaya kalau beliau memberi tahu ada pasukan yang datang."
+   }
+  },
+  {
+   "id": "terang-2",
+   "nama": "Bukit Shafa",
+   "ar": "الصفا",
+   "judul": "Kami tidak pernah mendengarmu berdusta",
+   "gambar": "bukit",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Beliau naik ke bukit Shafa dan memanggil keluarga-keluarga Quraisy satu per satu. Yang tidak bisa datang mengirim utusan untuk melihat apa yang terjadi.",
+     "hlm": 69,
+     "hadis": 4770
+    },
+    {
+     "jenis": "s",
+     "teks": "“Kalau aku memberi tahu bahwa ada pasukan berkuda di lembah yang akan menyerang, apakah kalian percaya?” “Ya. Kami tidak pernah mendapatimu berdusta.” Beliau berkata:",
+     "hlm": 69,
+     "hadis": 4770,
+     "sabda": "“Aku memperingatkan kalian sebelum datang azab yang keras.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Abu Lahab berseru, “Celaka engkau! Hanya untuk ini engkau mengumpulkan kami?”",
+     "hlm": 69,
+     "hadis": 4770
+    },
+    {
+     "jenis": "q",
+     "teks": "Lalu turunlah surah tentang Abu Lahab.",
+     "hlm": 69,
+     "ayat": {
+      "ar": "تَبَّتۡ يَدَآ أَبِي لَهَبٖ وَتَبَّ",
+      "arti": "“Binasalah kedua tangan Abu Lahab dan benar-benar binasa dia!”",
+      "surah": 111,
+      "ayat": 1,
+      "nama": "Al-Masad"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau memanggil keluarga terdekatnya, sampai putrinya sendiri: “Wahai Fathimah, mintalah hartaku sesukamu, tetapi aku tidak bisa menolongmu sedikit pun di hadapan Allah.”",
+     "hlm": 69,
+     "hadis": 4771
+    },
+    {
+     "jenis": "q",
+     "teks": "Tidak lama kemudian turun perintah untuk menyampaikannya secara terbuka kepada semua orang.",
+     "hlm": 70,
+     "ayat": {
+      "ar": "فَٱصۡدَعۡ بِمَا تُؤۡمَرُ وَأَعۡرِضۡ عَنِ ٱلۡمُشۡرِكِينَ",
+      "arti": "“Maka sampaikanlah (Muhammad) secara terang-terangan segala apa yang diperintahkan (kepadamu) dan berpalinglah dari orang yang musyrik.”",
+      "surah": 15,
+      "ayat": 94,
+      "nama": "Al-Hijr"
+     }
+    }
+   ],
+   "bawa": "Mereka mengakui beliau jujur, tetapi menolak isi beritanya.",
+   "tebak": {
+    "tanya": "Musim haji sudah dekat. Quraisy mencari satu sebutan untuk beliau. Apa yang mereka pilih?",
+    "pilihan": [
+     "Penyair",
+     "Orang gila",
+     "Penyihir"
+    ],
+    "benar": 2,
+    "jawab": "Penyihir, padahal orang yang mengusulkannya tahu itu tidak benar."
+   }
+  },
+  {
+   "id": "terang-3",
+   "nama": "Rapat Quraisy",
+   "ar": "الوليد",
+   "judul": "Mencari satu kata",
+   "gambar": "pasar",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Para pemuka Quraisy mendatangi Abu Thalib dan meminta ia menghentikan keponakannya. Abu Thalib menjawab dengan halus, dan mereka pulang.",
+     "hlm": 71
+    },
+    {
+     "jenis": "k",
+     "teks": "Musim haji mendekat. Tamu dari seluruh Arab akan datang dan mendengar beliau. Quraisy berkumpul di sekitar Al-Walid bin Al-Mughirah. “Sepakatilah satu kata,” katanya, “supaya kalian tidak saling membantah.”",
+     "hlm": 71
+    },
+    {
+     "jenis": "k",
+     "teks": "“Dukun?” “Bukan. Kita tahu gumaman dukun.” “Gila?” “Bukan. Kita tahu orang gila.” “Penyair?” “Bukan. Kita kenal semua jenis syair.” “Penyihir?” “Bukan juga. Kita pernah melihat sihir.”",
+     "hlm": 71
+    },
+    {
+     "jenis": "k",
+     "teks": "Al-Walid mengakui bahwa ucapan itu manis, akarnya kuat, dan cabangnya berbuah. Namun ia berkata, “Yang paling dekat, katakan saja penyihir yang memisahkan orang dari keluarganya.”",
+     "hlm": 71
+    },
+    {
+     "jenis": "q",
+     "teks": "Al-Quran mengabadikan ucapan Al-Walid.",
+     "hlm": 71,
+     "sampai": 72,
+     "ayat": {
+      "ar": "فَقَالَ إِنۡ هَٰذَآ إِلَّا سِحۡرٞ يُؤۡثَرُ ٢٤ إِنۡ هَٰذَآ إِلَّا قَوۡلُ ٱلۡبَشَرِ ٢٥",
+      "arti": "“lalu dia berkata, \"(Al-Qur`an) ini hanyalah sihir yang dipelajari (dari orang-orang dahulu). Ini hanyalah perkataan manusia.\"”",
+      "surah": 74,
+      "ayat": "24-25",
+      "nama": "Al-Muddatstsir"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka duduk di jalan-jalan dan memperingatkan setiap tamu. Ke mana pun beliau pergi berdakwah, Abu Lahab mengikuti dari belakang dan berteriak, “Jangan dengarkan! Ia pendusta!”",
+     "hlm": 72
+    },
+    {
+     "jenis": "k",
+     "teks": "Akibatnya terbalik. Para tamu pulang membawa cerita tentang beliau ke seluruh negeri Arab.",
+     "hlm": 72
+    }
+   ],
+   "bawa": "Usaha membungkam justru menyebarkan kabarnya.",
+   "tebak": {
+    "tanya": "Quraisy lalu menawarkan jalan tengah dalam beribadah. Seperti apa?",
+    "pilihan": [
+     "Bergantian menyembah",
+     "Membagi Ka’bah menjadi dua",
+     "Beribadah di tempat berbeda"
+    ],
+    "benar": 0,
+    "jawab": "Setahun mereka menyembah Allah, setahun beliau menyembah berhala mereka."
+   }
+  },
+  {
+   "id": "terang-4",
+   "nama": "Ejekan",
+   "ar": "السخرية",
+   "judul": "Tertawa, menyaingi, menawar",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Cara pertama: mengejek. Kalau beliau duduk bersama orang-orang miskin, mereka menertawakannya. Mereka juga menyebut Al-Quran sebagai dongeng orang dahulu.",
+     "hlm": 72,
+     "sampai": 73
+    },
+    {
+     "jenis": "k",
+     "teks": "Cara kedua: menyaingi. An-Nadhr bin Al-Harits belajar cerita raja-raja Persia. Setiap kali beliau selesai mengingatkan orang, An-Nadhr duduk di tempat itu dan berkata, “Ceritaku lebih bagus.”",
+     "hlm": 73
+    },
+    {
+     "jenis": "k",
+     "teks": "Padahal An-Nadhr sendiri pernah berkata kepada Quraisy, “Dulu kalian menyebutnya paling jujur dan paling terpercaya. Setelah ia beruban, kalian menyebutnya penyihir. Demi Allah, ia bukan penyihir.”",
+     "hlm": 73
+    },
+    {
+     "jenis": "k",
+     "teks": "Cara ketiga: menawar. “Kami menyembah Tuhanmu, dan engkau menyembah tuhan kami,” kata mereka ketika beliau tawaf.",
+     "hlm": 74
+    },
+    {
+     "jenis": "q",
+     "teks": "Jawabannya tidak menyisakan ruang tawar-menawar.",
+     "hlm": 74,
+     "ayat": {
+      "ar": "قُلۡ يَٰٓأَيُّهَا ٱلۡكَٰفِرُونَ ١ لَآ أَعۡبُدُ مَا تَعۡبُدُونَ ٢ وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ ٣ وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ ٤ وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ ٥ لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ ٦",
+      "arti": "“Katakanlah (Muhammad), \"Wahai orang-orang kafir! Aku tidak akan menyembah apa yang kamu sembah, dan kamu bukan penyembah apa yang aku sembah, dan aku tidak pernah menjadi penyembah apa yang kamu sembah, dan kamu tidak pernah (pula) menjadi penyembah apa yang aku sembah. Untukmu agamamu, dan untukku agamaku.\"”",
+      "surah": 109,
+      "ayat": "1-6",
+      "nama": "Al-Kafirun"
+     }
+    }
+   ],
+   "bawa": "Dalam ibadah tidak ada jalan tengah.",
+   "tebak": {
+    "tanya": "Karena semua cara gagal, mereka memakai kekerasan. Siapa yang paling menderita?",
+    "pilihan": [
+     "Para pedagang kaya",
+     "Budak dan orang yang tidak punya pelindung",
+     "Nabi ﷺ sendirian"
+    ],
+    "benar": 1,
+    "jawab": "Budak dan orang lemah, karena tidak ada kabilah yang membela mereka."
+   }
+  },
+  {
+   "id": "terang-5",
+   "nama": "Batu panas",
+   "ar": "أحد",
+   "judul": "Ahad, Ahad",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Dua puluh lima pemuka Quraisy membentuk kelompok yang dipimpin Abu Lahab. Keputusannya: ganggu Nabi ﷺ dan siksa pengikutnya.",
+     "hlm": 74,
+     "sampai": 75
+    },
+    {
+     "jenis": "s",
+     "teks": "Ketika beliau sujud di dekat Ka’bah, Uqbah bin Abi Mu’aith menaruh isi perut unta di punggung beliau, dan mereka tertawa. Beliau tetap sujud sampai Fathimah datang membuangnya.",
+     "hlm": 76,
+     "sampai": 77,
+     "hadis": 240
+    },
+    {
+     "jenis": "k",
+     "teks": "Umayyah menyeret budaknya, Bilal, ke padang pasir pada siang yang terik dan menindih dadanya dengan batu besar. “Tetaplah begini sampai mati, atau tinggalkan Muhammad!” Bilal hanya menjawab:",
+     "hlm": 78,
+     "sampai": 79,
+     "sabda": "“Ahad, Ahad.” (Yang Maha Esa)"
+    },
+    {
+     "jenis": "k",
+     "teks": "Abu Bakar membeli Bilal, lalu memerdekakannya. Ia juga membeli dan memerdekakan beberapa budak perempuan yang disiksa.",
+     "hlm": 79
+    },
+    {
+     "jenis": "k",
+     "teks": "Yasir, Sumayyah, dan anak mereka, Ammar, disiksa bersama-sama. Nabi ﷺ lewat dan berkata, “Sabarlah, keluarga Yasir. Tempat kalian surga.” Yasir meninggal. Sumayyah dibunuh Abu Jahl. Dialah perempuan pertama yang syahid.",
+     "hlm": 79
+    },
+    {
+     "jenis": "k",
+     "teks": "Ammar dipaksa memuji berhala dan akhirnya menurut. Ia datang sambil menangis. Lalu turun An-Nahl ayat 106: orang yang dipaksa, sedangkan hatinya tetap beriman, tidak berdosa.",
+     "hlm": 79
+    },
+    {
+     "jenis": "s",
+     "teks": "Khabbab, yang dibaringkan di atas bara, meminta Nabi ﷺ berdoa. Beliau bersabda bahwa Allah pasti menyempurnakan urusan ini, sampai orang bepergian dari Shan’a ke Hadhramaut tanpa takut kecuali kepada Allah.",
+     "hlm": 111,
+     "hadis": 3852
+    }
+   ],
+   "bawa": "Tubuh mereka bisa dipaksa, hati mereka tidak.",
+   "tebak": {
+    "tanya": "Di mana kaum Muslimin belajar supaya tidak terlihat Quraisy?",
+    "pilihan": [
+     "Di Gua Hira",
+     "Di rumah seorang sahabat dekat Shafa",
+     "Di kebun di luar kota"
+    ],
+    "benar": 1,
+    "jawab": "Di rumah Al-Arqam, di bukit Shafa."
+   }
+  },
+  {
+   "id": "terang-6",
+   "nama": "Laut Merah",
+   "ar": "الحبشة",
+   "judul": "Berlayar ke Habasyah",
+   "gambar": "laut",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Kaum Muslimin diminta menyembunyikan iman mereka. Mereka belajar bersama Nabi ﷺ di rumah Al-Arqam di Shafa. Beliau sendiri tetap berdakwah dan beribadah terang-terangan.",
+     "hlm": 80
+    },
+    {
+     "jenis": "q",
+     "teks": "Lalu turun ayat yang mengisyaratkan untuk pindah: bumi Allah itu luas.",
+     "hlm": 81,
+     "ayat": {
+      "ar": "قُلۡ يَٰعِبَادِ ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ رَبَّكُمۡۚ لِلَّذِينَ أَحۡسَنُواْ فِي هَٰذِهِ ٱلدُّنۡيَا حَسَنَةٞۗ وَأَرۡضُ ٱللَّهِ وَٰسِعَةٌۗ إِنَّمَا يُوَفَّى ٱلصَّٰبِرُونَ أَجۡرَهُم بِغَيۡرِ حِسَابٖ",
+      "arti": "“Katakanlah (Muhammad), \"Wahai hamba-hamba-Ku yang beriman! Bertakwalah kepada Tuhanmu.\" Bagi orang-orang yang berbuat baik di dunia ini akan memperoleh kebaikan. Dan bumi Allah itu luas. Hanya orang-orang yang bersabarlah yang disempurnakan pahalanya tanpa batas.”",
+      "surah": 39,
+      "ayat": 10,
+      "nama": "Az-Zumar"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Di seberang laut ada Habasyah. Rajanya, An-Najasyi, dikenal adil. Pada Rajab tahun kelima kenabian, dua belas laki-laki dan empat perempuan berangkat, dipimpin Utsman bersama istrinya, Ruqayyah, putri Nabi ﷺ.",
+     "hlm": 81
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka pergi diam-diam pada malam hari. Di pelabuhan Syu’aibah kebetulan ada dua kapal dagang. Quraisy mengejar, tetapi kapal sudah berangkat.",
+     "hlm": 82
+    },
+    {
+     "jenis": "s",
+     "teks": "Pada Ramadan tahun itu, Nabi ﷺ membaca surah An-Najm di hadapan banyak orang, lalu sujud. Kaum Muslimin dan kaum musyrik ikut sujud.",
+     "hlm": 82,
+     "hadis": 1071,
+     "catatan": "Untuk menutupi malu, Quraisy mengaku beliau memuji berhala mereka. Penulis buku ini menyebutnya dusta."
+    },
+    {
+     "jenis": "k",
+     "teks": "Kabar yang sampai ke Habasyah keliru: katanya Quraisy sudah masuk Islam. Sebagian pulang, dan baru tahu yang sebenarnya di dekat Makkah.",
+     "hlm": 82,
+     "sampai": 83
+    },
+    {
+     "jenis": "k",
+     "teks": "Siksaan makin berat, jadi rombongan yang lebih besar berangkat: sekitar delapan puluh tiga laki-laki dan delapan belas perempuan.",
+     "hlm": 83
+    }
+   ],
+   "bawa": "Iman lebih berharga daripada kampung halaman.",
+   "tebak": {
+    "tanya": "Quraisy mengirim dua utusan untuk membawa mereka pulang. Apa yang dibawa utusan itu?",
+    "pilihan": [
+     "Surat ancaman",
+     "Pasukan kecil",
+     "Hadiah untuk raja dan para pembesarnya"
+    ],
+    "benar": 2,
+    "jawab": "Hadiah-hadiah mahal untuk raja dan para pembesarnya."
+   }
+  },
+  {
+   "id": "terang-7",
+   "nama": "Istana Najasyi",
+   "ar": "النجاشي",
+   "judul": "Raja yang mau mendengar",
+   "gambar": "istana",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Utusan itu Amr bin Al-Ash dan Abdullah bin Abi Rabi’ah. Para pembesar istana sudah menerima hadiah dan mendukung mereka. “Serahkan orang-orang itu,” kata mereka. Raja menolak sebelum mendengar kedua pihak.",
+     "hlm": 83
+    },
+    {
+     "jenis": "k",
+     "teks": "Ja’far bin Abi Thalib berbicara: “Dulu kami menyembah berhala, memakan bangkai, memutus silaturahmi, dan yang kuat memakan yang lemah. Lalu Allah mengutus seorang rasul yang kami kenal nasab, kejujuran, dan amanahnya.”",
+     "hlm": 84
+    },
+    {
+     "jenis": "k",
+     "teks": "“Ia mengajak kami menyembah Allah saja, berkata jujur, menunaikan amanah, dan berbuat baik kepada tetangga. Kaum kami menyiksa kami. Maka kami datang ke negerimu, dan berharap tidak dizalimi di sini.”",
+     "hlm": 84
+    },
+    {
+     "jenis": "k",
+     "teks": "Raja meminta dibacakan wahyu. Ja’far membaca awal surah Maryam. Raja menangis sampai janggutnya basah. “Ini dan yang dibawa Isa keluar dari satu cahaya,” katanya.",
+     "hlm": 84
+    },
+    {
+     "jenis": "k",
+     "teks": "Besoknya Amr mencoba lagi: “Mereka berkata buruk tentang Isa.” Ja’far tetap jujur: “Ia hamba Allah, rasul-Nya, dan kalimat-Nya yang disampaikan kepada Maryam.” Raja mengambil sebatang kayu dari tanah dan berkata bahwa ucapan itu tepat, tidak melebihi kebenaran sepanjang kayu ini pun.",
+     "hlm": 84,
+     "sampai": 85
+    },
+    {
+     "jenis": "k",
+     "teks": "“Kalian aman di negeriku,” kata raja. Hadiah Quraisy dikembalikan. Ummu Salamah, yang menceritakan kisah ini, berkata bahwa mereka tinggal di rumah terbaik bersama tetangga terbaik.",
+     "hlm": 85
+    }
+   ],
+   "bawa": "Mereka berkata jujur walaupun berbahaya, dan kejujuran itu menyelamatkan mereka.",
+   "tebak": {
+    "tanya": "Gagal di Habasyah, Quraisy kembali menekan Abu Thalib. Apa ancaman mereka?",
+    "pilihan": [
+     "Perang melawan mereka berdua",
+     "Mengusir Abu Thalib dari Makkah",
+     "Mengambil hartanya"
+    ],
+    "benar": 0,
+    "jawab": "Perang sampai salah satu pihak binasa."
+   }
+  },
+  {
+   "id": "terang-8",
+   "nama": "Abu Thalib",
+   "ar": "أبو طالب",
+   "judul": "Matahari dan bulan",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Para pemuka datang lagi: “Kami tidak sabar lagi. Hentikan keponakanmu, atau kami memerangi kalian berdua sampai salah satu pihak binasa.”",
+     "hlm": 85
+    },
+    {
+     "jenis": "d",
+     "teks": "Abu Thalib merasa berat dan meminta beliau tidak membebaninya lebih dari kesanggupannya. Beliau menjawab dengan mata berkaca-kaca:",
+     "hlm": 86,
+     "sabda": "“Seandainya mereka meletakkan matahari di tangan kananku dan bulan di tangan kiriku, aku tidak akan meninggalkan urusan ini.”",
+     "catatan": "Ucapan ini terkenal dalam kitab sirah dari riwayat Ibnu Ishaq. Sebagian ulama hadis menilai sanadnya lemah."
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau berbalik pergi. Abu Thalib memanggilnya kembali: “Pergilah, dan katakan apa yang kausuka. Demi Allah, aku tidak akan pernah menyerahkanmu.”",
+     "hlm": 86
+    },
+    {
+     "jenis": "k",
+     "teks": "Quraisy membawa pemuda tampan bernama Umarah. “Ambil dia sebagai anakmu, dan serahkan keponakanmu.” “Buruk sekali tawaran ini,” jawab Abu Thalib. “Kalian beri anak kalian untuk kuberi makan, dan kuserahkan anakku untuk kalian bunuh?”",
+     "hlm": 86
+    },
+    {
+     "jenis": "s",
+     "teks": "Suatu hari Uqbah mencekik beliau dengan kain ketika beliau salat. Abu Bakar mendorongnya dan berkata, “Apakah kalian membunuh seseorang hanya karena ia berkata: Tuhanku Allah?”",
+     "hlm": 88,
+     "sampai": 89,
+     "hadis": 3856
+    },
+    {
+     "jenis": "s",
+     "teks": "Abu Jahl bersumpah akan menginjak leher beliau ketika sujud. Ia mendekat, lalu mundur ketakutan sambil melindungi diri dengan tangannya. Katanya ada parit api di antara mereka.",
+     "hlm": 78,
+     "muslim": "2797"
+    }
+   ],
+   "bawa": "Perlindungan seorang paman, dan di atasnya perlindungan Allah.",
+   "tebak": {
+    "tanya": "Dua orang terkuat di Makkah masuk Islam hampir bersamaan. Siapa yang lebih dulu?",
+    "pilihan": [
+     "Umar bin Al-Khaththab",
+     "Khalid bin Al-Walid",
+     "Hamzah, paman beliau"
+    ],
+    "benar": 2,
+    "jawab": "Hamzah lebih dulu, kira-kira tiga hari sebelum Umar."
+   }
+  },
+  {
+   "id": "terang-9",
+   "nama": "Hamzah dan Umar",
+   "ar": "الفاروق",
+   "judul": "Busur dan pedang",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Abu Jahl memaki Nabi ﷺ di dekat Shafa dan melukai kepala beliau dengan batu. Beliau diam. Seorang perempuan melihatnya dari rumah, lalu menceritakannya kepada Hamzah yang baru pulang berburu.",
+     "hlm": 89
+    },
+    {
+     "jenis": "k",
+     "teks": "Hamzah langsung mendatangi Abu Jahl di masjid dan memukulnya dengan busur. “Engkau memakinya, padahal aku mengikuti agamanya?” Awalnya ia berkata begitu karena marah. Lalu Allah melapangkan dadanya untuk Islam.",
+     "hlm": 89
+    },
+    {
+     "jenis": "k",
+     "teks": "Nabi ﷺ pernah berdoa agar Allah menguatkan Islam dengan salah satu dari dua orang yang lebih Dia cintai: Umar bin Al-Khaththab atau Abu Jahl.",
+     "hlm": 90
+    },
+    {
+     "jenis": "k",
+     "teks": "Umar keluar membawa pedang untuk membunuh Nabi ﷺ. Di jalan seseorang berkata, “Urus dulu keluargamu. Adikmu dan suaminya sudah masuk Islam.” Umar berbelok ke rumah adiknya.",
+     "hlm": 91
+    },
+    {
+     "jenis": "k",
+     "teks": "Ia mendengar suara bacaan. Ia memukul iparnya, dan wajah adiknya, Fathimah, berdarah. Fathimah tidak mundur: “Aku bersaksi tidak ada tuhan selain Allah!” Melihat darah itu, Umar malu, lalu meminta lembaran yang mereka baca.",
+     "hlm": 91
+    },
+    {
+     "jenis": "q",
+     "teks": "Isinya awal surah Thaha. Umar membaca sampai ayat ini, lalu berkata, “Alangkah indah dan mulianya ucapan ini. Tunjukkan aku kepada Muhammad.”",
+     "hlm": 91,
+     "ayat": {
+      "ar": "إِنَّنِيٓ أَنَا ٱللَّهُ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱعۡبُدۡنِي وَأَقِمِ ٱلصَّلَوٰةَ لِذِكۡرِيٓ",
+      "arti": "“Sungguh, Aku ini Allah, tidak ada tuhan selain Aku, maka sembahlah Aku dan laksanakanlah salat untuk mengingat Aku.”",
+      "surah": 20,
+      "ayat": 14,
+      "nama": "Thaha"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Di rumah Al-Arqam orang-orang tegang melihat ia membawa pedang. “Buka pintunya,” kata Hamzah. Umar bersyahadat, dan takbir mereka terdengar sampai ke masjid.",
+     "hlm": 92,
+     "catatan": "Ada beberapa riwayat tentang masuk Islamnya Umar. Penulis buku menggabungkannya."
+    },
+    {
+     "jenis": "s",
+     "teks": "Ibnu Mas’ud berkata:",
+     "hlm": 94,
+     "hadis": 3863,
+     "sabda": "“Kami selalu kuat sejak Umar masuk Islam.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "“Bukankah kita di atas kebenaran?” tanya Umar. “Kalau begitu, mengapa bersembunyi?” Mereka keluar dalam dua barisan, Hamzah di satu barisan dan Umar di barisan lain, menuju Ka’bah.",
+     "hlm": 93
+    }
+   ],
+   "bawa": "Orang yang datang untuk membunuh pulang sebagai pembela.",
+   "tebak": {
+    "tanya": "Quraisy mengutus Utbah dengan tawaran harta, jabatan, dan kerajaan. Bagaimana jawaban Nabi ﷺ?",
+    "pilihan": [
+     "Beliau meminta waktu berpikir",
+     "Beliau membacakan Al-Quran",
+     "Beliau meminta mereka masuk Islam dulu"
+    ],
+    "benar": 1,
+    "jawab": "Beliau mendengarkan sampai selesai, lalu membacakan surah Fushshilat."
+   }
+  },
+  {
+   "id": "terang-10",
+   "nama": "Tawaran Utbah",
+   "ar": "فصلت",
+   "judul": "Harta, jabatan, kerajaan",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Utbah bin Rabi’ah duduk di samping Nabi ﷺ. “Kalau engkau ingin harta, kami kumpulkan sampai engkau yang terkaya. Kalau ingin kedudukan, kami angkat engkau jadi pemimpin. Kalau ingin kerajaan, kami jadikan engkau raja.”",
+     "hlm": 94
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau mendengarkan sampai habis, lalu bertanya, “Sudah selesai, wahai Abul Walid?” “Sudah.” “Sekarang dengarkan aku.” Beliau membaca awal surah Fushshilat.",
+     "hlm": 95
+    },
+    {
+     "jenis": "k",
+     "teks": "Utbah bersandar pada kedua tangannya dan diam mendengarkan, sampai beliau tiba di ayat sajdah lalu sujud.",
+     "hlm": 95
+    },
+    {
+     "jenis": "q",
+     "teks": "Dalam riwayat lain, ketika sampai pada ayat ini Utbah ketakutan dan menutup mulut beliau, memohon agar berhenti.",
+     "hlm": 95,
+     "ayat": {
+      "ar": "فَإِنۡ أَعۡرَضُواْ فَقُلۡ أَنذَرۡتُكُمۡ صَٰعِقَةٗ مِّثۡلَ صَٰعِقَةِ عَادٖ وَثَمُودَ",
+      "arti": "“Jika mereka berpaling maka katakanlah, \"Aku telah memperingatkan kamu akan (bencana) petir seperti petir yang menimpa kaum 'Ād dan kaum Samud.\"”",
+      "surah": 41,
+      "ayat": 13,
+      "nama": "Fushshilat"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Utbah kembali dengan wajah yang berbeda. “Itu bukan syair, bukan sihir, bukan ucapan dukun. Biarkan dia. Kalau ia menang, kemuliaannya kemuliaan kalian.” “Ia sudah menyihirmu,” jawab mereka.",
+     "hlm": 95
+    },
+    {
+     "jenis": "k",
+     "teks": "Abu Thalib merasa keponakannya akan dibunuh. Ia mengumpulkan Bani Hasyim dan Bani Al-Muththalib, yang Muslim dan yang bukan. Semua berjanji melindungi beliau, kecuali Abu Lahab.",
+     "hlm": 95,
+     "sampai": 96
+    }
+   ],
+   "bawa": "Semua tawaran dunia ditolak, dan keluarga besar bersatu melindungi beliau."
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "perjalanan": 2,
+ "surat": [
+  {
+   "id": "muda-1",
+   "nama": "Zamzam ditemukan",
+   "ar": "هاشم",
+   "judul": "Kakek yang menggali sumur",
+   "gambar": "lembah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ bersabda bahwa Allah memilih Kinanah dari keturunan Ismail, Quraisy dari Kinanah, dan Bani Hasyim dari Quraisy. Dari Bani Hasyim, Allah memilih beliau.",
+     "hlm": 14,
+     "sampai": 15,
+     "muslim": "2276"
+    },
+    {
+     "jenis": "k",
+     "teks": "Hasyim adalah buyut beliau. Nama aslinya Amr. Ia dipanggil Hasyim karena meremukkan roti ke dalam kuah untuk memberi makan jamaah haji.",
+     "hlm": 40
+    },
+    {
+     "jenis": "q",
+     "teks": "Hasyim juga yang memulai dua perjalanan dagang Quraisy, pada musim dingin dan musim panas.",
+     "hlm": 40,
+     "ayat": {
+      "ar": "لِإِيلَٰفِ قُرَيۡشٍ ١ إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ ٢ فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ ٣ ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ ٤",
+      "arti": "“Karena kebiasaan orang-orang Quraisy, (yaitu) kebiasaan mereka bepergian pada musim dingin dan musim panas. Maka hendaklah mereka menyembah Tuhan (pemilik) rumah ini (Ka'bah), yang telah memberi makanan kepada mereka untuk menghilangkan lapar dan mengamankan mereka dari rasa ketakutan.”",
+      "surah": 106,
+      "ayat": "1-4",
+      "nama": "Quraisy"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Putra Hasyim lahir di Yatsrib. Ketika pamannya, Al-Muththalib, memboncengnya masuk Makkah, orang mengira ia budak dan memanggilnya Abdul Muththalib. Nama itu melekat seumur hidupnya.",
+     "hlm": 40,
+     "sampai": 41
+    },
+    {
+     "jenis": "k",
+     "teks": "Abdul Muththalib bermimpi disuruh menggali Zamzam, dan tempatnya ditunjukkan. Ia menggali, dan menemukan pedang, baju besi, serta dua patung kijang emas yang dulu dikubur Jurhum.",
+     "hlm": 41
+    },
+    {
+     "jenis": "k",
+     "teks": "Ia lalu bernazar: kalau punya sepuluh anak laki-laki, satu akan disembelih di dekat Ka’bah. Undian jatuh pada Abdullah, anak kesayangannya. Quraisy mencegahnya, dan nazar itu diganti seratus unta.",
+     "hlm": 42,
+     "sampai": 43
+    }
+   ],
+   "bawa": "Abdullah selamat. Kelak ia menjadi ayah Nabi ﷺ.",
+   "tebak": {
+    "tanya": "Seorang penguasa Yaman ingin semua orang berhaji ke gerejanya. Apa yang ia lakukan terhadap Ka’bah?",
+    "pilihan": [
+     "Mengirim utusan untuk berunding",
+     "Datang dengan pasukan untuk merobohkannya",
+     "Membangun tiruannya di Makkah"
+    ],
+    "benar": 1,
+    "jawab": "Ia berangkat dengan enam puluh ribu tentara untuk merobohkannya."
+   }
+  },
+  {
+   "id": "muda-2",
+   "nama": "Tahun Gajah",
+   "ar": "الفيل",
+   "judul": "Gajah yang tidak mau maju",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Abrahah, penguasa Yaman dari Habasyah, membangun gereja besar di Shan’a. Seorang Arab masuk pada malam hari dan mengotorinya. Abrahah murka.",
+     "hlm": 42
+    },
+    {
+     "jenis": "k",
+     "teks": "Ia berangkat dengan enam puluh ribu tentara dan beberapa ekor gajah. Quraisy tidak sanggup melawan, jadi mereka mengungsi ke puncak-puncak gunung.",
+     "hlm": 42
+    },
+    {
+     "jenis": "k",
+     "teks": "Di Wadi Muhassir, gajah Abrahah berlutut. Dihadapkan ke selatan, utara, atau timur, gajah itu berlari. Dihadapkan ke Ka’bah, gajah itu berlutut lagi.",
+     "hlm": 42
+    },
+    {
+     "jenis": "q",
+     "teks": "Lalu Allah mengirim burung yang berbondong-bondong.",
+     "hlm": 42,
+     "ayat": {
+      "ar": "أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ ١ أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٖ ٢ وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ ٣ تَرۡمِيهِم بِحِجَارَةٖ مِّن سِجِّيلٖ ٤ فَجَعَلَهُمۡ كَعَصۡفٖ مَّأۡكُولِۭ ٥",
+      "arti": "“Tidakkah engkau (Muhammad) perhatikan bagaimana Tuhanmu telah bertindak terhadap pasukan bergajah? Bukankah Dia telah menjadikan tipu daya mereka itu sia-sia? Dan Dia mengirimkan kepada mereka burung yang berbondong-bondong, yang melempari mereka dengan batu dari tanah liat yang dibakar, sehingga mereka dijadikan-Nya seperti daun-daun yang dimakan (ulat).”",
+      "surah": 105,
+      "ayat": "1-5",
+      "nama": "Al-Fil"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Pasukan itu lari dan berjatuhan di sepanjang jalan. Abrahah sampai di Shan’a dalam keadaan hancur tubuhnya, lalu mati.",
+     "hlm": 42
+    },
+    {
+     "jenis": "k",
+     "teks": "Kabar ini sampai ke Persia dan Romawi. Dunia jadi memandang ke Makkah. Menurut kebanyakan ahli sejarah, sekitar lima puluh hari kemudian, seorang bayi lahir di kota itu.",
+     "hlm": 42,
+     "sampai": 43
+    }
+   ],
+   "bawa": "Allah menjaga rumah-Nya, tepat sebelum Nabi ﷺ lahir.",
+   "tebak": {
+    "tanya": "Bayi itu tidak pernah bertemu ayahnya. Di mana ayahnya wafat?",
+    "pilihan": [
+     "Di Yatsrib",
+     "Di Syam",
+     "Di Makkah"
+    ],
+    "benar": 0,
+    "jawab": "Di Yatsrib, dalam perjalanan dagang atau membeli kurma."
+   }
+  },
+  {
+   "id": "muda-3",
+   "nama": "Kelahiran",
+   "ar": "المولد",
+   "judul": "Anak yang diberi nama Muhammad",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Abdul Muththalib menikahkan Abdullah dengan Aminah binti Wahb, perempuan terbaik nasabnya di Quraisy saat itu. Tidak lama kemudian, Abdullah sakit di Yatsrib dan wafat. Umurnya dua puluh lima tahun.",
+     "hlm": 44
+    },
+    {
+     "jenis": "k",
+     "teks": "Peninggalannya hanya lima unta, beberapa kambing, dan seorang pelayan bernama Barakah. Dialah Ummu Aiman, yang kelak mengasuh Nabi ﷺ.",
+     "hlm": 44
+    },
+    {
+     "jenis": "d",
+     "teks": "Beliau lahir hari Senin pagi di bulan Rabiul Awal, Tahun Gajah. Buku ini memilih tanggal 9. Tanggal 12 lebih dikenal banyak orang.",
+     "hlm": 45,
+     "catatan": "Perbedaan tanggal ini tidak memengaruhi isi kisahnya."
+    },
+    {
+     "jenis": "k",
+     "teks": "Aminah mengirim kabar kepada Abdul Muththalib. Ia datang dengan gembira, membawa cucunya masuk ke Ka’bah, bersyukur kepada Allah, dan memberinya nama yang jarang dipakai orang Arab: Muhammad.",
+     "hlm": 45
+    },
+    {
+     "jenis": "d",
+     "teks": "Ada riwayat bahwa malam itu balkon istana Kisra runtuh dan api Majusi padam. Al-Baihaqi meriwayatkannya, tetapi tidak semua ulama menerimanya.",
+     "hlm": 45
+    }
+   ],
+   "bawa": "Beliau lahir yatim, dan kakeknya menyambutnya dengan syukur.",
+   "tebak": {
+    "tanya": "Para ibu susu dari desa datang ke Makkah mencari bayi. Mengapa mereka menolak beliau?",
+    "pilihan": [
+     "Karena beliau sakit",
+     "Karena beliau yatim",
+     "Karena keluarganya terlalu miskin"
+    ],
+    "benar": 1,
+    "jawab": "Karena beliau yatim. Mereka berharap upah dari seorang ayah."
+   }
+  },
+  {
+   "id": "muda-4",
+   "nama": "Bani Sa’d",
+   "ar": "حليمة",
+   "judul": "Bayi yang tidak dipilih",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Penduduk kota biasa menitipkan bayi kepada keluarga di gurun. Udaranya lebih sehat, dan bahasa Arabnya lebih murni.",
+     "hlm": 46
+    },
+    {
+     "jenis": "k",
+     "teks": "Halimah datang dari Bani Sa’d pada tahun paceklik. Keledainya lemah, untanya tidak bersusu, dan bayinya menangis kelaparan sepanjang malam.",
+     "hlm": 46
+    },
+    {
+     "jenis": "k",
+     "teks": "Semua perempuan menolak anak yatim itu. Menjelang pulang, hanya Halimah yang belum mendapat bayi. “Aku ambil saja anak yatim itu,” katanya. Suaminya menjawab, “Semoga Allah memberi berkah lewat dia.”",
+     "hlm": 46
+    },
+    {
+     "jenis": "k",
+     "teks": "Malam itu air susunya cukup untuk dua bayi. Unta tua mereka penuh susu. Dalam perjalanan pulang, keledai yang tadinya lemah berjalan paling depan.",
+     "hlm": 47
+    },
+    {
+     "jenis": "k",
+     "teks": "Kambing Halimah selalu pulang kenyang, padahal kambing tetangganya lapar. Setelah dua tahun, Halimah membujuk Aminah supaya anak itu boleh tinggal lebih lama.",
+     "hlm": 47
+    },
+    {
+     "jenis": "s",
+     "teks": "Suatu hari Jibril datang ketika beliau sedang bermain dengan anak-anak lain. Dada beliau dibelah, hatinya dikeluarkan, lalu dicuci dengan air Zamzam dan dikembalikan.",
+     "hlm": 47,
+     "muslim": "162c"
+    },
+    {
+     "jenis": "k",
+     "teks": "Halimah takut terjadi sesuatu pada beliau. Ia membawa beliau pulang kepada ibunya.",
+     "hlm": 48
+    }
+   ],
+   "bawa": "Bayi yang tidak dipilih siapa pun menjadi berkah bagi yang mengambilnya.",
+   "tebak": {
+    "tanya": "Beliau kembali kepada ibunya. Berapa lama mereka bersama?",
+    "pilihan": [
+     "Sampai beliau dewasa",
+     "Sampai umur dua belas tahun",
+     "Hanya sampai umur enam tahun"
+    ],
+    "benar": 2,
+    "jawab": "Hanya sampai beliau berumur enam tahun."
+   }
+  },
+  {
+   "id": "muda-5",
+   "nama": "Abwa",
+   "ar": "اليتيم",
+   "judul": "Tiga perpisahan",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Aminah ingin menziarahi makam suaminya. Ia membawa putranya yang berumur enam tahun dan Ummu Aiman ke Yatsrib, sekitar lima ratus kilometer jauhnya. Mereka tinggal di sana sebulan.",
+     "hlm": 48
+    },
+    {
+     "jenis": "k",
+     "teks": "Dalam perjalanan pulang, Aminah sakit dan wafat di Abwa, di antara Makkah dan Madinah.",
+     "hlm": 48
+    },
+    {
+     "jenis": "k",
+     "teks": "Abdul Muththalib membawa cucunya pulang. Di dekat Ka’bah ada tikar khusus untuknya, dan anak-anaknya sendiri tidak berani duduk di sana. Sang cucu duduk di atasnya.",
+     "hlm": 48
+    },
+    {
+     "jenis": "k",
+     "teks": "Paman-pamannya hendak menariknya. Abdul Muththalib mencegah:",
+     "hlm": 48,
+     "sabda": "“Biarkan anakku ini. Demi Allah, ia akan menjadi orang besar.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Dua tahun kemudian, kakeknya wafat. Sejak itu beliau diasuh Abu Thalib, paman kandungnya, yang menjaga beliau lebih dari empat puluh tahun.",
+     "hlm": 48
+    },
+    {
+     "jenis": "d",
+     "teks": "Pada umur dua belas tahun, beliau ikut Abu Thalib berdagang ke Syam. Di Bushra, seorang rahib bernama Bahira mengenali tanda kenabian dan meminta beliau dibawa pulang.",
+     "hlm": 49,
+     "catatan": "At-Tirmidzi meriwayatkan kisah ini, tetapi sebagian isinya dikritik, misalnya kehadiran Bilal yang tidak cocok waktunya."
+    }
+   ],
+   "bawa": "Ayah, ibu, lalu kakek. Setiap kali, Allah menyiapkan orang yang menjaganya.",
+   "tebak": {
+    "tanya": "Pekerjaan pertama beliau adalah pekerjaan semua nabi. Apa itu?",
+    "pilihan": [
+     "Menggembala kambing",
+     "Berdagang kain",
+     "Bertani kurma"
+    ],
+    "benar": 0,
+    "jawab": "Menggembala kambing. Semua nabi pernah melakukannya."
+   }
+  },
+  {
+   "id": "muda-6",
+   "nama": "Al-Amin",
+   "ar": "الأمين",
+   "judul": "Pemuda yang dipercaya",
+   "gambar": "pasar",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Beliau menggembala kambing milik penduduk Makkah dengan upah kecil. “Tidak ada nabi yang diutus Allah kecuali pernah menggembala kambing,” kata beliau.",
+     "hlm": 50,
+     "hadis": 2262
+    },
+    {
+     "jenis": "k",
+     "teks": "Seorang pedagang asing ditipu oleh tokoh Makkah, Al-Ash bin Wa’il, dan tidak ada yang mau membantu. Ia naik ke gunung Abu Qubais dan berseru meminta keadilan.",
+     "hlm": 50
+    },
+    {
+     "jenis": "k",
+     "teks": "Beberapa keluarga lalu bersumpah membela siapa pun yang dizalimi di Makkah. Beliau hadir. Setelah menjadi nabi, beliau berkata:",
+     "hlm": 50,
+     "sabda": "“Kalau aku diundang kepada perjanjian seperti itu dalam Islam, pasti kupenuhi.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Khadijah adalah pedagang kaya dan terhormat. Ia mendengar tentang kejujuran beliau, lalu meminta beliau membawa dagangannya ke Syam bersama pelayannya, Maisarah. Umur beliau dua puluh lima tahun.",
+     "hlm": 51
+    },
+    {
+     "jenis": "k",
+     "teks": "Dagangannya untung lebih dari biasanya, dan Maisarah bercerita tentang akhlak beliau. Khadijah, yang sudah menolak banyak pemuka Quraisy, menyampaikan niatnya lewat sahabatnya, Nafisah.",
+     "hlm": 51
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka menikah. Selama Khadijah hidup, beliau tidak menikah dengan perempuan lain. Semua anak beliau lahir dari Khadijah, kecuali Ibrahim.",
+     "hlm": 51,
+     "catatan": "Buku menyebut umur Khadijah empat puluh tahun."
+    }
+   ],
+   "bawa": "Kejujuran beliau dikenal seluruh kota sebelum wahyu turun.",
+   "tebak": {
+    "tanya": "Quraisy membangun ulang Ka’bah, lalu hampir berperang. Apa yang mereka perebutkan?",
+    "pilihan": [
+     "Siapa yang memegang kuncinya",
+     "Warna kain penutupnya",
+     "Siapa yang meletakkan Hajar Aswad"
+    ],
+    "benar": 2,
+    "jawab": "Kehormatan meletakkan Hajar Aswad di tempatnya."
+   }
+  },
+  {
+   "id": "muda-7",
+   "nama": "Hajar Aswad",
+   "ar": "الحجر",
+   "judul": "Satu kain untuk semua",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Umur beliau tiga puluh lima tahun ketika banjir merusak Ka’bah. Quraisy sepakat membangunnya lagi, dan hanya memakai harta yang halal: bukan dari riba, pelacuran, atau kezaliman.",
+     "hlm": 52
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka takut merobohkan dindingnya. Al-Walid bin Al-Mughirah memulai lebih dulu. Setelah melihat ia tidak apa-apa, yang lain ikut.",
+     "hlm": 52
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau ikut mengangkut batu bersama pamannya, Al-Abbas. Ketika kain beliau dipakai sebagai alas batu di pundak, beliau jatuh pingsan. Saat sadar, yang beliau minta adalah kainnya.",
+     "hlm": 54,
+     "hadis": 3829
+    },
+    {
+     "jenis": "k",
+     "teks": "Ketika tiba saatnya meletakkan Hajar Aswad, setiap kabilah menginginkan kehormatan itu. Empat atau lima malam mereka berselisih, hampir berperang. Akhirnya mereka sepakat: orang yang pertama masuk masjid akan memutuskan.",
+     "hlm": 52
+    },
+    {
+     "jenis": "k",
+     "teks": "Yang masuk adalah beliau. “Ini Al-Amin. Kami rela!” seru mereka. Al-Amin berarti orang yang terpercaya.",
+     "hlm": 52
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau meminta sehelai kain dan meletakkan batu itu di tengahnya. Setiap pemimpin kabilah memegang ujungnya dan mengangkat bersama. Lalu beliau sendiri yang memasangnya.",
+     "hlm": 52
+    },
+    {
+     "jenis": "k",
+     "teks": "Harta halal mereka tidak cukup, jadi sebagian bangunan di sisi utara tidak ikut dibangun. Bagian itu sekarang dikenal sebagai Hijir.",
+     "hlm": 52
+    }
+   ],
+   "bawa": "Kota yang hampir berperang didamaikan oleh orang yang mereka percaya."
+  }
+ ]
+}

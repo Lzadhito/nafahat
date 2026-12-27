@@ -263,3 +263,66 @@ button.kata:active { background: var(--color-base-300); }
 .nomor-ayat { font-size: 1rem; font-weight: 700; color: var(--oranye-gelap); }
 .legenda { display: inline-block; width: .8rem; height: .8rem; border-radius: .25rem; vertical-align: -.1rem; margin-inline-end: .25rem; padding: 0; animation: none; border-width: 2px; }
 .legenda.mkata-terkunci { background: var(--color-base-200); border-color: var(--tepi); }
+
+/*
+ * Sirah: peta bergambar yang mulai pucat seperti kertas, lalu berwarna sejauh jalan yang sudah ditempuh.
+ * Gambarnya (src/lib/sirah/gambar.js) hanya memakai variabel di bawah, jadi satu gambar punya dua rupa.
+ */
+.sirah-pudar { --tulis: #b9a68d; --laut: #ece5d9; --ombak: #dccfbc; --pasir: #f7f3ec; --pasir2: #f1eadf; --bukit: #ebe1d3; --bukit2: #e3d6c4; --batu: #d6c8b4; --daun: #e2d7c6; --batang: #d3c3ad; --rumah: #f1e9dd; --teduh: #dfd2bf; --gelap: #cbbba4; --garis: #cbbba4; --kain: #dccfbc; --emasp: #e3d6c4; }
+.sirah-warna { --tulis: #fffcf7; --laut: #7d9ab5; --ombak: #bfd2e5; --pasir: #f0dfc0; --pasir2: #e8d0a6; --bukit: #d3a878; --bukit2: #b98760; --batu: #5b4a43; --daun: #5f8a66; --batang: #8a6146; --rumah: #fbf1de; --teduh: #d9bd95; --gelap: #3b2a22; --garis: #6b4735; --kain: #5a758f; --emasp: #d9a95b; }
+.sirah-gambar { display: block; width: 100%; height: auto; }
+.sirah-peta { position: relative; overflow: clip; }
+.sirah-peta svg { display: block; }
+.sirah-peta > div > svg { width: 100%; height: auto; }
+.sirah-peta { flex: none; }
+.sirah-henti { position: absolute; translate: -50% -50%; width: 7.4rem; display: grid; justify-items: center; gap: .25rem; cursor: pointer; }
+.sirah-henti .ik { width: 60px; height: 60px; display: grid; place-items: center; transition: scale .3s; }
+.sirah-henti .nm { background: var(--color-base-200); border: 1.5px solid var(--tepi); border-radius: .5rem; padding: .1rem .6rem; font-weight: 800; font-size: .9rem; line-height: 1.4; white-space: nowrap; box-shadow: var(--bayang-kertas); }
+.sirah-henti.kunci { cursor: default; }
+.sirah-henti.kunci .ik { scale: .72; }
+.sirah-henti.kunci .nm { color: #7a6552; }
+.sirah-henti.siap { z-index: 1; }
+.sirah-henti.siap .ik { animation: sirah-ajak 1.6s ease-in-out infinite; }
+.sirah-henti.siap .nm { background: var(--color-secondary); border-color: #fff; color: #fff; }
+@keyframes sirah-ajak { 50% { transform: translateY(-6px) scale(1.06); } }
+.sirah-segel { width: 58px; height: 58px; border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%; background: var(--color-error); box-shadow: inset 0 0 0 5px #bf5a4c, inset 0 0 0 7px var(--merah-gelap), 0 3px 6px #4a332766; color: #fff; font: 19px/1 "KFGQPC Hafs", serif; display: grid; place-items: center; rotate: -7deg; }
+.cap .sirah-segel { animation: sirah-cap .55s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes sirah-cap { from { transform: scale(2.6); opacity: 0; } }
+.sirah-bawah { position: sticky; bottom: 0; z-index: 4; padding: .75rem 1rem calc(.9rem + env(safe-area-inset-bottom)); background: var(--color-secondary) var(--serat); }
+/* Tujuan tetap terbaca putih di biru selama jalan digoreskan. */
+.sirah-bawah .btn:disabled { color: #fff; border-color: rgb(255 255 255 / .55); background: transparent; }
+/* clip: adegan yang masuk dari kanan tidak melebarkan halaman, dan tombolnya tetap bisa menempel di bawah. */
+.sirah-surat { overflow: clip; box-shadow: none; }
+.sirah-navi { position: sticky; bottom: 0; display: flex; gap: .6rem; margin-inline: -1rem; padding: .5rem 1rem calc(.9rem + env(safe-area-inset-bottom)); background: var(--color-base-100) var(--serat); }
+.sirah-garis { display: flex; gap: .3rem; }
+.sirah-garis i { flex: 1; height: 5px; border-radius: 9px; background: var(--tepi); }
+.sirah-garis i.ya { background: var(--color-error); }
+.sirah-adegan { animation: sirah-masuk .3s; }
+@keyframes sirah-masuk { from { opacity: 0; transform: translateX(18px); } }
+.sirah-cap { display: inline-block; border-radius: 99px; padding: .1rem .7rem; font-size: .85rem; font-weight: 800; color: #fff; }
+.sirah-q { background: var(--color-primary); }
+.sirah-s { background: var(--color-success); }
+.sirah-k { background: var(--color-secondary); }
+.sirah-d { background: var(--color-warning); }
+/* Amplop yang terbuka sekali saat surat baru dibuka. */
+.sirah-amplop { position: fixed; inset: 0; max-width: 36rem; margin: auto; z-index: 40; background: var(--color-secondary) var(--serat); display: grid; place-items: center; perspective: 900px; animation: sirah-pergi .35s 1.25s forwards; }
+@keyframes sirah-pergi { to { opacity: 0; visibility: hidden; } }
+.sirah-amp { position: relative; width: 270px; height: 180px; background: #46617b; border-radius: 12px; }
+.sirah-amp .isi { position: absolute; inset: 12px 16px; background: var(--color-base-200); border-radius: 6px; display: grid; place-items: center; font: 34px/1 "KFGQPC Hafs", serif; color: var(--color-primary); animation: sirah-keluar .6s .65s ease-out forwards; }
+@keyframes sirah-keluar { to { transform: translateY(-120px) scale(1.06); } }
+.sirah-amp .depan { position: absolute; inset: 0; border-radius: 12px; background: #7d9ab5; clip-path: polygon(0 12%, 50% 62%, 100% 12%, 100% 100%, 0 100%); }
+.sirah-amp .tutup { position: absolute; inset: 0 0 auto; height: 112px; background: #bfd2e5; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; border-radius: 12px 12px 0 0; animation: sirah-buka .5s .2s ease-in forwards; }
+@keyframes sirah-buka { 60% { z-index: 0; } to { transform: rotateX(180deg); z-index: -1; } }
+.sirah-amp .sirah-segel { position: absolute; left: 106px; top: 78px; animation: sirah-lepas .3s forwards; }
+@keyframes sirah-lepas { to { transform: scale(1.3); opacity: 0; } }
+/* Daftar 30 perjalanan: satu jalan dengan titik henti. */
+.sirah-jalan { display: grid; gap: .4rem; }
+.sirah-jalan li { position: relative; display: grid; grid-template-columns: 2.4rem 1fr; gap: .7rem; align-items: center; }
+.sirah-jalan li:not(:last-child)::before { content: ""; position: absolute; left: 1.13rem; top: 50%; height: calc(100% + .4rem); border-left: 3px dotted var(--tepi); }
+.sirah-titik { position: relative; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--color-base-300); border: 2px solid var(--tepi); font-weight: 800; font-size: .9rem; }
+.sirah-jalan .kini .sirah-titik { background: var(--color-secondary); border-color: var(--biru-tepi); color: #fff; }
+.sirah-jalan .usai .sirah-titik { background: var(--color-error); border-color: var(--merah-gelap); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .sirah-amplop { display: none; }
+  .sirah-henti .ik, .cap .sirah-segel, .sirah-adegan { animation: none !important; transition: none; }
+}

@@ -1,0 +1,319 @@
+{
+ "perjalanan": 7,
+ "surat": [
+  {
+   "id": "luar-1",
+   "nama": "Thaif",
+   "ar": "الطائف",
+   "judul": "Sepuluh hari di Thaif",
+   "gambar": "bukit",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Pada Syawal tahun kesepuluh kenabian, Nabi ﷺ berjalan kaki ke Thaif bersama Zaid bin Haritsah. Jaraknya sekitar enam puluh mil. Setiap kabilah yang dilewati diajaknya kepada Islam, dan tidak ada yang menerima.",
+     "hlm": 113
+    },
+    {
+     "jenis": "k",
+     "teks": "Di Thaif beliau menemui tiga bersaudara pemimpin kabilah Tsaqif. Yang pertama mengejek. Yang kedua berkata, “Apa Allah tidak menemukan orang selain engkau?” Yang ketiga menolak berbicara.",
+     "hlm": 113
+    },
+    {
+     "jenis": "k",
+     "teks": "Sepuluh hari beliau di sana dan mendatangi setiap pemuka. “Keluarlah dari negeri kami,” jawab mereka.",
+     "hlm": 113
+    },
+    {
+     "jenis": "k",
+     "teks": "Ketika beliau pergi, orang-orang berbaris di dua sisi jalan, memaki dan melempari beliau dengan batu sampai sandalnya basah oleh darah. Zaid melindungi beliau dengan tubuhnya, dan kepalanya terluka.",
+     "hlm": 113
+    }
+   ],
+   "bawa": "Beliau datang membawa kebaikan dan pulang berlumur darah.",
+   "tebak": {
+    "tanya": "Beliau berlindung di sebuah kebun. Siapa yang akhirnya menerima ucapan beliau di sana?",
+    "pilihan": [
+     "Pemilik kebun",
+     "Seorang pelayan Nasrani",
+     "Seorang musafir"
+    ],
+    "benar": 1,
+    "jawab": "Addas, pelayan Nasrani dari Ninawa."
+   }
+  },
+  {
+   "id": "luar-2",
+   "nama": "Kebun anggur",
+   "ar": "عداس",
+   "judul": "Setangkai anggur",
+   "gambar": "kebun",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Tiga mil dari Thaif ada kebun milik Utbah dan Syaibah, dua pemuka Quraisy. Beliau duduk di bawah naungan pohon anggur.",
+     "hlm": 113
+    },
+    {
+     "jenis": "d",
+     "teks": "Di sana beliau berdoa:",
+     "hlm": 114,
+     "sabda": "“Ya Allah, kepada-Mu aku mengadukan lemahnya kekuatanku. Selama Engkau tidak murka kepadaku, aku tidak peduli.”",
+     "catatan": "Doa ini terkenal dalam kitab sirah. Sebagian ulama hadis menilai sanadnya lemah."
+    },
+    {
+     "jenis": "k",
+     "teks": "Utbah dan Syaibah merasa kasihan. Mereka menyuruh pelayan mereka, Addas, mengantarkan setangkai anggur. Beliau mengambilnya dan mengucapkan, “Bismillah.”",
+     "hlm": 114
+    },
+    {
+     "jenis": "k",
+     "teks": "“Orang sini tidak berkata begitu,” kata Addas. “Dari negeri mana engkau?” tanya beliau. “Dari Ninawa.” “Negeri orang saleh, Yunus bin Matta. Ia saudaraku. Ia nabi, dan aku nabi.”",
+     "hlm": 114
+    },
+    {
+     "jenis": "k",
+     "teks": "Addas mencium kepala, tangan, dan kaki beliau. Tuannya menegur, tetapi Addas berkata, “Tidak ada di bumi ini yang lebih baik daripada orang itu.”",
+     "hlm": 114
+    }
+   ],
+   "bawa": "Dari seluruh Thaif, satu hati terbuka.",
+   "tebak": {
+    "tanya": "Malaikat gunung menawarkan untuk menghancurkan mereka. Apa jawaban beliau?",
+    "pilihan": [
+     "“Serahkan kepada Allah.”",
+     "“Tunggu sampai besok.”",
+     "“Aku berharap keturunan mereka menyembah Allah.”"
+    ],
+    "benar": 2,
+    "jawab": "Beliau berharap dari keturunan mereka lahir orang yang menyembah Allah."
+   }
+  },
+  {
+   "id": "luar-3",
+   "nama": "Malaikat gunung",
+   "ar": "الأخشبان",
+   "judul": "Hari yang paling berat",
+   "gambar": "gunung",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Bertahun-tahun kemudian Aisyah bertanya, “Pernahkah engkau mengalami hari yang lebih berat daripada Uhud?” Beliau menyebut hari penolakan itu. Beliau berjalan dengan sedih dan baru tersadar di Qarnuts Tsa’alib.",
+     "hlm": 114,
+     "hadis": 3231
+    },
+    {
+     "jenis": "s",
+     "teks": "Awan menaungi beliau, dan di dalamnya ada Jibril. Ia datang bersama malaikat gunung. “Kalau engkau mau, kutimpakan dua gunung itu kepada mereka.” Beliau menjawab:",
+     "hlm": 114,
+     "sampai": 115,
+     "hadis": 3231,
+     "sabda": "“Aku justru berharap Allah mengeluarkan dari keturunan mereka orang yang menyembah Allah saja.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau tenang kembali, lalu berhenti beberapa hari di lembah Nakhlah.",
+     "hlm": 115
+    },
+    {
+     "jenis": "q",
+     "teks": "Di Nakhlah, sekelompok jin mendengar bacaan Al-Quran beliau dan beriman. Beliau baru tahu setelah wahyu memberitahunya.",
+     "hlm": 115,
+     "ayat": {
+      "ar": "قُلۡ أُوحِيَ إِلَيَّ أَنَّهُ ٱسۡتَمَعَ نَفَرٞ مِّنَ ٱلۡجِنِّ فَقَالُوٓاْ إِنَّا سَمِعۡنَا قُرۡءَانًا عَجَبٗا ١ يَهۡدِيٓ إِلَى ٱلرُّشۡدِ فَـَٔامَنَّا بِهِۦۖ وَلَن نُّشۡرِكَ بِرَبِّنَآ أَحَدٗا ٢",
+      "arti": "“Katakanlah (Muhammad), \"Telah diwahyukan kepadaku bahwa sekumpulan jin telah mendengarkan (bacaan),\" lalu mereka berkata, \"Kami telah mendengarkan bacaan yang menakjubkan (Al-Qur`an), (yang) memberi petunjuk kepada jalan yang benar, lalu kami beriman kepadanya. Dan kami sekali-kali tidak akan mempersekutukan sesuatu pun dengan Tuhan kami,”",
+      "surah": 72,
+      "ayat": "1-2",
+      "nama": "Al-Jinn"
+     },
+     "catatan": "Al-Bukhari 4921 menyebut peristiwa jin di Nakhlah terjadi ketika beliau berjalan ke pasar Ukazh bersama para sahabat."
+    }
+   ],
+   "bawa": "Pada hari terberat, beliau memilih berharap daripada membalas.",
+   "tebak": {
+    "tanya": "Bagaimana beliau bisa masuk lagi ke Makkah?",
+    "pilihan": [
+     "Dilindungi seorang tokoh yang musyrik",
+     "Menyamar sebagai pedagang",
+     "Dijemput para sahabat"
+    ],
+    "benar": 0,
+    "jawab": "Al-Muth’im bin Adi, yang belum beriman, memberi perlindungan."
+   }
+  },
+  {
+   "id": "luar-4",
+   "nama": "Pintu Makkah",
+   "ar": "المطعم",
+   "judul": "Perlindungan Al-Muth’im",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "“Bagaimana engkau masuk, padahal mereka mengusirmu?” tanya Zaid. Beliau menjawab, “Allah akan memberi jalan keluar. Allah pasti menolong agama-Nya.”",
+     "hlm": 116
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau berhenti di Hira dan mengirim pesan meminta perlindungan. Dua pemuka menolak. Yang ketiga, Al-Muth’im bin Adi, menjawab, “Ya.”",
+     "hlm": 116
+    },
+    {
+     "jenis": "k",
+     "teks": "Al-Muth’im memakai senjata bersama anak-anak dan kaumnya, lalu berjaga di sudut-sudut Ka’bah. “Wahai Quraisy, aku melindungi Muhammad!” Beliau masuk, salat dua rakaat, dan pulang dikawal mereka.",
+     "hlm": 116
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau tidak melupakannya. Setelah perang Badar, beliau berkata tentang para tawanan:",
+     "hlm": 116,
+     "hadis": 3139,
+     "sabda": "“Seandainya Al-Muth’im bin Adi masih hidup dan memintaku membebaskan mereka, pasti kulepaskan untuknya.”"
+    }
+   ],
+   "bawa": "Kebaikan orang yang tidak seiman pun beliau kenang.",
+   "tebak": {
+    "tanya": "Beliau menawarkan Islam kepada kabilah-kabilah yang berhaji. Apa syarat yang diminta Bani Amir?",
+    "pilihan": [
+     "Harta rampasan perang",
+     "Kekuasaan setelah beliau wafat",
+     "Tetap boleh menyembah berhala"
+    ],
+    "benar": 1,
+    "jawab": "Mereka meminta kekuasaan menjadi milik mereka sesudah beliau."
+   }
+  },
+  {
+   "id": "luar-5",
+   "nama": "Tenda-tenda haji",
+   "ar": "القبائل",
+   "judul": "Dari tenda ke tenda",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Setiap musim haji, beliau mendatangi kabilah satu per satu di tenda mereka. Az-Zuhri menyebut lebih dari sepuluh nama kabilah. Tidak satu pun menerima.",
+     "hlm": 117
+    },
+    {
+     "jenis": "k",
+     "teks": "Kepada Bani Abdullah beliau berkata lembut, “Allah sudah memberi nama yang bagus kepada ayah kalian.” Mereka menolak. Jawaban Bani Hanifah adalah yang paling kasar.",
+     "hlm": 117,
+     "sampai": 118
+    },
+    {
+     "jenis": "k",
+     "teks": "Seorang dari Bani Amir melihat peluang: “Kalau kami mengikutimu dan engkau menang, apakah kekuasaan menjadi milik kami sesudahmu?” Beliau menjawab:",
+     "hlm": 118,
+     "sabda": "“Urusan itu milik Allah. Dia memberikannya kepada siapa yang Dia kehendaki.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "“Kami mempertaruhkan leher untukmu, lalu orang lain yang berkuasa? Kami tidak perlu.” Mereka pulang dan bercerita kepada seorang tetua. Ia memegang kepalanya: “Tidak pernah keturunan Ismail berdusta mengaku nabi. Di mana akal kalian?”",
+     "hlm": 118
+    }
+   ],
+   "bawa": "Beliau butuh penolong, tetapi tidak menjanjikan kekuasaan untuk mendapatkannya.",
+   "tebak": {
+    "tanya": "Seorang tamu menyumbat telinganya dengan kapas supaya tidak mendengar beliau. Apa yang terjadi?",
+    "pilihan": [
+     "Ia pulang tanpa mendengar apa pun",
+     "Kapasnya diambil para sahabat",
+     "Ia tetap mendengar, lalu masuk Islam"
+    ],
+    "benar": 2,
+    "jawab": "Ia tetap mendengar sedikit, tertarik, lalu masuk Islam."
+   }
+  },
+  {
+   "id": "luar-6",
+   "nama": "Mereka mendengar",
+   "ar": "الزوار",
+   "judul": "Tamu-tamu yang mendengar",
+   "gambar": "pasar",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Abu Dzar dari kabilah Ghifar datang mencari beliau, tetapi takut bertanya kepada orang. Ia tidur di masjid dan hanya minum Zamzam. Ali memberinya tempat menginap, dan baru kemudian bertanya apa tujuannya.",
+     "hlm": 119,
+     "hadis": 3522
+    },
+    {
+     "jenis": "s",
+     "teks": "Ali membawanya menemui Nabi ﷺ, dan ia masuk Islam saat itu juga. “Sembunyikan dulu, dan pulanglah.” Abu Dzar malah berseru di depan Quraisy dan dipukuli dua hari berturut-turut, sampai Al-Abbas menolongnya.",
+     "hlm": 119,
+     "sampai": 120,
+     "hadis": 3522
+    },
+    {
+     "jenis": "k",
+     "teks": "Thufail bin Amr, penyair dan pemimpin kabilah Daus, diperingatkan Quraisy begitu ia tiba. Ia menyumbat telinganya dengan kapas sebelum masuk masjid.",
+     "hlm": 120
+    },
+    {
+     "jenis": "k",
+     "teks": "Beberapa kata tetap terdengar, dan indah. “Aku penyair yang berakal,” pikirnya. “Kalau baik kuterima, kalau buruk kutinggalkan.” Ia mengikuti Nabi ﷺ ke rumah, mendengar Al-Quran, dan masuk Islam.",
+     "hlm": 120,
+     "sampai": 121
+    },
+    {
+     "jenis": "k",
+     "teks": "Thufail pulang mengajak kaumnya. Bertahun-tahun kemudian ia hijrah bersama tujuh puluh atau delapan puluh keluarga.",
+     "hlm": 121
+    },
+    {
+     "jenis": "s",
+     "teks": "Dhimad datang dari Yaman untuk mengobati beliau, karena katanya beliau gila. Beliau menjawab dengan kalimat pujian kepada Allah. “Ulangi,” pinta Dhimad, sampai tiga kali. “Aku belum pernah mendengar kata-kata seperti ini.” Ia pun berbaiat.",
+     "hlm": 121,
+     "muslim": "868"
+    }
+   ],
+   "bawa": "Yang datang karena peringatan Quraisy justru pulang membawa Islam.",
+   "tebak": {
+    "tanya": "Suatu malam di Mina, beliau mendengar suara beberapa pemuda. Dari kota mana mereka?",
+    "pilihan": [
+     "Yatsrib",
+     "Thaif",
+     "Hirah"
+    ],
+    "benar": 0,
+    "jawab": "Yatsrib, kota yang kelak bernama Madinah."
+   }
+  },
+  {
+   "id": "luar-7",
+   "nama": "Enam pemuda",
+   "ar": "الستة",
+   "judul": "Suara di malam Mina",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Tahun kesebelas kenabian, beliau mendatangi kabilah-kabilah pada malam hari supaya tidak diganggu Quraisy. Di Aqabah, Mina, beliau mendengar orang bercakap-cakap. Mereka enam pemuda dari kabilah Khazraj di Yatsrib.",
+     "hlm": 122
+    },
+    {
+     "jenis": "k",
+     "teks": "“Maukah kalian duduk sebentar? Aku ingin berbicara.” Mereka duduk. Beliau menjelaskan Islam dan membaca Al-Quran.",
+     "hlm": 122
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka saling berpandangan. Orang Yahudi di Yatsrib sering berkata bahwa seorang nabi akan segera datang. “Ini nabi yang mereka sebut. Jangan sampai mereka mendahului kita.” Keenamnya masuk Islam.",
+     "hlm": 122
+    },
+    {
+     "jenis": "s",
+     "teks": "Kota mereka baru saja dilanda perang Bu’ats. Para pemimpinnya banyak yang terbunuh. Aisyah menyebut hari itu disiapkan Allah untuk Rasul-Nya, sehingga penduduknya masuk Islam.",
+     "hlm": 123,
+     "hadis": 3777
+    },
+    {
+     "jenis": "k",
+     "teks": "“Tidak ada kaum yang bermusuhan seperti kaum kami. Semoga Allah menyatukan mereka lewat engkau.” Mereka pulang, dan sejak itu nama beliau disebut di setiap rumah di Yatsrib.",
+     "hlm": 123
+    }
+   ],
+   "bawa": "Setelah belasan kabilah menolak, enam pemuda membuka jalan."
+  }
+ ]
+}

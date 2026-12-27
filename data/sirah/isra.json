@@ -1,0 +1,191 @@
+{
+ "perjalanan": 8,
+ "surat": [
+  {
+   "id": "isra-1",
+   "nama": "Masjidil Aqsa",
+   "ar": "الإسراء",
+   "judul": "Satu malam",
+   "gambar": "aqsa",
+   "adegan": [
+    {
+     "jenis": "d",
+     "teks": "Kapan peristiwa ini terjadi? Buku ini menyebut enam pendapat, dari tahun pertama kenabian sampai setahun sebelum hijrah. Tanggal 27 Rajab hanya salah satunya. Menurut penulisnya, waktunya di akhir masa Makkah.",
+     "hlm": 124
+    },
+    {
+     "jenis": "q",
+     "teks": "Yang pasti, Al-Quran menyebut perjalanannya.",
+     "hlm": 124,
+     "ayat": {
+      "ar": "سُبۡحَٰنَ ٱلَّذِيٓ أَسۡرَىٰ بِعَبۡدِهِۦ لَيۡلٗا مِّنَ ٱلۡمَسۡجِدِ ٱلۡحَرَامِ إِلَى ٱلۡمَسۡجِدِ ٱلۡأَقۡصَا ٱلَّذِي بَٰرَكۡنَا حَوۡلَهُۥ لِنُرِيَهُۥ مِنۡ ءَايَٰتِنَآۚ إِنَّهُۥ هُوَ ٱلسَّمِيعُ ٱلۡبَصِيرُ",
+      "arti": "“Mahasuci (Allah), yang telah memperjalankan hamba-Nya (Muhammad) pada malam hari dari Masjidil Haram ke Masjidil Aqsa yang telah Kami berkahi sekelilingnya agar Kami perlihatkan kepadanya sebagian tanda-tanda (kebesaran) Kami. Sesungguhnya Dia Maha Mendengar, Maha Melihat.”",
+      "surah": 17,
+      "ayat": 1,
+      "nama": "Al-Isra"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Malam itu dada beliau dibelah dan hatinya dicuci dalam bejana emas yang penuh iman. Lalu didatangkan Buraq, tunggangan putih yang sekali langkah sampai sejauh mata memandang.",
+     "hlm": 126,
+     "hadis": 3887
+    },
+    {
+     "jenis": "k",
+     "teks": "Bersama Jibril, beliau sampai di Baitul Maqdis, mengikat Buraq di pintu masjid, dan salat mengimami para nabi.",
+     "hlm": 124
+    },
+    {
+     "jenis": "s",
+     "teks": "Di sana disodorkan dua gelas, khamar dan susu. Beliau mengambil susu. Jibril berkata:",
+     "hlm": 126,
+     "hadis": 4709,
+     "sabda": "“Segala puji bagi Allah yang menunjukimu kepada fitrah.”"
+    }
+   ],
+   "bawa": "Dari masjid pertama ke masjid para nabi, dalam satu malam.",
+   "tebak": {
+    "tanya": "Di langit, beliau bertemu para nabi. Siapa yang ada di langit pertama?",
+    "pilihan": [
+     "Nabi Ibrahim",
+     "Nabi Adam",
+     "Nabi Musa"
+    ],
+    "benar": 1,
+    "jawab": "Nabi Adam, bapak semua manusia."
+   }
+  },
+  {
+   "id": "isra-2",
+   "nama": "Tujuh langit",
+   "ar": "المعراج",
+   "judul": "Salam para nabi",
+   "gambar": "langit",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Di setiap langit, Jibril minta dibukakan pintu. “Siapa bersamamu?” “Muhammad.” “Selamat datang. Sebaik-baik tamu telah tiba.”",
+     "hlm": 125,
+     "hadis": 3887
+    },
+    {
+     "jenis": "s",
+     "teks": "Di langit pertama ada Adam. Di langit kedua ada Yahya dan Isa. Di langit ketiga Yusuf, keempat Idris, dan kelima Harun. Semua menjawab salam beliau dan menyambutnya.",
+     "hlm": 125,
+     "hadis": 3887
+    },
+    {
+     "jenis": "s",
+     "teks": "Di langit keenam ada Musa. Ketika beliau lewat, Musa menangis. “Umat pemuda yang diutus sesudahku lebih banyak yang masuk surga daripada umatku,” katanya.",
+     "hlm": 125,
+     "hadis": 3887
+    },
+    {
+     "jenis": "s",
+     "teks": "Di langit ketujuh ada Ibrahim. Setelah itu beliau dinaikkan ke Sidratul Muntaha, dan diperlihatkan Baitul Ma’mur.",
+     "hlm": 125,
+     "hadis": 3887
+    },
+    {
+     "jenis": "k",
+     "teks": "Apakah beliau melihat Allah dengan mata? Buku ini mengutip Ibnul Qayyim: penglihatan dengan mata tidak pernah ditetapkan, dan tidak ada sahabat yang mengatakannya.",
+     "hlm": 126
+    }
+   ],
+   "bawa": "Setiap nabi menyambut beliau sebagai saudara.",
+   "tebak": {
+    "tanya": "Di sana Allah mewajibkan salat. Berapa kali sehari pada awalnya?",
+    "pilihan": [
+     "Lima",
+     "Sepuluh",
+     "Lima puluh"
+    ],
+    "benar": 2,
+    "jawab": "Lima puluh kali sehari semalam."
+   }
+  },
+  {
+   "id": "isra-3",
+   "nama": "Lima puluh, lalu lima",
+   "ar": "الصلاة",
+   "judul": "Hadiah dari langit",
+   "gambar": "langit",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Allah mewajibkan lima puluh salat sehari. Dalam perjalanan turun, Musa bertanya, “Apa yang diperintahkan kepadamu?” “Lima puluh salat.” “Umatmu tidak akan sanggup. Kembalilah dan minta keringanan.”",
+     "hlm": 125,
+     "hadis": 3887
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau kembali, dan dikurangi sepuluh. Musa menyuruh lagi. Berkali-kali beliau naik turun, sampai tinggal lima.",
+     "hlm": 125,
+     "hadis": 3887
+    },
+    {
+     "jenis": "s",
+     "teks": "“Mintalah lagi,” kata Musa. Beliau menjawab:",
+     "hlm": 125,
+     "sampai": 126,
+     "hadis": 3887,
+     "sabda": "“Aku sudah malu kepada Tuhanku. Aku rela dan menerima.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Lalu terdengar ketetapan Allah: jumlahnya lima, tetapi pahalanya lima puluh.",
+     "hlm": 126,
+     "hadis": 349
+    }
+   ],
+   "bawa": "Setiap salat kita berasal dari malam itu.",
+   "tebak": {
+    "tanya": "Paginya beliau bercerita kepada Quraisy. Apa yang mereka minta sebagai bukti?",
+    "pilihan": [
+     "Gambaran Baitul Maqdis",
+     "Mengulang perjalanan itu",
+     "Kesaksian para sahabat"
+    ],
+    "benar": 0,
+    "jawab": "Mereka meminta beliau menggambarkan Baitul Maqdis."
+   }
+  },
+  {
+   "id": "isra-4",
+   "nama": "Pagi harinya",
+   "ar": "الصديق",
+   "judul": "Bukti untuk yang ragu",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Kabar itu membuat Quraisy makin mengejek. “Kalau benar, gambarkan masjid itu,” kata mereka.",
+     "hlm": 127
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau berdiri di Hijir, dan Allah menampakkan Baitul Maqdis di hadapan beliau. Beliau menyebutkan tanda-tandanya sambil melihatnya.",
+     "hlm": 127,
+     "hadis": 3886
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau juga menyebut kafilah Makkah yang beliau lihat di jalan dan kapan kafilah itu akan tiba. Semuanya terbukti. Namun mereka tetap menolak.",
+     "hlm": 127
+    },
+    {
+     "jenis": "k",
+     "teks": "Abu Bakar langsung membenarkan ketika orang lain mendustakan. Disebutkan bahwa karena itulah ia digelari Ash-Shiddiq.",
+     "hlm": 127
+    },
+    {
+     "jenis": "k",
+     "teks": "Menurut penulis buku ini, perjalanan itu juga isyarat: beliau akan memimpin umat manusia, dan satu masa dakwah hampir berakhir. Masa yang baru sudah dekat.",
+     "hlm": 128
+    }
+   ],
+   "bawa": "Beliau dimuliakan di langit sebelum diberi tempat di bumi."
+  }
+ ]
+}

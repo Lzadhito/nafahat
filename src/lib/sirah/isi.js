@@ -1,0 +1,43 @@
+// Isi Sirah: kerangka 30 perjalanan dan surat-surat masa Makkah, dengan rujukannya.
+import AQABAH from '../../../data/sirah/aqabah.json' with { type: 'json' }
+import ARAB from '../../../data/sirah/arab.json' with { type: 'json' }
+import BOIKOT from '../../../data/sirah/boikot.json' with { type: 'json' }
+import DIAM from '../../../data/sirah/diam.json' with { type: 'json' }
+import HIJRAH from '../../../data/sirah/hijrah.json' with { type: 'json' }
+import ISRA from '../../../data/sirah/isra.json' with { type: 'json' }
+import LUAR from '../../../data/sirah/luar.json' with { type: 'json' }
+import MUDA from '../../../data/sirah/muda.json' with { type: 'json' }
+import KERANGKA from '../../../data/sirah/perjalanan.json' with { type: 'json' }
+import TERANG from '../../../data/sirah/terang.json' with { type: 'json' }
+import WAHYU from '../../../data/sirah/wahyu.json' with { type: 'json' }
+
+export const BUKU = KERANGKA.buku
+export const BAGIAN = KERANGKA.bagian
+const SURAT = { arab: ARAB, muda: MUDA, wahyu: WAHYU, diam: DIAM, terang: TERANG, boikot: BOIKOT, luar: LUAR, isra: ISRA, aqabah: AQABAH, hijrah: HIJRAH }
+
+/** Perjalanan yang sudah berisi, urut buku: { no, id, judul, isi, daftar }. Yang belum punya `id` tampil "Segera hadir". */
+export const PERJALANAN = BAGIAN.flatMap((b) => b.perjalanan).filter((p) => p.id).map((p) => ({ ...p, daftar: SURAT[p.id].surat }))
+export const perjalanan = (id) => PERJALANAN.find((p) => p.id === id)
+
+export const JENIS = { q: 'Al-Quran', s: 'Hadis sahih', k: 'Kitab sirah', d: 'Diperselisihkan' }
+
+/** Rujukan satu adegan sebagai tautan: ayat, hadis, lalu halaman buku. */
+export function rujukan(a) {
+  const r = []
+  if (a.ayat) r.push({ t: `${a.ayat.potongan ? 'Potongan ' : ''}${a.ayat.nama} ayat ${String(a.ayat.ayat).replace('-', '–')}`, u: `https://quran.com/${a.ayat.surah}/${a.ayat.ayat}` })
+  if (a.hadis) r.push({ t: `al-Bukhari ${a.hadis}`, u: `https://sunnah.com/bukhari:${a.hadis}` })
+  if (a.muslim) r.push({ t: `Muslim ${parseInt(a.muslim)}`, u: `https://sunnah.com/muslim:${a.muslim}` })
+  // Sampai hlm. 157, nomor halaman di Turath selalu dua lebih kecil dari halaman cetaknya.
+  if (a.hlm) r.push({ t: `Ar-Rahiq hlm. ${a.hlm}${a.sampai ? `–${a.sampai}` : ''}`, u: `${BUKU.tautan}?page=${a.hlm - 2}` })
+  return r
+}
+
+/** Banyaknya surat yang selesai berurutan dari awal; surat berikutnya itulah yang terbuka. */
+export const jumlahUrut = (daftar, selesai) => { let n = 0; while (n < daftar.length && selesai.includes(daftar[n].id)) n++; return n }
+
+/** Perjalanan yang diajak lanjut: yang terakhir disentuh bila belum tamat, atau yang belum tamat paling awal. */
+export function berikutnya(selesai) {
+  const belum = (p) => p && jumlahUrut(p.daftar, selesai) < p.daftar.length
+  const akhir = perjalanan(selesai.at(-1)?.split('-')[0])
+  return belum(akhir) ? akhir : PERJALANAN.find((p) => p.no > (akhir?.no ?? 0) && belum(p)) ?? PERJALANAN.find(belum)
+}
