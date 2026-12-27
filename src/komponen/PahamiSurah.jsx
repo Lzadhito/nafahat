@@ -18,7 +18,7 @@ export function BacaanPahami(props) {
   )
 }
 
-/** Penutup sesi: pesan surah dan soal yang akan muncul lagi. */
+/** Penutup sesi: pesan surah dan pengulangan berjaraknya. */
 export function HasilPahami(props) {
   return (
     <div class="space-y-4">
@@ -26,9 +26,7 @@ export function HasilPahami(props) {
       <ul class="space-y-3">
         <For each={props.surah.pesan}>{(x) => <li class="border-b-2 border-base-300 pb-3"><b>{x.ayat}.</b> {x.isi}</li>}</For>
       </ul>
-      <Show when={props.salah} fallback={<p class="font-bold">Semua soal langsung tepat.</p>}>
-        <p><b>{props.salah} soal akan muncul lagi</b> beberapa hari lagi, di antara latihan mufradat.</p>
-      </Show>
+      <p><Show when={props.salah} fallback={<b>Semua soal langsung tepat.</b>}><b>{props.salah} soal belum tepat</b> dan akan lebih sering muncul.</Show> Soal ini muncul lagi sendiri di antara latihan mufradat, makin jarang bila kamu makin ingat.</p>
       <p class="text-xs opacity-70">Soal dan rangkuman disusun dengan bantuan AI. Kutipan tafsir disalin apa adanya dari bukunya.</p>
       <button class="btn btn-primary w-full" onClick={() => props.lanjut()}>Lanjut</button>
     </div>

@@ -358,15 +358,15 @@ try {
   }
   await p.getByRole('heading', { name: "Pesan An-Nazi'at" }).waitFor()
   await foto('22-pahami-pesan')
-  catat(bacaan === 3 && pas && await p.getByText('1 soal akan muncul lagi').isVisible(), 'Pahami Surah: 3 bacaan, 3 soal, soal yang salah diulang lalu dijadwalkan')
+  catat(bacaan === 3 && pas && await p.getByText('1 soal belum tepat').isVisible(), 'Pahami Surah: 3 bacaan, 3 soal, soal yang salah diulang lalu dijadwalkan')
   await p.getByRole('button', { name: 'Lanjut' }).click()
   await p.getByRole('button', { name: 'Belajar', exact: true }).waitFor()
   await tidur(500)
-  wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_pahami SET ulang = '2020-01-01' WHERE ulang IS NOT NULL")
+  wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_pahami SET jatuh_tempo = '2020-01-01'")
   await p.reload()
   await p.getByRole('button', { name: 'Belajar', exact: true }).click()
   const jenisUlang = await jalaniPelajaran()
-  catat(jenisUlang.has("Siapa contoh orang kafir yang dikisahkan An-Nazi'at?"), 'soal makna yang salah muncul lagi di antara latihan mufradat')
+  catat(SOAL_PAHAMI.filter((x) => x.id.startsWith('79-')).every((x) => jenisUlang.has(x.tanya)), 'semua soal makna, benar atau salah, muncul lagi otomatis saat jatuh tempo')
   catat(galatHalaman.length === 0, 'tanpa galat halaman')
 } catch (e) {
   catat(false, 'alur terhenti', e.message.split('\n')[0])

@@ -2,7 +2,7 @@
 // Terbuka untuk semua orang yang masuk; progres hanya milik pemiliknya.
 import { ATURAN_MUFRADAT, istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk } from '../src/lib/mufradat/jadwal.js'
 import { AL_FATIHAH, cariBagian } from '../src/lib/mufradat/jalur.js'
-import { soalPahamiAda, ulangPahami } from '../src/lib/mufradat/pahami.js'
+import { soalPahamiAda } from '../src/lib/mufradat/pahami.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
 import { ambilSurah, TanpaKunci, SumberGagal } from './sumberQuran.js'
 import { kartuKata, kataBonus, miripSesi } from './kartuKata.js'
@@ -41,7 +41,7 @@ export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
   const { results: hari } = await env.UTAMA.prepare('SELECT tanggal, SUM(xp) AS xp FROM mufradat_riwayat WHERE orang_id = ? GROUP BY tanggal ORDER BY tanggal DESC LIMIT 400').bind(orang.id).all()
   const { results: pel } = await env.UTAMA.prepare("SELECT DISTINCT pelajaran FROM mufradat_riwayat WHERE orang_id = ? AND jenis = 'pelajaran'").bind(orang.id).all()
   const { results: tuntas } = await env.UTAMA.prepare('SELECT bagian FROM mufradat_bagian WHERE orang_id = ?').bind(orang.id).all()
-  const { results: pahami } = await env.UTAMA.prepare('SELECT soal, ulang FROM mufradat_pahami WHERE orang_id = ?').bind(orang.id).all()
+  const { results: pahami } = await env.UTAMA.prepare('SELECT soal, tingkat, jatuh_tempo FROM mufradat_pahami WHERE orang_id = ?').bind(orang.id).all()
   const tes = await env.UTAMA.prepare("SELECT benar, jumlah, waktu FROM mufradat_riwayat WHERE orang_id = ? AND jenis = 'penempatan' ORDER BY waktu DESC LIMIT 1").bind(orang.id).first()
   return {
     hari_ini: hariIni,
@@ -51,7 +51,7 @@ export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
     kata: Object.fromEntries(kata.map((k) => [k.kunci, { t: k.tingkat, j: k.jatuh_tempo, l: k.lokasi, w: k.terakhir }])),
     selesai: pel.map((p) => p.pelajaran),
     tuntas: tuntas.map((t) => t.bagian),
-    pahami: Object.fromEntries(pahami.map((x) => [x.soal, x.ulang])),
+    pahami: Object.fromEntries(pahami.map((x) => [x.soal, { t: x.tingkat, j: x.jatuh_tempo }])),
     penempatan: tes ? { benar: tes.benar, jumlah: tes.jumlah, waktu: tes.waktu } : null,
   }
 }
@@ -93,9 +93,14 @@ async function catatSelesai(env, orang, b) {
     stmt.push(env.UTAMA.prepare('INSERT INTO mufradat_kata (orang_id, kunci, lokasi, tingkat, jatuh_tempo, terakhir) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (orang_id, kunci) DO UPDATE SET tingkat = excluded.tingkat, jatuh_tempo = excluded.jatuh_tempo, terakhir = excluded.terakhir')
       .bind(orang.id, k.kunci, k.lokasi, t, j, iso))
   }
-  // Soal makna "Pahami Surah": jawaban lama yang terlambat tidak menimpa yang lebih baru.
-  for (const x of pahami) stmt.push(env.UTAMA.prepare('INSERT INTO mufradat_pahami (orang_id, soal, ulang, terakhir) VALUES (?, ?, ?, ?) ON CONFLICT (orang_id, soal) DO UPDATE SET ulang = excluded.ulang, terakhir = excluded.terakhir WHERE excluded.terakhir >= mufradat_pahami.terakhir')
-    .bind(orang.id, x.id, ulangPahami(x.benar, tanggal), iso))
+  // Soal makna "Pahami Surah": pengulangan berjarak dengan jadwal yang sama seperti kata.
+  for (const x of pahami) {
+    const lama = await env.UTAMA.prepare('SELECT tingkat, jatuh_tempo, terakhir FROM mufradat_pahami WHERE orang_id = ? AND soal = ?').bind(orang.id, x.id).first()
+    if (lama && lama.terakhir > iso) continue
+    const { t, j } = jadwalSesudah(lama && { t: lama.tingkat, j: lama.jatuh_tempo }, x.benar, tanggal)
+    stmt.push(env.UTAMA.prepare('INSERT INTO mufradat_pahami (orang_id, soal, tingkat, jatuh_tempo, terakhir) VALUES (?, ?, ?, ?, ?) ON CONFLICT (orang_id, soal) DO UPDATE SET tingkat = excluded.tingkat, jatuh_tempo = excluded.jatuh_tempo, terakhir = excluded.terakhir')
+      .bind(orang.id, x.id, t, j, iso))
+  }
   if (bagianTuntas && cariBagian(bagianTuntas)) stmt.push(env.UTAMA.prepare('INSERT OR IGNORE INTO mufradat_bagian (orang_id, bagian, tuntas) VALUES (?, ?, ?)').bind(orang.id, bagianTuntas, iso))
   await env.UTAMA.batch(stmt)
   return { ok: true }

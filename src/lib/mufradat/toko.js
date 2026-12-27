@@ -3,7 +3,6 @@ import { createSignal } from 'solid-js'
 import { api, kirim } from '../../api.js'
 import { istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk, ATURAN_MUFRADAT } from './jadwal.js'
 import { AL_FATIHAH } from './jalur.js'
-import { ulangPahami } from './pahami.js'
 import { tanggalLokal } from '../waktu.js'
 
 const CACHE = 'nafahat-mufradat-v1'
@@ -61,7 +60,7 @@ function terapkanLokal(r, x, zona) {
   const xp = r.xp_hari_ini + xpUntuk(x.jenis, x.kata.some((k) => !k.benar))
   return {
     ...r, kata, xp_hari_ini: xp,
-    pahami: { ...r.pahami, ...Object.fromEntries((x.pahami ?? []).map((s) => [s.id, ulangPahami(s.benar, hariIni)])) },
+    pahami: { ...r.pahami, ...Object.fromEntries((x.pahami ?? []).map((s) => [s.id, jadwalSesudah(r.pahami?.[s.id], s.benar, hariIni)])) },
     istiqamah: Math.max(r.istiqamah, istiqamah([hariIni], hariIni)),
     selesai: x.pelajaran ? [...new Set([...r.selesai, x.pelajaran])] : r.selesai,
     tuntas: bagianTuntas ? [...new Set([...r.tuntas, bagianTuntas])] : r.tuntas,

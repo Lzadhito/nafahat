@@ -2,17 +2,13 @@
 // Dipakai perangkat dan server. Sumber dan batas izin kutipan ada di data/mufradat/pahami.json.
 import DATA from '../../../data/mufradat/pahami.json' with { type: 'json' }
 import { acakBerbenih, kocok } from './pelajaran.js'
-import { tambahHari } from '../waktu.js'
 
-export const JARAK_ULANG_PAHAMI = 3 // soal makna yang salah muncul lagi sesudah sekian hari [Asumsi]
+export const MAKS_PAHAMI = 3 // soal makna jatuh tempo yang disisipkan dalam satu sesi mufradat [Asumsi]
 
 export const PAHAMI = DATA.surah
 const SOAL = new Map(PAHAMI.flatMap((s) => s.langkah.map((l) => [l.soal.id, l.soal])))
 export const soalPahamiAda = (id) => SOAL.has(id)
 export const pahamiUntuk = (bagian) => PAHAMI.find((s) => s.bagian === bagian) ?? null
-
-/** Tanggal soal muncul lagi, atau null bila sudah dijawab benar. */
-export const ulangPahami = (benar, tanggal) => (benar ? null : tambahHari(tanggal, JARAK_ULANG_PAHAMI))
 
 /** Surah pertama yang mufradatnya tuntas tetapi soal maknanya belum semua dijawab. */
 export function pahamiBerikut(tuntas, pahami = {}) {
@@ -27,6 +23,6 @@ function soalP2(soal, benih) {
 /** Satu sesi: tiap bacaan (P1) langsung diikuti soalnya (P2). */
 export const susunPahami = (s, benih = '') => s.langkah.flatMap((l) => [{ jenis: 'P1', judul: l.judul, bacaan: l, nama: s.nama, kunci: [] }, soalP2(l.soal, benih)])
 
-/** Soal makna yang dulu salah dan sudah waktunya muncul lagi, untuk disisipkan di antara soal mufradat. */
+/** Soal makna yang jatuh tempo (terlama lewat dulu), untuk disisipkan di antara soal mufradat. Jadwalnya `jadwalSesudah`, sama dengan kata. */
 export const pahamiJatuhTempo = (pahami = {}, hariIni, benih = '') =>
-  Object.entries(pahami).filter(([id, j]) => j && j <= hariIni && SOAL.has(id)).map(([id]) => soalP2(SOAL.get(id), benih))
+  Object.entries(pahami).filter(([id, v]) => v.j <= hariIni && SOAL.has(id)).sort((a, b) => (a[1].j < b[1].j ? -1 : a[1].j > b[1].j ? 1 : 0)).slice(0, MAKS_PAHAMI).map(([id]) => soalP2(SOAL.get(id), benih))
