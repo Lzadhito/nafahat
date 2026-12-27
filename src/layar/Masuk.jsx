@@ -41,7 +41,8 @@ export default function Masuk(props) {
   return (
     <div class="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
       <div class="space-y-2">
-        <h1 class="merek text-4xl">Nafahat</h1>
+        <img src="/ikon.svg" alt="" class="mb-4 size-24" />
+        <h1><img src="/nafahat.svg" alt="Nafahat" class="mb-3 h-9" /></h1>
         <p class="text-lg">Masuk dengan akun Google Anda.</p>
       </div>
       <Show when={galat() ?? props.galat}><div role="alert" class="alert alert-warning text-sm">{galat() ?? props.galat}</div></Show>
