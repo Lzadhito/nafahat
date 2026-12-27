@@ -1,0 +1,248 @@
+{
+ "perjalanan": 3,
+ "surat": [
+  {
+   "id": "wahyu-1",
+   "nama": "Gua Hira",
+   "ar": "حراء",
+   "judul": "Menyendiri di atas gunung",
+   "gambar": "gua",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Menjelang umur empat puluh, beliau makin jauh dari kepercayaan kaumnya. Beliau suka menyendiri. Dengan bekal tepung dan air, beliau pergi ke Gua Hira di Jabal Nur, sekitar dua mil dari Makkah.",
+     "hlm": 55
+    },
+    {
+     "jenis": "k",
+     "teks": "Gua itu kecil, panjangnya kira-kira empat hasta. Setiap Ramadan beliau tinggal di sana, beribadah, memikirkan ciptaan Allah, dan memberi makan orang miskin yang datang.",
+     "hlm": 55
+    },
+    {
+     "jenis": "s",
+     "teks": "Lalu mulailah tanda-tanda kenabian. Setiap mimpi beliau menjadi kenyataan, jelas seperti cahaya subuh.",
+     "hlm": 57,
+     "hadis": 3
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau berada di gua beberapa malam, lalu pulang kepada Khadijah mengambil bekal, kemudian kembali lagi.",
+     "hlm": 57,
+     "hadis": 3
+    },
+    {
+     "jenis": "k",
+     "teks": "Ini berlangsung sampai Ramadan tahun ketiga beliau menyendiri. Umur beliau empat puluh tahun lebih enam bulan menurut hitungan bulan.",
+     "hlm": 56,
+     "catatan": "Penulis buku memilih malam Senin, 21 Ramadan. Ulama lain menyebut tanggal yang berbeda."
+    }
+   ],
+   "bawa": "Sebelum memikul tugas besar, beliau disiapkan dalam kesunyian.",
+   "tebak": {
+    "tanya": "Malaikat datang dan berkata, “Bacalah!” Apa jawaban beliau?",
+    "pilihan": [
+     "“Apa yang harus kubaca?”",
+     "“Aku tidak bisa membaca.”",
+     "“Siapa engkau?”"
+    ],
+    "benar": 1,
+    "jawab": "“Aku tidak bisa membaca,” jawab beliau sampai tiga kali."
+   }
+  },
+  {
+   "id": "wahyu-2",
+   "nama": "Iqra’",
+   "ar": "اقرأ",
+   "judul": "Bacalah",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Malaikat datang ke gua dan berkata, “Bacalah!” Beliau menjawab, “Aku tidak bisa membaca.” Malaikat memeluk beliau sangat erat sampai terasa payah, lalu melepaskannya.",
+     "hlm": 57,
+     "hadis": 3
+    },
+    {
+     "jenis": "s",
+     "teks": "“Bacalah!” “Aku tidak bisa membaca.” Beliau dipeluk lagi. Setelah yang ketiga, malaikat membacakan ayat-ayat ini.",
+     "hlm": 57,
+     "hadis": 3
+    },
+    {
+     "jenis": "q",
+     "teks": "Inilah wahyu pertama.",
+     "hlm": 57,
+     "ayat": {
+      "ar": "ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ ٱلَّذِي خَلَقَ ١ خَلَقَ ٱلۡإِنسَٰنَ مِنۡ عَلَقٍ ٢ ٱقۡرَأۡ وَرَبُّكَ ٱلۡأَكۡرَمُ ٣ ٱلَّذِي عَلَّمَ بِٱلۡقَلَمِ ٤ عَلَّمَ ٱلۡإِنسَٰنَ مَا لَمۡ يَعۡلَمۡ ٥",
+      "arti": "“Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan. Dia telah menciptakan manusia dari segumpal darah. Bacalah, dan Tuhanmulah Yang Mahamulia. Yang mengajar (manusia) dengan pena. Dia mengajarkan manusia apa yang tidak diketahuinya.”",
+      "surah": 96,
+      "ayat": "1-5",
+      "nama": "Al-‘Alaq"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau pulang membawa ayat-ayat itu dengan hati gemetar. Di rumah beliau berkata kepada Khadijah:",
+     "hlm": 57,
+     "hadis": 3,
+     "sabda": "“Selimuti aku! Selimuti aku!”"
+    }
+   ],
+   "bawa": "Wahyu pertama adalah perintah membaca dengan nama Allah.",
+   "tebak": {
+    "tanya": "Setelah tenang, beliau berkata, “Aku khawatir terhadap diriku.” Apa jawaban Khadijah?",
+    "pilihan": [
+     "“Allah tidak akan pernah menghinakanmu.”",
+     "“Jangan ceritakan kepada siapa pun.”",
+     "“Mungkin itu hanya mimpi.”"
+    ],
+    "benar": 0,
+    "jawab": "“Allah tidak akan pernah menghinakanmu.”"
+   }
+  },
+  {
+   "id": "wahyu-3",
+   "nama": "Rumah Khadijah",
+   "ar": "خديجة",
+   "judul": "Kalimat yang menenangkan",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Khadijah menyelimuti beliau sampai rasa takutnya hilang. Beliau bercerita, lalu berkata, “Aku khawatir terhadap diriku.”",
+     "hlm": 57,
+     "hadis": 3
+    },
+    {
+     "jenis": "s",
+     "teks": "Khadijah menjawab dengan yakin:",
+     "hlm": 57,
+     "hadis": 3,
+     "sabda": "“Tidak. Demi Allah, Allah tidak akan pernah menghinakanmu.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Ia menyebut alasannya satu per satu: “Engkau menyambung silaturahmi, menanggung beban orang lemah, memberi orang yang tidak punya, menjamu tamu, dan menolong orang yang tertimpa musibah.”",
+     "hlm": 57,
+     "hadis": 3
+    },
+    {
+     "jenis": "s",
+     "teks": "Khadijah membawa beliau kepada sepupunya, Waraqah bin Naufal. Ia sudah tua dan buta, beragama Nasrani, dan biasa menulis Injil. Waraqah berkata, “Ini Namus yang Allah turunkan kepada Musa.” Maksudnya Jibril.",
+     "hlm": 57,
+     "hadis": 3
+    },
+    {
+     "jenis": "s",
+     "teks": "“Andai aku masih hidup ketika kaummu mengusirmu.” Beliau heran, “Apakah mereka akan mengusirku?” “Ya. Tidak ada yang membawa seperti yang kaubawa kecuali dimusuhi.”",
+     "hlm": 57,
+     "hadis": 3
+    },
+    {
+     "jenis": "s",
+     "teks": "Tidak lama kemudian Waraqah wafat, dan wahyu berhenti sementara waktu.",
+     "hlm": 57,
+     "hadis": 3
+    }
+   ],
+   "bawa": "Orang pertama yang percaya adalah orang yang paling mengenal beliau.",
+   "tebak": {
+    "tanya": "Berapa lama wahyu berhenti menurut buku ini?",
+    "pilihan": [
+     "Sekitar tiga tahun",
+     "Beberapa hari",
+     "Enam bulan"
+    ],
+    "benar": 1,
+    "jawab": "Beberapa hari saja, bukan tiga tahun seperti yang sering disebut."
+   }
+  },
+  {
+   "id": "wahyu-4",
+   "nama": "Masa jeda",
+   "ar": "الفترة",
+   "judul": "Menunggu wahyu",
+   "gambar": "gua",
+   "adegan": [
+    {
+     "jenis": "d",
+     "teks": "Berapa lama jedanya? Ada yang menyebut dua setengah atau tiga tahun. Penulis buku ini menolaknya dan memilih riwayat Ibnu Abbas: beberapa hari.",
+     "hlm": 58
+    },
+    {
+     "jenis": "k",
+     "teks": "Selama itu beliau sangat sedih dan rindu. Menurut Ibnu Hajar, jeda itu untuk menghilangkan rasa takut beliau dan menumbuhkan kerinduan kepada wahyu.",
+     "hlm": 58,
+     "sampai": 59,
+     "catatan": "Buku juga mengutip riwayat lain tentang kesedihan beliau. Bagian itu tidak bersambung sanadnya, jadi tidak diceritakan di sini."
+    },
+    {
+     "jenis": "s",
+     "teks": "Suatu hari beliau sedang berjalan dan mendengar suara dari langit. Beliau melihat ke atas. Malaikat yang datang di Hira duduk di atas kursi di antara langit dan bumi.",
+     "hlm": 59,
+     "hadis": 4926
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau terkejut sampai jatuh ke tanah, lalu pulang dan minta diselimuti lagi. Saat itulah wahyu turun kembali.",
+     "hlm": 59,
+     "hadis": 4926
+    }
+   ],
+   "bawa": "Jeda itu bukan ditinggalkan. Beliau sedang disiapkan.",
+   "tebak": {
+    "tanya": "Wahyu berikutnya memanggil beliau “wahai orang yang berselimut”. Apa perintahnya?",
+    "pilihan": [
+     "Tetaplah beristirahat",
+     "Tulislah wahyu ini",
+     "Bangunlah dan beri peringatan"
+    ],
+    "benar": 2,
+    "jawab": "“Bangunlah, lalu berilah peringatan.”"
+   }
+  },
+  {
+   "id": "wahyu-5",
+   "nama": "Bangunlah",
+   "ar": "المدثر",
+   "judul": "Waktu tidur sudah lewat",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "q",
+     "teks": "Tujuh ayat ini menjadi bekal dakwah beliau.",
+     "hlm": 61,
+     "ayat": {
+      "ar": "يَٰٓأَيُّهَا ٱلۡمُدَّثِّرُ ١ قُمۡ فَأَنذِرۡ ٢ وَرَبَّكَ فَكَبِّرۡ ٣ وَثِيَابَكَ فَطَهِّرۡ ٤ وَٱلرُّجۡزَ فَٱهۡجُرۡ ٥ وَلَا تَمۡنُن تَسۡتَكۡثِرُ ٦ وَلِرَبِّكَ فَٱصۡبِرۡ ٧",
+      "arti": "“Wahai orang yang berkemul (berselimut)! Bangunlah, lalu berilah peringatan! Dan agungkanlah Tuhanmu, dan bersihkanlah pakaianmu, dan tinggalkanlah segala (perbuatan) yang keji, dan janganlah engkau (Muhammad) memberi (dengan maksud) memperoleh (balasan) yang lebih banyak. Dan karena Tuhanmu, bersabarlah.”",
+      "surah": 74,
+      "ayat": "1-7",
+      "nama": "Al-Muddatstsir"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Isinya singkat, tetapi besar: ingatkan manusia, agungkan Allah saja, bersihkan diri, tinggalkan berhala, jangan menghitung-hitung pemberian, dan bersabarlah karena Tuhanmu.",
+     "hlm": 61
+    },
+    {
+     "jenis": "k",
+     "teks": "Perintah sabar ditaruh di akhir. Itu isyarat bahwa gangguan akan datang.",
+     "hlm": 61
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau bangun, dan sejak itu berjuang lebih dari dua puluh tahun. Beliau tidak lagi hidup untuk dirinya sendiri.",
+     "hlm": 62,
+     "sampai": 63
+    },
+    {
+     "jenis": "k",
+     "teks": "Masa Makkah berlangsung sekitar tiga belas tahun, dalam tiga tahap: tiga tahun diam-diam, lalu terang-terangan di Makkah, lalu ke luar Makkah.",
+     "hlm": 64
+    }
+   ],
+   "bawa": "Dari selimut yang hangat menuju tugas untuk seluruh manusia."
+  }
+ ]
+}

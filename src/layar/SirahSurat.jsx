@@ -1,8 +1,8 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { bunyikan } from '../lib/bunyi.js'
-import { PEMANDANGAN } from '../lib/sirah/gambar.js'
-import { JENIS, rujukan, SURAT } from '../lib/sirah/isi.js'
+import { pemandangan } from '../lib/sirah/gambar.js'
+import { JENIS, perjalanan, rujukan } from '../lib/sirah/isi.js'
 import { keadaan, muatSirah, segel, simpanTebakan, terbuka } from '../lib/sirah/toko.js'
 
 function Adegan(props) {
@@ -26,20 +26,22 @@ function Adegan(props) {
   )
 }
 
-/** Satu surat Hijrah: adegan pendek satu per layar, lalu satu tebakan yang dijawab surat berikutnya. */
+/** Satu surat dari satu perjalanan: adegan pendek satu per layar, lalu satu tebakan yang dijawab surat berikutnya. */
 export default function SirahSurat(props) {
-  const no = props.no
-  const surat = SURAT[no - 1]
+  const no = props.no, id = props.id
+  const daftar = perjalanan(id).daftar
+  const surat = daftar[no - 1]
+  const peta = `/sirah/${id}`
   const [siap, setSiap] = createSignal(false)
   const [lama, setLama] = createSignal(false) // sudah pernah disegel: dibaca ulang
   const [hal, setHal] = createSignal(0)
   onSettled(() => {
     const selesai = muatSirah()
-    const buka = () => { if (!surat || no > terbuka() + 1) return pergi('/sirah/hijrah'); setLama(no <= terbuka()); setSiap(true) }
+    const buka = () => { if (!surat || no > terbuka(id) + 1) return pergi(peta); setLama(no <= terbuka(id)); setSiap(true) }
     // Tautan langsung di perangkat baru: tunggu server sebelum menilai terkunci.
-    queueMicrotask(() => (surat && no <= terbuka() + 1 ? buka() : selesai.then(() => queueMicrotask(buka))))
+    queueMicrotask(() => (surat && no <= terbuka(id) + 1 ? buka() : selesai.then(() => queueMicrotask(buka))))
   })
-  const sebelum = surat && SURAT[no - 2]
+  const sebelum = surat && daftar[no - 2]
   const tebakLalu = () => sebelum && keadaan().tebak[sebelum.id]
   const tepat = () => tebakLalu() === sebelum.tebak.benar
   const jumlah = () => surat.adegan.length + (surat.tebak && !lama() ? 1 : 0)
@@ -49,8 +51,8 @@ export default function SirahSurat(props) {
   const pindah = (n) => { setHal(n); atas?.scrollIntoView({ block: 'nearest' }) }
   function lanjut() {
     if (hal() < jumlah() - 1) return pindah(hal() + 1)
-    if (!lama()) { segel(no); bunyikan('selesai') }
-    pergi('/sirah/hijrah')
+    if (!lama()) { segel(id, no); bunyikan('selesai') }
+    pergi(peta)
   }
   const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? 'Tebak kelanjutannya' : 'Lanjut') : lama() ? 'Kembali ke peta' : diTebak() && pilihan() == null ? 'Pilih tebakanmu' : 'Segel surat ini')
   return (
@@ -58,7 +60,7 @@ export default function SirahSurat(props) {
       <Show when={!lama()}>
         <div class="sirah-amplop" aria-hidden="true"><div class="sirah-amp"><div class="isi">{surat.ar}</div><div class="depan" /><div class="tutup" /><span class="sirah-segel">{surat.ar}</span></div></div>
       </Show>
-      <div class="-mx-3 -mt-3" innerHTML={PEMANDANGAN[no - 1]()} />
+      <div class="-mx-3 -mt-3" innerHTML={pemandangan(id, no, surat.gambar)} />
       <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" ref={(el) => { atas = el }}>
         <div><p class="font-bold opacity-70">{surat.nama}</p><h2 class="text-3xl text-primary">{surat.judul}</h2></div>
         <div class="sirah-garis" role="img" aria-label={`Halaman ${hal() + 1} dari ${jumlah()}`}><For each={Array.from({ length: jumlah() }, (_, i) => i)}>{(i) => <i class={i <= hal() ? 'ya' : ''} />}</For></div>

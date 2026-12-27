@@ -68,7 +68,7 @@ Harakat halaman setoran terbuka untuk murid hanya sesudah setorannya terkirim (`
 
 ## Sirah
 
-Tab Sirah: 30 perjalanan mengikuti urutan Ar-Rahiq Al-Makhtum (`data/sirah/perjalanan.json`), baru perjalanan 10 (Hijrah) yang berisi: 9 surat di `data/sirah/hijrah.json`. Setiap adegan wajib punya `jenis` dan halaman buku; `s` wajib punya nomor hadis dan `q` wajib punya ayat (dijaga `test/unit/sirah.test.js`). Teksnya ditulis ulang, bukan salinan buku, dan belum diperiksa ustadz. Gambar (`src/lib/sirah/gambar.js`) hanya memuat tempat dan benda. Uji alurnya: `pnpm build && pnpm test:sirah`. Spesifikasi: `openspec/changes/sirah/`.
+Tab Sirah: 30 perjalanan mengikuti urutan Ar-Rahiq Al-Makhtum (`data/sirah/perjalanan.json`), perjalanan 1–10 (sampai akhir masa Makkah) sudah berisi 62 surat di `data/sirah/<id>.json`; perjalanan tanpa `id` tampil "Segera hadir". Menambah perjalanan: beri `id` dan daftar nama `surat` di `perjalanan.json`, tulis `data/sirah/<id>.json`, lalu daftarkan di `src/lib/sirah/isi.js`. Setiap surat memilih `gambar` dari `TENGARA` di `gambar.js`; hanya peta Hijrah yang geografis. Setiap adegan wajib punya `jenis` dan halaman buku; `s` wajib punya nomor hadis (al-Bukhari atau Muslim) dan `q` wajib punya ayat (dijaga `test/unit/sirah.test.js`). Teksnya ditulis ulang, bukan salinan buku, dan belum diperiksa ustadz. Gambar (`src/lib/sirah/gambar.js`) hanya memuat tempat dan benda. Uji alurnya: `pnpm build && pnpm test:sirah`. Spesifikasi: `openspec/changes/sirah/`.
 
 ## Mengisi matn Al-Wasithiyyah
 

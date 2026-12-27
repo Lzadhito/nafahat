@@ -7,7 +7,7 @@ Setiap adegan SHALL menampilkan jenis sumbernya dan tautan ke halaman buku; adeg
 
 #### Scenario: Adegan hadis
 - **WHEN** murid membuka adegan berjenis hadis sahih
-- **THEN** label "Hadis sahih", nomor al-Bukhari, dan halaman buku tampil sebagai tautan
+- **THEN** label "Hadis sahih", nomor al-Bukhari atau Muslim, dan halaman buku tampil sebagai tautan
 
 ### Requirement: Perbedaan riwayat disebutkan
 Riwayat yang berbeda MUST NOT digabung diam-diam; perbedaannya SHALL disebut di adegan atau catatannya.
@@ -17,11 +17,18 @@ Riwayat yang berbeda MUST NOT digabung diam-diam; perbedaannya SHALL disebut di 
 - **THEN** catatan menyebut empat hari (buku) dan empat belas malam (al-Bukhari 3932)
 
 ### Requirement: Surat terbuka berurutan
-Hanya surat berikutnya sesudah surat yang disegel SHALL terbuka; surat lama bisa dibaca lagi.
+Di setiap perjalanan, hanya surat berikutnya sesudah surat yang disegel SHALL terbuka; surat lama bisa dibaca lagi. Perjalanan yang sudah berisi SHALL bisa dimulai dari mana saja.
 
 #### Scenario: Tautan ke surat yang belum terbuka
 - **WHEN** murid membuka tautan surat 5 sebelum surat 1 disegel
 - **THEN** aplikasi kembali ke peta
+
+### Requirement: Perjalanan yang belum berisi
+Perjalanan yang belum berisi SHALL tetap tampil di daftar dengan tanda "Segera hadir" dan tidak bisa dibuka.
+
+#### Scenario: Masa Madinah
+- **WHEN** murid melihat perjalanan 11 sampai 30
+- **THEN** judulnya terbaca, tanpa tombol, di bawah tanda "Segera hadir"
 
 ### Requirement: Kemajuan ikut akun
 Surat yang disegel SHALL tetap tercatat saat luring dan disamakan dengan server ketika terhubung.

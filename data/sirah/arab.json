@@ -1,0 +1,287 @@
+{
+ "perjalanan": 1,
+ "surat": [
+  {
+   "id": "arab-1",
+   "nama": "Semenanjung",
+   "ar": "العرب",
+   "judul": "Negeri di antara dua kerajaan",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Semenanjung Arab dikelilingi gurun dari segala arah. Gurun itu seperti benteng. Di dekatnya ada dua kerajaan besar, Romawi dan Persia, tetapi keduanya sulit menguasai penduduknya.",
+     "hlm": 9
+    },
+    {
+     "jenis": "k",
+     "teks": "Letaknya juga di tengah dunia lama. Dari sini jalan darat dan laut menuju Afrika, Eropa, dan Asia. Karena itu pedagang, agama, dan kabar dari banyak negeri lewat di sini.",
+     "hlm": 9,
+     "sampai": 10
+    },
+    {
+     "jenis": "k",
+     "teks": "Para ahli sejarah membagi bangsa Arab menjadi tiga: yang sudah punah seperti Ad dan Tsamud, keturunan Qahthan dari Yaman, dan keturunan Ismail yang disebut Adnaniyah.",
+     "hlm": 10
+    },
+    {
+     "jenis": "k",
+     "teks": "Arab memang punya raja, di Yaman, di Hirah, dan di Syam. Namun mereka tidak benar-benar merdeka. Raja Hirah mengikuti Persia, dan raja Ghassan di Syam mengikuti Romawi.",
+     "hlm": 16,
+     "sampai": 20
+    },
+    {
+     "jenis": "k",
+     "teks": "Di pedalaman tidak ada raja. Setiap kabilah punya pemimpin sendiri, dan kata-katanya diikuti dalam perang maupun damai. Kalau ia marah, ribuan pedang ikut marah tanpa bertanya sebabnya.",
+     "hlm": 25
+    },
+    {
+     "jenis": "k",
+     "teks": "Hanya Makkah yang dihormati hampir semua kabilah, karena di sana ada Ka’bah.",
+     "hlm": 26
+    }
+   ],
+   "bawa": "Arab bebas dari dua kerajaan besar, tetapi terpecah menjadi banyak kabilah.",
+   "tebak": {
+    "tanya": "Dulu Makkah hanya lembah tanpa air. Siapa yang pertama tinggal di sana?",
+    "pilihan": [
+     "Pedagang dari Yaman",
+     "Seorang ibu dan bayinya",
+     "Pasukan Persia"
+    ],
+    "benar": 1,
+    "jawab": "Seorang ibu, Hajar, bersama bayinya, Ismail."
+   }
+  },
+  {
+   "id": "arab-2",
+   "nama": "Lembah Makkah",
+   "ar": "زمزم",
+   "judul": "Seorang ibu di lembah tanpa air",
+   "gambar": "lembah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Nabi Ibrahim membawa Hajar dan bayinya, Ismail, ke sebuah lembah yang kosong. Ia meninggalkan sekantong kurma dan sekantong air, lalu berjalan pergi.",
+     "hlm": 12,
+     "hadis": 3364
+    },
+    {
+     "jenis": "s",
+     "teks": "Hajar mengejarnya. “Apakah Allah yang memerintahkanmu?” Ibrahim menjawab, “Ya.” Hajar berkata:",
+     "hlm": 12,
+     "hadis": 3364,
+     "sabda": "“Kalau begitu, Dia tidak akan menyia-nyiakan kami.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Airnya habis. Hajar berlari di antara bukit Shafa dan Marwah sampai tujuh kali, mencari orang. Lalu malaikat menggali tanah, dan keluarlah air Zamzam.",
+     "hlm": 12,
+     "hadis": 3364
+    },
+    {
+     "jenis": "s",
+     "teks": "Kabilah Jurhum dari Yaman melihat burung berputar di atas lembah. Berarti di sana ada air. Mereka meminta izin kepada Hajar, lalu tinggal bersamanya.",
+     "hlm": 12,
+     "hadis": 3364
+    },
+    {
+     "jenis": "s",
+     "teks": "Ismail tumbuh besar, belajar bahasa Arab dari Jurhum, dan menikah dengan perempuan dari kabilah itu. Ibrahim beberapa kali datang menjenguk, tetapi baru pada kunjungan terakhir mereka bertemu.",
+     "hlm": 13,
+     "hadis": 3364
+    },
+    {
+     "jenis": "q",
+     "teks": "Pada kunjungan itu, ayah dan anak meninggikan dinding Ka’bah bersama-sama.",
+     "hlm": 13,
+     "ayat": {
+      "ar": "وَإِذۡ يَرۡفَعُ إِبۡرَٰهِـۧمُ ٱلۡقَوَاعِدَ مِنَ ٱلۡبَيۡتِ وَإِسۡمَٰعِيلُ رَبَّنَا تَقَبَّلۡ مِنَّآۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلۡعَلِيمُ",
+      "arti": "“Dan (ingatlah) ketika Ibrahim meninggikan pondasi Baitullah bersama Ismail (seraya berdoa), \"Ya Tuhan kami, terimalah (amal) dari kami. Sungguh, Engkaulah Yang Maha Mendengar, Maha Mengetahui\".”",
+      "surah": 2,
+      "ayat": 127,
+      "nama": "Al-Baqarah"
+     }
+    }
+   ],
+   "bawa": "Dari satu sumur, tumbuh kota Makkah. Dari Ismail, lahir bangsa Arab Adnaniyah.",
+   "tebak": {
+    "tanya": "Berabad-abad kemudian, Zamzam hilang. Apa penyebabnya?",
+    "pilihan": [
+     "Airnya habis karena kemarau",
+     "Tertutup banjir besar",
+     "Ditimbun orang yang terusir dari Makkah"
+    ],
+    "benar": 2,
+    "jawab": "Zamzam ditimbun oleh Jurhum ketika mereka diusir."
+   }
+  },
+  {
+   "id": "arab-3",
+   "nama": "Darun Nadwah",
+   "ar": "قصي",
+   "judul": "Yang memegang kunci Ka’bah",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Jurhum menguasai Makkah sangat lama. Lama-lama mereka menzalimi tamu dan mengambil harta Ka’bah. Kabilah Khuza’ah mengusir mereka.",
+     "hlm": 20,
+     "sampai": 21
+    },
+    {
+     "jenis": "k",
+     "teks": "Sebelum pergi ke Yaman, Jurhum menimbun sumur Zamzam dan menghilangkan tandanya. Di dalamnya mereka mengubur barang-barang Ka’bah.",
+     "hlm": 21
+    },
+    {
+     "jenis": "k",
+     "teks": "Khuza’ah memegang Makkah sekitar tiga ratus tahun. Suku Quraisy, keturunan Ismail, tinggal terpencar di sekitarnya tanpa kuasa apa pun.",
+     "hlm": 21,
+     "sampai": 22
+    },
+    {
+     "jenis": "k",
+     "teks": "Lalu datang Qushay bin Kilab. Ia menikahi putri pemimpin Khuza’ah. Setelah pemimpin itu wafat, terjadi perang, dan seorang penengah memutuskan bahwa Qushay lebih berhak atas Makkah.",
+     "hlm": 22,
+     "sampai": 23,
+     "catatan": "Buku menyebut tiga riwayat berbeda tentang sebab perang itu."
+    },
+    {
+     "jenis": "k",
+     "teks": "Qushay mengumpulkan Quraisy di Makkah dan memberi setiap keluarga tempat tinggal. Ia mendirikan Darun Nadwah, rumah musyawarah di sisi utara Ka’bah. Semua urusan besar diputuskan di sana.",
+     "hlm": 23
+    },
+    {
+     "jenis": "k",
+     "teks": "Ia juga memegang kunci Ka’bah, panji perang, serta air dan makanan untuk para jamaah haji. Tugas memberi air dan makanan kelak turun ke Hasyim, lalu ke Abdul Muththalib, kakek Nabi ﷺ.",
+     "hlm": 23,
+     "sampai": 24
+    }
+   ],
+   "bawa": "Quraisy menjadi penjaga Ka’bah, dan keluarga Nabi ﷺ menjadi pelayan jamaah haji.",
+   "tebak": {
+    "tanya": "Penduduk Makkah dulu mengikuti agama Ibrahim. Siapa yang membawa berhala pertama?",
+    "pilihan": [
+     "Seorang pemimpin yang dikenal saleh",
+     "Pasukan asing yang menang perang",
+     "Pedagang yang mencari untung"
+    ],
+    "benar": 0,
+    "jawab": "Seorang pemimpin yang dicintai karena kebaikannya, Amr bin Luhay."
+   }
+  },
+  {
+   "id": "arab-4",
+   "nama": "Berhala Hubal",
+   "ar": "هبل",
+   "judul": "Orang baik yang membawa berhala",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Sebagian besar orang Arab dulu mengikuti ajakan Ismail. Mereka menyembah Allah saja. Lama-kelamaan mereka lupa sebagian ajarannya, tetapi tauhidnya masih ada.",
+     "hlm": 27
+    },
+    {
+     "jenis": "k",
+     "teks": "Amr bin Luhay, pemimpin Khuza’ah, dikenal dermawan dan taat. Orang-orang mengira ia ulama besar. Di Syam ia melihat orang menyembah berhala dan mengira itu baik, sebab Syam negeri para rasul.",
+     "hlm": 27
+    },
+    {
+     "jenis": "k",
+     "teks": "Ia membawa pulang Hubal, menaruhnya di dalam Ka’bah, dan mengajak orang menyembahnya. Mereka percaya kepadanya, jadi mereka ikut.",
+     "hlm": 27
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ menceritakan bahwa beliau melihat Amr bin Luhay menyeret ususnya di neraka. Dialah yang pertama melepas unta untuk berhala.",
+     "hlm": 29,
+     "hadis": 3521
+    },
+    {
+     "jenis": "q",
+     "teks": "Berhala menyebar ke mana-mana. Al-Quran menyebut tiga yang terbesar: Lata di Thaif, Uzza di Nakhlah, dan Manat di dekat laut.",
+     "hlm": 27,
+     "ayat": {
+      "ar": "أَفَرَءَيۡتُمُ ٱللَّٰتَ وَٱلۡعُزَّىٰ ١٩ وَمَنَوٰةَ ٱلثَّالِثَةَ ٱلۡأُخۡرَىٰٓ ٢٠",
+      "arti": "“Maka apakah patut kamu (orang-orang musyrik) menganggap (berhala) Al-Lāta dan Al-'Uzzā, dan Manāt, yang ketiga yang paling kemudian (sebagai anak perempuan Allah).”",
+      "surah": 53,
+      "ayat": "19-20",
+      "nama": "An-Najm"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka tetap percaya kepada Allah. Berhala itu mereka anggap perantara yang mendekatkan dan memberi syafaat di sisi-Nya.",
+     "hlm": 29
+    },
+    {
+     "jenis": "s",
+     "teks": "Haji masih dikerjakan, tetapi diubah. Quraisy menganggap diri istimewa, jadi mereka berhenti di Muzdalifah dan tidak ikut wukuf di Arafah bersama orang lain.",
+     "hlm": 30,
+     "hadis": 4520
+    }
+   ],
+   "bawa": "Kesyirikan masuk lewat orang yang dianggap saleh, bukan lewat musuh.",
+   "tebak": {
+    "tanya": "Di tengah semua itu, apakah orang Arab masih punya kebaikan?",
+    "pilihan": [
+     "Hampir tidak ada",
+     "Ada, hanya di kalangan orang kaya",
+     "Ada, dan sebagian sangat mengagumkan"
+    ],
+    "benar": 2,
+    "jawab": "Masih ada. Buku ini menyebut beberapa akhlak mereka yang sangat mengagumkan."
+   }
+  },
+  {
+   "id": "arab-5",
+   "nama": "Rumah dan pasar",
+   "ar": "الجاهلية",
+   "judul": "Yang gelap dan yang masih terang",
+   "gambar": "pasar",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Antarkabilah, perang bisa berlangsung bertahun-tahun, bahkan antara keturunan satu ayah. Hanya pada bulan-bulan haram orang aman berdagang. Saat itulah pasar besar seperti Ukazh dibuka.",
+     "hlm": 36
+    },
+    {
+     "jenis": "q",
+     "teks": "Sebagian orang mengubur bayi perempuannya hidup-hidup karena malu atau takut miskin. Buku ini mencatat bahwa tidak semua orang melakukannya.",
+     "hlm": 36,
+     "ayat": {
+      "ar": "وَإِذَا ٱلۡمَوۡءُۥدَةُ سُئِلَتۡ ٨ بِأَيِّ ذَنۢبٖ قُتِلَتۡ ٩",
+      "arti": "“dan apabila bayi-bayi perempuan yang dikubur hidup-hidup ditanya, karena dosa apa dia dibunuh?”",
+      "surah": 81,
+      "ayat": "8-9",
+      "nama": "At-Takwir"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Perempuan di keluarga terpandang bisa sangat dihormati. Di lapisan lain, perempuan diwariskan dan diperjualbelikan seperti barang.",
+     "hlm": 34,
+     "sampai": 36
+    },
+    {
+     "jenis": "k",
+     "teks": "Namun mereka sangat dermawan. Seorang tamu datang di malam dingin, dan tuan rumah hanya punya satu unta untuk hidup keluarganya. Unta itu disembelihnya untuk tamu.",
+     "hlm": 37
+    },
+    {
+     "jenis": "k",
+     "teks": "Janji bagi mereka seperti agama. Demi menepatinya, mereka rela kehilangan anak dan rumah. Mereka juga berani, punya harga diri, dan jarang menipu.",
+     "hlm": 38
+    },
+    {
+     "jenis": "k",
+     "teks": "Penulis buku ini berpendapat bahwa akhlak itulah salah satu sebab mereka dipilih untuk membawa risalah. Islam tidak menghapus akhlak itu, tetapi meluruskannya.",
+     "hlm": 38
+    }
+   ],
+   "bawa": "Bangsa yang tersesat dalam ibadah, tetapi memegang janji dan memuliakan tamu."
+  }
+ ]
+}

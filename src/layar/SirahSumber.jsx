@@ -3,7 +3,7 @@ import { BUKU, JENIS } from '../lib/sirah/isi.js'
 
 const ARTI = {
   q: 'Ayat yang berkaitan dengan peristiwa itu. Teks dan terjemahan Kementerian Agama RI dari QuranEnc.com.',
-  s: 'Diceritakan ulang dari Sahih al-Bukhari, dengan nomor hadisnya.',
+  s: 'Diceritakan ulang dari Sahih al-Bukhari atau Sahih Muslim, dengan nomor hadisnya.',
   k: 'Dari Ar-Rahiq Al-Makhtum, dengan halamannya. Sanadnya belum diperiksa satu per satu.',
   d: 'Kisah atau tanggal yang dinilai berbeda oleh para ulama. Perbedaannya disebutkan.',
 }
@@ -22,7 +22,7 @@ export default function SirahSumber() {
       <dl class="space-y-3">
         <For each={Object.keys(JENIS)}>{(j) => <div><dt><span class={`sirah-cap sirah-${j}`}>{JENIS[j]}</span></dt><dd class="mt-1">{ARTI[j]}</dd></div>}</For>
       </dl>
-      <p>Peta dan gambar hanya memuat tempat dan benda. Letak Jalur pesisir adalah perkiraan, dan jarak di sekitar Makkah diperbesar.</p>
+      <p>Peta dan gambar hanya memuat tempat dan benda, sebagai ilustrasi dan bukan bentuk aslinya. Hanya peta Hijrah yang mengikuti letak sebenarnya, dengan Jalur pesisir sebagai perkiraan dan jarak di sekitar Makkah diperbesar. Jalan di perjalanan lain menunjukkan urutan peristiwa, bukan letaknya.</p>
     </div>
   )
 }

@@ -1,11 +1,12 @@
 // Sirah: kemajuan membaca surat per orang. Isi suratnya ikut di aplikasi (data/sirah), bukan dari server.
-import HIJRAH from '../data/sirah/hijrah.json' with { type: 'json' }
+import KERANGKA from '../data/sirah/perjalanan.json' with { type: 'json' }
 import { bacaJson, galat, json, sekarang } from './util.js'
 
-const SURAT = new Set(HIJRAH.surat.map((s) => s.id))
+// Id surat selalu <id perjalanan>-<nomor urut>.
+const SURAT = new Set(KERANGKA.bagian.flatMap((b) => b.perjalanan).flatMap((p) => (p.surat ?? []).map((_, i) => `${p.id}-${i + 1}`)))
 
 const selesai = async (env, orang) => {
-  const { results } = await env.UTAMA.prepare('SELECT surat FROM sirah_surat WHERE orang_id = ?').bind(orang.id).all()
+  const { results } = await env.UTAMA.prepare('SELECT surat FROM sirah_surat WHERE orang_id = ? ORDER BY waktu, rowid').bind(orang.id).all()
   return { selesai: results.map((r) => r.surat) }
 }
 

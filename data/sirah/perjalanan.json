@@ -13,14 +13,32 @@
      "judul": "Arab sebelum Islam",
      "isi": "Suku, kekuasaan, agama, dan akhlak bangsa Arab",
      "hlm": 9,
-     "page": 7
+     "page": 7,
+     "id": "arab",
+     "surat": [
+      "Semenanjung",
+      "Lembah Makkah",
+      "Darun Nadwah",
+      "Berhala Hubal",
+      "Rumah dan pasar"
+     ]
     },
     {
      "no": 2,
      "judul": "Empat puluh tahun pertama",
      "isi": "Nasab, kelahiran, Khadijah, pembangunan Ka’bah",
      "hlm": 39,
-     "page": 37
+     "page": 37,
+     "id": "muda",
+     "surat": [
+      "Zamzam ditemukan",
+      "Tahun Gajah",
+      "Kelahiran",
+      "Bani Sa’d",
+      "Abwa",
+      "Al-Amin",
+      "Hajar Aswad"
+     ]
     }
    ]
   },
@@ -32,49 +50,111 @@
      "judul": "Wahyu pertama",
      "isi": "Gua Hira, Jibril, dan perintah berdakwah",
      "hlm": 55,
-     "page": 53
+     "page": 53,
+     "id": "wahyu",
+     "surat": [
+      "Gua Hira",
+      "Iqra’",
+      "Rumah Khadijah",
+      "Masa jeda",
+      "Bangunlah"
+     ]
     },
     {
      "no": 4,
      "judul": "Dakwah diam-diam",
      "isi": "Orang-orang pertama yang beriman",
      "hlm": 65,
-     "page": 63
+     "page": 63,
+     "id": "diam",
+     "surat": [
+      "Orang pertama",
+      "Ajakan Abu Bakar",
+      "Celah bukit"
+     ]
     },
     {
      "no": 5,
      "judul": "Dakwah terang-terangan",
      "isi": "Bukit Shafa, Habasyah, Hamzah, dan Umar",
      "hlm": 68,
-     "page": 66
+     "page": 66,
+     "id": "terang",
+     "surat": [
+      "Bani Hasyim",
+      "Bukit Shafa",
+      "Rapat Quraisy",
+      "Ejekan",
+      "Batu panas",
+      "Laut Merah",
+      "Istana Najasyi",
+      "Abu Thalib",
+      "Hamzah dan Umar",
+      "Tawaran Utbah"
+     ]
     },
     {
      "no": 6,
      "judul": "Boikot dan tahun duka",
      "isi": "Tiga tahun di lembah, wafatnya Abu Thalib dan Khadijah",
      "hlm": 97,
-     "page": 95
+     "page": 95,
+     "id": "boikot",
+     "surat": [
+      "Lembaran",
+      "Lembah Abu Thalib",
+      "Lima orang",
+      "Satu kalimat",
+      "Tahun Duka",
+      "Rahasia sabar"
+     ]
     },
     {
      "no": 7,
      "judul": "Dakwah ke luar Makkah",
      "isi": "Thaif, kabilah-kabilah, enam orang dari Yatsrib",
      "hlm": 113,
-     "page": 111
+     "page": 111,
+     "id": "luar",
+     "surat": [
+      "Thaif",
+      "Kebun anggur",
+      "Malaikat gunung",
+      "Pintu Makkah",
+      "Tenda-tenda haji",
+      "Mereka mendengar",
+      "Enam pemuda"
+     ]
     },
     {
      "no": 8,
      "judul": "Isra dan Mikraj",
      "isi": "Waktu dan peristiwanya",
      "hlm": 124,
-     "page": 122
+     "page": 122,
+     "id": "isra",
+     "surat": [
+      "Masjidil Aqsa",
+      "Tujuh langit",
+      "Lima puluh, lalu lima",
+      "Pagi harinya"
+     ]
     },
     {
      "no": 9,
      "judul": "Dua baiat Aqabah",
      "isi": "Janji yang membuka jalan ke Madinah",
      "hlm": 129,
-     "page": 127
+     "page": 127,
+     "id": "aqabah",
+     "surat": [
+      "Baiat pertama",
+      "Yatsrib",
+      "Dua pemimpin",
+      "Lembah Mina",
+      "Baiat kedua",
+      "Dua belas pemimpin"
+     ]
     },
     {
      "no": 10,
@@ -82,7 +162,18 @@
      "isi": "Dari Makkah ke Madinah",
      "hlm": 140,
      "page": 138,
-     "id": "hijrah"
+     "id": "hijrah",
+     "surat": [
+      "Keluar Makkah",
+      "Darun Nadwah",
+      "Rumah Nabi ﷺ",
+      "Rumah Abu Bakar",
+      "Jalan ke selatan",
+      "Gua Tsaur",
+      "Jalur pesisir",
+      "Quba",
+      "Madinah"
+     ]
     }
    ]
   },

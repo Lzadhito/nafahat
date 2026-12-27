@@ -98,8 +98,8 @@ export default function App() {
                 <Match when={jalur() === '/kata/atur'}><AturMufradat selesai={() => pergi('/kata')} /></Match>
                 <Match when={jalur() === '/kata/sumber'}><MufradatSumber /></Match>
                 <Match when={jalur() === '/sirah/sumber'}><SirahSumber /></Match>
-                <Match when={jalur() === '/sirah/hijrah'}><SirahPeta /></Match>
-                <Match when={bagianJalur()[0] === 'sirah' && bagianJalur()[2]} keyed>{(no) => <SirahSurat no={Number(no)} />}</Match>
+                <Match when={bagianJalur()[0] === 'sirah' && !bagianJalur()[2] && bagianJalur()[1]} keyed>{(id) => <SirahPeta id={id} />}</Match>
+                <Match when={bagianJalur()[0] === 'sirah' && bagianJalur()[2] && jalur()} keyed>{(j) => <SirahSurat id={j.split('/')[2]} no={Number(j.split('/')[3])} />}</Match>
                 <Match when={jalur() === '/koreksi'}><BukuKoreksi /></Match>
                 <Match when={bagianJalur()[0] === 'koreksi'}><KoreksiHasil id={bagianJalur()[1]} /></Match>
                 <Match when={bagianJalur()[0] === 'ustadz'}><KoreksiUstadz id={bagianJalur()[2]} /></Match>

@@ -1,0 +1,319 @@
+{
+ "perjalanan": 6,
+ "surat": [
+  {
+   "id": "boikot-1",
+   "nama": "Lembaran",
+   "ar": "الصحيفة",
+   "judul": "Piagam yang digantung di Ka’bah",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Dalam empat minggu, Hamzah dan Umar masuk Islam, tawaran Quraisy ditolak, dan Bani Hasyim bersatu. Kalau Nabi ﷺ dibunuh, akan terjadi perang saudara. Quraisy mencari cara lain.",
+     "hlm": 97
+    },
+    {
+     "jenis": "s",
+     "teks": "Quraisy dan Kinanah berkumpul di Khaif Bani Kinanah dan bersumpah: tidak menikah dan tidak berjual beli dengan Bani Hasyim dan Bani Al-Muththalib, sampai Nabi ﷺ diserahkan kepada mereka.",
+     "hlm": 97,
+     "hadis": 1590
+    },
+    {
+     "jenis": "k",
+     "teks": "Sumpah itu ditulis di selembar piagam dan digantung di dalam Ka’bah. Tidak boleh berbicara, tidak boleh duduk bersama, tidak boleh ada belas kasihan.",
+     "hlm": 97
+    },
+    {
+     "jenis": "k",
+     "teks": "Bani Hasyim dan Bani Al-Muththalib masuk ke lembah Abu Thalib, yang beriman maupun yang tidak. Hanya Abu Lahab yang memihak Quraisy. Waktu itu awal Muharram tahun ketujuh kenabian.",
+     "hlm": 97
+    }
+   ],
+   "bawa": "Satu keluarga besar dikucilkan karena tidak mau menyerahkan satu orang.",
+   "tebak": {
+    "tanya": "Bagaimana Abu Thalib menjaga Nabi ﷺ pada malam hari di lembah itu?",
+    "pilihan": [
+     "Menyuruh penjaga bersenjata",
+     "Memindahkan beliau ke luar Makkah",
+     "Menukar tempat tidur beliau"
+    ],
+    "benar": 2,
+    "jawab": "Ia menukar tempat tidur beliau dengan salah satu anak atau saudaranya."
+   }
+  },
+  {
+   "id": "boikot-2",
+   "nama": "Lembah Abu Thalib",
+   "ar": "الشعب",
+   "judul": "Tiga tahun kelaparan",
+   "gambar": "celah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Makanan yang masuk ke Makkah langsung diborong Quraisy. Di lembah, orang makan daun dan kulit. Tangis perempuan dan anak-anak yang lapar terdengar sampai ke luar.",
+     "hlm": 97,
+     "sampai": 98
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka hanya bisa keluar berbelanja pada bulan haram. Itu pun Quraisy menaikkan harga supaya mereka tidak sanggup membeli.",
+     "hlm": 98
+    },
+    {
+     "jenis": "k",
+     "teks": "Hakim bin Hizam diam-diam membawa gandum untuk bibinya, Khadijah. Abu Jahl memergoki dan menahannya. Abul Bakhtari, orang yang juga musyrik, membela Hakim sampai gandum itu lewat.",
+     "hlm": 98
+    },
+    {
+     "jenis": "k",
+     "teks": "Setiap malam Abu Thalib menyuruh Nabi ﷺ berbaring di tempat tidurnya supaya terlihat. Setelah semua tidur, ia menukarnya dengan anak atau saudaranya, supaya pembunuh salah sasaran.",
+     "hlm": 98
+    },
+    {
+     "jenis": "k",
+     "teks": "Pada musim haji, Nabi ﷺ tetap keluar dan mengajak orang kepada Islam.",
+     "hlm": 98
+    }
+   ],
+   "bawa": "Tiga tahun lapar tidak membuat mereka menyerahkan beliau.",
+   "tebak": {
+    "tanya": "Siapa yang akhirnya mengakhiri boikot itu?",
+    "pilihan": [
+     "Beberapa orang Quraisy sendiri",
+     "Kabilah dari luar Makkah",
+     "Raja Habasyah"
+    ],
+    "benar": 0,
+    "jawab": "Lima orang Quraisy yang tidak tahan melihat kezaliman itu."
+   }
+  },
+  {
+   "id": "boikot-3",
+   "nama": "Lima orang",
+   "ar": "النقض",
+   "judul": "Seorang mengajak seorang",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Hisyam bin Amr sering mengirim makanan ke lembah pada malam hari. Ia mendatangi Zuhair: “Tegakah engkau makan dan minum, sedangkan paman-pamanmu dari pihak ibu begitu?” “Aku cuma satu orang.” “Sudah ada dua. Aku orangnya.”",
+     "hlm": 98
+    },
+    {
+     "jenis": "k",
+     "teks": "“Carilah yang ketiga.” Hisyam menemui Al-Muth’im bin Adi. “Carilah yang keempat.” Lalu Abul Bakhtari. “Carilah yang kelima.” Lalu Zam’ah bin Al-Aswad. Mereka berjanji bertemu di Al-Hajun.",
+     "hlm": 98,
+     "sampai": 99
+    },
+    {
+     "jenis": "k",
+     "teks": "Paginya Zuhair tawaf, lalu berseru, “Pantaskah kita makan dan berpakaian, sedangkan Bani Hasyim binasa? Aku tidak akan duduk sampai piagam zalim ini dirobek!” Abu Jahl membantah, dan empat yang lain berdiri membela Zuhair.",
+     "hlm": 99
+    },
+    {
+     "jenis": "k",
+     "teks": "Abu Thalib duduk di sudut masjid. Nabi ﷺ sudah memberitahunya bahwa rayap memakan isi piagam itu, kecuali nama Allah. “Kalau keponakanku salah, kami serahkan dia. Kalau benar, hentikan kezaliman ini.” “Itu adil,” kata mereka.",
+     "hlm": 99
+    },
+    {
+     "jenis": "k",
+     "teks": "Al-Muth’im mengambil piagam untuk merobeknya. Isinya sudah habis dimakan rayap. Yang tersisa hanya “Dengan nama-Mu, ya Allah”.",
+     "hlm": 100
+    },
+    {
+     "jenis": "q",
+     "teks": "Boikot berakhir. Namun orang yang tidak mau percaya tetap berpaling.",
+     "hlm": 100,
+     "ayat": {
+      "ar": "وَإِن يَرَوۡاْ ءَايَةٗ يُعۡرِضُواْ وَيَقُولُواْ سِحۡرٞ مُّسۡتَمِرّٞ",
+      "arti": "“Dan jika mereka (orang-orang musyrikin) melihat suatu tanda (mukjizat), mereka berpaling dan berkata, \"(Ini adalah) sihir yang terus menerus.\"”",
+      "surah": 54,
+      "ayat": 2,
+      "nama": "Al-Qamar"
+     }
+    }
+   ],
+   "bawa": "Keberanian lima orang cukup untuk menghentikan kezaliman sebuah kota.",
+   "tebak": {
+    "tanya": "Beberapa bulan kemudian Abu Thalib sakit. Apa yang diminta Nabi ﷺ kepada Quraisy di dekat pamannya?",
+    "pilihan": [
+     "Berhenti menyiksa orang lemah",
+     "Mengucapkan satu kalimat saja",
+     "Mengizinkan beliau pergi"
+    ],
+    "benar": 1,
+    "jawab": "Satu kalimat: tidak ada tuhan selain Allah."
+   }
+  },
+  {
+   "id": "boikot-4",
+   "nama": "Satu kalimat",
+   "ar": "كلمة",
+   "judul": "Di samping tempat tidur Abu Thalib",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Umur Abu Thalib lebih dari delapan puluh tahun dan tubuhnya lemah setelah tiga tahun di lembah. Sekitar dua puluh lima pemuka Quraisy datang: “Damaikan kami dengannya. Ia biarkan agama kami, kami biarkan agamanya.”",
+     "hlm": 101
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau menjawab bahwa beliau hanya meminta satu kalimat, yang dengannya bangsa Arab akan mengikuti mereka. “Demi ayahmu, kami beri sepuluh kalimat!” kata Abu Jahl. “Ucapkanlah: tidak ada tuhan selain Allah.”",
+     "hlm": 102
+    },
+    {
+     "jenis": "q",
+     "teks": "Mereka bertepuk tangan mengejek lalu pergi. Al-Quran mengabadikan ucapan mereka.",
+     "hlm": 102,
+     "ayat": {
+      "ar": "أَجَعَلَ ٱلۡأٓلِهَةَ إِلَٰهٗا وَٰحِدًاۖ إِنَّ هَٰذَا لَشَيۡءٌ عُجَابٞ",
+      "arti": "“Apakah dia menjadikan tuhan-tuhan itu Tuhan yang satu saja? Sungguh, ini benar-benar sesuatu yang sangat mengherankan.”",
+      "surah": 38,
+      "ayat": 5,
+      "nama": "Shad"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Menjelang Abu Thalib wafat, Nabi ﷺ berkata, “Wahai paman, ucapkanlah satu kalimat yang bisa kujadikan pembela di sisi Allah.” Abu Jahl di sampingnya berkata, “Apakah engkau meninggalkan agama Abdul Muththalib?” Kata terakhirnya: tetap di atas agama Abdul Muththalib.",
+     "hlm": 103,
+     "hadis": 3884
+    },
+    {
+     "jenis": "q",
+     "teks": "Lalu turun ayat ini.",
+     "hlm": 103,
+     "ayat": {
+      "ar": "إِنَّكَ لَا تَهۡدِي مَنۡ أَحۡبَبۡتَ وَلَٰكِنَّ ٱللَّهَ يَهۡدِي مَن يَشَآءُۚ وَهُوَ أَعۡلَمُ بِٱلۡمُهۡتَدِينَ",
+      "arti": "“Sungguh, engkau (Muhammad) tidak dapat memberi petunjuk kepada orang yang engkau kasihi, tetapi Allah memberi petunjuk kepada orang yang Dia kehendaki, dan Dia lebih mengetahui orang-orang yang mau menerima petunjuk.”",
+      "surah": 28,
+      "ayat": 56,
+      "nama": "Al-Qashash"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Al-Abbas bertanya apa yang bisa beliau lakukan untuk Abu Thalib, yang dulu selalu membelanya. Beliau menjawab bahwa Abu Thalib berada di bagian neraka yang dangkal, dan tanpa beliau ia akan berada di dasarnya.",
+     "hlm": 103,
+     "hadis": 3883
+    }
+   ],
+   "bawa": "Hidayah milik Allah, bahkan untuk orang yang paling beliau sayangi.",
+   "tebak": {
+    "tanya": "Tidak lama setelah itu, beliau kehilangan satu orang lagi. Siapa?",
+    "pilihan": [
+     "Fathimah, putrinya",
+     "Hamzah, pamannya",
+     "Khadijah, istrinya"
+    ],
+    "benar": 2,
+    "jawab": "Khadijah, istri yang menemaninya dua puluh lima tahun."
+   }
+  },
+  {
+   "id": "boikot-5",
+   "nama": "Tahun Duka",
+   "ar": "عام الحزن",
+   "judul": "Kehilangan Khadijah",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Sekitar dua atau tiga bulan setelah Abu Thalib, Khadijah wafat pada Ramadan tahun kesepuluh kenabian. Umurnya enam puluh lima tahun.",
+     "hlm": 104,
+     "catatan": "Riwayat lain menyebut jarak keduanya hanya tiga hari."
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau mengenangnya:",
+     "hlm": 104,
+     "sabda": "“Ia beriman kepadaku ketika orang lain ingkar, dan memberiku hartanya ketika orang lain menahannya.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Dulu Jibril pernah datang kepada beliau: “Ini Khadijah datang membawa makanan. Sampaikan salam dari Tuhannya dan dariku, dan kabarkan kepadanya sebuah rumah di surga, tanpa keributan dan tanpa rasa lelah.”",
+     "hlm": 104,
+     "hadis": 3820
+    },
+    {
+     "jenis": "k",
+     "teks": "Setelah Abu Thalib tiada, Quraisy makin berani. Seseorang menaburkan tanah ke kepala beliau. Putrinya membersihkannya sambil menangis. “Jangan menangis, putriku,” kata beliau. “Allah akan menjaga ayahmu.”",
+     "hlm": 105
+    },
+    {
+     "jenis": "k",
+     "teks": "Tahun itu dikenal sebagai Tahun Duka. Pada bulan Syawal, beliau menikah dengan Saudah binti Zam’ah, janda yang pernah hijrah ke Habasyah.",
+     "hlm": 105
+    }
+   ],
+   "bawa": "Dua pelindung pergi, dan beliau tetap berdakwah.",
+   "tebak": {
+    "tanya": "Mengapa para sahabat sanggup bertahan sekian lama? Apa sebab utama menurut buku ini?",
+    "pilihan": [
+     "Iman kepada Allah",
+     "Keberanian bangsa Arab",
+     "Harapan akan bantuan dari luar"
+    ],
+    "benar": 0,
+    "jawab": "Iman kepada Allah. Semua sebab lain bercabang darinya."
+   }
+  },
+  {
+   "id": "boikot-6",
+   "nama": "Rahasia sabar",
+   "ar": "الصبر",
+   "judul": "Mengapa mereka tidak menyerah",
+   "gambar": "bukit",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Penulis buku ini berhenti sejenak dan bertanya: apa yang membuat mereka sekuat itu? Jawaban pertamanya adalah iman. Di hati yang mengenal Allah, kesulitan dunia terasa seperti buih di atas arus.",
+     "hlm": 106
+    },
+    {
+     "jenis": "k",
+     "teks": "Yang kedua, cinta kepada Nabi ﷺ. Abu Bakar dipukuli sampai wajahnya tidak dikenali. Begitu sadar, kata pertamanya, “Bagaimana keadaan Rasulullah?” Ia menolak makan dan minum sampai melihat beliau.",
+     "hlm": 108
+    },
+    {
+     "jenis": "k",
+     "teks": "Yang ketiga, rasa tanggung jawab dan keyakinan akan akhirat. Mereka yakin setiap perbuatan akan dihitung, dan dunia ini kecil dibandingkan akhirat.",
+     "hlm": 108,
+     "sampai": 109
+    },
+    {
+     "jenis": "q",
+     "teks": "Yang keempat, Al-Quran. Ayat-ayat yang turun menguatkan mereka dan menjelaskan mengapa mereka diuji.",
+     "hlm": 109,
+     "ayat": {
+      "ar": "أَحَسِبَ ٱلنَّاسُ أَن يُتۡرَكُوٓاْ أَن يَقُولُوٓاْ ءَامَنَّا وَهُمۡ لَا يُفۡتَنُونَ ٢ وَلَقَدۡ فَتَنَّا ٱلَّذِينَ مِن قَبۡلِهِمۡۖ فَلَيَعۡلَمَنَّ ٱللَّهُ ٱلَّذِينَ صَدَقُواْ وَلَيَعۡلَمَنَّ ٱلۡكَٰذِبِينَ ٣",
+      "arti": "“Apakah manusia mengira bahwa mereka akan dibiarkan hanya dengan mengatakan, \"Kami telah beriman,\" dan mereka tidak diuji? Dan sungguh, Kami telah menguji orang-orang sebelum mereka, maka Allah pasti mengetahui orang-orang yang benar dan pasti mengetahui orang-orang yang dusta.”",
+      "surah": 29,
+      "ayat": "2-3",
+      "nama": "Al-Ankabut"
+     }
+    },
+    {
+     "jenis": "q",
+     "teks": "Yang kelima, kabar gembira. Pada masa paling lemah, Al-Quran sudah menyebut kemenangan.",
+     "hlm": 110,
+     "ayat": {
+      "ar": "سَيُهۡزَمُ ٱلۡجَمۡعُ وَيُوَلُّونَ ٱلدُّبُرَ",
+      "arti": "“Golongan itu pasti akan dikalahkan dan mereka akan mundur ke belakang.”",
+      "surah": 54,
+      "ayat": 45,
+      "nama": "Al-Qamar"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Kabar itu bukan rahasia. Quraisy sampai mengejek kalau melihat para sahabat: “Itu dia raja-raja bumi datang!” Lalu mereka bersiul dan bertepuk tangan.",
+     "hlm": 111
+    }
+   ],
+   "bawa": "Mereka bertahan karena tahu untuk siapa mereka bertahan."
+  }
+ ]
+}

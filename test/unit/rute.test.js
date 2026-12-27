@@ -34,8 +34,10 @@ describe('Router: sedikit layar untuk HP', () => {
     expect(rute.lembar('/kata/pilih').induk).toBe('/kata')
     expect(rute.lembar('/koreksi')).toEqual({ judul: 'Buku koreksi', induk: '/' })
     for (const k of ['/kelas', '/kelas/pekan', '/kelas/orang', '/kelas/matn', '/kelas/laporan']) expect(rute.lembar(k)).toEqual({ judul: 'Kelola kelas', induk: '/' })
-    expect(rute.lembar('/sirah/hijrah')).toEqual({ judul: 'Perjalanan Hijrah', induk: '/sirah' })
+    expect(rute.lembar('/sirah/hijrah')).toEqual({ judul: 'Hijrah', induk: '/sirah' })
     expect(rute.lembar('/sirah/hijrah/3').induk).toBe('/sirah/hijrah')
+    expect(rute.arahkan('/sirah/badar')).toBe('/sirah')
+    expect(rute.arahkan('/sirah/sumber')).toBe('/sirah/sumber')
     for (const tab of ['/', '/kata', '/sirah']) expect(rute.lembar(tab)).toBeNull()
   })
   it('tab bawah hanya tiga fitur utama, sama untuk semua peran', () => {

@@ -2,6 +2,7 @@
 // Aplikasi hanya untuk HP. Tiga tab untuk semua peran, satu per fitur utama: Matn (setoran), Mufradat, dan Sirah.
 // Sisanya lembar layar penuh (tanpa tab): kerja fokus, arsip (Buku koreksi), dan pengelolaan (Kelola kelas).
 import { createSignal } from 'solid-js'
+import { perjalanan } from './lib/sirah/isi.js'
 
 /** Jalur lama (tautan di pesan pengingat yang sudah terkirim) diarahkan ke jalur baru. */
 const ALIAS = [
@@ -15,7 +16,12 @@ const ALIAS = [
   [/^\/pengaturan$/, '/akun'],
   [/^\/kata\/belajar\/murajaah$/, '/kata/belajar/lanjut'],
 ]
-export const arahkan = (j) => { for (const [re, ke] of ALIAS) if (re.test(j)) return j.replace(re, ke); return j }
+export const arahkan = (j) => {
+  for (const [re, ke] of ALIAS) if (re.test(j)) return j.replace(re, ke)
+  // Perjalanan sirah yang belum berisi atau tidak dikenal kembali ke daftarnya.
+  const sirah = j.match(/^\/sirah\/([^/]+)/)?.[1]
+  return sirah && sirah !== 'sumber' && !perjalanan(sirah) ? '/sirah' : j
+}
 
 const baca = () => {
   const mentah = location.hash.replace(/^#/, '').split('?')[0] || '/'
@@ -41,7 +47,8 @@ export function lembar(j) {
   if (j === '/kata/atur') return { judul: 'Pengaturan belajar', induk: '/kata' }
   if (j === '/kata/sumber') return { judul: 'Sumber dan atribusi', induk: '/kata' }
   if (j === '/sirah/sumber') return { judul: 'Sumber sirah', induk: '/sirah' }
-  if (b[0] === 'sirah' && b[1] === 'hijrah') return b[2] ? { judul: `Surat ${b[2]}`, induk: '/sirah/hijrah' } : { judul: 'Perjalanan Hijrah', induk: '/sirah' }
+  const sirah = b[0] === 'sirah' && b[1] && perjalanan(b[1])
+  if (sirah) return b[2] ? { judul: `Surat ${b[2]}`, induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
   if (j === '/uji') return { judul: 'Uji rekam (fase 0)', induk: '/akun' }
   if (j === '/koreksi') return { judul: 'Buku koreksi', induk: '/' }
   if (b[0] === 'koreksi' && b[1]) return { judul: 'Hasil koreksi', induk: '/koreksi' }
