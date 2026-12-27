@@ -23,8 +23,8 @@ import Uji from './layar/Uji.jsx'
 const IKON = {
   // Matn: kitab terbuka.
   '/': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14C17 4 14 4.5 12 6z" /><path d="M12 6v14" /></svg>,
-  // Mufradat: kartu kata berhuruf Arab.
-  '/kata': () => <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4" /><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none">ع</text></svg>,
+  // Mufradat: huruf غ dari Baloo Bhaijaan 2 Bold (SIL OFL 1.1), disimpan sebagai garis luar supaya sama di semua HP.
+  '/kata': () => <svg viewBox="-5.07 -0.5 20 20" class="size-5" fill="currentColor" aria-hidden="true"><path d="M3.31 9.66Q4.11 9.38 5.04 9.2Q5.98 9.02 6.97 9.02Q7.69 9.02 8.09 9.37Q8.49 9.71 8.49 10.51Q8.49 10.71 8.47 10.87Q8.45 11.03 8.4 11.26Q6.17 11.26 4.87 11.65Q3.56 12.04 3 12.69Q2.44 13.34 2.44 14.16Q2.44 15.23 3.24 15.79Q4.04 16.35 5.46 16.35Q6.67 16.35 7.52 16.02Q8.36 15.69 9.07 15.14Q9.39 15.44 9.63 15.78Q9.87 16.12 9.87 16.71Q9.87 17.26 9.49 17.68Q9.11 18.11 8.45 18.4Q7.79 18.7 6.99 18.85Q6.19 19 5.35 19Q3.65 19 2.45 18.43Q1.25 17.86 0.62 16.81Q0 15.76 0 14.34Q0 12.88 0.76 11.72Q1.51 10.57 2.97 10.05ZM3.11 11.03Q2.06 10.44 1.54 9.55Q1.01 8.66 1.01 7.6Q1.01 6.44 1.52 5.61Q2.03 4.79 2.93 4.34Q3.82 3.9 4.98 3.9Q5.84 3.9 6.48 4.13Q7.12 4.36 7.49 4.77Q7.86 5.18 7.86 5.76Q7.86 6.23 7.68 6.56Q7.49 6.9 7.26 7.1Q6.97 6.83 6.49 6.62Q6.01 6.4 5.34 6.4Q4.45 6.4 3.96 6.83Q3.47 7.26 3.49 7.97Q3.5 8.59 3.97 9.01Q4.43 9.43 5.07 9.61ZM4.87 2.63Q4.29 2.63 3.92 2.27Q3.56 1.9 3.56 1.32Q3.56 0.73 3.92 0.36Q4.29 0 4.87 0Q5.48 0 5.83 0.36Q6.17 0.73 6.17 1.32Q6.17 1.9 5.83 2.27Q5.48 2.63 4.87 2.63Z" /></svg>,
 }
 
 /** Admin yang juga murid bisa beralih tampilan; kembali ke layar utama karena isinya bisa berubah. */
