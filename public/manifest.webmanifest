@@ -1,5 +1,5 @@
 {
-  "name": "Nafahat · Uji Rekam",
+  "name": "Nafahat",
   "short_name": "Nafahat",
   "start_url": "/",
   "display": "standalone",
@@ -9,6 +9,7 @@
   "icons": [
     { "src": "/ikon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "/ikon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }
