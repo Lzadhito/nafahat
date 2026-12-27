@@ -70,6 +70,10 @@ describe('Kamus Inggris lengkap', () => {
     expect(Object.keys(INTI_EN.kata).sort()).toEqual(Object.keys(INTI.kata).sort())
     expect(Object.values(INTI_EN.kata).filter((x) => !x?.trim())).toEqual([])
   })
+  it('ﷺ tidak hilang di terjemahan', () => {
+    const n = (x) => x.split('ﷺ').length - 1
+    expect(Object.entries(KAMUS).filter(([k, v]) => n(v) < n(k)).map(([, v]) => v)).toEqual([])
+  })
   it('sisipan {nama} sama dengan aslinya, dan tidak ada terjemahan kosong', () => {
     // Kata bersisipan jamak boleh memakai n tambahan yang dikirim kode.
     const beda = Object.entries(KAMUS).filter(([k, v]) => !v.trim() || lubang(k).join() !== lubang(v).join())
