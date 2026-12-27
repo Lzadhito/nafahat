@@ -326,3 +326,19 @@ button.kata:active { background: var(--color-base-300); }
   .sirah-amplop { display: none; }
   .sirah-henti .ik, .cap .sirah-segel, .sirah-adegan { animation: none !important; transition: none; }
 }
+
+/* Tilawah: amplop yang diketuk untuk membuka surat tafsir, lalu suratnya sebagai kertas terang. */
+.tilawah-amplop { position: relative; display: block; width: 100%; height: 12rem; perspective: 900px; cursor: pointer; border-radius: .9rem; background: var(--color-secondary); box-shadow: 0 3px 10px rgb(86 56 40 / .25); }
+.tilawah-amplop > .isi { position: absolute; inset: 12px 7% auto; height: 80%; background: var(--color-base-200); border-radius: 6px; transition: transform .7s .45s; }
+.tilawah-amplop > .depan { position: absolute; inset: 0; border-radius: .9rem; background: var(--biru-tepi); clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
+.tilawah-amplop > .tutup { position: absolute; inset: 0 0 auto; height: 62%; z-index: 3; background: #bfd2e5; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .6s; border-radius: .9rem .9rem 0 0; }
+.tilawah-amplop > .segel { position: absolute; z-index: 4; left: 50%; top: 62%; translate: -50% -50%; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: var(--color-primary); color: #fff; font: 30px/1 "KFGQPC Hafs", serif; box-shadow: 0 2px 5px rgb(0 0 0 / .3); transition: opacity .25s, scale .25s; }
+.tilawah-amplop > .nama { position: absolute; z-index: 4; inset: auto 12px 12px; color: #fff; font-weight: 800; }
+.tilawah-amplop.buka > .tutup { transform: rotateX(180deg); z-index: 0; }
+.tilawah-amplop.buka > .segel { opacity: 0; scale: 1.4; }
+.tilawah-amplop.buka > .isi { transform: translateY(-46px); }
+.tilawah-surat { background: var(--color-base-200); border-radius: 6px; padding: 1.5rem 1.25rem; box-shadow: 0 2px 12px rgb(86 56 40 / .19); }
+.tilawah-tafsir > summary { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; cursor: pointer; font-weight: 800; color: var(--color-primary); }
+.tilawah-tafsir > summary::after { content: "+"; font-size: 1.4rem; }
+.tilawah-tafsir[open] > summary::after { content: "−"; }
+@media (prefers-reduced-motion: reduce) { .tilawah-amplop > * { transition: none !important; } }

@@ -38,10 +38,15 @@ describe('Router: sedikit layar untuk HP', () => {
     expect(rute.lembar('/sirah/hijrah/3').induk).toBe('/sirah/hijrah')
     expect(rute.arahkan('/sirah/badar')).toBe('/sirah')
     expect(rute.arahkan('/sirah/sumber')).toBe('/sirah/sumber')
-    for (const tab of ['/', '/kata', '/sirah']) expect(rute.lembar(tab)).toBeNull()
+    expect(rute.lembar('/tilawah/2/6-10')).toEqual({ judul: 'Al-Baqarah 6–10', induk: '/tilawah' })
+    expect(rute.lembar('/tilawah/2/6-10/8').induk).toBe('/tilawah/2/6-10')
+    for (const salah of ['/tilawah/115/1-2', '/tilawah/1/1-8', '/tilawah/2/9-3', '/tilawah/2']) expect(rute.arahkan(salah)).toBe('/tilawah')
+    for (const tetap of ['/tilawah', '/tilawah/sumber', '/tilawah/2/6-10/8']) expect(rute.arahkan(tetap)).toBe(tetap)
+    for (const tab of ['/', '/kata', '/sirah', '/tilawah']) expect(rute.lembar(tab)).toBeNull()
   })
-  it('tab bawah hanya tiga fitur utama, sama untuk semua peran', () => {
-    expect(rute.tabUntuk().map((x) => [x.j, x.t])).toEqual([['/', 'Matn'], ['/kata', 'Mufradat'], ['/sirah', 'Sirah']])
+  it('tab bawah hanya fitur utama; Tilawah baru untuk ustadz dan admin', () => {
+    expect(rute.tabUntuk(['peserta']).map((x) => [x.j, x.t])).toEqual([['/', 'Matn'], ['/kata', 'Mufradat'], ['/sirah', 'Sirah']])
+    for (const p of [['ustadz'], ['peserta', 'admin']]) expect(rute.tabUntuk(p).map((x) => x.t)).toEqual(['Matn', 'Mufradat', 'Sirah', 'Tilawah'])
     expect(rute.segmenKelas(['ustadz']).map((s) => s.k)).toEqual(['pekan', 'matn'])
     expect(rute.segmenKelas(['admin']).map((s) => s.k)).toEqual(['pekan', 'orang', 'matn', 'laporan'])
   })
