@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { berkasSumber, KAMUS_EN, periksa } from '../../scripts/cari-teks.mjs'
 import { galat } from '../../worker/util.js'
 import { isikan, pasangKamus, t, teksGalat, terjemahkan, tj } from '../../src/bahasa/index.js'
@@ -36,6 +36,20 @@ describe('t dan tj', () => {
     pasangKamus({ 'Maks {n} MB': 'Max {n} MB' })
     expect(teksGalat(d, 400)).toBe('Max 5 MB')
     expect(teksGalat(null, 500)).toBe('HTTP 500')
+  })
+})
+
+describe('Bahasa bawaan', () => {
+  const muat = async (tersimpan) => {
+    vi.resetModules()
+    vi.stubGlobal('document', {})
+    vi.stubGlobal('localStorage', { getItem: () => tersimpan })
+    const m = await import('../../src/bahasa/index.js')
+    vi.unstubAllGlobals()
+    return m.bahasa
+  }
+  it('di browser Inggris, kecuali sudah memilih Indonesia', async () => {
+    expect([await muat(null), await muat('id'), await muat('en'), await muat('xx')]).toEqual(['en', 'id', 'en', 'en'])
   })
 })
 

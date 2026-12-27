@@ -53,6 +53,7 @@ const admin = api('dito'), ustadz = api('ustadz'), dito = api('dito')
 const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${wav}`, '--autoplay-policy=no-user-gesture-required'] })
 async function halaman(siapa, jalur = '/') {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ['microphone'] })
+  await ctx.addInitScript(() => localStorage.setItem('nafahat-bahasa', 'id'))
   const p = await ctx.newPage()
   p.on('pageerror', (e) => console.log('  [pageerror]', e.message))
   p.on('console', (m) => { if (m.type() === 'error') console.log('  [console.error]', m.text().slice(0, 200)) })
@@ -69,12 +70,14 @@ try {
   //    (skrip Google diganti tiruan karena accounts.google.com tidak terjangkau saat uji).
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } })
+    await ctx.addInitScript(() => localStorage.setItem('nafahat-bahasa', 'id'))
     const p = await ctx.newPage()
     await p.goto(ALAMAT + '/')
     await p.getByText('belum disiapkan').waitFor({ timeout: 5000 }).catch(() => {})
     catat(await p.getByText('belum disiapkan').isVisible(), 'Masuk: tanpa Client ID Google, layar memberi petunjuk')
     await ctx.close()
     const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } })
+    await ctx2.addInitScript(() => localStorage.setItem('nafahat-bahasa', 'id'))
     const p2 = await ctx2.newPage()
     let diprompt = false
     await p2.exposeFunction('catatPrompt', () => { diprompt = true })

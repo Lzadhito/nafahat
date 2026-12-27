@@ -1,11 +1,12 @@
 // Bahasa tampilan. Teks Indonesia di kode adalah kuncinya: t('Simpan') menampilkan teks itu apa adanya, atau padanannya
 // di kamus bahasa lain (src/bahasa/<kode>/*.json). Teks yang belum ada di kamus tampil dalam bahasa Indonesia.
-// Dipakai juga oleh Worker dan uji: di sana tidak ada kamus, jadi hasilnya selalu bahasa Indonesia.
+// Di browser bahasa bawaannya Inggris. Worker dan uji memakai modul ini juga: di sana tidak ada kamus dan hasilnya selalu
+// bahasa Indonesia.
 const KUNCI = 'nafahat-bahasa'
 export const PILIHAN_BAHASA = [{ k: 'id', t: 'Indonesia' }, { k: 'en', t: 'English' }]
 
 const tersimpan = () => { try { return localStorage.getItem(KUNCI) } catch { return null } }
-export const bahasa = PILIHAN_BAHASA.find((b) => b.k === tersimpan())?.k ?? 'id'
+export const bahasa = PILIHAN_BAHASA.find((b) => b.k === tersimpan())?.k ?? (typeof document === 'undefined' ? 'id' : 'en')
 export const lokal = bahasa === 'en' ? 'en-GB' : 'id-ID'
 
 /** Simpan pilihan lalu muat ulang, supaya semua teks dan data yang sudah termuat ikut berganti. */

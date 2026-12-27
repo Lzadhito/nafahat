@@ -66,6 +66,7 @@ async function siapkanTugas() {
 const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${wav}`, '--autoplay-policy=no-user-gesture-required'] })
 const halamanBaru = async (siapa, jalur = '/', cara = 'B') => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ['microphone'] })
+  await ctx.addInitScript(() => localStorage.setItem('nafahat-bahasa', 'id'))
   if (cara === 'A') await ctx.addInitScript(() => { delete window.AudioWorkletNode })
   const p = await ctx.newPage()
   p.on('pageerror', (e) => console.log('  [pageerror]', e.message))

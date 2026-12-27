@@ -26,12 +26,19 @@ const browser = await chromium.launch()
 try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
+  await ctx.addInitScript(() => localStorage.setItem('nafahat-bahasa', 'id'))
   const p = await ctx.newPage()
   p.setDefaultTimeout(10000)
   const galat = []
   p.on('pageerror', (e) => { galat.push(e.message); console.log('  [pageerror]', e.message) })
   const foto = async (nama) => { if (!o.gambar) return; mkdirSync(o.gambar, { recursive: true }); await tidur(500); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 85 }) }
   const tombol = (n) => p.getByRole('button', { name: n })
+
+  const baru = await (await browser.newContext()).newPage()
+  await baru.goto(ALAMAT)
+  await baru.getByText('Sign in with your Google account.').waitFor()
+  catat(true, 'tanpa pilihan tersimpan, aplikasi tampil dalam bahasa Inggris')
+  await baru.context().close()
 
   await p.goto(`${ALAMAT}/#t=tautan-dito`)
   await tombol('Sirah').click()

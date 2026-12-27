@@ -26,7 +26,9 @@ try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
   const galat = []
   const masuk = async (id) => {
-    const p = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })).newPage()
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
+    await ctx.addInitScript(() => localStorage.setItem('nafahat-bahasa', 'id'))
+    const p = await ctx.newPage()
     p.setDefaultTimeout(10000)
     p.on('pageerror', (e) => { galat.push(e.message); console.log('  [pageerror]', e.message) })
     await p.goto(`${ALAMAT}/#t=tautan-${id}`)
