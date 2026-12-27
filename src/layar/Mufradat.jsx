@@ -1,11 +1,12 @@
-import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
+import { createEffect, createMemo, createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import KartuKata from '../komponen/KartuKata.jsx'
 import { bunyikan, bunyiNyala, setBunyi } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
-import { bagiPelajaran } from '../lib/mufradat/pelajaran.js'
+import { keadaanBagian } from '../lib/mufradat/pelajaran.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
+import { satuanKata } from '../lib/mufradat/urai.js'
 import { kirimTertunda, muatRingkasan, muatSurah, ringkasan, simpanProfil } from '../lib/mufradat/toko.js'
 
 const PILIHAN_TARGET = [
@@ -65,49 +66,43 @@ function Istiqamah(props) {
 const angkaArab = (n) => n.toLocaleString('ar-EG')
 
 /**
- * Peta pelajaran "Mushaf bercahaya": teks ayat bagian aktif. Kata dari pelajaran yang selesai menyala,
- * kata pelajaran berikutnya berbingkai, sisanya redup. Tap kata yang menyala untuk membuka
+ * Peta pelajaran "Mushaf bercahaya": teks ayat bagian aktif. Kata menyala bila semua bagiannya (imbuhan dan kata inti)
+ * sudah dikenal, berbingkai bila pelajaran berikutnya mengambil salah satu bagiannya dari kata itu, selain itu redup. Tap kata yang menyala untuk membuka
  * Kartu Kata, tap kata berbingkai untuk memulai pelajarannya.
  */
 function MushafBercahaya(props) {
-  /** kunci kata → pelajaran pertama yang memperkenalkannya. */
-  const peta = () => {
-    const m = new Map()
-    props.pl.daftar.forEach((p, i) => p.kata.forEach((k) => { if (!m.has(k.kunci)) m.set(k.kunci, { p, i }) }))
-    return m
-  }
-  const status = (i) => (props.selesai.has(props.pl.daftar[i].id) ? 'selesai' : i === props.berikut ? 'berikut' : 'terkunci')
+  const keadaan = createMemo(() => keadaanBagian(props.pl.data, props.pl.bagian, props.kata))
   const ayat = () => props.pl.data.ayat.filter((ay) => ay.a >= props.pl.bagian.dari && ay.a <= props.pl.bagian.sampai)
-  const jumlahKata = () => props.pl.daftar.reduce((n, p) => n + p.kata.length, 0)
-  const kataPaham = () => props.pl.daftar.reduce((n, p) => n + (props.selesai.has(p.id) ? p.kata.length : 0), 0)
-  const pBerikut = () => props.pl.daftar[props.berikut] ?? null
+  const kartuUntuk = (ay, k) => {
+    const satuan = satuanKata(props.pl.bagian.surah, ay.a, k)
+    const utuh = kunciKata(k) // kata yang dulu dipelajari utuh menyimpan tingkatnya di sini
+    return { ...k, lokasi: `${props.pl.bagian.surah}:${ay.a}:${k.p}`, kunci: utuh in props.kata ? utuh : (satuan.find((s) => !s.imbuhan) ?? satuan[0]).kunci }
+  }
   const [kartu, setKartu] = createSignal(null) // kata yang Kartu Kata-nya terbuka
   let wadah
   // Gulirkan halaman mushaf agar kata berikutnya terlihat.
-  createEffect(() => pBerikut()?.id, (id) => {
-    const el = id && wadah?.querySelector(`[data-pelajaran="${id}"]`)
+  createEffect(() => keadaan().berikut?.id, (id) => {
+    const el = id && wadah?.querySelector('.mkata-berikut')
     if (el && el.offsetTop + el.offsetHeight > wadah.clientHeight) wadah.scrollTo({ top: Math.max(0, el.offsetTop - wadah.clientHeight / 3) })
   })
   return (
     <div class="space-y-3">
-      <p class="text-sm opacity-70">{kataPaham()} dari {jumlahKata()} kata sudah kamu pahami</p>
+      <p class="text-sm opacity-70">{keadaan().dikenal.length} dari {keadaan().jumlah} kata sudah kamu pahami</p>
       <div ref={wadah} class="mushaf" aria-label={`Ayat ${props.pl.bagian.judul}`}>
         <p class="arab-quran mushaf-teks">
           <For each={ayat()}>{(ay) => (
             <>
               <For each={ay.kata}>{(k) => {
-                const t = () => (k.arti ? peta().get(kunciKata(k)) : null)
-                const st = () => (t() ? status(t().i) : 'tanpa')
+                const st = () => keadaan().statusKata(ay.a, k)
                 return (
                   <>
-                    <Show when={st() === 'selesai' || st() === 'berikut'} fallback={<span class={`mkata mkata-${st()}`} data-pelajaran={t()?.p.id}>{k.ar}</span>}>
+                    <Show when={st() === 'selesai' || st() === 'berikut'} fallback={<span class={`mkata mkata-${st()}`}>{k.ar}</span>}>
                       <button
                         type="button"
                         class={`mkata mkata-${st()}`}
-                        data-pelajaran={t().p.id}
                         title={st() === 'selesai' ? k.arti : undefined}
-                        aria-label={`${k.ar}: pelajaran ${t().p.no} (${st() === 'selesai' ? `selesai, artinya ${k.arti}` : 'berikutnya'})`}
-                        onClick={() => (st() === 'selesai' ? setKartu({ ...k, lokasi: `${props.pl.bagian.surah}:${ay.a}:${k.p}`, kunci: kunciKata(k) }) : pergi('/kata/belajar/lanjut'))}
+                        aria-label={`${k.ar}: ${st() === 'selesai' ? `sudah dipahami, artinya ${k.arti}` : 'pelajaran berikutnya'}`}
+                        onClick={() => (st() === 'selesai' ? setKartu(kartuUntuk(ay, k)) : pergi('/kata/belajar/lanjut'))}
                       >{k.ar}</button>
                     </Show>{' '}
                   </>
@@ -139,14 +134,11 @@ export default function Mufradat() {
     if (!b || b.id === bagianDimuat) return
     bagianDimuat = b.id
     setPelajaran(null); setGalatData(null)
-    try { const data = await muatSurah(b.surah); setPelajaran({ bagian: b, data, daftar: bagiPelajaran(data, b) }) } catch (e) { setGalatData(e.message); bagianDimuat = null }
+    try { const data = await muatSurah(b.surah); setPelajaran({ bagian: b, data }) } catch (e) { setGalatData(e.message); bagianDimuat = null }
   }
   onSettled(() => {
     kirimTertunda().then(muatRingkasan).then(muatBagian).catch((e) => { if (ringkasan()) muatBagian(ringkasan()); else setGalat(e.message) })
   })
-  const selesai = () => new Set(ringkasan()?.selesai ?? [])
-  /** Indeks pelajaran pertama yang belum selesai (yang "berikutnya"). */
-  const berikut = () => pelajaran()?.daftar.findIndex((p) => !selesai().has(p.id)) ?? -1
   return (
     <div class="mufradat space-y-4">
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
@@ -183,7 +175,7 @@ export default function Mufradat() {
               </Show>
               <Show when={galatData()}><div role="alert" class="alert alert-warning text-sm">{galatData()}<button class="btn btn-xs" onClick={() => muatBagian(ringkasan())}>Coba lagi</button></div></Show>
               <Show when={pelajaran()?.bagian.id === b().id ? pelajaran() : null} fallback={<Show when={!galatData()}><span class="loading loading-dots" /></Show>}>{(pl) => (
-                <MushafBercahaya pl={pl()} selesai={selesai()} berikut={berikut()} />
+                <MushafBercahaya pl={pl()} kata={r().kata} />
               )}</Show>
               <Show when={bagianSesudah(b().id, r().tuntas)}>{(n) => <p class="text-center text-xs opacity-60">Sesudah ini: {n().judul} (Juz {n().juz})</p>}</Show>
             </div>

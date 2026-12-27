@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { AL_FATIHAH, bagianAktif, bagianJuz, bagianSesudah, jalurBawaan, uraiBagian } from '../../src/lib/mufradat/jalur.js'
 import { cocokKetik, ejaanMufradat, kerangka, kunciKata, variasiArti } from '../../src/lib/mufradat/kata.js'
 import { istiqamah, jadwalSesudah, jatuhTempo, jumlahSisipan, lulusPenempatan, pilihLama, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
-import { bagiPelajaran, hasilPerKata, kataSurah, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../../src/lib/mufradat/pelajaran.js'
+import { hasilPerKata, kataSurah, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../../src/lib/mufradat/pelajaran.js'
 
 // Data uji: huruf polos dan arti buatan, bukan teks atau terjemahan Al-Qur'an.
 const HURUF = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'
@@ -90,19 +90,20 @@ describe('Jadwal', () => {
   })
 })
 
-describe('Pelajaran', () => {
+describe('Pelajaran (kata tanpa uraian: dipelajari utuh)', () => {
   const data = dataUji()
   const bagian = { id: 's200a1-3', surah: 200, dari: 1, sampai: 3 }
   it('kata berulang hanya diperkenalkan sekali; maks 4 kata per pelajaran', () => {
-    const p = bagiPelajaran(data, bagian)
+    const p = [], kata = {}
+    for (let k; (k = keadaanBagian(data, bagian, kata)).berikut;) { p.push(k.berikut); for (const x of k.berikut.kata) kata[x.kunci] = { t: 1 } }
     const semua = p.flatMap((x) => x.kata.map((k) => k.kunci))
     expect(new Set(semua).size).toBe(semua.length)
     expect(semua.length).toBe(13) // 15 kata, kata pertama ayat 2 dan 3 sama dengan ayat 1
     expect(p.map((x) => x.kata.length)).toEqual([4, 4, 4, 1])
-    expect(p[0].id).toBe('s200a1-3~1')
+    expect(p[0].id).toBe('s200a1-3~101')
   })
   it('kata baru mendapat kartu perkenalan; soal deterministik; tanpa latihan bicara', () => {
-    const [p] = bagiPelajaran(data, bagian)
+    const p = keadaanBagian(data, bagian).berikut
     const a = susunLatihan({ pelajaran: p, data })
     const b = susunLatihan({ pelajaran: p, data })
     expect(a).toEqual(b)
@@ -120,7 +121,7 @@ describe('Pelajaran', () => {
     expect(susunLatihan({ pelajaran: p, data, dengar: true }).some((s) => s.jenis === 'E4')).toBe(true)
   })
   it('kata lama tersisip merata; perkenalan tidak terpisah dari soal pertamanya', () => {
-    const [p] = bagiPelajaran(data, bagian)
+    const p = keadaanBagian(data, bagian).berikut
     const baru = susunLatihan({ pelajaran: p, data })
     const lama = Array.from({ length: 6 }, (_, i) => ({ jenis: 'E2', lama: i }))
     const s = sisipkanLama(baru, lama)

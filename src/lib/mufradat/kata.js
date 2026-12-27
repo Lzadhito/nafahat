@@ -28,13 +28,24 @@ export const rapiArti = (s) => String(s ?? '').toLocaleLowerCase('id').normalize
  */
 export const kunciKata = (k) => `${kerangka(k.ar)}|${rapiArti(k.arti)}`
 
-/** Varian jawaban yang diterima dari satu glosa: utuh, tanpa isi kurung, dengan isi kurung, dan tiap pilihan yang dipisah / ; , */
+/** Makna-makna dalam satu arti ("hari; masa"), dirapikan. Dua arti yang berbagi makna tidak boleh menjadi pilihan di satu soal. */
+export const maknaArti = (arti) => String(arti ?? '').split(/[/;]/).map(rapiArti).filter(Boolean)
+
+/**
+ * Varian jawaban yang diterima dari satu glosa: utuh, tanpa isi kurung, dengan isi kurung, dan tiap pilihan yang dipisah / ; ,
+ * Masing-masing juga tanpa "yang" di depan (yang sesat → sesat) dan tanpa kata ulang (gunung-gunung → gunung).
+ */
 export function variasiArti(arti) {
   const s = String(arti ?? '')
   const calon = new Set()
   for (const bentuk of [s, s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' '), s.replace(/[()[\]]/g, ' ')]) {
     calon.add(rapiArti(bentuk))
     for (const p of bentuk.split(/[/;,]/)) calon.add(rapiArti(p))
+  }
+  for (const c of [...calon]) {
+    const tanpaYang = c.replace(/^(?:orang(?: orang)? )?yang /, '')
+    calon.add(tanpaYang)
+    calon.add(tanpaYang.replace(/(?<!\p{L})(\p{L}{3,}) \1(?!\p{L})/gu, '$1'))
   }
   calon.delete('')
   return [...calon]
