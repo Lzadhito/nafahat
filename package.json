@@ -17,7 +17,8 @@
     "isi-matn": "node scripts/isi-matn.mjs",
     "isi-demo": "node scripts/isi-demo.mjs",
     "test:mufradat": "node scripts/e2e-mufradat.mjs",
-    "test:sirah": "node scripts/e2e-sirah.mjs"
+    "test:sirah": "node scripts/e2e-sirah.mjs",
+    "test:tilawah": "node scripts/e2e-tilawah.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",

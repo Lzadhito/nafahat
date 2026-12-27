@@ -70,6 +70,10 @@ Harakat halaman setoran terbuka untuk murid hanya sesudah setorannya terkirim (`
 
 Tab Sirah: 30 perjalanan mengikuti urutan Ar-Rahiq Al-Makhtum (`data/sirah/perjalanan.json`), perjalanan 1–10 (sampai akhir masa Makkah) sudah berisi 62 surat di `data/sirah/<id>.json`; perjalanan tanpa `id` tampil "Segera hadir". Menambah perjalanan: beri `id` dan daftar nama `surat` di `perjalanan.json`, tulis `data/sirah/<id>.json`, lalu daftarkan di `src/lib/sirah/isi.js`. Setiap surat memilih `gambar` dari `TENGARA` di `gambar.js`; hanya peta Hijrah yang geografis. Setiap adegan wajib punya `jenis` dan halaman buku; `s` wajib punya nomor hadis (al-Bukhari atau Muslim) dan `q` wajib punya ayat (dijaga `test/unit/sirah.test.js`). Teksnya ditulis ulang, bukan salinan buku, dan belum diperiksa ustadz. Gambar (`src/lib/sirah/gambar.js`) hanya memuat tempat dan benda. Uji alurnya: `pnpm build && pnpm test:sirah`. Spesifikasi: `openspec/changes/sirah/`.
 
+## Tilawah
+
+Pembaca memilih surah dan rentang ayat, lalu membuka surat tafsir pendek yang mencakupnya. Isinya satu berkas statis per surah di `public/tilawah/<surah>.json`: `surat` (ayat `a`–`b`, judul, pertanyaan `tanya`, kutipan `isi` dengan `hlm` buku atau nomor `ayat` tafsir, opsional kalimat penghubung `sambung` dan ayat surah lain `kait`) dan `ayat` (`[Arab, terjemahan, tafsir]`). Kutipan ber-`hlm` dari Tafsīr Ijmāliyy 30 Juz (Nur Fajri Romadhon, nonkomersial); tafsir per ayat dari Al-Mukhtashar V1.0.0 dan terjemahan Kemenag V1.0.1, keduanya lewat QuranEnc.com. Surat satu surah wajib bersambung tanpa celah, dan kutipan Al-Mukhtashar wajib persis (dijaga `test/unit/tilawah.test.js`). Judul, pertanyaan, pilihan kutipan, dan pengelompokannya disusun dengan bantuan AI dan belum diperiksa ustadz, jadi tabnya baru tampil untuk ustadz dan admin; membukanya untuk murid cukup lewat `bolehTilawah` di `src/rute.js`. Uji alurnya: `pnpm build && pnpm test:tilawah`. Spesifikasi: `openspec/changes/tilawah/`.
+
 ## Mengisi matn Al-Wasithiyyah
 
 ```sh

@@ -11,10 +11,11 @@ import { jalankanPengingat, rutePengingat } from './pengingat.js'
 import { rutePenugasan } from './penugasan.js'
 import { ruteRekaman } from './rekaman.js'
 import { ruteSirah } from './sirah.js'
+import { ruteTilawah } from './tilawah.js'
 import { galat, json } from './util.js'
 
 /** Rute berurutan; tiap rute mengembalikan Response, atau null bila bukan miliknya. */
-const RUTE = [ruteSaya, ruteAdmin, ruteRekaman, ruteMatn, ruteCek, rutePenugasan, ruteBeranda, ruteKoreksi, ruteLatihan, rutePengingat, ruteMufradat, ruteSirah]
+const RUTE = [ruteSaya, ruteAdmin, ruteRekaman, ruteMatn, ruteCek, rutePenugasan, ruteBeranda, ruteKoreksi, ruteLatihan, rutePengingat, ruteMufradat, ruteSirah, ruteTilawah]
 
 export default {
   async fetch(request, env) {

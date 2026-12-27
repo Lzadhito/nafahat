@@ -1,8 +1,11 @@
 // Router hash sederhana: #/jalur/bagian. Tautan masuk (#t=…) ditangani di api.js sebelum router jalan.
 // Aplikasi hanya untuk HP. Tiga tab untuk semua peran, satu per fitur utama: Matn (setoran), Mufradat, dan Sirah.
+// Tab keempat, Tilawah, hanya untuk ustadz dan admin selama isinya belum diperiksa.
 // Sisanya lembar layar penuh (tanpa tab): kerja fokus, arsip (Buku koreksi), dan pengelolaan (Kelola kelas).
 import { createSignal } from 'solid-js'
+import { namaSurah } from './lib/mufradat/jalur.js'
 import { perjalanan } from './lib/sirah/isi.js'
+import { bacaPilihan, jalurPilihan, rentang } from './lib/tilawah/isi.js'
 
 /** Jalur lama (tautan di pesan pengingat yang sudah terkirim) diarahkan ke jalur baru. */
 const ALIAS = [
@@ -17,8 +20,12 @@ const ALIAS = [
   [/^\/uji$/, '/akun'],
   [/^\/kata\/belajar\/murajaah$/, '/kata/belajar/lanjut'],
 ]
+/** Pilihan ayat pada jalur /tilawah/<surah>/<dari>-<sampai>[/<ayat pertama surat>]. */
+export const pilihanJalur = (j) => { const [, tab, s, ayat] = j.split('/'); return tab === 'tilawah' ? bacaPilihan(s, ayat) : null }
 export const arahkan = (j) => {
   for (const [re, ke] of ALIAS) if (re.test(j)) return j.replace(re, ke)
+  // Ayat yang tidak ada di mushaf kembali ke pemilihnya.
+  if (/^\/tilawah\/./.test(j) && j !== '/tilawah/sumber' && !pilihanJalur(j)) return '/tilawah'
   // Perjalanan sirah yang belum berisi atau tidak dikenal kembali ke daftarnya.
   const sirah = j.match(/^\/sirah\/([^/]+)/)?.[1]
   return sirah && sirah !== 'sumber' && !perjalanan(sirah) ? '/sirah' : j
@@ -50,6 +57,9 @@ export function lembar(j) {
   if (j === '/sirah/sumber') return { judul: 'Sumber sirah', induk: '/sirah' }
   const sirah = b[0] === 'sirah' && b[1] && perjalanan(b[1])
   if (sirah) return b[2] ? { judul: `Surat ${b[2]}`, induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
+  if (j === '/tilawah/sumber') return { judul: 'Sumber tafsir', induk: '/tilawah' }
+  const ayat = pilihanJalur(j)
+  if (ayat) return { judul: `${namaSurah(ayat.s)} ${rentang(ayat.a, ayat.b)}`, induk: b[3] ? jalurPilihan(ayat) : '/tilawah' }
   if (j === '/koreksi') return { judul: 'Buku koreksi', induk: '/' }
   if (b[0] === 'koreksi' && b[1]) return { judul: 'Hasil koreksi', induk: '/koreksi' }
   if (b[0] === 'ustadz' && b[1] === 'koreksi' && b[2]) return { judul: 'Koreksi setoran', induk: '/' }
@@ -58,11 +68,15 @@ export function lembar(j) {
   return null
 }
 
-/** Tab bawah: sama untuk semua peran, satu per fitur utama. Peran hanya mengubah isi tab Matn. */
-export const tabUntuk = () => [
+/** Tilawah dibuka untuk murid sesudah ustadz memeriksa judul, pertanyaan, dan pengelompokan ayatnya. */
+export const bolehTilawah = (peran) => peran.some((x) => x === 'admin' || x === 'ustadz')
+
+/** Tab bawah: satu per fitur utama. Peran hanya mengubah isi tab Matn dan menampilkan Tilawah. */
+export const tabUntuk = (peran) => [
   { j: '/', t: 'Matn' },
   { j: '/kata', t: 'Mufradat' },
   { j: '/sirah', t: 'Sirah' },
+  ...(bolehTilawah(peran) ? [{ j: '/tilawah', t: 'Tilawah' }] : []),
 ]
 export const tabAktif = (j, tab) => (tab === '/' ? j === '/' : j === tab || j.startsWith(tab + '/'))
 
