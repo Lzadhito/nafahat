@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AL_FATIHAH, bagianAktif, bagianJuz, bagianSesudah, jalurBawaan, uraiBagian } from '../../src/lib/mufradat/jalur.js'
-import { cocokKetik, ejaanFont, kerangka, kunciKata, variasiArti } from '../../src/lib/mufradat/kata.js'
+import { cocokKetik, ejaanMufradat, kerangka, kunciKata, variasiArti } from '../../src/lib/mufradat/kata.js'
 import { istiqamah, jadwalSesudah, jatuhTempo, jumlahSisipan, lulusPenempatan, pilihLama, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
 import { bagiPelajaran, hasilPerKata, kataSurah, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../../src/lib/mufradat/pelajaran.js'
 
@@ -161,15 +161,15 @@ describe('Tes penempatan', () => {
   })
 })
 
-describe('Ejaan font mushaf', () => {
+describe('Ejaan Mufradat tanpa mim kecil', () => {
   const kasus = [
     ['\u064B\u06ED', '\u0657'], ['\u064C\u06ED', '\u065E'], ['\u064D\u06E2', '\u0656'], // tanwin berurutan
-    ['\u064B\u06E2', '\u064E\u06E2'], ['\u064C\u06E2', '\u064F\u06E2'], ['\u064D\u06ED', '\u0650\u06ED'], // iqlab
-    ['\u064C\u0651\u06ED', '\u065E\u0651'], ['\u064C\u0651\u06E2', '\u064F\u0651\u06E2'], // tasydid di antaranya
-    ['\u064C', '\u064C'], ['\u06E2', '\u06E2'], // tanwin biasa dan nun iqlab tidak berubah
+    ['\u064B\u06E2', '\u064B'], ['\u064C\u06E2', '\u064C'], ['\u064D\u06ED', '\u064D'], // iqlab: tanwin biasa
+    ['\u064C\u0651\u06ED', '\u065E\u0651'], ['\u064C\u0651\u06E2', '\u064C\u0651'], // tasydid di antaranya
+    ['\u064C', '\u064C'], ['\u0646\u06E2', '\u0646'], // tanwin biasa tetap; nun iqlab tanpa mim
   ]
   it.each(kasus)('%j → %j', (qf, font) => {
-    expect(ejaanFont(`ب${qf}`)).toBe(`ب${font}`)
+    expect(ejaanMufradat(`ب${qf}`)).toBe(`ب${font}`)
     expect(kerangka(`ب${font}`)).toBe(kerangka(`ب${qf}`)) // kunci progres murid tidak berubah
   })
 })
