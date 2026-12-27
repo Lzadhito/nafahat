@@ -10,6 +10,15 @@ export function kerangka(ar) {
     .replace(/\s+/g, '')
 }
 
+// Teks Quran Foundation menulis mim kecil di kata bertanwin (tanda idgham/ikhfa dan iqlab) dan nun iqlab. Font KFGQPC Hafs
+// menggambarnya sebagai huruf mim, padahal untuk belajar arti kata tanda itu tidak perlu, jadi dibuang.
+const TANWIN_BERURUTAN = { '\u064B\u06ED': '\u0657', '\u064C\u06ED': '\u065E', '\u064D\u06E2': '\u0656' } // punya kode sendiri di font
+
+/** Teks kata Quran Foundation untuk layar Mufradat: tanpa mim kecil; huruf dan harakat lainnya tetap. */
+export const ejaanMufradat = (ar) => String(ar ?? '')
+  .replace(/([\u064B-\u064D])(\u0651?)([\u06E2\u06ED])/g, (_, tanwin, tasydid, mim) => (TANWIN_BERURUTAN[tanwin + mim] ?? tanwin) + tasydid)
+  .replace(/[\u06E2\u06ED]/g, '')
+
 /** Arti dirapikan untuk perbandingan: huruf kecil, tanpa tanda baca. */
 export const rapiArti = (s) => String(s ?? '').toLocaleLowerCase('id').normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim()
 

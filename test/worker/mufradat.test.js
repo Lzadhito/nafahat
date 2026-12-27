@@ -24,6 +24,12 @@ describe('Data surah', () => {
     expect(d).toMatchObject(DATA)
     expect(d.ayat[0].kata[0].u).toEqual([{ lema: 'قالَ', dasar: 'قالَ', arti: 'berkata' }]) // uraian kata ditempelkan Worker
   })
+  it('data tersimpan berejaan lama dikirim tanpa mim kecil', async () => {
+    const lama = { ...DATA, surah: 112, ayat: [{ ...DATA.ayat[0], kata: [{ p: 1, ar: 'اب\u064C\u06ED', arti: 'arti satu' }] }] }
+    await env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (112, ?)').bind(JSON.stringify(lama)).run()
+    expect((await (await ustadz('/api/mufradat/surah/112?e=2')).json()).ayat[0].kata[0].ar).toBe('اب\u065E')
+    await env.UTAMA.prepare('DELETE FROM mufradat_surah WHERE surah = 112').run()
+  })
 })
 
 describe('Profil dan progres', () => {

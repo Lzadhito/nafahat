@@ -61,6 +61,9 @@ describe('Uraian kata', () => {
     expect(uraiSurah(115)).toEqual([])
     expect(uraiKata(1, 8, 1)).toBeNull()
   })
+  it('potongan kata dan bentuk kata inti tampil tanpa mim kecil', () => {
+    for (let s = 1; s <= 114; s++) expect(uraiSurah(s).flat(2).some((b) => /[\u06E2\u06ED]/.test(`${b.ar ?? ''}${b.dasar ?? ''}`)), `surah ${s}`).toBe(false)
+  })
   it('daftar arti: tidak kosong, rapi, dan bisa dijawab dengan mengetik salah satu maknanya', () => {
     for (const [lema, [arti, ar]] of Object.entries(INTI.kata)) {
       expect(lema.normalize('NFC'), lema).toBe(lema)

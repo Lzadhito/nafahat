@@ -5,14 +5,16 @@ import { istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk, ATURAN_MUFRADAT } f
 import { AL_FATIHAH } from './jalur.js'
 import { tanggalLokal } from '../waktu.js'
 
-const CACHE = 'nafahat-mufradat-v2' // v2: kata disertai uraian imbuhan + kata inti
-if (typeof caches !== 'undefined') caches.delete('nafahat-mufradat-v1').catch(() => {})
+// Naikkan EJAAN bila isi data surah dari server berubah: cache perangkat dan cache HTTP lama tidak dipakai lagi.
+const EJAAN = 3 // 3: kata disertai uraian imbuhan + kata inti
+const CACHE = `nafahat-mufradat-v${EJAAN}`
+if (typeof caches !== 'undefined') for (let v = 1; v < EJAAN; v++) caches.delete(`nafahat-mufradat-v${v}`).catch(() => {})
 const memori = new Map()
 
 /** Data satu surah (kata, arti per kata, terjemahan). Memori → Cache API → server. */
 export async function muatSurah(n) {
   if (memori.has(n)) return memori.get(n)
-  const url = `/api/mufradat/surah/${n}?v=2` // ?v= ikut naik bila bentuk data berubah: jawaban lama disimpan peramban sehari
+  const url = `/api/mufradat/surah/${n}?e=${EJAAN}`
   const tembolok = typeof caches !== 'undefined' ? await caches.open(CACHE).catch(() => null) : null
   let r = await tembolok?.match(url)
   if (!r) {

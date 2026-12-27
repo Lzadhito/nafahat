@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import INTI from '../data/mufradat/inti.json' with { type: 'json' }
 import { KODE_IMBUHAN } from '../src/lib/mufradat/imbuhan.js'
-import { kerangka } from '../src/lib/mufradat/kata.js'
+import { ejaanMufradat, kerangka } from '../src/lib/mufradat/kata.js'
 
 const [berkas, commit] = process.argv.slice(2)
 if (!berkas || !/^[0-9a-f]{40}$/.test(commit ?? '')) { console.error('Pemakaian: node scripts/buat-urai.mjs <quran-morphology.txt> <commit sumber>'); process.exit(1) }
@@ -49,8 +49,9 @@ function kunciInti(inti, ar) {
 
 const perSurah = new Map() // surah → "ayat:kata" → bagian
 for (const baris of readFileSync(berkas, 'utf8').split('\n')) {
-  const [lokasi, ar, , ciri] = baris.split('\t')
+  const [lokasi, teks, , ciri] = baris.split('\t')
   if (!ciri) continue
+  const ar = ejaanMufradat(teks) // ejaan yang sama dengan kata di layar
   const [s, a, p] = lokasi.split(':')
   if (!perSurah.has(s)) perSurah.set(s, new Map())
   const kata = perSurah.get(s)
