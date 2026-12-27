@@ -8,12 +8,13 @@
 
 /*
  * Tema "nafahat": surat kertas dalam amplop. Palet pilihan Dito (27 Des 2026):
- *   Dusty Blue #BFD2E5 = amplop (latar kepala layar, tab bawah, pilihan aktif)
+ *   Dusty Blue #BFD2E5 = kancing amplop dan rona muda; amplopnya sendiri (kepala layar, tab bawah, pilihan aktif) memakai
+ *     turunan yang lebih tua #5a758f supaya teks putih di atasnya terbaca (4,7:1; di atas #BFD2E5 hanya 1,5:1)
  *   Cocoa Brown #78513D = tinta (judul, tombol utama)
  *   Soft Ivory #F7F3EC = kertas surat (latar isi)
  *   Warm Beige #E9DFD1 = garis dan hiasan
  * Warna lain hanya turunan: tinta lebih tua untuk teks kecil, serta hijau/oker/bata teredam untuk makna benar/perlu perhatian/salah.
- * Aturan: latar hijau selalu berpasangan dengan teks putih.
+ * Aturan: di dalam biru, tulisan dan ikon selalu putih, tidak pernah cokelat. Latar hijau selalu berpasangan dengan teks putih.
  */
 @plugin "daisyui/theme" {
   name: "nafahat";
@@ -26,14 +27,14 @@
   --color-base-content: #4a3327;
   --color-primary: #78513d;
   --color-primary-content: #ffffff;
-  --color-secondary: #bfd2e5;
-  --color-secondary-content: #3b281e;
+  --color-secondary: #5a758f;
+  --color-secondary-content: #ffffff;
   --color-accent: #d9a95b;
   --color-accent-content: #3b281e;
   --color-neutral: #4a3327;
   --color-neutral-content: #f7f3ec;
-  --color-info: #bfd2e5;
-  --color-info-content: #2f4c69;
+  --color-info: #5a758f;
+  --color-info-content: #ffffff;
   --color-success: #4a7352;
   --color-success-content: #ffffff;
   --color-warning: #99601a;
@@ -55,7 +56,7 @@
   --tepi: #d8c8b1;
   --cokelat-gelap: #563828;
   --hijau-gelap: #355640;
-  --biru-tepi: #8fadc9;
+  --biru-tepi: #456079;
   --biru-gelap: #2f4c69;
   --biru-muda: #e3ecf5;
   --merah-gelap: #862f25;
@@ -81,13 +82,20 @@ h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock"
 .kertas { background: var(--color-base-100) var(--serat); }
 .surat { border-radius: 1.75rem 1.75rem 0 0; box-shadow: 0 -2px 10px rgb(47 76 105 / .18); }
 
+/* Semua yang menempel langsung di biru berwarna putih, termasuk tombol polos di kepala layar. */
+.di-biru { color: var(--color-secondary-content); }
+.di-biru .btn-ghost { color: inherit; }
+.di-biru .btn-ghost:is(:hover, :active, :focus-visible) { background-color: rgb(255 255 255 / .18); }
+:is(.pilihan-aktif, .bg-secondary) :is(.text-primary, .text-success) { color: inherit; }
+:is(.pilihan-aktif, .bg-secondary) :is(.opacity-60, .opacity-70) { opacity: 1; }
+
 /* Amplop bertali: tutup kertas di atas badan biru, dikunci dua kancing dan tali. Dipakai hanya untuk satu ajakan terpenting per layar dan layar masuk. */
-.amplop { position: relative; overflow: hidden; background: var(--color-secondary) var(--serat); }
+.amplop { position: relative; overflow: hidden; color: var(--color-secondary-content); background: var(--color-secondary) var(--serat); }
 .tutup-amplop { position: relative; color: var(--color-base-content); background: var(--color-base-200) var(--serat); border-radius: 0 0 2.25rem 2.25rem; box-shadow: 0 2px 6px rgb(47 76 105 / .35); }
 .tutup-amplop h1, .tutup-amplop h2 { color: var(--color-primary); }
 .tutup-amplop::after {
   content: ""; position: absolute; left: 50%; top: 100%; width: 3rem; height: 6rem; translate: -50% -1.5rem;
-  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 96'%3E%3Cg fill='none' stroke='%2378513d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 30v40M33 30v40M17 38l14 18M31 38L17 56M28 20l18-7'/%3E%3C/g%3E%3Cg fill='%23a9c1d9' stroke='%237f9fbe'%3E%3Ccircle cx='24' cy='24' r='17'/%3E%3Ccircle cx='24' cy='74' r='17'/%3E%3C/g%3E%3Cg fill='%2378513d' stroke='%23f7f3ec' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Ccircle cx='24' cy='74' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 96'%3E%3Cpath fill='none' stroke='%23fffcf7' stroke-width='2' stroke-linecap='round' d='M15 30v40M33 30v40M17 38l14 18M31 38L17 56'/%3E%3Cg fill='%23bfd2e5' stroke='%23fffcf7' stroke-width='1.5'%3E%3Ccircle cx='24' cy='24' r='17'/%3E%3Ccircle cx='24' cy='74' r='17'/%3E%3C/g%3E%3Cg fill='%235a758f' stroke='%23fffcf7' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Ccircle cx='24' cy='74' r='5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /*
@@ -150,13 +158,13 @@ h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock"
 
   /* Segmen (tabs-box): wadah biru amplop, segmen aktif kertas. */
   :where(.tabs-box) { background-color: var(--color-secondary); border: 0; border-radius: 1rem; padding: .25rem; box-shadow: none; }
-  .tabs-box .tab:not(.tab-active) { color: var(--color-base-content); }
+  .tabs-box .tab:not(.tab-active) { color: var(--color-secondary-content); }
   :where(.tabs-box .tab) { font-weight: 800; border-radius: .75rem; }
   :where(.tabs-box .tab-active) { background-color: var(--color-base-200); color: var(--color-primary); box-shadow: var(--bayang-kertas); }
 
   /* Tab bawah: saku depan amplop; tab aktif berupa secarik kertas. */
   :where(.dock) { background: var(--color-secondary) var(--serat); border-top: 0; border-radius: 1.25rem 1.25rem 0 0; box-shadow: 0 -2px 10px rgb(47 76 105 / .25); gap: .5rem; padding-inline: .75rem; }
-  :where(.dock > *) { font-weight: 800; border-radius: 1rem; margin-block: .375rem; color: var(--color-base-content); }
+  :where(.dock > *) { font-weight: 800; border-radius: 1rem; margin-block: .375rem; color: var(--color-secondary-content); }
   :where(.dock > .dock-active) { background-color: var(--color-base-200); color: var(--color-primary); box-shadow: var(--bayang-kertas); }
   .dock > .dock-active::after { display: none; }
   :where(.dock svg) { stroke-width: 2.5; }
@@ -182,7 +190,7 @@ button.kata:active { background: var(--color-base-300); }
 .kata-tanda-aktif { outline: 2px solid var(--color-primary); }
 .kata-kosong { background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
 .kata-masalah { background: color-mix(in oklab, var(--color-error) 25%, transparent); }
-.kata-ragu { background: var(--color-secondary); }
+.kata-ragu { background: var(--color-secondary); color: var(--color-secondary-content); }
 .kata-meleset { background: color-mix(in oklab, var(--color-error) 25%, transparent); }
 .kata-pudar { opacity: .5; }
 /* Tanda murid di layar koreksi ustadz: garis bawah, supaya tidak tertukar dengan ketukan ustadz (latar). */
