@@ -10,6 +10,19 @@ export function kerangka(ar) {
     .replace(/\s+/g, '')
 }
 
+// Tanwin + mim kecil ejaan Quran Foundation -> ejaan font KFGQPC Hafs. Sebagian mim itu hanya penanda "tanwin
+// berurutan" (idgham/ikhfa), bukan mim yang dibaca; font menggambarnya sebagai huruf mim di bawah/atas kata.
+const TANWIN_FONT = {
+  '\u064B\u06ED': '\u0657', '\u064C\u06ED': '\u065E', '\u064D\u06E2': '\u0656', // tanwin berurutan: tanpa mim
+  '\u064B\u06E2': '\u064E\u06E2', '\u064C\u06E2': '\u064F\u06E2', '\u064D\u06ED': '\u0650\u06ED', // iqlab: satu harakat + mim
+}
+
+/** Teks kata Quran Foundation dalam ejaan font mushaf (hanya tanda tanwin yang berubah; hurufnya tetap). */
+export const ejaanFont = (ar) => String(ar ?? '').replace(/([\u064B-\u064D])(\u0651?)([\u06E2\u06ED])/g, (_, tanwin, tasydid, mim) => {
+  const [harakat, ...sisa] = TANWIN_FONT[tanwin + mim]
+  return harakat + tasydid + sisa.join('')
+})
+
 /** Arti dirapikan untuk perbandingan: huruf kecil, tanpa tanda baca. */
 export const rapiArti = (s) => String(s ?? '').toLocaleLowerCase('id').normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim()
 
