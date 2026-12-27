@@ -14,6 +14,7 @@ import { getSurahMeta } from 'quran-meta/hafs'
 import { calonBonus, calonContoh, cariAkar } from '../src/lib/mufradat/akar.js'
 import { AKAR } from '../worker/data/akar.js'
 import PASANGAN from '../data/mufradat/pasangan.json' with { type: 'json' }
+import { NADA } from '../src/lib/bunyi.js'
 import { kerangka } from '../src/lib/mufradat/kata.js'
 import { chromium } from './pw.mjs'
 
@@ -69,6 +70,12 @@ for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok
 
 const browser = await chromium.launch()
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
+// Catat frekuensi setiap nada yang dimainkan, supaya bunyi bisa diperiksa tanpa pengeras suara.
+await ctx.addInitScript(() => {
+  window.nada = []
+  const mulai = OscillatorNode.prototype.start
+  OscillatorNode.prototype.start = function (...a) { window.nada.push(this.frequency.value); return mulai.apply(this, a) }
+})
 const halaman = await ctx.newPage()
 const p = halaman
 const galatHalaman = []
@@ -186,6 +193,9 @@ try {
   catat(xp === '+10 XP', 'satu jawaban salah: XP tanpa bonus', xp)
   catat(jenis.has('Di ayat lain, apa arti kata yang ditandai?') && jenis.has('Kata seakar baru'), 'pelajaran menanyakan contoh di ayat lain dan kata seakar baru')
   catat(await p.getByText('kata seakar baru', { exact: true }).count() === 2, 'hasil: 2 kata seakar ikut dipelajari')
+  const nada = await p.evaluate(() => window.nada.splice(0).map(Math.round))
+  const kali = (jenis) => { const f = NADA[jenis].map((n) => Math.round(n.f)); return nada.filter((_, i) => f.every((x, j) => nada[i + j] === x)).length }
+  catat(kali('benar') >= 5 && kali('salah') === 1 && kali('cocok') >= 1 && kali('selesai') === 1, 'bunyi: benar, salah, cocok, dan selesai terdengar', ['benar', 'salah', 'cocok', 'selesai'].map((j) => `${j} ${kali(j)}×`).join(', '))
   await foto('9-selesai')
   await p.getByRole('button', { name: /^Buka kartu kata/ }).first().click()
   await p.getByRole('dialog').getByText(/^Akar/).waitFor()
@@ -220,8 +230,15 @@ try {
     }
   })
   catat(Object.values(letak).every(Boolean), 'kotak ayat bergulir sendiri; istiqamah di kiri judul; Kata yang kukenal lalu Belajar paling bawah', JSON.stringify(letak))
+  await p.getByRole('button', { name: 'Pengaturan belajar' }).click()
+  const sakelar = p.getByRole('checkbox', { name: /Bunyi saat belajar/ })
+  const bawaan = await sakelar.isChecked()
+  await sakelar.click()
+  await foto('19-pengaturan-bunyi')
+  await p.getByRole('button', { name: 'Tutup' }).click()
   await p.getByRole('button', { name: 'Belajar', exact: true }).click()
   const jenis2 = await jalaniPelajaran()
+  catat(bawaan && await p.evaluate(() => window.nada.length) === 0, 'bunyi menyala secara bawaan; setelah dimatikan pelajaran 2 tanpa nada')
   catat(jenis2.has('Kenali bedanya') && jenis2.has('Kata mana yang dimaksud tafsir ini?'), 'pelajaran 2: beda rabb dan ilāh dikenalkan lalu diujikan')
   catat(await p.locator('ul > li .arab-quran').count() === 8, 'tombol Belajar: 4 kata baru disisipi 4 kata lama')
   catat(await p.getByText('+15 XP').isVisible(), 'pelajaran tanpa salah: bonus XP')
