@@ -3,6 +3,7 @@ import { TINGKAT } from '../lib/mufradat/jadwal.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { muatKartu, ringkasan } from '../lib/mufradat/toko.js'
 import KataMirip from './KataMirip.jsx'
+import UraiKata from './UraiKata.jsx'
 import { Arab, KonteksAyat, TombolDengar } from './AyatKata.jsx'
 
 /**
@@ -26,6 +27,7 @@ export default function KartuKata(props) {
         <Show when={galat()}><div role="alert" class="alert alert-warning text-sm">{galat()}<button type="button" class="btn btn-xs" onClick={muat}>Coba lagi</button></div></Show>
         <Show when={isi()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}>{(k) => (
           <div class="space-y-3">
+            <UraiKata kata={k()} tampilUtuh={props.kata.satuan} />
             <KonteksAyat ayat={k()} p={k().p} namaSurah={namaSurah(k().surah)} />
             <Show when={k().akar} fallback={<p class="text-sm opacity-70">Kata ini tidak punya data akar kata, jadi belum ada contoh di ayat lain.</p>}>
               <p class="font-bold">Akar <Arab class="text-2xl">{[...k().akar].join(' ')}</Arab> · {k().jumlah} kali di Al-Qur'an</p>

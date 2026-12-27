@@ -3,7 +3,9 @@ import { calonBonus, calonContoh, cariAkar } from '../src/lib/mufradat/akar.js'
 import DATA_MIRIP from '../data/mufradat/pasangan.json'
 import { pasanganMirip } from '../src/lib/mufradat/mirip.js'
 import { kerangka, kunciKata } from '../src/lib/mufradat/kata.js'
+import { satuanKata } from '../src/lib/mufradat/urai.js'
 import { AKAR } from './data/akar.js'
+import { uraiKata } from './urai.js'
 
 const MAKS_CONTOH = 3
 const MAKS_BONUS = 2
@@ -23,7 +25,7 @@ export async function kartuKata(muat, lokasi) {
   const ini = ambilAyat(await muat(s), { a, p })
   if (!ini) return null
   const baris = cariAkar(AKAR, lokasi)
-  const kartu = { ...potret({ s, a, p }, ini), akar: baris?.akar ?? null, lema: baris?.lema[baris.ini.l] ?? null, jumlah: baris?.kata.length ?? 0, contoh: [], kurang: false }
+  const kartu = { ...potret({ s, a, p }, ini), akar: baris?.akar ?? null, lema: baris?.lema[baris.ini.l] ?? null, jumlah: baris?.kata.length ?? 0, u: uraiKata(s, a, p), contoh: [], kurang: false }
   kartu.mirip = pasanganMirip(DATA_MIRIP, kartu.akar, kartu.lema)
   if (!baris) return kartu
   const terlihat = new Set([teksAyat(ini.ay)]) // ayat yang berulang persis tidak dijadikan contoh dua kali
@@ -53,10 +55,10 @@ export async function kataBonus(muat, lokasiPelajaran, dikenal) {
     if (bonus.length === MAKS_BONUS) break
     const c = ambilAyat(await muat(k.s), k)
     if (!c?.kata.arti) continue
-    const kunci = kunciKata(c.kata)
-    if (kunciAda.has(kunci)) continue
-    kunciAda.add(kunci)
-    bonus.push({ kunci, lokasi: k.lokasi, ar: c.kata.ar, arti: c.kata.arti, akar: k.akar, dari: k.dari, jumlah: k.jumlah })
+    const inti = satuanKata(k.s, k.a, { ...c.kata, u: uraiKata(k.s, k.a, k.p) }).find((s) => !s.imbuhan)
+    if (!inti || kunciAda.has(inti.kunci) || kunciAda.has(kunciKata(c.kata))) continue
+    kunciAda.add(inti.kunci)
+    bonus.push({ ...inti, akar: k.akar, dari: k.dari, jumlah: k.jumlah })
   }
   return bonus
 }

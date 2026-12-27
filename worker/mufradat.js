@@ -7,6 +7,7 @@ import { ejaanMufradat } from '../src/lib/mufradat/kata.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
 import { ambilSurah, TanpaKunci, SumberGagal } from './sumberQuran.js'
 import { kartuKata, kataBonus, miripSesi } from './kartuKata.js'
+import { tempelUrai } from './urai.js'
 import { bacaJson, galat, json } from './util.js'
 
 const KUNCI_SAH = /^[A-Za-z0-9_-]{8,64}$/
@@ -117,7 +118,7 @@ export async function ruteMufradat(request, env, p, orang) {
     const n = Number(p[2])
     if (!Number.isInteger(n) || n < 1 || n > 114) return galat(400, 'Nomor surah tidak sah')
     try {
-      const r = json(await dataSurah(env, n))
+      const r = json(tempelUrai(await dataSurah(env, n)))
       r.headers.set('cache-control', 'private, max-age=86400')
       return r
     } catch (e) {
