@@ -1,6 +1,7 @@
 // Sesi di perangkat ini disimpan di localStorage. Tautan pribadi berbentuk https://…/#t=TOKEN
 // (fragmen tidak dikirim ke server dan tidak masuk log) dan hanya ditukar menjadi sesi.
 import { createSignal } from 'solid-js'
+import { t, teksGalat } from './bahasa/index.js'
 
 const KUNCI = 'nafahat-sesi'
 
@@ -9,7 +10,7 @@ export const [siap, setSiap] = createSignal(false)
 export const [galatMasuk, setGalatMasuk] = createSignal(null)
 
 export const token = () => localStorage.getItem(KUNCI)
-const simpan = (t) => localStorage.setItem(KUNCI, t)
+const simpan = (sesi) => localStorage.setItem(KUNCI, sesi)
 export const hapusSesi = () => { localStorage.removeItem(KUNCI); setSaya(null) }
 
 export const kirim = (path, init = {}) =>
@@ -17,14 +18,14 @@ export const kirim = (path, init = {}) =>
 
 export async function api(path, init = {}) {
   const res = await kirim(path, init.body && typeof init.body === 'object' && !(init.body instanceof Uint8Array) ? { ...init, body: JSON.stringify(init.body), headers: { 'content-type': 'application/json', ...init.headers } } : init)
-  if (!res.ok) throw Object.assign(new Error((await res.json().catch(() => null))?.galat ?? `HTTP ${res.status}`), { status: res.status })
+  if (!res.ok) throw Object.assign(new Error(teksGalat(await res.json().catch(() => null), res.status)), { status: res.status })
   return res.json()
 }
 
 async function tukar(path, isi) {
   const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(isi) })
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(data.galat ?? `HTTP ${res.status}`)
+  if (!res.ok) throw new Error(teksGalat(data, res.status))
   simpan(data.sesi)
   setSaya(data.orang)
 }
@@ -42,8 +43,8 @@ export async function mulaiSesi() {
     try { await tukar('/api/masuk', { token: decodeURIComponent(m[1]) }) } catch (e) { setGalatMasuk(e.message) }
   } else if (token()) {
     try { setSaya(await api('/api/saya')) } catch (e) {
-      if (e.status === 401) { hapusSesi(); setGalatMasuk('Akses Anda sudah dicabut atau berakhir. Silakan masuk lagi.') }
-      else setGalatMasuk(`Tidak bisa menghubungi server: ${e.message}`)
+      if (e.status === 401) { hapusSesi(); setGalatMasuk(t('Akses Anda sudah dicabut atau berakhir. Silakan masuk lagi.')) }
+      else setGalatMasuk(t('Tidak bisa menghubungi server: {pesan}', { pesan: e.message }))
     }
   }
   setSiap(true)

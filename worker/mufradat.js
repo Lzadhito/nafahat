@@ -18,7 +18,8 @@ const lokasiAda = (l) => { const s = Number(l.split(':')[0]); return LOKASI_SAH.
 // Ejaan disesuaikan saat dibaca, bukan saat disimpan, supaya surah yang sudah tersimpan ikut benar.
 const untukLayar = (d) => ({ ...d, ayat: d.ayat.map((ay) => ({ ...ay, kata: ay.kata.map((k) => ({ ...k, ar: ejaanMufradat(k.ar) })) })) })
 
-async function dataSurah(env, surah) {
+async function dataSurah(env, surah, b) {
+  if (b === 'en') return dataSurahInggris(env, surah)
   const ada = await env.UTAMA.prepare('SELECT data FROM mufradat_surah WHERE surah = ?').bind(surah).first()
   if (ada) return untukLayar(JSON.parse(ada.data))
   const d = await ambilSurah(env, surah)
@@ -26,17 +27,28 @@ async function dataSurah(env, surah) {
   return untukLayar(d)
 }
 
+/** Data surah berbahasa Inggris. Tiap kata tetap membawa arti Indonesianya (`asal`), karena kunci progres memakainya. */
+async function dataSurahInggris(env, surah) {
+  const ada = await env.UTAMA.prepare("SELECT data FROM mufradat_surah_bahasa WHERE surah = ? AND bahasa = 'en'").bind(surah).first()
+  if (ada) return untukLayar(JSON.parse(ada.data))
+  const [indonesia, d] = await Promise.all([dataSurah(env, surah, 'id'), ambilSurah(env, surah, fetch, 'en')])
+  const asal = new Map(indonesia.ayat.flatMap((ay) => ay.kata.map((k) => [`${ay.a}:${k.p}`, k.arti])))
+  const isi = { ...d, ayat: d.ayat.map((ay) => ({ ...ay, kata: ay.kata.map((k) => ({ ...k, asal: asal.get(`${ay.a}:${k.p}`) })) })) }
+  await env.UTAMA.prepare("INSERT OR REPLACE INTO mufradat_surah_bahasa (surah, bahasa, data) VALUES (?, 'en', ?)").bind(surah, JSON.stringify(isi)).run()
+  return untukLayar(isi)
+}
+
 /** Pemuat data surah untuk satu permintaan: surah yang sama hanya dibaca sekali. */
-function pemuat(env) {
+function pemuat(env, b) {
   const ada = new Map()
-  return (n) => { if (!ada.has(n)) ada.set(n, dataSurah(env, n)); return ada.get(n) }
+  return (n) => { if (!ada.has(n)) ada.set(n, dataSurah(env, n, b)); return ada.get(n) }
 }
 
 function galatSumber(e) {
   if (e instanceof TanpaKunci) return galat(503, 'Data kata belum tersedia: kunci Quran Foundation belum dipasang di server.')
   console.error(e)
-  const rinci = e instanceof SumberGagal ? ` [${e.langkah}${e.status ? ` HTTP ${e.status}` : ''}${e.kode ? ` ${e.kode}` : ''}]` : ` [${e?.name ?? 'Error'}]`
-  return galat(502, `Sumber data kata sedang tidak bisa dihubungi. Coba lagi nanti.${rinci}`)
+  const rinci = e instanceof SumberGagal ? [e.langkah, e.status && `HTTP ${e.status}`, e.kode].filter(Boolean).join(' ') : e?.name ?? 'Error'
+  return galat(502, 'Sumber data kata sedang tidak bisa dihubungi. Coba lagi nanti. [{rinci}]', { rinci })
 }
 
 export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
@@ -114,11 +126,12 @@ async function catatSelesai(env, orang, b) {
 export async function ruteMufradat(request, env, p, orang) {
   if (p[0] !== 'mufradat') return null
   const m = request.method
+  const bhs = new URL(request.url).searchParams.get('b') === 'en' ? 'en' : 'id' // bahasa arti
   if (p[1] === 'surah' && m === 'GET') {
     const n = Number(p[2])
     if (!Number.isInteger(n) || n < 1 || n > 114) return galat(400, 'Nomor surah tidak sah')
     try {
-      const r = json(tempelUrai(await dataSurah(env, n)))
+      const r = json(tempelUrai(await dataSurah(env, n, bhs), bhs))
       r.headers.set('cache-control', 'private, max-age=86400')
       return r
     } catch (e) {
@@ -130,7 +143,7 @@ export async function ruteMufradat(request, env, p, orang) {
     const lokasi = p[2] ?? ''
     if (!lokasiAda(lokasi)) return galat(400, 'Lokasi kata tidak sah')
     try {
-      const k = await kartuKata(pemuat(env), lokasi)
+      const k = await kartuKata(pemuat(env, bhs), lokasi, bhs)
       if (!k) return galat(404, 'Kata tidak ditemukan')
       const r = json(k)
       if (!k.kurang) r.headers.set('cache-control', 'private, max-age=86400')
@@ -148,7 +161,7 @@ export async function ruteMufradat(request, env, p, orang) {
     const lokasi = (new URL(request.url).searchParams.get('kata') ?? '').split(',')
     if (lokasi.length > 8 || !lokasi.every(lokasiAda)) return galat(400, 'Lokasi kata tidak sah')
     const { results } = await env.UTAMA.prepare('SELECT kunci, lokasi FROM mufradat_kata WHERE orang_id = ?').bind(orang.id).all()
-    try { return json({ bonus: await kataBonus(pemuat(env), lokasi, results) }) } catch (e) { return galatSumber(e) }
+    try { return json({ bonus: await kataBonus(pemuat(env, bhs), lokasi, results, bhs) }) } catch (e) { return galatSumber(e) }
   }
   if (p[1] === 'saya' && m === 'GET') return json(await ringkasanMufradat(env, orang))
   if (p[1] === 'profil' && m === 'PUT') {

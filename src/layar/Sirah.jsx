@@ -1,5 +1,6 @@
 import { For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
+import { t } from '../bahasa/index.js'
 import { BAGIAN, berikutnya, BUKU, perjalanan } from '../lib/sirah/isi.js'
 import { keadaan, muatSirah, terbuka } from '../lib/sirah/toko.js'
 
@@ -12,24 +13,24 @@ export default function Sirah() {
   return (
     <div class="space-y-5">
       <Show when={kini()} fallback={
-        <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7"><h2 class="text-2xl">Masa Makkah selesai</h2><p>Semua surat sudah kamu buka. Kamu bisa membacanya lagi kapan saja.</p></div></div>
+        <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7"><h2 class="text-2xl">{t('Masa Makkah selesai')}</h2><p>{t('Semua surat sudah kamu buka. Kamu bisa membacanya lagi kapan saja.')}</p></div></div>
       }>{(p) => (
         <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7">
           <h2 class="text-2xl">{p().judul}</h2>
           <p>{p().isi}</p>
-          <div class="flex items-center gap-3" role="img" aria-label={`${terbuka(p().id)} dari ${p().daftar.length} surat selesai`} data-kemajuan-sirah>
+          <div class="flex items-center gap-3" role="img" aria-label={t('{dibuka} dari {jumlah} surat selesai', { dibuka: terbuka(p().id), jumlah: p().daftar.length })} data-kemajuan-sirah>
             <progress class="progress progress-primary flex-1" value={terbuka(p().id)} max={p().daftar.length} /><b>{terbuka(p().id)}/{p().daftar.length}</b>
           </div>
-          <button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${p().id}`)}>{terbuka(p().id) ? `Lanjut: ${p().daftar[terbuka(p().id)].nama}` : 'Mulai perjalanan'}</button>
+          <button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${p().id}`)}>{terbuka(p().id) ? t('Lanjut: {nama}', { nama: p().daftar[terbuka(p().id)].nama }) : t('Mulai perjalanan')}</button>
         </div></div>
       )}</Show>
       <div>
-        <h2 class="text-xl">Seluruh sirah</h2>
-        <p class="text-sm opacity-70">30 perjalanan, urut mengikuti {BUKU.judul}. Boleh mulai dari mana saja.</p>
+        <h2 class="text-xl">{t('Seluruh sirah')}</h2>
+        <p class="text-sm opacity-70">{t('30 perjalanan, urut mengikuti {buku}. Boleh mulai dari mana saja.', { buku: BUKU.judul })}</p>
       </div>
       <For each={BAGIAN}>{(b) => (
         <section class="space-y-2">
-          <h3 class="flex items-center justify-between gap-2 text-lg">{b.judul}<Show when={!b.perjalanan[0].id}><span class="sirah-cap sirah-k">Segera hadir</span></Show></h3>
+          <h3 class="flex items-center justify-between gap-2 text-lg">{b.judul}<Show when={!b.perjalanan[0].id}><span class="sirah-cap sirah-k">{t('Segera hadir')}</span></Show></h3>
           <ol class="sirah-jalan">
             <For each={b.perjalanan}>{(x) => (
               <li class={rupa(x.id)}>
@@ -45,7 +46,7 @@ export default function Sirah() {
           </ol>
         </section>
       )}</For>
-      <div class="text-center"><button class="btn btn-ghost btn-sm" onClick={() => pergi('/sirah/sumber')}>Sumber dan arti label</button></div>
+      <div class="text-center"><button class="btn btn-ghost btn-sm" onClick={() => pergi('/sirah/sumber')}>{t('Sumber dan arti label')}</button></div>
     </div>
   )
 }

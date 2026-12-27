@@ -1,5 +1,6 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
+import { t } from '../bahasa/index.js'
 import { Arab } from '../komponen/AyatKata.jsx'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { ayatSurat, dipilih, idSurat, jalurPilihan, rentang } from '../lib/tilawah/isi.js'
@@ -27,21 +28,21 @@ export default function TilawahSurat(props) {
         <div><p class="font-bold opacity-70">{namaSurah(p.s)} {rentang(d().x.a, d().x.b)}</p><h2 class="text-3xl text-primary">{d().x.judul}</h2></div>
         <div class="tilawah-surat space-y-4">
           <For each={d().x.isi}>{(k) => (
-            <figure><blockquote class="text-lg font-bold leading-relaxed">{k.kutip}</blockquote><figcaption class="mt-2 text-sm opacity-80">{k.hlm ? `Tafsīr Ijmāliyy 30 Juz, Nur Fajri Romadhon, hlm. ${k.hlm}` : `Al-Mukhtashar fi Tafsir, ayat ${k.ayat}`}</figcaption></figure>
+            <figure><blockquote class="text-lg font-bold leading-relaxed">{k.kutip}</blockquote><figcaption class="mt-2 text-sm opacity-80">{k.hlm ? t('Tafsīr Ijmāliyy 30 Juz, Nur Fajri Romadhon, hlm. {hlm}', { hlm: k.hlm }) : t('Al-Mukhtashar fi Tafsir, ayat {ayat}', { ayat: k.ayat })}</figcaption></figure>
           )}</For>
         </div>
         <Show when={d().x.sambung}><p class="rounded-box bg-secondary p-3 font-bold text-white">{d().x.sambung}</p></Show>
-        <h2 class="text-2xl text-primary">Ayat dan tafsirnya</h2>
+        <h2 class="text-2xl text-primary">{t('Ayat dan tafsirnya')}</h2>
         <For each={d().ayat}>{(v) => (
           <section class="border-b-2 border-base-300 pb-3 text-center" data-ayat={`${v.s}:${v.n}`}>
             <p class="leading-loose"><Arab class="text-3xl leading-loose">{v.ar}</Arab></p>
             <p class="mt-2">{v.arti}</p>
-            <p class="mt-1 text-sm opacity-80">{namaSurah(v.s)} {v.n}<Show when={!dipilih(p, v.s, v.n)}> · <b>ikut digabungkan</b></Show></p>
-            <details class="tilawah-tafsir text-start"><summary>Tafsir ayat {v.n}</summary><p class="whitespace-pre-line rounded-box bg-base-200 p-4">{v.tafsir}</p></details>
+            <p class="mt-1 text-sm opacity-80">{namaSurah(v.s)} {v.n}<Show when={!dipilih(p, v.s, v.n)}> · <b>{t('ikut digabungkan')}</b></Show></p>
+            <details class="tilawah-tafsir text-start"><summary>{t('Tafsir ayat {n}', { n: v.n })}</summary><p class="whitespace-pre-line rounded-box bg-base-200 p-4">{v.tafsir}</p></details>
           </section>
         )}</For>
-        <p class="text-sm opacity-80">Terjemahan: Kementerian Agama RI. Tafsir tiap ayat: Al-Mukhtashar fi Tafsir V1.0.0. Keduanya dari QuranEnc.com.</p>
-        <button class="btn btn-primary w-full" onClick={() => pergi(kembali)}>Selesai</button>
+        <p class="text-sm opacity-80">{t('Terjemahan: Kementerian Agama RI. Tafsir tiap ayat: Al-Mukhtashar fi Tafsir V1.0.0. Keduanya dari QuranEnc.com.')}</p>
+        <button class="btn btn-primary w-full" onClick={() => pergi(kembali)}>{t('Selesai')}</button>
       </article>
     )}</Show>
   )

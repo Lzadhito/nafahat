@@ -1,5 +1,6 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
+import { t } from '../bahasa/index.js'
 import { PENA, petaSirah } from '../lib/sirah/gambar.js'
 import { siapkanKanvas } from '../lib/sirah/kanvas.js'
 import { PERJALANAN, perjalanan } from '../lib/sirah/isi.js'
@@ -17,7 +18,7 @@ function Amplop(props) {
 
 /** Kotak satu ruas jalan, dengan ruang untuk tebal garisnya. */
 function ukuranRuas(garis, panjang) {
-  const t = Array.from({ length: 21 }, (_, i) => garis.getPointAtLength((panjang * i) / 20)), x = t.map((q) => q.x), y = t.map((q) => q.y)
+  const titikRuas = Array.from({ length: 21 }, (_, i) => garis.getPointAtLength((panjang * i) / 20)), x = titikRuas.map((q) => q.x), y = titikRuas.map((q) => q.y)
   const kiri = Math.min(...x) - 12, atas = Math.min(...y) - 12
   return { x: kiri, y: atas, w: Math.max(...x) + 12 - kiri, h: Math.max(...y) + 12 - atas }
 }
@@ -68,10 +69,10 @@ export default function SirahPeta(props) {
           bercak.push({ l, k }); bercakan.append(k)
         }
       })
-      const langkah = (t) => {
+      const langkah = (waktu) => {
         if (!hidup) return
-        mulai ??= t
-        const u = Math.min((t - mulai) / lama, 1), e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2
+        mulai ??= waktu
+        const u = Math.min((waktu - mulai) / lama, 1), e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2
         const l = (b - a) * e, q = ukur.getPointAtLength(l)
         gores(l); pena.style.transform = `translate(${q.x * skala}px, ${q.y * skala}px)`; pena.style.opacity = 1; gulir(q.y)
         while (bercak[0] && bercak[0].l - 40 <= l) bercak.shift().k.classList.add('tampak')
@@ -95,29 +96,29 @@ export default function SirahPeta(props) {
   })
 
   const keadaanHenti = (i) => (i < terbuka(id) ? 'usai' : i === terbuka(id) && menuju() == null ? 'siap' : 'kunci')
-  const LABEL = { usai: ', sudah dibuka', siap: ', buka surat', kunci: ', belum terbuka' }
+  const LABEL = (nama, k) => ({ usai: t('{nama}, sudah dibuka', { nama }), siap: t('{nama}, buka surat', { nama }), kunci: t('{nama}, belum terbuka', { nama }) })[k]
   return (
     <div class="-m-3 flex min-h-[calc(100%+1.5rem)] flex-col">
       <Show when={terbuka(id) === N}>
         <section class="space-y-4 p-4" data-tamat-sirah>
-          <h2 class="text-3xl text-primary">{id === 'hijrah' ? 'Kamu sampai di Madinah' : 'Perjalanan ini selesai'}</h2>
-          <p>Begini satu peristiwa membawa ke peristiwa berikutnya:</p>
+          <h2 class="text-3xl text-primary">{id === 'hijrah' ? t('Kamu sampai di Madinah') : t('Perjalanan ini selesai')}</h2>
+          <p>{t('Begini satu peristiwa membawa ke peristiwa berikutnya:')}</p>
           <ol class="space-y-3">
             <For each={SURAT}>{(s) => <li class="flex items-center gap-3"><span class="sirah-segel shrink-0" lang="ar" aria-hidden="true">{s.ar}</span><span><b>{s.judul}.</b> {s.bawa}</span></li>}</For>
           </ol>
-          <Show when={lanjutan} fallback={<p><b>Masa Makkah selesai.</b> Berikutnya di buku: Membangun masyarakat baru. Masa Madinah segera hadir.</p>}>{(l) => <button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${l().id}`)}>Perjalanan berikutnya: {l().judul}</button>}</Show>
+          <Show when={lanjutan} fallback={<p><b>{t('Masa Makkah selesai.')}</b> {t('Berikutnya di buku: Membangun masyarakat baru. Masa Madinah segera hadir.')}</p>}>{(l) => <button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${l().id}`)}>{t('Perjalanan berikutnya: {judul}', { judul: l().judul })}</button>}</Show>
         </section>
       </Show>
       <div class="sirah-peta" ref={(el) => { peta = el }}>
         <div class="sirah-pudar" innerHTML={gambar.svg} />
-        <Show when={gambar.tulisan}>{(t) => <svg class="sirah-hias" viewBox={`0 0 400 ${tinggi}`} aria-hidden="true"><text transform={`translate(${t().x} ${t().y}) rotate(-90)`} text-anchor="middle" font-family="Gloock, Georgia, serif" font-size="19" fill="#b9a68d">{t().teks}</text></svg>}</Show>
+        <Show when={gambar.tulisan}>{(tl) => <svg class="sirah-hias" viewBox={`0 0 400 ${tinggi}`} aria-hidden="true"><text transform={`translate(${tl().x} ${tl().y}) rotate(-90)`} text-anchor="middle" font-family="Gloock, Georgia, serif" font-size="19" fill="#b9a68d">{tl().teks}</text></svg>}</Show>
         <canvas class="sirah-kanvas" aria-hidden="true" ref={(el) => { kanvas = el }} />
         <div class="sirah-bercak" aria-hidden="true" ref={(el) => { bercakan = el }} />
         <svg class="sirah-tinta" viewBox="0 0 1 1" aria-hidden="true"><path fill="none" stroke="#4a3327" stroke-width="6" stroke-linecap="round" ref={(el) => { tinta = el }} /></svg>
         <Show when={gambar.hias}>{(h) => <div class="sirah-hias" innerHTML={h()} />}</Show>
         <div class="sirah-pena" innerHTML={PENA} ref={(el) => { pena = el }} />
         <For each={SURAT}>{(s, i) => (
-          <button class={`sirah-henti ${keadaanHenti(i())} ${capBaru() === i() ? 'cap' : ''}`} style={{ left: `${titik[i()].x / 4}%`, top: `${(titik[i()].y / tinggi) * 100}%` }} disabled={keadaanHenti(i()) === 'kunci'} aria-label={s.nama + LABEL[keadaanHenti(i())]} onClick={() => pergi(`/sirah/${id}/${i() + 1}`)}>
+          <button class={`sirah-henti ${keadaanHenti(i())} ${capBaru() === i() ? 'cap' : ''}`} style={{ left: `${titik[i()].x / 4}%`, top: `${(titik[i()].y / tinggi) * 100}%` }} disabled={keadaanHenti(i()) === 'kunci'} aria-label={LABEL(s.nama, keadaanHenti(i()))} onClick={() => pergi(`/sirah/${id}/${i() + 1}`)}>
             <span class="ik"><Show when={keadaanHenti(i()) === 'usai'} fallback={<Amplop siap={keadaanHenti(i()) === 'siap'} />}><span class="sirah-segel" lang="ar">{s.ar}</span></Show></span>
             <span class="nm">{s.nama}</span>
           </button>
@@ -125,7 +126,7 @@ export default function SirahPeta(props) {
       </div>
       <div class="sirah-bawah">
         <button class="btn w-full" disabled={menuju() != null} onClick={() => pergi(terbuka(id) === N ? '/sirah' : `/sirah/${id}/${terbuka(id) + 1}`)}>
-          {menuju() != null ? `Menuju ${SURAT[menuju()].nama} …` : terbuka(id) === N ? 'Lihat seluruh sirah' : `Buka surat: ${SURAT[terbuka(id)].nama}`}
+          {menuju() != null ? t('Menuju {nama} …', { nama: SURAT[menuju()].nama }) : terbuka(id) === N ? t('Lihat seluruh sirah') : t('Buka surat: {nama}', { nama: SURAT[terbuka(id)].nama })}
         </button>
       </div>
     </div>

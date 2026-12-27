@@ -1,5 +1,6 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { awalBagian, petaWaktu, urlAudio } from '../lib/audio.js'
+import { t } from '../bahasa/index.js'
 
 const jam = (ms) => { const d = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}` }
 
@@ -51,8 +52,8 @@ export default function PemutarKoreksi(props) {
           onEnded={() => { if (els[i() + 1]) { setBagian(i() + 1); els[i() + 1].playbackRate = laju(); els[i() + 1].play() } else setMain(false) }} />
       )}</For>
       <div class="flex flex-wrap items-center gap-2">
-        <button class="btn btn-circle btn-primary" disabled={!urls().length} onClick={toggle} aria-label={main() ? 'Jeda' : 'Putar'}>{main() ? '❚❚' : '▶'}</button>
-        <button class="btn btn-sm" disabled={!urls().length} onClick={() => cari(waktuMs() - 5000)}>↺ 5 dtk</button>
+        <button class="btn btn-circle btn-primary" disabled={!urls().length} onClick={toggle} aria-label={main() ? t('Jeda') : t('Putar')}>{main() ? '❚❚' : '▶'}</button>
+        <button class="btn btn-sm" disabled={!urls().length} onClick={() => cari(waktuMs() - 5000)}>{t('↺ 5 dtk')}</button>
         <select class="select select-sm" value={laju()} onChange={(e) => { const v = Number(e.currentTarget.value); setLaju(v); els.forEach((el) => { if (el) el.playbackRate = v }) }}>
           <For each={[0.75, 1, 1.25, 1.5]}>{(v) => <option value={v}>{v}x</option>}</For>
         </select>

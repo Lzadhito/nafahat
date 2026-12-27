@@ -4,6 +4,7 @@ import { Butir } from '../komponen/Arab.jsx'
 import PemutarKoreksi from '../komponen/PemutarKoreksi.jsx'
 import { antreTanda } from '../lib/tanda.js'
 import { pergi } from '../rute.js'
+import { t } from '../bahasa/index.js'
 
 /** Sesudah setoran terkirim: murid mendengar rekamannya, melihat harakat, dan mengetuk kata yang meleset. */
 export default function CekBacaan(props) {
@@ -36,16 +37,16 @@ export default function CekBacaan(props) {
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={d()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}>{(c) => (
         <>
-          <Show when={c().rekaman.ada} fallback={<div role="alert" class="alert alert-warning text-sm">Rekaman sudah dihapus karena masa simpan habis.</div>}>
+          <Show when={c().rekaman.ada} fallback={<div role="alert" class="alert alert-warning text-sm">{t('Rekaman sudah dihapus karena masa simpan habis.')}</div>}>
             <PemutarKoreksi rekamanId={c().rekaman.id} bagian={c().rekaman.bagian} />
           </Show>
-          <p class="text-sm">{c().terkunci ? 'Koreksi ustadz sudah terkirim, jadi tanda di sini tidak bisa diubah lagi.' : 'Dengarkan rekamanmu, lalu ketuk kata yang ternyata meleset.'} Kata yang pudar belum punya harakat; tunggu koreksi ustadz.</p>
+          <p class="text-sm">{c().terkunci ? t('Koreksi ustadz sudah terkirim, jadi tanda di sini tidak bisa diubah lagi.') : t('Dengarkan rekamanmu, lalu ketuk kata yang ternyata meleset.')} {t('Kata yang pudar belum punya harakat; tunggu koreksi ustadz.')}</p>
           <div>
             <For each={butir()}>{(b) => <Butir butir={b} lapis="berharakat" kelas={kelas} onKata={c().terkunci ? undefined : ketuk} />}</For>
           </div>
           <Show when={!c().terkunci}>
             <div class="fixed inset-x-0 bottom-0 z-10 border-t border-base-300 bg-base-100 p-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
-              <button class="btn btn-primary mx-auto flex w-full max-w-xl" onClick={selesai} data-uji="selesai-cek">{c().meleset.length ? `Selesai · ${c().meleset.length} kata meleset` : 'Selesai · tidak ada yang meleset'}</button>
+              <button class="btn btn-primary mx-auto flex w-full max-w-xl" onClick={selesai} data-uji="selesai-cek">{c().meleset.length ? t('Selesai · {n} kata meleset', { n: c().meleset.length }) : t('Selesai · tidak ada yang meleset')}</button>
             </div>
           </Show>
         </>

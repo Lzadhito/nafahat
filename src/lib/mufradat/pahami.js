@@ -1,11 +1,12 @@
 // "Pahami Surah": sesudah mufradat satu surah tuntas, murid membaca kutipan tafsir ringkas dan menjawab soal makna.
 // Dipakai perangkat dan server. Sumber dan batas izin kutipan ada di data/mufradat/pahami.json.
+import { terjemahkan } from '../../bahasa/index.js'
 import DATA from '../../../data/mufradat/pahami.json' with { type: 'json' }
 import { acakBerbenih, kocok } from './pelajaran.js'
 
 export const MAKS_PAHAMI = 3 // soal makna jatuh tempo yang disisipkan dalam satu sesi mufradat [Asumsi]
 
-export const PAHAMI = DATA.surah
+export const PAHAMI = terjemahkan(DATA.surah)
 const SOAL = new Map(PAHAMI.flatMap((s) => s.langkah.map((l) => [l.soal.id, l.soal])))
 export const soalPahamiAda = (id) => SOAL.has(id)
 export const pahamiUntuk = (bagian) => PAHAMI.find((s) => s.bagian === bagian) ?? null

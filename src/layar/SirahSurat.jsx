@@ -1,5 +1,6 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
+import { t } from '../bahasa/index.js'
 import { bunyikan } from '../lib/bunyi.js'
 import { pemandangan } from '../lib/sirah/gambar.js'
 import { JENIS, perjalanan, rujukan } from '../lib/sirah/isi.js'
@@ -54,7 +55,7 @@ export default function SirahSurat(props) {
     if (!lama()) { segel(id, no); bunyikan('selesai') }
     pergi(peta)
   }
-  const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? 'Tebak kelanjutannya' : 'Lanjut') : lama() ? 'Kembali ke peta' : diTebak() && pilihan() == null ? 'Pilih tebakanmu' : 'Segel surat ini')
+  const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Kembali ke peta') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel surat ini'))
   return (
     <Show when={siap()} fallback={<span class="loading loading-dots" />}>
       <Show when={!lama()}>
@@ -63,10 +64,10 @@ export default function SirahSurat(props) {
       <div class="-mx-3 -mt-3" innerHTML={pemandangan(id, no, surat.gambar)} />
       <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" ref={(el) => { atas = el }}>
         <div><p class="font-bold opacity-70">{surat.nama}</p><h2 class="text-3xl text-primary">{surat.judul}</h2></div>
-        <div class="sirah-garis" role="img" aria-label={`Halaman ${hal() + 1} dari ${jumlah()}`}><For each={Array.from({ length: jumlah() }, (_, i) => i)}>{(i) => <i class={i <= hal() ? 'ya' : ''} />}</For></div>
+        <div class="sirah-garis" role="img" aria-label={t('Halaman {hal} dari {jumlah}', { hal: hal() + 1, jumlah: jumlah() })}><For each={Array.from({ length: jumlah() }, (_, i) => i)}>{(i) => <i class={i <= hal() ? 'ya' : ''} />}</For></div>
         <div class="min-h-56 space-y-4" aria-live="polite">
           <Show when={hal() === 0 && tebakLalu() != null}>
-            <div class={`rounded-box p-3 text-white ${tepat() ? 'bg-success' : 'bg-secondary'}`} data-hasil-tebakan><b class="block">{tepat() ? 'Tebakanmu tepat.' : 'Ternyata bukan itu.'}</b>{sebelum.tebak.jawab}</div>
+            <div class={`rounded-box p-3 text-white ${tepat() ? 'bg-success' : 'bg-secondary'}`} data-hasil-tebakan><b class="block">{tepat() ? t('Tebakanmu tepat.') : t('Ternyata bukan itu.')}</b>{sebelum.tebak.jawab}</div>
           </Show>
           <Show when={diTebak()} fallback={<Show when={surat.adegan[hal()]} keyed>{(a) => <Adegan a={a} />}</Show>}>
             <div class="grid gap-2">
@@ -78,7 +79,7 @@ export default function SirahSurat(props) {
           </Show>
         </div>
         <div class="sirah-navi">
-          <button class={`btn ${hal() ? '' : 'invisible'}`} onClick={() => pindah(hal() - 1)}>Kembali</button>
+          <button class={`btn ${hal() ? '' : 'invisible'}`} onClick={() => pindah(hal() - 1)}>{t('Kembali')}</button>
           <button class="btn btn-primary flex-1" disabled={diTebak() && pilihan() == null} onClick={lanjut}>{tulisan()}</button>
         </div>
       </article>

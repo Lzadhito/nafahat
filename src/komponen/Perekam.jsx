@@ -4,6 +4,7 @@ import { infoPerangkat } from '../lib/perangkat.js'
 import { unggahRekaman } from '../lib/rekam/antrean.js'
 import { dukungan, SesiRekam } from '../lib/rekam/sesi.js'
 import { daftarMeta, hapusSegmen, isiBagian, simpanMeta } from '../lib/rekam/simpan.js'
+import { lokal, t } from '../bahasa/index.js'
 
 /** Cara rekam bawaan. Keputusan akhir menunggu hasil uji HP asli fase 0. */
 export const CARA_BAWAAN = 'B'
@@ -63,68 +64,68 @@ export default function Perekam(props) {
       await props.setelahUnggah(meta.id, meta)
       meta.status = 'terkirim'; await simpanMeta(meta)
       await hapusSegmen(meta.id)
-      setPesanKirim({ jenis: 'sukses', teks: 'Terkirim. Salinan di HP sudah dihapus.' })
+      setPesanKirim({ jenis: 'sukses', teks: t('Terkirim. Salinan di HP sudah dihapus.') })
       if (sesi.meta?.id === meta.id) { sesi.ubah({ meta: null, keadaan: 'siaga' }); setDengar([]) }
       props.diKirim?.()
     } catch (e) {
       meta.status = 'gagal'; meta.galat = e.message; await simpanMeta(meta)
-      setPesanKirim({ jenis: 'galat', teks: `Belum terkirim: ${e.message}. Rekaman tetap aman di HP; ketuk "Kirim" lagi saat sinyal kembali.` })
+      setPesanKirim({ jenis: 'galat', teks: t('Belum terkirim: {galat}. Rekaman tetap aman di HP; ketuk "Kirim" lagi saat sinyal kembali.', { galat: e.message }) })
     } finally { setKemajuan(null); muatTertunda() }
   }
 
   return (
     <div class="space-y-2">
-      <Show when={!dk.mikrofon}><div role="alert" class="alert alert-warning text-sm">Browser ini tidak bisa merekam. Bila dibuka dari WhatsApp, ketuk menu ⋮ atau ikon kompas lalu pilih "Buka di Chrome/Safari".</div></Show>
+      <Show when={!dk.mikrofon}><div role="alert" class="alert alert-warning text-sm">{t('Browser ini tidak bisa merekam. Bila dibuka dari WhatsApp, ketuk menu ⋮ atau ikon kompas lalu pilih "Buka di Chrome/Safari".')}</div></Show>
 
       <Show when={keadaan() === 'siaga' || keadaan() === 'menyiapkan'}>
-        <button class="btn btn-primary btn-lg w-full" disabled={!dk.mikrofon || keadaan() === 'menyiapkan'} onClick={mulai} data-uji="mulai-rekam">● {props.ringkas ? 'Rekam' : 'Mulai merekam'}</button>
+        <button class="btn btn-primary btn-lg w-full" disabled={!dk.mikrofon || keadaan() === 'menyiapkan'} onClick={mulai} data-uji="mulai-rekam">● {t(props.ringkas ? 'Rekam' : 'Mulai merekam')}</button>
       </Show>
 
       <Show when={['merekam', 'dijeda', 'menutup'].includes(keadaan())}>
         <div class="flex items-center gap-3">
-          <span class={`badge ${keadaan() === 'merekam' ? 'badge-error' : 'badge-ghost'}`}>{keadaan() === 'merekam' ? '● Merekam' : keadaan() === 'dijeda' ? 'Dijeda' : 'Sebentar…'}</span>
+          <span class={`badge ${keadaan() === 'merekam' ? 'badge-error' : 'badge-ghost'}`}>{t(keadaan() === 'merekam' ? '● Merekam' : keadaan() === 'dijeda' ? 'Dijeda' : 'Sebentar…')}</span>
           <span class="font-mono text-2xl" data-uji="durasi">{(detik(), jam(s().durasiMs))}</span>
         </div>
         <Show when={s().pesanLayar}><p class="text-warning text-xs">{s().pesanLayar}</p></Show>
         <div class="flex gap-2">
-          <Show when={keadaan() === 'merekam'} fallback={<button class="btn" disabled={keadaan() !== 'dijeda'} onClick={() => sesi.lanjut()}>▶ Lanjut</button>}>
-            <button class="btn" onClick={() => sesi.jeda()}>❚❚ Jeda</button>
+          <Show when={keadaan() === 'merekam'} fallback={<button class="btn" disabled={keadaan() !== 'dijeda'} onClick={() => sesi.lanjut()}>{t('▶ Lanjut')}</button>}>
+            <button class="btn" onClick={() => sesi.jeda()}>{t('❚❚ Jeda')}</button>
           </Show>
-          <button class="btn btn-primary" disabled={!['merekam', 'dijeda'].includes(keadaan())} onClick={selesai} data-uji="selesai-rekam">■ Selesai</button>
+          <button class="btn btn-primary" disabled={!['merekam', 'dijeda'].includes(keadaan())} onClick={selesai} data-uji="selesai-rekam">{t('■ Selesai')}</button>
         </div>
       </Show>
 
       <Show when={keadaan() === 'terhenti'}>
-        <p class="text-sm">Rekaman {jam(s().durasiMs)} tersimpan di HP.</p>
+        <p class="text-sm">{t('Rekaman {durasi} tersimpan di HP.', { durasi: jam(s().durasiMs) })}</p>
         <div class="flex gap-2">
-          <button class="btn btn-primary" onClick={() => sesi.lanjutkan()}>▶ Lanjutkan merekam</button>
-          <button class="btn" onClick={async () => { sesi.meta.status = 'siap'; await simpanMeta(sesi.meta); sesi.ubah({ keadaan: 'siap' }); await siapkanDengar(); muatTertunda() }}>Selesai di sini</button>
+          <button class="btn btn-primary" onClick={() => sesi.lanjutkan()}>{t('▶ Lanjutkan merekam')}</button>
+          <button class="btn" onClick={async () => { sesi.meta.status = 'siap'; await simpanMeta(sesi.meta); sesi.ubah({ keadaan: 'siap' }); await siapkanDengar(); muatTertunda() }}>{t('Selesai di sini')}</button>
         </div>
       </Show>
 
       <Show when={s().pesan}><div role="alert" class="alert alert-warning text-sm">{s().pesan}</div></Show>
 
       <Show when={keadaan() === 'siap' && s().meta}>
-        <p class="text-sm">Rekaman {jam(s().durasiMs)}. Dengarkan dulu bila perlu.</p>
+        <p class="text-sm">{t('Rekaman {durasi}. Dengarkan dulu bila perlu.', { durasi: jam(s().durasiMs) })}</p>
         <For each={dengar()}>{(d) => <audio controls preload="metadata" src={d.url} class="w-full" />}</For>
         <div class="flex flex-wrap gap-2">
-          <button class="btn btn-primary" disabled={!!kemajuan()} onClick={() => kirimRekaman(sesi.meta)} data-uji="kirim-rekam">Kirim</button>
-          <Show when={yakinBuang()} fallback={<button class="btn btn-ghost" onClick={() => setYakinBuang(true)}>Rekam ulang</button>}>
-            <span class="flex items-center gap-2 text-sm">Buang rekaman ini? <button class="btn btn-error btn-sm" onClick={buang}>Ya, buang</button><button class="btn btn-sm" onClick={() => setYakinBuang(false)}>Batal</button></span>
+          <button class="btn btn-primary" disabled={!!kemajuan()} onClick={() => kirimRekaman(sesi.meta)} data-uji="kirim-rekam">{t('Kirim')}</button>
+          <Show when={yakinBuang()} fallback={<button class="btn btn-ghost" onClick={() => setYakinBuang(true)}>{t('Rekam ulang')}</button>}>
+            <span class="flex items-center gap-2 text-sm">{t('Buang rekaman ini?')} <button class="btn btn-error btn-sm" onClick={buang}>{t('Ya, buang')}</button><button class="btn btn-sm" onClick={() => setYakinBuang(false)}>{t('Batal')}</button></span>
           </Show>
         </div>
       </Show>
 
-      <Show when={kemajuan()}>{(k) => <div><progress class="progress progress-primary w-full" value={k().terkirim} max={k().total} /><p class="text-xs">Mengirim potongan {k().terkirim}/{k().total}…</p></div>}</Show>
+      <Show when={kemajuan()}>{(k) => <div><progress class="progress progress-primary w-full" value={k().terkirim} max={k().total} /><p class="text-xs">{t('Mengirim potongan {terkirim}/{total}…', { terkirim: k().terkirim, total: k().total })}</p></div>}</Show>
       <Show when={pesanKirim()}>{(p) => <div role="alert" class={`alert ${p().jenis === 'sukses' ? 'alert-success' : 'alert-error'} text-sm`} data-uji="pesan-kirim">{p().teks}</div>}</Show>
 
       <Show when={tertunda().filter((m) => m.id !== s().meta?.id).length}>
         <div class="rounded-box bg-base-200 p-2 text-sm">
-          <p class="font-semibold">Belum terkirim (tersimpan di HP)</p>
+          <p class="font-semibold">{t('Belum terkirim (tersimpan di HP)')}</p>
           <For each={tertunda().filter((m) => m.id !== s().meta?.id)}>{(m) => (
             <div class="flex items-center justify-between gap-2 py-1">
-              <span>{new Date(m.dibuat).toLocaleString('id-ID')} · {jam(m.bagian.reduce((t, b) => t + b.durasiMs, 0))}</span>
-              <button class="btn btn-xs btn-primary" disabled={!!kemajuan()} onClick={() => kirimRekaman(m)}>Kirim</button>
+              <span>{new Date(m.dibuat).toLocaleString(lokal)} · {jam(m.bagian.reduce((t, b) => t + b.durasiMs, 0))}</span>
+              <button class="btn btn-xs btn-primary" disabled={!!kemajuan()} onClick={() => kirimRekaman(m)}>{t('Kirim')}</button>
             </div>
           )}</For>
         </div>

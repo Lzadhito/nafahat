@@ -1,3 +1,4 @@
+import { t } from '../../bahasa/index.js'
 // Cara A: MediaRecorder bawaan browser. Potongan diambil tiap 5 detik.
 
 export const TIMESLICE_MS = 5000
@@ -14,7 +15,7 @@ export function formatA() {
  */
 export function buatPerekamA(stream, onSegmen) {
   const mimeType = formatA()
-  if (mimeType == null) throw new Error('MediaRecorder tidak tersedia di browser ini')
+  if (mimeType == null) throw new Error(t('MediaRecorder tidak tersedia di browser ini'))
   const rec = new MediaRecorder(stream, { ...(mimeType ? { mimeType } : {}), audioBitsPerSecond: 64000 })
   let antre = Promise.resolve()
   let galat = null

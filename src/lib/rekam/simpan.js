@@ -1,3 +1,4 @@
+import { t } from '../../bahasa/index.js'
 // Penyimpanan rekaman di HP (IndexedDB) sampai server mengonfirmasi rekaman utuh.
 // Potongan disimpan sebagai ArrayBuffer (bukan Blob) karena Blob di IndexedDB Safari pernah bermasalah.
 
@@ -24,12 +25,12 @@ export const _setelUlang = () => { dbJanji = undefined }
 const tx = async (stores, mode, fn) => {
   const db = await bukaDb()
   return new Promise((ok, gagal) => {
-    const t = db.transaction(stores, mode)
+    const trx = db.transaction(stores, mode)
     let hasil
-    Promise.resolve(fn(t)).then((h) => { hasil = h })
-    t.oncomplete = () => ok(hasil)
-    t.onerror = () => gagal(t.error)
-    t.onabort = () => gagal(t.error ?? new Error('Transaksi IndexedDB dibatalkan'))
+    Promise.resolve(fn(trx)).then((h) => { hasil = h })
+    trx.oncomplete = () => ok(hasil)
+    trx.onerror = () => gagal(trx.error)
+    trx.onabort = () => gagal(trx.error ?? new Error(t('Transaksi IndexedDB dibatalkan')))
   })
 }
 const req = (r) => new Promise((ok, gagal) => { r.onsuccess = () => ok(r.result); r.onerror = () => gagal(r.error) })

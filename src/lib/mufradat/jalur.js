@@ -1,9 +1,12 @@
 // Jalur belajar mufradat: Al-Fatihah dulu, lalu Juz 30, 29, … 1 (bawaan). Metadata juz dan nama surah dari quran-meta (MIT).
 import { getJuzMeta, getSurahMeta } from 'quran-meta/hafs'
-import { getSurahName, surahNamesId } from 'quran-meta/i18n'
+import { getSurahName, surahNamesEn, surahNamesId } from 'quran-meta/i18n'
+import { bahasa, t } from '../../bahasa/index.js'
 
-export const namaSurah = (n) => getSurahName(n, surahNamesId)[0]
-export const artiNamaSurah = (n) => getSurahName(n, surahNamesId)[1]
+const NAMA = bahasa === 'en' ? surahNamesEn : surahNamesId
+
+export const namaSurah = (n) => getSurahName(n, NAMA)[0]
+export const artiNamaSurah = (n) => getSurahName(n, NAMA)[1]
 export const jumlahAyat = (n) => getSurahMeta(n).ayahCount
 
 export const idBagian = (surah, dari, sampai) => `s${surah}a${dari}-${sampai}`
@@ -14,7 +17,7 @@ export function uraiBagian(id) {
 
 function bagian(surah, dari, sampai, juz) {
   const penuh = dari === 1 && sampai === jumlahAyat(surah)
-  return { id: idBagian(surah, dari, sampai), surah, dari, sampai, juz, judul: namaSurah(surah), rentang: penuh ? null : `ayat ${dari}–${sampai}` }
+  return { id: idBagian(surah, dari, sampai), surah, dari, sampai, juz, judul: namaSurah(surah), rentang: penuh ? null : t('ayat {dari}–{sampai}', { dari, sampai }) }
 }
 
 /** Bagian-bagian (surah atau potongan surah) di dalam satu juz, urut mushaf. */

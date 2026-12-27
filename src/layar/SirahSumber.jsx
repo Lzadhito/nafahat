@@ -1,28 +1,29 @@
 import { For } from 'solid-js'
+import { t } from '../bahasa/index.js'
 import { BUKU, JENIS } from '../lib/sirah/isi.js'
 
 const ARTI = {
-  q: 'Ayat yang berkaitan dengan peristiwa itu. Teks dan terjemahan Kementerian Agama RI dari QuranEnc.com.',
-  s: 'Diceritakan ulang dari Sahih al-Bukhari atau Sahih Muslim, dengan nomor hadisnya.',
-  k: 'Dari Ar-Rahiq Al-Makhtum, dengan halamannya. Sanadnya belum diperiksa satu per satu.',
-  d: 'Kisah atau tanggal yang dinilai berbeda oleh para ulama. Perbedaannya disebutkan.',
+  q: t('Ayat yang berkaitan dengan peristiwa itu. Teks dan terjemahan Kementerian Agama RI dari QuranEnc.com.'),
+  s: t('Diceritakan ulang dari Sahih al-Bukhari atau Sahih Muslim, dengan nomor hadisnya.'),
+  k: t('Dari Ar-Rahiq Al-Makhtum, dengan halamannya. Sanadnya belum diperiksa satu per satu.'),
+  d: t('Kisah atau tanggal yang dinilai berbeda oleh para ulama. Perbedaannya disebutkan.'),
 }
 
 /** Sumber sirah dan arti label pada setiap adegan. */
 export default function SirahSumber() {
   return (
     <div class="space-y-4">
-      <div role="note" class="alert alert-warning text-sm">Isi Sirah belum diperiksa ustadz.</div>
+      <div role="note" class="alert alert-warning text-sm">{t('Isi Sirah belum diperiksa ustadz.')}</div>
       <div class="card bg-base-100"><div class="card-body gap-1 p-4">
         <h2 class="text-lg font-bold">{BUKU.judul}</h2>
-        <p>Karya {BUKU.penulis}, cetakan Dar wa Maktabah Al-Hilal. Urutan perjalanan dan judul surat mengikuti bab-bab buku ini. Nomor halamannya bisa berbeda dari cetakan lain.</p>
-        <a class="link" href={BUKU.tautan} target="_blank" rel="noreferrer">Baca teks Arabnya di Turath</a>
+        <p>{t('Karya {penulis}, cetakan Dar wa Maktabah Al-Hilal. Urutan perjalanan dan judul surat mengikuti bab-bab buku ini. Nomor halamannya bisa berbeda dari cetakan lain.', { penulis: BUKU.penulis })}</p>
+        <a class="link" href={BUKU.tautan} target="_blank" rel="noreferrer">{t('Baca teks Arabnya di Turath')}</a>
       </div></div>
-      <p>Ceritanya ditulis ulang dengan bantuan AI, bukan terjemahan kata demi kata. Ucapan dalam tanda petik adalah maknanya. Setiap adegan punya label dan tautan supaya bisa dicek langsung.</p>
+      <p>{t('Ceritanya ditulis ulang dengan bantuan AI, bukan terjemahan kata demi kata. Ucapan dalam tanda petik adalah maknanya. Setiap adegan punya label dan tautan supaya bisa dicek langsung.')}</p>
       <dl class="space-y-3">
         <For each={Object.keys(JENIS)}>{(j) => <div><dt><span class={`sirah-cap sirah-${j}`}>{JENIS[j]}</span></dt><dd class="mt-1">{ARTI[j]}</dd></div>}</For>
       </dl>
-      <p>Peta dan gambar hanya memuat tempat dan benda, sebagai ilustrasi dan bukan bentuk aslinya. Hanya peta Hijrah yang mengikuti letak sebenarnya, dengan Jalur pesisir sebagai perkiraan dan jarak di sekitar Makkah diperbesar. Jalan di perjalanan lain menunjukkan urutan peristiwa, bukan letaknya.</p>
+      <p>{t('Peta dan gambar hanya memuat tempat dan benda, sebagai ilustrasi dan bukan bentuk aslinya. Hanya peta Hijrah yang mengikuti letak sebenarnya, dengan Jalur pesisir sebagai perkiraan dan jarak di sekitar Makkah diperbesar. Jalan di perjalanan lain menunjukkan urutan peristiwa, bukan letaknya.')}</p>
     </div>
   )
 }
