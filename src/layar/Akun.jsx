@@ -55,7 +55,7 @@ export default function Akun() {
         <p class="arab text-center" lang="ar">ا ب ت ث ج ح خ</p>
       </div></div>
       <p class="text-sm opacity-70">Masuk sebagai <b>{saya().nama}</b>{saya().email ? ` · ${saya().email}` : ''} ({saya().peran.join(', ')})</p>
-      <button class="btn w-full text-(--merah-gelap)" onClick={() => { keluar(); pergi('/') }}>
+      <button class="btn btn-error" onClick={() => { keluar(); pergi('/') }}>
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" /></svg>
         Logout
       </button>
