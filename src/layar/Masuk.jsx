@@ -41,7 +41,8 @@ export default function Masuk(props) {
   return (
     <div class="amplop mx-auto flex min-h-dvh max-w-xl flex-col">
       <div class="tutup-amplop flex min-h-[52dvh] flex-col justify-center gap-2 !rounded-b-[4.5rem] p-8 pb-14 text-center">
-        <h1 class="merek text-6xl">Nafahat</h1>
+        <img src="/ikon.svg" alt="" class="mx-auto mb-4 size-24" />
+        <h1><img src="/nafahat.svg" alt="Nafahat" class="mx-auto mb-3 h-9" /></h1>
         <p class="text-lg">Masuk dengan akun Google Anda.</p>
       </div>
       <div class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 p-6 pt-20">

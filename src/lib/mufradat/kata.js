@@ -10,6 +10,15 @@ export function kerangka(ar) {
     .replace(/\s+/g, '')
 }
 
+// Teks Quran Foundation menulis mim kecil di kata bertanwin (tanda idgham/ikhfa dan iqlab) dan nun iqlab. Font KFGQPC Hafs
+// menggambarnya sebagai huruf mim, padahal untuk belajar arti kata tanda itu tidak perlu, jadi dibuang.
+const TANWIN_BERURUTAN = { '\u064B\u06ED': '\u0657', '\u064C\u06ED': '\u065E', '\u064D\u06E2': '\u0656' } // punya kode sendiri di font
+
+/** Teks kata Quran Foundation untuk layar Mufradat: tanpa mim kecil; huruf dan harakat lainnya tetap. */
+export const ejaanMufradat = (ar) => String(ar ?? '')
+  .replace(/([\u064B-\u064D])(\u0651?)([\u06E2\u06ED])/g, (_, tanwin, tasydid, mim) => (TANWIN_BERURUTAN[tanwin + mim] ?? tanwin) + tasydid)
+  .replace(/[\u06E2\u06ED]/g, '')
+
 /** Arti dirapikan untuk perbandingan: huruf kecil, tanpa tanda baca. */
 export const rapiArti = (s) => String(s ?? '').toLocaleLowerCase('id').normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim()
 
@@ -19,13 +28,24 @@ export const rapiArti = (s) => String(s ?? '').toLocaleLowerCase('id').normalize
  */
 export const kunciKata = (k) => `${kerangka(k.ar)}|${rapiArti(k.arti)}`
 
-/** Varian jawaban yang diterima dari satu glosa: utuh, tanpa isi kurung, dengan isi kurung, dan tiap pilihan yang dipisah / ; , */
+/** Makna-makna dalam satu arti ("hari; masa"), dirapikan. Dua arti yang berbagi makna tidak boleh menjadi pilihan di satu soal. */
+export const maknaArti = (arti) => String(arti ?? '').split(/[/;]/).map(rapiArti).filter(Boolean)
+
+/**
+ * Varian jawaban yang diterima dari satu glosa: utuh, tanpa isi kurung, dengan isi kurung, dan tiap pilihan yang dipisah / ; ,
+ * Masing-masing juga tanpa "yang" di depan (yang sesat → sesat) dan tanpa kata ulang (gunung-gunung → gunung).
+ */
 export function variasiArti(arti) {
   const s = String(arti ?? '')
   const calon = new Set()
   for (const bentuk of [s, s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' '), s.replace(/[()[\]]/g, ' ')]) {
     calon.add(rapiArti(bentuk))
     for (const p of bentuk.split(/[/;,]/)) calon.add(rapiArti(p))
+  }
+  for (const c of [...calon]) {
+    const tanpaYang = c.replace(/^(?:orang(?: orang)? )?yang /, '')
+    calon.add(tanpaYang)
+    calon.add(tanpaYang.replace(/(?<!\p{L})(\p{L}{3,}) \1(?!\p{L})/gu, '$1'))
   }
   calon.delete('')
   return [...calon]

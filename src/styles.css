@@ -73,9 +73,8 @@ html { font-family: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-ser
 h1, h2, h3, .card-title { color: inherit; font-weight: 800; letter-spacing: -.01em; }
 b, strong { font-weight: 800; }
 .text-primary { color: var(--color-primary); }
-/* Merek dan judul besar memakai huruf serif tebal seperti kepala surat; hanya ada satu ketebalan. */
-.merek { color: var(--color-primary); }
-.merek, h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock", Georgia, serif; font-weight: 400 !important; font-synthesis: none; letter-spacing: 0; }
+/* Judul besar memakai huruf serif tebal seperti kepala surat; hanya ada satu ketebalan. */
+h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock", Georgia, serif; font-weight: 400 !important; font-synthesis: none; letter-spacing: 0; }
 .kepala-lembar h1 { font-size: 1.2rem; }
 
 /* Lembar surat: kertas gading yang muncul dari amplop biru. */

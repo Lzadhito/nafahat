@@ -83,7 +83,8 @@ describe('Kata bonus', () => {
     const b = await kataBonus(muat, ['79:1:1'], [])
     expect(b).toHaveLength(2)
     expect(b[0]).toMatchObject({ akar: 'نزع', dari: '79:1:1' })
-    expect(b[0].arti).toMatch(/^arti /)
+    expect(b[0]).toMatchObject({ satuan: true, imbuhan: false, arti: expect.any(String) }) // kata intinya, bukan kata utuh
+    expect(b[0].kunci).toMatch(/^inti\|/)
     const lagi = await kataBonus(muat, ['79:1:1'], [b[0]])
     expect(lagi.map((x) => x.kunci)).not.toContain(b[0].kunci)
   })

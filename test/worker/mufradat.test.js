@@ -20,7 +20,15 @@ describe('Data surah', () => {
     await env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (114, ?)').bind(JSON.stringify(DATA)).run()
     const r = await ustadz('/api/mufradat/surah/114')
     expect(r.status).toBe(200)
-    expect(await r.json()).toEqual(DATA)
+    const d = await r.json()
+    expect(d).toMatchObject(DATA)
+    expect(d.ayat[0].kata[0].u).toEqual([{ lema: 'قالَ', dasar: 'قالَ', arti: 'berkata' }]) // uraian kata ditempelkan Worker
+  })
+  it('data tersimpan berejaan lama dikirim tanpa mim kecil', async () => {
+    const lama = { ...DATA, surah: 112, ayat: [{ ...DATA.ayat[0], kata: [{ p: 1, ar: 'اب\u064C\u06ED', arti: 'arti satu' }] }] }
+    await env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (112, ?)').bind(JSON.stringify(lama)).run()
+    expect((await (await ustadz('/api/mufradat/surah/112?e=2')).json()).ayat[0].kata[0].ar).toBe('اب\u065E')
+    await env.UTAMA.prepare('DELETE FROM mufradat_surah WHERE surah = 112').run()
   })
 })
 
@@ -127,12 +135,12 @@ describe('Kartu Kata dan kata bonus', () => {
     expect(r.headers.get('cache-control') ?? '').not.toMatch(/max-age/)
     expect(await r.json()).toMatchObject({ akar: 'نزع', kurang: true })
   })
-  it('kata seakar: ditawarkan dari akar yang sama, lalu tidak lagi setelah dipelajari', async () => {
+  it('kata seakar: kata intinya ditawarkan dari akar yang sama, lalu tidak lagi setelah dipelajari', async () => {
     expect((await dito('/api/mufradat/bonus?kata=x')).status).toBe(400)
     const minta = async () => (await (await dito('/api/mufradat/bonus?kata=79:2:1')).json()).bonus
     const [b, ...lain] = await minta()
     expect(lain).toEqual([])
-    expect(b).toMatchObject({ lokasi: '79:2:2', arti: 'arti 2b', dari: '79:2:1' })
+    expect(b).toMatchObject({ lokasi: '79:2:2', arti: 'dengan lemah lembut', satuan: true, dari: '79:2:1' })
     await selesai(dito, { jenis: 'pelajaran', pelajaran: 's79a1-2~1', kata: [{ kunci: b.kunci, lokasi: b.lokasi, benar: true }] })
     const s = await saya(dito)
     expect(s.kata[b.kunci]).toMatchObject({ t: 1, l: '79:2:2' })

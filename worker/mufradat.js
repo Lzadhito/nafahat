@@ -2,9 +2,11 @@
 // Terbuka untuk semua orang yang masuk; progres hanya milik pemiliknya.
 import { ATURAN_MUFRADAT, istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk } from '../src/lib/mufradat/jadwal.js'
 import { AL_FATIHAH, cariBagian } from '../src/lib/mufradat/jalur.js'
+import { ejaanMufradat } from '../src/lib/mufradat/kata.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
 import { ambilSurah, TanpaKunci, SumberGagal } from './sumberQuran.js'
 import { kartuKata, kataBonus, miripSesi } from './kartuKata.js'
+import { tempelUrai } from './urai.js'
 import { bacaJson, galat, json } from './util.js'
 
 const KUNCI_SAH = /^[A-Za-z0-9_-]{8,64}$/
@@ -12,12 +14,15 @@ const LOKASI_SAH = /^\d{1,3}:\d{1,3}:\d{1,3}$/
 
 const lokasiAda = (l) => { const s = Number(l.split(':')[0]); return LOKASI_SAH.test(l) && s >= 1 && s <= 114 }
 
+// Ejaan disesuaikan saat dibaca, bukan saat disimpan, supaya surah yang sudah tersimpan ikut benar.
+const untukLayar = (d) => ({ ...d, ayat: d.ayat.map((ay) => ({ ...ay, kata: ay.kata.map((k) => ({ ...k, ar: ejaanMufradat(k.ar) })) })) })
+
 async function dataSurah(env, surah) {
   const ada = await env.UTAMA.prepare('SELECT data FROM mufradat_surah WHERE surah = ?').bind(surah).first()
-  if (ada) return JSON.parse(ada.data)
+  if (ada) return untukLayar(JSON.parse(ada.data))
   const d = await ambilSurah(env, surah)
   await env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (?, ?)').bind(surah, JSON.stringify(d)).run()
-  return d
+  return untukLayar(d)
 }
 
 /** Pemuat data surah untuk satu permintaan: surah yang sama hanya dibaca sekali. */
@@ -101,7 +106,7 @@ export async function ruteMufradat(request, env, p, orang) {
     const n = Number(p[2])
     if (!Number.isInteger(n) || n < 1 || n > 114) return galat(400, 'Nomor surah tidak sah')
     try {
-      const r = json(await dataSurah(env, n))
+      const r = json(tempelUrai(await dataSurah(env, n)))
       r.headers.set('cache-control', 'private, max-age=86400')
       return r
     } catch (e) {
