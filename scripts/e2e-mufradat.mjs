@@ -14,6 +14,7 @@ import { getSurahMeta } from 'quran-meta/hafs'
 import { calonBonus, calonContoh, cariAkar } from '../src/lib/mufradat/akar.js'
 import { AKAR } from '../worker/data/akar.js'
 import PASANGAN from '../data/mufradat/pasangan.json' with { type: 'json' }
+import PAHAMI from '../data/mufradat/pahami.json' with { type: 'json' }
 import { bagianKata, satuanSurah } from '../src/lib/mufradat/urai.js'
 import { tempelUrai } from '../worker/urai.js'
 import { NADA } from '../src/lib/bunyi.js'
@@ -53,7 +54,7 @@ function dataUji(surah) {
 // Al-Fatihah dan Al-Ikhlas utuh untuk pelajaran; surah lain hanya ayat yang menjadi contoh Kartu Kata atau wakil
 // kata bonus pelajaran 1 (satu pernyataan SQL di D1 dibatasi 100 KB).
 const KATA_PELAJARAN_1 = ['1:1:1', '1:1:2']
-const ayatPerlu = new Map([[1, null], [112, null]])
+const ayatPerlu = new Map([[1, null], [112, null], [79, new Set([17])]])
 for (const k of [...KATA_PELAJARAN_1.flatMap((l) => calonContoh(cariAkar(AKAR, l)).slice(0, 6)), ...calonBonus(AKAR, KATA_PELAJARAN_1, []).slice(0, 6)]) {
   if (ayatPerlu.get(k.s) === null) continue
   ayatPerlu.set(k.s, (ayatPerlu.get(k.s) ?? new Set()).add(k.a))
@@ -128,7 +129,7 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
       const opsi = p.locator('[data-uraikan]').getByRole('radio')
       const teks = (await opsi.allInnerTexts()).map((t) => t.trim())
       if (!cekRtl.has('E11')) { cekRtl.add('E11'); const kiri = await opsi.evaluateAll((el) => el.map((e) => e.getBoundingClientRect().left)); catat(kiri.every((x, i) => i === 0 || x < kiri[i - 1]), 'uraikan kata: bagian tersusun kanan-ke-kiri', teks.join(' + ')) }
-      const cocok = [1, 112].flatMap((s) => tempelUrai(dataUji(s)).ayat).flatMap((ay) => ay.kata).map((k) => bagianKata(k)).find((b) => b.length === teks.length && b.every((x, i) => x.ar === teks[i]))
+      const cocok = [1, 112, 79].flatMap((s) => tempelUrai(dataUji(s)).ayat).flatMap((ay) => ay.kata).map((k) => bagianKata(k)).find((b) => b.length === teks.length && b.every((x, i) => x.ar === teks[i]))
       await opsi.nth(cocok.findIndex((b) => b.arti === arti)).click()
       await p.getByRole('button', { name: 'Periksa' }).click()
       await foto('20-uraikan')
@@ -151,7 +152,7 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
       const teksKosong = await p.evaluate(() => { const d = document.querySelector('[data-ayat-e6]'); return [...d.childNodes].map((n) => (n.classList?.contains('border-dashed') ? '_' : n.textContent?.trim())).filter((x) => x && x !== '…') })
       const iKosong = teksKosong.indexOf('_')
       let jawab = null
-      for (const s of [1, 112]) for (const ay of dataUji(s).ayat) {
+      for (const s of [1, 112, 79]) for (const ay of dataUji(s).ayat) {
         const ar = ay.kata.map((k) => k.ar)
         for (let st = 0; st + teksKosong.length <= ar.length; st++) if (teksKosong.every((t, i) => t === '_' || t === ar[st + i])) jawab = ar[st + iKosong]
       }
@@ -177,6 +178,11 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
       await p.getByRole('button', { name: 'Periksa' }).click()
       await p.locator('[data-kata-mirip]').waitFor()
       await foto('18-soal-mirip-benar')
+    } else if (await p.locator('[data-soal-pahami]').count()) {
+      const id = await p.locator('[data-soal-pahami]').getAttribute('data-soal-pahami')
+      const s = PAHAMI.surah.flatMap((x) => x.langkah.map((l) => l.soal)).find((x) => x.id === id)
+      await p.getByRole('radio').filter({ hasText: s.pilihan[s.benar] }).click()
+      await p.getByRole('button', { name: 'Periksa' }).click()
     } else throw new Error(`Soal tak dikenal: ${judul}`)
     const umpan = await p.getByRole('status').innerText()
     if (/Belum tepat/.test(umpan)) await foto('8-belum-tepat')
@@ -349,6 +355,53 @@ try {
   await p2.getByRole('heading', { name: 'Uraikan kata yang ditandai' }).or(p2.getByRole('heading', { name: /Imbuhan baru|Kata baru|Pilih arti kata ini/ })).first().waitFor()
   catat(true, 'Al-Fatihah yang sudah tuntas bisa dipelajari lagi per kata inti')
   await ctx2.close()
+  // Pahami Surah: mufradat An-Nazi'at tuntas → tombol Belajar membuka bacaan dan soal makna; soal yang salah muncul lagi.
+  const SOAL_PAHAMI = PAHAMI.surah.flatMap((s) => s.langkah.map((l) => l.soal))
+  const jawabPahami = async (benar) => {
+    const s = SOAL_PAHAMI.find((x) => x.id === soalId)
+    const teks = s.pilihan[benar ? s.benar : (s.benar + 1) % 3]
+    await p.getByRole('radio').filter({ hasText: teks }).click()
+    await p.getByRole('button', { name: 'Periksa' }).click()
+  }
+  let soalId
+  wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_profil SET pilihan = 's79a1-46' WHERE orang_id = 'dito'; UPDATE mufradat_kata SET jatuh_tempo = '2099-01-01' WHERE orang_id = 'dito'")
+  await p.reload()
+  await p.getByRole('heading', { name: /An-Nazi/ }).waitFor()
+  for (let i = 0; i < 6; i++) { // ayat uji hanya sebagian, jadi pelajarannya sedikit
+    await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+    await jalaniPelajaran()
+    if (await p.getByRole('button', { name: "Pahami pesan An-Nazi'at" }).isVisible()) break
+    await p.getByRole('button', { name: 'Lanjut' }).click()
+  }
+  await p.getByRole('button', { name: "Pahami pesan An-Nazi'at" }).click()
+  await p.locator('[data-kutipan-pahami]').waitFor()
+  catat(true, 'sesudah pelajaran terakhir: hasil menawarkan Pahami Surah')
+  await p.getByRole('button', { name: 'Tutup' }).click()
+  await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+  let pas = true, bacaan = 0
+  for (let i = 0; i < 7; i++) {
+    const kutipan = p.locator('[data-kutipan-pahami]')
+    await kutipan.or(p.locator('[data-soal-pahami]')).first().waitFor()
+    pas &&= await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+    if (await kutipan.isVisible()) { bacaan++; await foto(`20-pahami-bacaan-${bacaan}`) } else {
+      soalId = await p.locator('[data-soal-pahami]').getAttribute('data-soal-pahami')
+      await jawabPahami(i !== 1)
+      await foto(`21-pahami-soal-${i}`)
+    }
+    await p.getByRole('button', { name: 'Lanjut' }).click()
+    await tidur(50)
+  }
+  await p.getByRole('heading', { name: "Pesan An-Nazi'at" }).waitFor()
+  await foto('22-pahami-pesan')
+  catat(bacaan === 3 && pas && await p.getByText('1 soal belum tepat').isVisible(), 'Pahami Surah: 3 bacaan, 3 soal, soal yang salah diulang lalu dijadwalkan')
+  await p.getByRole('button', { name: 'Lanjut' }).click()
+  await p.getByRole('button', { name: 'Belajar', exact: true }).waitFor()
+  await tidur(500)
+  wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_pahami SET jatuh_tempo = '2020-01-01'")
+  await p.reload()
+  await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+  const jenisUlang = await jalaniPelajaran()
+  catat(SOAL_PAHAMI.filter((x) => x.id.startsWith('79-')).every((x) => jenisUlang.has(x.tanya)), 'semua soal makna, benar atau salah, muncul lagi otomatis saat jatuh tempo')
   catat(galatHalaman.length === 0, 'tanpa galat halaman')
 } catch (e) {
   catat(false, 'alur terhenti', e.message.split('\n')[0])

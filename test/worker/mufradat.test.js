@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest'
+import { tambahHari } from '../../src/lib/waktu.js'
 import { idBaru, kirimJson, sebagai } from './bantu.js'
 
 const dito = sebagai('dito'), ustadz = sebagai('ustadz'), korea = sebagai('korea'), tanpa = sebagai(null)
@@ -146,5 +147,25 @@ describe('Kartu Kata dan kata bonus', () => {
     expect(s.kata[b.kunci]).toMatchObject({ t: 1, l: '79:2:2' })
     expect(s.kata[b.kunci].j > s.hari_ini).toBe(true)
     expect(await minta()).toEqual([])
+  })
+})
+
+describe('Pahami Surah', () => {
+  it('pengulangan berjarak: jarak memanjang bila benar, kembali ke besok bila salah; id asing dan jawaban terlambat diabaikan', async () => {
+    const jawab = (benar, lain = {}) => selesai(korea, { jenis: 'murajaah', kata: [], pahami: [{ id: '78-1', benar }, { id: 'asing', benar }], ...lain })
+    const keadaan = async () => (await saya(korea)).pahami
+    const hariIni = (await saya(korea)).hari_ini
+    const majukan = () => env.UTAMA.prepare("UPDATE mufradat_pahami SET jatuh_tempo = '2020-01-01' WHERE orang_id = 'korea'").run()
+    await jawab(true)
+    expect(await keadaan()).toEqual({ '78-1': { t: 1, j: tambahHari(hariIni, 1) } })
+    await jawab(false, { waktu: new Date(Date.now() - 3600000).toISOString() })
+    expect((await keadaan())['78-1'].j).toBe(tambahHari(hariIni, 1))
+    for (const [t, jarak] of [[2, 3], [3, 7], [4, 30], [4, 30]]) {
+      await majukan(); await jawab(true)
+      expect((await keadaan())['78-1']).toEqual({ t, j: tambahHari(hariIni, jarak) })
+    }
+    await jawab(false)
+    expect((await keadaan())['78-1']).toEqual({ t: 3, j: tambahHari(hariIni, 1) })
+    expect((await saya(ustadz)).pahami).toEqual({})
   })
 })
