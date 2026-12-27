@@ -1,5 +1,5 @@
 {
-  "_asal": "Kutipan: Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an). Halaman depannya membolehkan memperbanyak isi buku selama bukan untuk tujuan komersial, jadi kutipan ini TIDAK termasuk lisensi GPL repo. Kutipan disalin apa adanya; tanda … berarti dipotong. Ayat dan terjemahan: Kemenag RI lewat QuranEnc.com (indonesian_affairs v1.0.1). Judul, soal, alasan, dan rangkuman disusun dengan bantuan AI dan belum diperiksa ustadz.",
+  "_asal": "Kutipan: Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an). Halaman depannya membolehkan memperbanyak isi buku selama bukan untuk tujuan komersial, jadi kutipan ini TIDAK termasuk lisensi GPL repo. Kutipan disalin apa adanya; tanda … berarti dipotong. Ayat dan terjemahan: Kemenag RI lewat QuranEnc.com (indonesian_affairs v1.0.1); mim kecil iqlab di 78:40 ditulis tanwin biasa, seperti ejaan mufradat lainnya. Judul, soal, alasan, dan rangkuman disusun dengan bantuan AI dan belum diperiksa ustadz.",
   "surah": [
     {
       "surah": 78, "bagian": "s78a1-40", "nama": "An-Naba'",
@@ -34,7 +34,7 @@
       "langkah": [
         { "judul": "Lanjutan dari An-Naba'", "hlm": "414",
           "kutipan": "Sūrah an-Nāzi’āt dan sūrah an-Naba' adalah satu kesatuan berangkai karena di sūrah an-Nāzi’āt seperti Allah berikan contoh yang tidak Allah sebutkan di dalam sūrah an-Naba'.",
-          "ayat": [{ "a": 40, "surah": "An-Naba'", "potongan": true, "ar": "وَيَقُولُ ٱلۡكَافِرُ يَٰلَيۡتَنِي كُنتُ تُرَٰبَۢا", "arti": "… dan orang kafir berkata, \"Alangkah baiknya seandainya dahulu aku jadi tanah.\"" }],
+          "ayat": [{ "a": 40, "surah": "An-Naba'", "potongan": true, "ar": "وَيَقُولُ ٱلۡكَافِرُ يَٰلَيۡتَنِي كُنتُ تُرَٰبًا", "arti": "… dan orang kafir berkata, \"Alangkah baiknya seandainya dahulu aku jadi tanah.\"" }],
           "soal": { "id": "79-1", "tanya": "Siapa contoh orang kafir yang dikisahkan An-Nazi'at?",
             "pilihan": ["Kaum Tsamud", "Firaun", "Abrahah"], "benar": 1,
             "alasan": "Kisahnya ada di ayat 15 sampai 26: Musa diutus kepada Firaun." } },
