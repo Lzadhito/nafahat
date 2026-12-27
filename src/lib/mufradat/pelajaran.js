@@ -2,7 +2,7 @@
 // Murni dan deterministik (benih dari id pelajaran) supaya mudah diuji. Tanpa latihan berbicara.
 import { kunciKata, rapiArti, kerangka, maknaArti } from './kata.js'
 import { ATURAN_MUFRADAT } from './jadwal.js'
-import { bagianKata, satuanKata, satuanSurah } from './urai.js'
+import { satuanKata, satuanSurah } from './urai.js'
 
 /** Pembangkit acak berbenih (mulberry32). */
 export function acakBerbenih(teks) {
@@ -91,7 +91,7 @@ function pengecoh(target, kolam, n, acak) {
   const dipakaiArti = new Set(maknaArti(target.arti))
   const dipakaiAr = new Set([kerangka(target.ar)])
   const hasil = []
-  for (const k of kocok(kolam, acak)) {
+  for (const k of n > 0 ? kocok(kolam, acak) : []) {
     const makna = maknaArti(k.arti), kr = kerangka(k.ar)
     if (makna.some((m) => dipakaiArti.has(m)) || dipakaiAr.has(kr)) continue
     for (const m of makna) dipakaiArti.add(m)
@@ -143,22 +143,30 @@ function soalE7(t, data, kolam, acak) {
   return { jenis: 'E7', kata: t, potongan: potong.map((k) => ({ ar: k.ar, arti: k.arti })), ubin, benar: potong.map((k) => k.arti), kunci: [t.kunci] }
 }
 
+/** Penanda ال tidak punya arti tersendiri, jadi tidak ditanyakan di dalam ayat (cukup dikenalkan di kartunya). */
+const tanpaMakna = (s) => s.kunci === 'imbuhan|al'
+
 /**
- * Uraikan kata: satu kata gabungan dari ayat; pilih bagian yang artinya ditanyakan. `target` = satuan pada kata itu.
- * Pilihan = bagian-bagian kata itu sendiri, jadi yang dilatih adalah melihat batas imbuhan dan kata inti.
+ * Bagian kata di ayat: hanya bagian yang ditanyakan yang ditandai di ayat, lalu artinya dipilih. Yang ditandai dan yang
+ * ditanyakan selalu sama. Pengecoh pertama = arti bagian lain dari kata itu, supaya batas imbuhan dan kata inti terlatih.
  */
-function soalE11(target, data, dinilai) {
+function soalE11(target, data, kolam, acak, dinilai) {
   const ay = data.ayat.find((x) => x.a === target.a)
   const k = ay?.kata.find((x) => x.p === target.p)
-  const bagian = bagianKata(k)
-  if (bagian.length < 2 || bagian.some((b) => !b.arti)) return null
-  // لَيَقُولَنَّ punya dua bagian berarti "sungguh": tidak ada satu jawaban yang benar.
-  const makna = maknaArti(bagian[target.bagian].arti)
-  if (bagian.some((b, i) => i !== target.bagian && maknaArti(b.arti).some((m) => makna.includes(m)))) return null
-  return { jenis: 'E11', kata: target, ayat: ay, bagian, benar: target.bagian, kunci: dinilai ? [target.kunci] : [], tanpaNilai: !dinilai }
+  if (!k?.u || k.u.length < 2) return null
+  const makna = new Set(maknaArti(target.arti))
+  const lain = []
+  for (const s of satuanKata(data.surah, target.a, k)) {
+    const m = maknaArti(s.arti)
+    if (s.bagian === target.bagian || tanpaMakna(s) || lain.length === 3 || m.some((x) => makna.has(x))) continue
+    for (const x of m) makna.add(x)
+    lain.push(s)
+  }
+  const sisa = pengecoh(target, kolam.filter((x) => !tanpaMakna(x) && !maknaArti(x.arti).some((m) => makna.has(m))), 3 - lain.length, acak)
+  return { jenis: 'E11', kata: target, ayat: ay, potongan: k.u.map((b) => b.ar), pilihan: kocok([target, ...lain, ...sisa].map((x) => x.arti), acak), benar: target.arti, kunci: dinilai ? [target.kunci] : [], tanpaNilai: !dinilai }
 }
 /** Sampai dua soal uraikan kata dari kata-kata gabungan pelajaran ini: sekali imbuhannya, sekali kata intinya. */
-function soalUraikan(T, data) {
+function soalUraikan(T, data, kolam, acak) {
   const kunci = new Set(T.map((t) => t.kunci))
   const hasil = [], dipakai = new Set()
   for (const t of T) {
@@ -167,9 +175,9 @@ function soalUraikan(T, data) {
     const ay = data.ayat.find((x) => x.a === t.a)
     const satuan = satuanKata(data.surah, t.a, ay.kata.find((x) => x.p === t.p))
     // Hanya yang sudah dikenalkan: satuan pelajaran ini, atau awalan di depannya (dikenalkan lebih dulu karena urut mushaf).
-    const boleh = satuan.filter((s) => kunci.has(s.kunci) || (s.imbuhan && s.bagian < t.bagian))
+    const boleh = satuan.filter((s) => !tanpaMakna(s) && (kunci.has(s.kunci) || (s.imbuhan && s.bagian < t.bagian)))
     const target = boleh.find((s) => s.imbuhan === (hasil.length === 0)) ?? boleh[0]
-    const soal = target && soalE11(target, data, kunci.has(target.kunci))
+    const soal = target && soalE11(target, data, kolam, acak, kunci.has(target.kunci))
     if (soal) { hasil.push(soal); dipakai.add(t.lokasi) }
   }
   return hasil
@@ -196,7 +204,7 @@ export function susunLatihan({ pelajaran, data, status = {}, kolam, dengar = fal
   const e5 = soalE5(T, acak)
   if (e5) hasil.push(e5)
   for (const t of T.slice(0, 2)) hasil.push(soalE3(t, kol, acak))
-  hasil.push(...soalUraikan(T, data))
+  hasil.push(...soalUraikan(T, data, kol, acak))
   const e6 = soalE6(diAyat(T.findLast((t) => !t.imbuhan) ?? T.at(-1)), data, utuh, acak)
   if (e6) hasil.push(e6)
   const e7 = soalE7(diAyat(T[0]), data, utuh, acak)

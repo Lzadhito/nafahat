@@ -111,10 +111,10 @@ describe('Belajar per kata inti', () => {
     expect(k.statusKata(5, data.ayat[4].kata[0])).toBe('selesai') // إِيَّاكَ: kata inti yang sama
     expect(k.dikenal).toMatchObject([{ arti: 'hanya engkau; hanya kepada-Mu', kunci: lama.kunci }])
   })
-  it('soal: uraikan kata ada, soal dalam ayat dan soal dengar memakai kata utuh, imbuhan tidak diketik', () => {
+  it('soal: arti bagian kata ada, soal dalam ayat dan soal dengar memakai kata utuh, imbuhan tidak diketik', () => {
     for (const p of pelajaran) {
       const soal = susunLatihan({ pelajaran: p, data, dengar: true })
-      for (const s of soal.filter((x) => x.jenis === 'E11')) expect(s.bagian[s.benar].arti).toBe(s.kata.arti)
+      for (const s of soal.filter((x) => x.jenis === 'E11')) expect(s.benar).toBe(s.kata.arti)
       expect(soal.filter((s) => s.jenis === 'E8').some((s) => s.kata.imbuhan)).toBe(false)
       for (const s of soal.filter((x) => x.jenis === 'E2')) { expect(new Set(s.pilihan).size).toBe(4); expect(s.pilihan).toContain(s.kata.arti) }
       const e4 = soal.find((s) => s.jenis === 'E4')
@@ -123,7 +123,9 @@ describe('Belajar per kata inti', () => {
       expect(e6.pilihan.find((o) => o.kunci === e6.benar).ar).toBe(e6.ayat.kata[e6.ayat.kosong])
       for (const s of [e4, e6]) expect(p.kata.map((k) => k.kunci)).toContain(s.kunci[0])
     }
-    expect(susunLatihan({ pelajaran: pelajaran[0], data }).filter((s) => s.jenis === 'E11')).toHaveLength(2)
+    const [e11] = susunLatihan({ pelajaran: pelajaran[0], data }).filter((s) => s.jenis === 'E11')
+    expect(e11).toMatchObject({ benar: 'dengan', kata: { bagian: 0 }, potongan: ['بِ', 'سْمِ'] })
+    expect(e11.pilihan).toContain('nama') // arti bagian lain dari kata yang sama
   })
   it('uraikan kata hanya menanyakan yang sudah dikenalkan', () => {
     const kenal = new Set()
@@ -141,7 +143,14 @@ describe('Belajar per kata inti', () => {
       for (const p of [daftar[0], daftar.at(-1)]) for (const s of p ? susunLatihan({ pelajaran: p, data: d, kolam }) : []) {
         if (s.jenis === 'E2') expect(s.pilihan.filter((o) => maknaArti(o).some((m) => maknaArti(s.benar).includes(m))), `${p.id} ${s.kata.ar}`).toEqual([s.benar])
         if (s.jenis === 'E2' || s.jenis === 'E3') expect(s.pilihan.length, `${p.id} ${s.kata.ar}`).toBe(4)
-        if (s.jenis === 'E11') expect(s.bagian.filter((x) => x.arti === s.kata.arti), `${p.id} ${s.kata.ar}`).toHaveLength(1)
+        if (s.jenis === 'E11') {
+          const rinci = `${p.id} ${s.kata.ar}`
+          expect(s.kata.kunci, rinci).not.toBe('imbuhan|al')
+          expect(s.pilihan, rinci).toHaveLength(4)
+          expect(s.pilihan.filter((o) => maknaArti(o).some((m) => maknaArti(s.benar).includes(m))), rinci).toEqual([s.benar])
+          expect(s.potongan[s.kata.bagian], rinci).toBeTruthy() // yang ditandai = yang ditanyakan
+          expect(s.pilihan, rinci).not.toContain('penanda kata tertentu')
+        }
       }
       expect(keadaanBagian(d, b, kata)).toMatchObject({ berikut: null })
     }

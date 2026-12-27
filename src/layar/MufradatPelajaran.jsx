@@ -21,7 +21,7 @@ const PETUNJUK = {
   E5: 'Pasangkan kata dengan artinya', E6: 'Lengkapi ayat ini', E7: 'Susun arti potongan ayat ini', E8: 'Ketik arti kata ini',
   E9: 'Kata mana yang dimaksud tafsir ini?',
   E10: 'Di ayat lain, apa arti kata yang ditandai?',
-  E11: 'Uraikan kata yang ditandai',
+  E11: 'Apa arti bagian yang ditandai?',
 }
 
 /** Kartu perkenalan: tidak ada yang dijawab, langsung Lanjut. */
@@ -238,7 +238,7 @@ export default function MufradatPelajaran(props) {
   /** Kelas kartu pilihan: biru saat dipilih; sesudah diperiksa, jawaban benar hijau pekat berteks putih dan pilihan salah merah bata. */
   const kelasPilihan = (dipilih, benarnya) => (cek() ? (benarnya ? 'pilihan-benar' : dipilih ? 'pilihan-salah' : 'pilihan-padam') : dipilih ? 'pilihan-aktif' : '')
   const kataDiAyat = (k) => dataUntuk(k)?.ayat.find((a) => a.a === k.a)?.kata.find((x) => x.p === k.p)
-  const jawabanBenar = (s) => (s.jenis === 'P2' ? (s.arab ? <Arab>{s.benar}</Arab> : s.benar) : s.jenis === 'E11' ? <Arab>{s.bagian[s.benar].ar}</Arab> : ['E3', 'E6'].includes(s.jenis) ? <Arab>{s.kata.ar}</Arab> : s.jenis === 'E7' ? s.benar.join(' · ') : s.jenis === 'E9' ? <Arab>{s.pilihan.find((o) => o.lokasi === s.benar).ar}</Arab> : s.kata.arti)
+  const jawabanBenar = (s) => (s.jenis === 'P2' ? (s.arab ? <Arab>{s.benar}</Arab> : s.benar) : ['E3', 'E6'].includes(s.jenis) ? <Arab>{s.kata.ar}</Arab> : s.jenis === 'E7' ? s.benar.join(' · ') : s.jenis === 'E9' ? <Arab>{s.pilihan.find((o) => o.lokasi === s.benar).ar}</Arab> : s.kata.arti)
 
   return (
     <div class="mufradat space-y-4 pb-36">
@@ -308,15 +308,15 @@ export default function MufradatPelajaran(props) {
                 </div>
               </Match>
               <Match when={s.jenis === 'E11'}>
-                <KonteksAyat ayat={cek() ? s.ayat : { ...s.ayat, terjemah: null }} p={s.kata.p} namaSurah={nama(s.kata)} />
-                <p class="text-center text-lg font-bold">Bagian mana yang artinya “{s.kata.arti}”?</p>
-                <div class="flex flex-wrap justify-center gap-2" dir="rtl" role="radiogroup" data-uraikan>
-                  <For each={s.bagian}>{(b, i) => (
-                    <button type="button" role="radio" aria-checked={jawab() === i()} disabled={!!cek()} class={`btn pilihan h-auto min-h-16 min-w-20 flex-col gap-0 ${kelasPilihan(jawab() === i(), i() === s.benar)}`} onClick={() => setJawab(i())}>
-                      <Arab class="text-3xl">{b.ar}</Arab><Show when={cek()}><span class="text-xs" dir="ltr">{b.arti}</span></Show>
+                <KonteksAyat ayat={cek() ? s.ayat : { ...s.ayat, terjemah: null }} p={s.kata.p} potongan={s.potongan} ditandai={s.kata.bagian} namaSurah={nama(s.kata)} />
+                <div class="grid gap-2" role="radiogroup">
+                  <For each={s.pilihan}>{(o, i) => (
+                    <button type="button" role="radio" aria-checked={jawab() === o} disabled={!!cek()} class={`btn pilihan h-auto min-h-14 justify-start ${kelasPilihan(jawab() === o, o === s.benar)}`} onClick={() => setJawab(o)}>
+                      <span class="nomor-pilihan">{i() + 1}</span>{o}
                     </button>
                   )}</For>
                 </div>
+                <Show when={cek()}><UraiKata kata={kataDiAyat(s.kata)} /></Show>
               </Match>
               <Match when={s.jenis === 'E5'}>
                 <SoalPasangan soal={s} selesai={(benar, salahKunci) => catat(s, benar, salahKunci)} />
