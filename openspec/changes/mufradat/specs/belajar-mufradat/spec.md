@@ -47,7 +47,7 @@ Sistem SHALL menyediakan satu tombol "Belajar" dan SHALL NOT meminta pengguna me
 Halaman Mufradat SHALL menampilkan jumlah hari beruntun yang memenuhi minimal satu pelajaran atau murajaah sebagai ikon api dan angka saja di kiri judul bagian aktif, tanpa XP. Teks ayat bagian aktif SHALL berada dalam kotak yang bisa digulir sendiri, dan kata berikutnya digulirkan agar terlihat. "Kata yang kukenal" lalu tombol Belajar SHALL menjadi dua isi terbawah halaman.
 
 ### Requirement: Kartu Kata
-Mengetuk kata yang sudah dipelajari SHALL membuka Kartu Kata berisi arti, ayat asal, akar kata, dan paling banyak tiga ayat lain yang memakai akar yang sama beserta terjemahan Kemenag. Semua isinya MUST berasal dari sumber terbitan.
+Mengetuk kata yang sudah dipelajari SHALL membuka Kartu Kata berisi arti, ayat asal, akar kata, dan paling banyak tiga ayat lain yang memakai akar yang sama beserta terjemahan Kemenag. Semua isinya MUST berasal dari sumber terbitan, kecuali arti tiap bagian di susunan kata, yang diberi keterangan tersendiri.
 
 #### Scenario: Akar hanya ada di satu ayat
 - **WHEN** akar kata tidak dipakai di ayat lain
@@ -71,3 +71,13 @@ Pelajaran baru SHALL memuat paling banyak dua kata lain dari akar yang sama yang
 - **WHEN** contoh atau kata seakar tidak bisa dimuat
 - **THEN** pelajaran tetap berjalan tanpa soal tambahan itu
 
+### Requirement: Kata gabungan dipelajari per bagian
+Di surah yang arti kata intinya tersedia (`data/mufradat/inti.json`), sistem SHALL mengajarkan dan menguji kata inti dan imbuhan sebagai satuan terpisah, masing-masing dikenalkan sekali. Di surah lain kata tetap dipelajari utuh, dan susunannya ditampilkan sebagai keterangan. Arti yang disusun dengan bantuan AI MUST diberi keterangan bahwa ustadz belum memeriksanya.
+
+#### Scenario: Uraikan kata
+- **WHEN** pelajaran memuat kata gabungan
+- **THEN** pengguna diminta menunjuk bagian kata yang artinya ditanyakan, hanya untuk bagian yang sudah dikenalkan
+
+#### Scenario: Kata gabungan dari pelajaran lama
+- **WHEN** kata gabungan yang dulu dipelajari utuh diulang
+- **THEN** yang ditanyakan adalah kata intinya, dengan tingkat dan jadwal yang berlanjut

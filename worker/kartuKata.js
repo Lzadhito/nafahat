@@ -4,6 +4,7 @@ import DATA_MIRIP from '../data/mufradat/pasangan.json'
 import { pasanganMirip } from '../src/lib/mufradat/mirip.js'
 import { kerangka, kunciKata } from '../src/lib/mufradat/kata.js'
 import { AKAR } from './data/akar.js'
+import { uraiSurah } from './urai.js'
 
 const MAKS_CONTOH = 3
 const MAKS_BONUS = 2
@@ -23,7 +24,7 @@ export async function kartuKata(muat, lokasi) {
   const ini = ambilAyat(await muat(s), { a, p })
   if (!ini) return null
   const baris = cariAkar(AKAR, lokasi)
-  const kartu = { ...potret({ s, a, p }, ini), akar: baris?.akar ?? null, lema: baris?.lema[baris.ini.l] ?? null, jumlah: baris?.kata.length ?? 0, contoh: [], kurang: false }
+  const kartu = { ...potret({ s, a, p }, ini), akar: baris?.akar ?? null, lema: baris?.lema[baris.ini.l] ?? null, jumlah: baris?.kata.length ?? 0, u: uraiSurah(s).get(`${a}:${p}`) ?? null, contoh: [], kurang: false }
   kartu.mirip = pasanganMirip(DATA_MIRIP, kartu.akar, kartu.lema)
   if (!baris) return kartu
   const terlihat = new Set([teksAyat(ini.ay)]) // ayat yang berulang persis tidak dijadikan contoh dua kali

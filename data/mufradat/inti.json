@@ -1,0 +1,33 @@
+{
+  "_catatan": "Arti Indonesia kata inti per surah, disusun dengan bantuan AI menurut konteks surah itu. Kunci = lema ejaan quran-morphology; `ar` = bentuk yang ditampilkan bila lema sumber kurang lazim. Ubah `diperiksa` menjadi nama ustadz dan tanggal sesudah artinya diperiksa. Surah yang ada di sini dipelajari per kata inti.",
+  "surah": {
+    "1": {
+      "diperiksa": null,
+      "kata": {
+        "اسْم": { "arti": "nama" },
+        "اللَّه": { "arti": "Allah" },
+        "رَحْمٰن": { "arti": "Maha Pengasih" },
+        "رَحِيم": { "arti": "Maha Penyayang" },
+        "حَمْد": { "arti": "pujian" },
+        "رَبّ": { "arti": "Tuhan" },
+        "عالَم": { "arti": "alam" },
+        "مالِك": { "arti": "pemilik" },
+        "يَوْم": { "arti": "hari" },
+        "دِين": { "arti": "pembalasan" },
+        "إِيّا": { "arti": "hanya kepada-Mu", "ar": "إِيَّاكَ" },
+        "عَبَدَ": { "arti": "menyembah" },
+        "اسْتَعِينُ": { "arti": "memohon pertolongan", "ar": "اسْتَعَانَ" },
+        "هَدَى": { "arti": "memberi petunjuk" },
+        "صِراط": { "arti": "jalan" },
+        "مُسْتَقِيم": { "arti": "lurus" },
+        "الَّذِي": { "arti": "yang", "ar": "الَّذِينَ" },
+        "أَنْعَمَ": { "arti": "memberi nikmat" },
+        "عَلَى": { "arti": "atas" },
+        "غَيْر": { "arti": "bukan" },
+        "مَغْضُوب": { "arti": "yang dimurkai" },
+        "لا": { "arti": "tidak" },
+        "ضالّ": { "arti": "yang sesat" }
+      }
+    }
+  }
+}

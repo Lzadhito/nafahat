@@ -2,7 +2,7 @@ import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { hariSejak, TINGKAT } from '../lib/mufradat/jadwal.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
-import { kataSurah } from '../lib/mufradat/pelajaran.js'
+import { cariDikenal } from '../lib/mufradat/pelajaran.js'
 import { kirimTertunda, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
 
 const TINGKAT_KENAL = [1, 2, 3, 4]
@@ -20,7 +20,11 @@ export default function MufradatKenal() {
     const surah = [...new Set(Object.values(r.kata).map((v) => Number(v.l.split(':')[0])))]
     const hasil = await Promise.allSettled(surah.map(muatSurah))
     const m = new Map()
-    for (const h of hasil) if (h.status === 'fulfilled') for (const k of kataSurah(h.value)) m.set(`${k.lokasi} ${k.kunci}`, k)
+    const data = new Map(hasil.flatMap((h, i) => (h.status === 'fulfilled' ? [[surah[i], h.value]] : [])))
+    for (const [kunci, { l }] of Object.entries(r.kata)) {
+      const d = data.get(Number(l.split(':')[0])), k = d && cariDikenal(d, l, kunci)
+      if (k) m.set(`${l} ${kunci}`, k)
+    }
     setIsi(m)
     const gagal = hasil.find((h) => h.status === 'rejected')
     if (gagal) setGalat(`Sebagian tulisan Arab belum bisa dimuat. ${gagal.reason.message}`)

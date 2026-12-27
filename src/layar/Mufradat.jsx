@@ -5,6 +5,7 @@ import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
 import { bagiPelajaran } from '../lib/mufradat/pelajaran.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
+import { perInti, satuanDi } from '../lib/mufradat/urai.js'
 import { kirimTertunda, muatRingkasan, muatSurah, ringkasan, simpanProfil } from '../lib/mufradat/toko.js'
 
 const PILIHAN_TARGET = [
@@ -70,6 +71,16 @@ function MushafBercahaya(props) {
     props.pl.daftar.forEach((p, i) => p.kata.forEach((k) => { if (!m.has(k.kunci)) m.set(k.kunci, { p, i }) }))
     return m
   }
+  /**
+   * Pelajaran yang memuat satu kata mushaf. Di surah per kata inti, satu kata bisa terdiri dari beberapa satuan:
+   * kata itu menyala bila semua satuannya selesai, dan berbingkai bila pelajaran berikutnya memuat salah satunya.
+   */
+  const pelajaranKata = (ay, k) => {
+    if (!perInti(props.pl.data)) return k.arti ? peta().get(kunciKata(k)) : null
+    const t = satuanDi(props.pl.data, ay.a, k).map((s) => peta().get(s.kunci)).filter(Boolean)
+    return t.find((x) => status(x.i) === 'berikut') ?? t.find((x) => status(x.i) === 'terkunci') ?? t.at(-1) ?? null
+  }
+  const kartuUntuk = (ay, k) => ({ ...k, lokasi: `${props.pl.bagian.surah}:${ay.a}:${k.p}`, kunci: (satuanDi(props.pl.data, ay.a, k).find((s) => !s.imbuhan) ?? { kunci: kunciKata(k) }).kunci })
   const status = (i) => (props.selesai.has(props.pl.daftar[i].id) ? 'selesai' : i === props.berikut ? 'berikut' : 'terkunci')
   const ayat = () => props.pl.data.ayat.filter((ay) => ay.a >= props.pl.bagian.dari && ay.a <= props.pl.bagian.sampai)
   const jumlahKata = () => props.pl.daftar.reduce((n, p) => n + p.kata.length, 0)
@@ -90,7 +101,7 @@ function MushafBercahaya(props) {
           <For each={ayat()}>{(ay) => (
             <>
               <For each={ay.kata}>{(k) => {
-                const t = () => (k.arti ? peta().get(kunciKata(k)) : null)
+                const t = () => pelajaranKata(ay, k)
                 const st = () => (t() ? status(t().i) : 'tanpa')
                 return (
                   <>
@@ -101,7 +112,7 @@ function MushafBercahaya(props) {
                         data-pelajaran={t().p.id}
                         title={st() === 'selesai' ? k.arti : undefined}
                         aria-label={`${k.ar}: pelajaran ${t().p.no} (${st() === 'selesai' ? `selesai, artinya ${k.arti}` : 'berikutnya'})`}
-                        onClick={() => (st() === 'selesai' ? setKartu({ ...k, lokasi: `${props.pl.bagian.surah}:${ay.a}:${k.p}`, kunci: kunciKata(k) }) : pergi('/kata/belajar/lanjut'))}
+                        onClick={() => (st() === 'selesai' ? setKartu(kartuUntuk(ay, k)) : pergi('/kata/belajar/lanjut'))}
                       >{k.ar}</button>
                     </Show>{' '}
                   </>
