@@ -86,6 +86,13 @@ describe('Admin mengelola orang dan akses', () => {
     expect((await kirimJson(admin, '/api/admin/orang/lain', 'PATCH', { peran: ['peserta'] })).status).toBe(200)
     expect((await (await sebagai('lain')('/api/saya')).json()).peran).toEqual(['peserta'])
   })
+  it('admin mengganti namanya sendiri; nama kosong atau terlalu panjang ditolak', async () => {
+    expect((await kirimJson(admin, '/api/admin/orang/dito', 'PATCH', { nama: '  Abu Fulan ' })).status).toBe(200)
+    expect(await (await admin('/api/saya')).json()).toMatchObject({ nama: 'Abu Fulan', peran: ['peserta', 'admin'] })
+    for (const nama of ['  ', 'x'.repeat(81), 5, null]) expect((await kirimJson(admin, '/api/admin/orang/dito', 'PATCH', { nama })).status).toBe(400)
+    expect((await kirimJson(sebagai('lain'), '/api/admin/orang/lain', 'PATCH', { nama: 'X' })).status).toBe(403)
+    expect((await (await admin('/api/saya')).json()).nama).toBe('Abu Fulan')
+  })
   it('hanya admin yang boleh mengubah peran', async () => {
     for (const bukanAdmin of ['ustadz', 'lain', 'korea']) {
       expect((await kirimJson(sebagai(bukanAdmin), '/api/admin/orang/korea', 'PATCH', { peran: ['ustadz'] })).status).toBe(403)

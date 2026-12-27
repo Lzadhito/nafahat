@@ -62,6 +62,8 @@ export async function ruteAdmin(request, env, p, orang) {
   if (p.length === 3 && m === 'PATCH') {
     const b = await bacaJson(request)
     if (!b) return galat(400, 'Isi tidak sah')
+    const nama = b.nama === undefined ? o.nama : typeof b.nama === 'string' ? b.nama.trim() : ''
+    if (b.nama !== undefined && (!nama || nama.length > 80)) return galat(400, 'Nama wajib diisi, paling panjang 80 huruf')
     const peran = b.peran ?? o.peran.split(',')
     if (b.peran !== undefined && !periksaPeran(peran)) return galat(400, 'Peran tidak sah')
     const zona = b.zona ?? o.zona
@@ -72,7 +74,7 @@ export async function ruteAdmin(request, env, p, orang) {
     const aktif = b.aktif === undefined ? o.aktif : b.aktif ? 1 : 0
     if ((!peran.includes('admin') || !aktif) && o.peran.includes('admin') && !(await adminLain(env, id))) return galat(409, 'Harus tetap ada satu admin aktif')
     await env.UTAMA.prepare('UPDATE orang SET nama = ?, peran = ?, zona = ?, wa = ?, email = ?, aktif = ? WHERE id = ?')
-      .bind((b.nama ?? o.nama).trim(), peran.join(','), zona, b.wa === undefined ? o.wa : b.wa ? String(b.wa).replace(/[^\d]/g, '') : null, email, aktif, id).run()
+      .bind(nama, peran.join(','), zona, b.wa === undefined ? o.wa : b.wa ? String(b.wa).replace(/[^\d]/g, '') : null, email, aktif, id).run()
     if (!aktif) await cabut(env, id)
     return json({ id })
   }
