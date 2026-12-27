@@ -14,6 +14,7 @@ const ALIAS = [
   [/^\/admin\/matn$/, '/kelas/matn'],
   [/^\/admin\/matn\/(.+)$/, '/kelas/matn/$1'],
   [/^\/pengaturan$/, '/akun'],
+  [/^\/uji$/, '/akun'],
   [/^\/kata\/belajar\/murajaah$/, '/kata/belajar/lanjut'],
 ]
 export const arahkan = (j) => {
@@ -49,7 +50,6 @@ export function lembar(j) {
   if (j === '/sirah/sumber') return { judul: 'Sumber sirah', induk: '/sirah' }
   const sirah = b[0] === 'sirah' && b[1] && perjalanan(b[1])
   if (sirah) return b[2] ? { judul: `Surat ${b[2]}`, induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
-  if (j === '/uji') return { judul: 'Uji rekam (fase 0)', induk: '/akun' }
   if (j === '/koreksi') return { judul: 'Buku koreksi', induk: '/' }
   if (b[0] === 'koreksi' && b[1]) return { judul: 'Hasil koreksi', induk: '/koreksi' }
   if (b[0] === 'ustadz' && b[1] === 'koreksi' && b[2]) return { judul: 'Koreksi setoran', induk: '/' }

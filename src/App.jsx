@@ -22,7 +22,6 @@ import Sirah from './layar/Sirah.jsx'
 import SirahPeta from './layar/SirahPeta.jsx'
 import SirahSumber from './layar/SirahSumber.jsx'
 import SirahSurat from './layar/SirahSurat.jsx'
-import Uji from './layar/Uji.jsx'
 
 const IKON = {
   // Matn: kitab terbuka.
@@ -91,7 +90,6 @@ export default function App() {
                 <Match when={bagianJalur()[0] === 'cek'}><CekBacaan id={bagianJalur()[1]} /></Match>
                 <Match when={jalur() === '/latihan'}><Latihan /></Match>
                 <Match when={jalur() === '/akun'}><Akun /></Match>
-                <Match when={jalur() === '/uji'}><Uji /></Match>
                 <Match when={bagianJalur()[0] === 'kata' && bagianJalur()[1] === 'belajar'}><MufradatPelajaran id={bagianJalur()[2]} /></Match>
                 <Match when={jalur() === '/kata/pilih'}><MufradatPilih /></Match>
                 <Match when={jalur() === '/kata/kenal'}><MufradatKenal /></Match>
