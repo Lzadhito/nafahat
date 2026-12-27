@@ -43,6 +43,13 @@ Sistem SHALL menyediakan satu tombol "Belajar" dan SHALL NOT meminta pengguna me
 - **WHEN** 12 kata atau lebih jatuh tempo, atau semua bagian sudah tuntas
 - **THEN** sesi berisi paling banyak 12 kata lama tanpa kata baru
 
+### Requirement: Bunyi saat belajar
+Pelajaran SHALL memainkan nada pendek yang berbeda untuk jawaban benar, jawaban salah, pasangan yang cocok, dan sesi selesai. Bunyi menyala secara bawaan dan SHALL bisa dimatikan di Pengaturan belajar, per perangkat.
+
+#### Scenario: Bunyi dimatikan
+- **WHEN** pengguna mematikan "Bunyi saat belajar"
+- **THEN** pelajaran berjalan tanpa nada, dan tombol putar bacaan kata tetap berfungsi
+
 ### Requirement: Istiqamah dan susunan halaman
 Halaman Mufradat SHALL menampilkan jumlah hari beruntun yang memenuhi minimal satu pelajaran atau murajaah sebagai ikon api dan angka saja di kiri judul bagian aktif, tanpa XP. Teks ayat bagian aktif SHALL berada dalam kotak yang bisa digulir sendiri, dan kata berikutnya digulirkan agar terlihat. "Kata yang kukenal" lalu tombol Belajar SHALL menjadi dua isi terbawah halaman.
 
