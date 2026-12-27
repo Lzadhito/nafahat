@@ -43,8 +43,8 @@ export default function HariIni() {
         <Show when={tindakan()} fallback={<span class="loading loading-dots" />}>{(d) => (
           <Show when={d().length} fallback={<div class="card bg-base-200"><div class="card-body p-4 text-sm">Tidak ada yang perlu dikerjakan sekarang. Barakallahu fiik.</div></div>}>
             <For each={d()}>{(t, i) => (
-              <button class={`card w-full text-start active:scale-[.99] ${i() === 0 ? 'bg-primary text-primary-content' : 'bg-base-200'}`} onClick={() => buka(t)}>
-                <div class="card-body flex-row items-center gap-3 p-4">
+              <button class={`card w-full text-start active:scale-[.99] ${i() === 0 ? 'amplop' : 'bg-base-200'}`} onClick={() => buka(t)}>
+                <div class={`card-body flex-row items-center gap-3 p-4 ${i() === 0 ? 'tutup-amplop pb-7' : ''}`}>
                   <div class="flex-1 space-y-1">
                     <h2 class={i() === 0 ? 'text-xl font-bold' : 'font-semibold'}>{t.judul}</h2>
                     <p class="text-sm">{t.teks}</p>

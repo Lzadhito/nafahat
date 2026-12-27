@@ -11,6 +11,9 @@ importers:
       '@fontsource-variable/nunito':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/gloock':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@solidjs/web':
         specifier: 2.0.5
         version: 2.0.5(solid-js@2.0.5)
@@ -361,6 +364,9 @@ packages:
 
   '@fontsource-variable/nunito@5.3.1':
     resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
+
+  '@fontsource/gloock@6.0.0':
+    resolution: {integrity: sha512-zSyCOrd15rwNNJM1blPDBEmHiSJ30TGiUewlA1tY1ODgkLQmZpfHgN3BkFhY2E6HtnhbKHC1XhAi1zvRO6KDpA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1753,6 +1759,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/nunito@5.3.1': {}
+
+  '@fontsource/gloock@6.0.0': {}
 
   '@img/colour@1.1.0': {}
 

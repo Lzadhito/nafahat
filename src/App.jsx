@@ -32,8 +32,8 @@ function PilihTampilan() {
   const pilih = (murid) => { setTampilMurid(murid); pergi('/') }
   return (
     <div class="join shrink-0" role="group" aria-label="Tampilan">
-      <button class={`btn btn-xs join-item ${tampilMurid() ? 'btn-primary' : 'btn-ghost border border-base-300'}`} aria-pressed={tampilMurid()} onClick={() => pilih(true)}>Murid</button>
-      <button class={`btn btn-xs join-item ${tampilMurid() ? 'btn-ghost border border-base-300' : 'btn-primary'}`} aria-pressed={!tampilMurid()} onClick={() => pilih(false)}>Admin</button>
+      <button class={`btn btn-xs join-item ${tampilMurid() ? 'btn-primary' : 'btn-ghost border border-[var(--biru-tepi)]'}`} aria-pressed={tampilMurid()} onClick={() => pilih(true)}>Murid</button>
+      <button class={`btn btn-xs join-item ${tampilMurid() ? 'btn-ghost border border-[var(--biru-tepi)]' : 'btn-primary'}`} aria-pressed={!tampilMurid()} onClick={() => pilih(false)}>Admin</button>
     </div>
   )
 }
@@ -41,8 +41,8 @@ function PilihTampilan() {
 /** Lembar layar penuh: judul + tombol tutup di atas, tanpa tab bawah. */
 function Lembar(props) {
   return (
-    <div class="lembar mx-auto min-h-dvh max-w-xl">
-      <header class="kepala-lembar sticky top-0 z-30 flex items-center gap-2 border-b-2 border-base-300 bg-base-100/95 px-2 backdrop-blur">
+    <div class="lembar kertas mx-auto min-h-dvh max-w-xl">
+      <header class="kepala-lembar sticky top-0 z-30 flex items-center gap-2 bg-secondary px-2 text-secondary-content">
         <button class="btn btn-ghost btn-circle" aria-label="Tutup" onClick={() => pergi(props.info.induk)}>✕</button>
         <h1 class="font-semibold">{props.info.judul}</h1>
       </header>
@@ -58,15 +58,15 @@ export default function App() {
       <Show when={saya()} fallback={<Masuk galat={galatMasuk()} />}>
         {(orang) => (
           <Show when={lembar(jalur())} fallback={
-            <div class="mx-auto max-w-xl p-3 pb-24 pt-[max(.75rem,env(safe-area-inset-top))]">
-              <header class="mb-3 flex items-center justify-between gap-2">
+            <div class="mx-auto flex min-h-dvh max-w-xl flex-col pt-[max(.75rem,env(safe-area-inset-top))]">
+              <header class="mb-3 flex items-center justify-between gap-2 px-4">
                 <h1 class="merek text-2xl">Nafahat</h1>
                 <div class="flex min-w-0 items-center gap-2">
                   <Show when={bisaTampilMurid(orang())}><PilihTampilan /></Show>
-                  <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-base-300" onClick={() => pergi('/akun')} aria-label="Akun dan pengaturan"><span class="truncate">{orang().nama}</span> ⚙︎</button>
+                  <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-[var(--biru-tepi)]" onClick={() => pergi('/akun')} aria-label="Akun dan pengaturan"><span class="truncate">{orang().nama}</span> ⚙︎</button>
                 </div>
               </header>
-              <main>
+              <main class="kertas surat flex-1 p-4 pb-28">
                 <Switch fallback={<HariIni />}>
                   <Match when={jalur() === '/kata'}><Mufradat /></Match>
                 </Switch>
