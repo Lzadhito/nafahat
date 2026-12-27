@@ -118,4 +118,4 @@ Tautan pribadi (`buat-admin.mjs`, `isi-demo`) hanya berlaku di lokal, yaitu saat
 
 ## Lisensi
 
-GPL-3.0-atau-lebih-baru (`LICENSE`). Teks Al-Qur'an: Tanzil Quran Text (Simple) © Tanzil.net, CC BY 3.0, tanpa ubahan, https://tanzil.net (`data/quran/LICENSE-tanzil.txt`). Encoder MP3: lamejs (LGPL-3.0).
+GPL-3.0-atau-lebih-baru (`LICENSE`). Teks Al-Qur'an: Tanzil Quran Text (Simple) © Tanzil.net, CC BY 3.0, tanpa ubahan, https://tanzil.net (`data/quran/LICENSE-tanzil.txt`). Kutipan tafsir di `data/mufradat/pahami.json` berasal dari Tafsīr Ijmāliyy 30 Juz (Nur Fajri Romadhon), hanya untuk pemakaian non-komersial, dan tidak termasuk GPL. Encoder MP3: lamejs (LGPL-3.0).

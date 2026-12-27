@@ -43,6 +43,17 @@ Sistem SHALL menyediakan satu tombol "Belajar" dan SHALL NOT meminta pengguna me
 - **WHEN** 12 kata atau lebih jatuh tempo, atau semua bagian sudah tuntas
 - **THEN** sesi berisi paling banyak 12 kata lama tanpa kata baru
 
+### Requirement: Pahami Surah
+Untuk surah yang punya bahan tafsir ringkas, sistem SHALL menawarkan sesi "Pahami Surah" sesudah mufradat surah itu tuntas: bacaan pendek berisi ayat dan kutipan tafsir, masing-masing diikuti satu soal makna, lalu pesan surah. Kutipan MUST disalin apa adanya dengan nama buku dan nomor halaman. Bahan yang disusun AI (judul, soal, rangkuman) MUST disebutkan sebagai bantuan AI.
+
+#### Scenario: Surah tuntas
+- **WHEN** mufradat An-Naba' tuntas dan soal maknanya belum semua dijawab
+- **THEN** tombol "Belajar" membuka Pahami Surah An-Naba' sebelum pelajaran berikutnya
+
+#### Scenario: Soal makna salah
+- **WHEN** pengguna salah menjawab soal makna
+- **THEN** soal itu diulang di akhir sesi, lalu muncul lagi tiga hari kemudian di antara latihan mufradat sampai dijawab benar
+
 ### Requirement: Bunyi saat belajar
 Pelajaran SHALL memainkan nada pendek yang berbeda untuk jawaban benar, jawaban salah, pasangan yang cocok, dan sesi selesai. Bunyi menyala secara bawaan dan SHALL bisa dimatikan di Pengaturan belajar, per perangkat.
 

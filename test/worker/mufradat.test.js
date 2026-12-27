@@ -140,3 +140,19 @@ describe('Kartu Kata dan kata bonus', () => {
     expect(await minta()).toEqual([])
   })
 })
+
+describe('Pahami Surah', () => {
+  it('menyimpan soal makna: salah dijadwalkan ulang, benar selesai; id asing dan jawaban terlambat diabaikan', async () => {
+    const lalu = new Date(Date.now() - 3600000).toISOString()
+    await selesai(korea, { jenis: 'murajaah', kata: [], pahami: [{ id: '78-1', benar: false }, { id: '78-2', benar: true }, { id: 'asing', benar: true }] })
+    const s = await saya(korea)
+    expect(Object.keys(s.pahami).sort()).toEqual(['78-1', '78-2'])
+    expect(s.pahami['78-2']).toBeNull()
+    expect(s.pahami['78-1'] > s.hari_ini).toBe(true)
+    await selesai(korea, { waktu: lalu, jenis: 'murajaah', kata: [], pahami: [{ id: '78-1', benar: true }] })
+    expect((await saya(korea)).pahami['78-1']).toBe(s.pahami['78-1'])
+    await selesai(korea, { jenis: 'murajaah', kata: [], pahami: [{ id: '78-1', benar: true }] })
+    expect((await saya(korea)).pahami['78-1']).toBeNull()
+    expect((await saya(ustadz)).pahami).toEqual({})
+  })
+})

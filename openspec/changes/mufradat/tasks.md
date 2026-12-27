@@ -12,3 +12,5 @@
 - [ ] 7. Lanjutan (belum dibuat): cek cepat Al-Fatihah saat onboarding, laporan arti kurang tepat
 - [x] 8. Kartu Kata (`src/komponen/KartuKata.jsx`, `GET /api/mufradat/kartu/:lokasi`): akar dan sampai 3 contoh di ayat lain; kata seakar dan contoh ayat ditanyakan di dalam pelajaran (soal E10, `GET /api/mufradat/bonus`). Indeks akar `worker/data/akar.js` dibuat oleh `scripts/buat-akar.mjs`
 - [x] 9. Beda kata yang mirip di Kartu Kata dan soal E9 di akhir sesi (`src/lib/mufradat/mirip.js`, `src/komponen/KataMirip.jsx`, data `data/mufradat/pasangan.json`): 23 pasangan Juz 30 dengan kutipan Tafsir Al-Mukhtashar
+- [x] 11. Pahami Surah untuk An-Naba' dan An-Nazi'at (`data/mufradat/pahami.json`, `src/lib/mufradat/pahami.js`, `src/komponen/PahamiSurah.jsx`, migrasi `0012_mufradat_pahami.sql`)
+- [ ] 12. Ustadz memeriksa judul, soal, dan rangkuman Pahami Surah (butuh manusia)
