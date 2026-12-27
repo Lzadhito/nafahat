@@ -60,7 +60,7 @@ export default function App() {
           <Show when={lembar(jalur())} fallback={
             <div class="mx-auto max-w-xl p-3 pb-24 pt-[max(.75rem,env(safe-area-inset-top))]">
               <header class="mb-3 flex items-center justify-between gap-2">
-                <h1 class="merek text-2xl">Nafahat</h1>
+                <h1 class="merek flex shrink-0 items-center gap-1.5 text-2xl"><img src="/ikon.svg" alt="" class="size-8" />Nafahat</h1>
                 <div class="flex min-w-0 items-center gap-2">
                   <Show when={bisaTampilMurid(orang())}><PilihTampilan /></Show>
                   <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-base-300" onClick={() => pergi('/akun')} aria-label="Akun dan pengaturan"><span class="truncate">{orang().nama}</span> ⚙︎</button>
