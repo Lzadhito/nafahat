@@ -16,6 +16,7 @@ import { AKAR } from '../worker/data/akar.js'
 import PASANGAN from '../data/mufradat/pasangan.json' with { type: 'json' }
 import { bagianKata, satuanSurah } from '../src/lib/mufradat/urai.js'
 import { tempelUrai } from '../worker/urai.js'
+import { NADA } from '../src/lib/bunyi.js'
 import { kerangka } from '../src/lib/mufradat/kata.js'
 import { chromium } from './pw.mjs'
 
@@ -37,7 +38,9 @@ function dataUji(surah) {
   const m = getSurahMeta(surah)
   const ayat = []
   for (let a = 1; a <= m.ayahCount; a++) {
-    const kata = tanzil[m.firstAyahId + a - 2].split(' ').map((ar, i) => {
+    // Tanzil menulis basmalah di awal ayat 1; Quran Foundation tidak, jadi dilepas supaya nomor katanya sama.
+    const teks = tanzil[m.firstAyahId + a - 2].split(' ').slice(a === 1 && ![1, 9].includes(surah) ? 4 : 0)
+    const kata = teks.map((ar, i) => {
       const k = kerangka(ar)
       if (!artiKe.has(k)) artiKe.set(k, `arti uji ${artiKe.size + 1}`)
       return { p: i + 1, ar, arti: artiKe.get(k) }
@@ -73,6 +76,12 @@ for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok
 
 const browser = await chromium.launch()
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
+// Catat frekuensi setiap nada yang dimainkan, supaya bunyi bisa diperiksa tanpa pengeras suara.
+await ctx.addInitScript(() => {
+  window.nada = []
+  const mulai = OscillatorNode.prototype.start
+  OscillatorNode.prototype.start = function (...a) { window.nada.push(this.frequency.value); return mulai.apply(this, a) }
+})
 const halaman = await ctx.newPage()
 const p = halaman
 p.setDefaultTimeout(10000)
@@ -204,6 +213,9 @@ try {
   catat(xp === '+10 XP', 'satu jawaban salah: XP tanpa bonus', xp)
   catat(jenis.has('Di ayat lain, apa arti kata yang ditandai?') && jenis.has('Kata seakar baru'), 'pelajaran menanyakan contoh di ayat lain dan kata seakar baru')
   catat(await p.getByText('kata seakar baru', { exact: true }).count() === 2, 'hasil: 2 kata seakar ikut dipelajari')
+  const nada = await p.evaluate(() => window.nada.splice(0).map(Math.round))
+  const kali = (jenis) => { const f = NADA[jenis].map((n) => Math.round(n.f)); return nada.filter((_, i) => f.every((x, j) => nada[i + j] === x)).length }
+  catat(kali('benar') >= 5 && kali('salah') === 1 && kali('cocok') >= 1 && kali('selesai') === 1, 'bunyi: benar, salah, cocok, dan selesai terdengar', ['benar', 'salah', 'cocok', 'selesai'].map((j) => `${j} ${kali(j)}×`).join(', '))
   await foto('9-selesai')
   await p.getByRole('button', { name: /^Buka kartu kata/ }).first().click()
   await p.getByRole('dialog').getByText(/^Akar/).waitFor()
@@ -238,8 +250,15 @@ try {
     }
   })
   catat(Object.values(letak).every(Boolean), 'kotak ayat bergulir sendiri; istiqamah di kiri judul; Kata yang kukenal lalu Belajar paling bawah', JSON.stringify(letak))
+  await p.getByRole('button', { name: 'Pengaturan belajar' }).click()
+  const sakelar = p.getByRole('checkbox', { name: /Bunyi saat belajar/ })
+  const bawaan = await sakelar.isChecked()
+  await sakelar.click()
+  await foto('19-pengaturan-bunyi')
+  await p.getByRole('button', { name: 'Tutup' }).click()
   await p.getByRole('button', { name: 'Belajar', exact: true }).click()
   await jalaniPelajaran()
+  catat(bawaan && await p.evaluate(() => window.nada.length) === 0, 'bunyi menyala secara bawaan; setelah dimatikan pelajaran 2 tanpa nada')
   catat(await p.locator('ul > li .arab-quran').count() === 8, 'tombol Belajar: 4 kata baru disisipi 4 kata lama')
   catat(await p.getByText('+15 XP').isVisible(), 'pelajaran tanpa salah: bonus XP')
   await p.getByRole('button', { name: 'Lanjut' }).click()
@@ -294,7 +313,7 @@ try {
   await p.getByRole('button', { name: 'Belajar', exact: true }).click()
   const jenis112 = await jalaniPelajaran()
   const baru112 = (await p.locator('ul > li').allInnerTexts()).slice(0, 4).join(' ')
-  catat(jenis112.has('Kata baru') && /berkata/.test(baru112) && !/Allah/.test(baru112), 'Al-Ikhlas: pelajaran per kata inti, tanpa mengulang yang sudah dikenal', awal112)
+  catat(jenis112.has('Kata baru') && /berkata/.test(baru112) && !/Allah|arti uji/.test(baru112), 'Al-Ikhlas: pelajaran per kata inti, tanpa mengulang yang sudah dikenal', awal112)
   await foto('21-al-ikhlas')
   await p.getByRole('button', { name: 'Lanjut' }).click()
   await p.locator('.mushaf .mkata-selesai').first().waitFor()
@@ -311,6 +330,7 @@ try {
   // Tes penempatan (pengguna baru): jawab semua benar → Al-Fatihah dilewati.
   const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
   const p2 = await ctx2.newPage()
+  p2.setDefaultTimeout(10000)
   p2.on('pageerror', (e) => { galatHalaman.push(e.message); console.log('  [pageerror]', e.message, e.stack?.split('\n').slice(0, 4).join(' / ')) })
   await p2.goto(`${ALAMAT}/#t=tautan-ani`)
   await p2.getByRole('button', { name: /Mufradat/ }).click()

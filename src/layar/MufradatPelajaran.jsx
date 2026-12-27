@@ -5,6 +5,7 @@ import KartuKata from '../komponen/KartuKata.jsx'
 import SoalMirip from '../komponen/SoalMirip.jsx'
 import UraiKata from '../komponen/UraiKata.jsx'
 import { pergi } from '../rute.js'
+import { bunyikan } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT, jatuhTempoHariIni, jumlahSisipan, lulusPenempatan, pilihLama, TINGKAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
 import { cocokKetik } from '../lib/mufradat/kata.js'
@@ -36,7 +37,8 @@ function SoalPasangan(props) {
     if (k === kunci) {
       const baru = new Set(cocok()); baru.add(kunci); setCocok(baru); setKiri(null)
       if (baru.size === props.soal.pasangan.length) props.selesai(salah.size === 0, [...salah])
-    } else { salah.add(k); setKedip(kunci); setTimeout(() => setKedip(null), 400) }
+      else bunyikan('cocok')
+    } else { salah.add(k); bunyikan('salah'); setKedip(kunci); setTimeout(() => setKedip(null), 400) }
   }
   return (
     <div class="grid grid-cols-2 gap-3">
@@ -203,6 +205,7 @@ export default function MufradatPelajaran(props) {
     if (!s.ulang && !s.tanpaNilai) catatan.push({ kunci: s.kunci, benar, salahKunci })
     if (!benar && !s.ulang && sesi().jenis !== 'penempatan') setSesi({ ...sesi(), soal: [...sesi().soal, { ...s, ulang: true }] })
     setCek(benar ? 'benar' : 'salah')
+    bunyikan(benar ? 'benar' : 'salah')
   }
   function periksa() {
     const s = soal()
@@ -215,6 +218,7 @@ export default function MufradatPelajaran(props) {
   function lanjut() {
     setJawab(null); setKetik(''); setSusun([]); setCek(null)
     if (no() + 1 < sesi().soal.length) { setNo(no() + 1); return }
+    bunyikan('selesai')
     const per = hasilPerKata(catatan)
     const kata = sesi().target.map((k) => ({ kunci: k.kunci, lokasi: k.lokasi, benar: per[k.kunci] ?? true }))
     const xp = catatSelesai({ jenis: sesi().jenis, pelajaran: sesi().pelajaran, bagian_tuntas: sesi().bagianTuntas, kata }, saya().zona)

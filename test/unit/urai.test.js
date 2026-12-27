@@ -131,12 +131,10 @@ describe('Belajar per kata inti', () => {
   })
   it('semua surah: seluruh jalur bisa dituntaskan, dan tiap soal pilihan punya satu jawaban benar', () => {
     const kata = {}, surah = new Map()
-    let sesi = 0
     for (const b of jalurBawaan()) {
       if (!surah.has(b.surah)) { const d = surahUji(b.surah); surah.set(b.surah, { d, kolam: satuanSurah(d) }) }
       const { d, kolam } = surah.get(b.surah)
       const daftar = jalani(d, b, kata)
-      sesi += daftar.length
       for (const p of [daftar[0], daftar.at(-1)]) for (const s of p ? susunLatihan({ pelajaran: p, data: d, kolam }) : []) {
         if (s.jenis === 'E2') expect(s.pilihan.filter((o) => maknaArti(o).some((m) => maknaArti(s.benar).includes(m))), `${p.id} ${s.kata.ar}`).toEqual([s.benar])
         if (s.jenis === 'E2' || s.jenis === 'E3') expect(s.pilihan.length, `${p.id} ${s.kata.ar}`).toBe(4)
@@ -146,7 +144,6 @@ describe('Belajar per kata inti', () => {
     }
     expect(Object.keys(kata).filter((k) => k.startsWith('inti|'))).toHaveLength(Object.keys(INTI.kata).length)
     expect(Object.keys(kata).every((k) => k.length <= 200)).toBe(true) // batas server
-    console.log(`${sesi} pelajaran, ${Object.keys(kata).length} satuan`)
   }, 60000)
   it('kata gabungan yang dulu dipelajari utuh kini ditanyakan kata intinya dengan kunci lama', () => {
     const lama = kataSurah(data).find((k) => k.lokasi === '1:5:3')

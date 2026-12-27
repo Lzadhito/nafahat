@@ -24,8 +24,12 @@ const bacaKata = (isi) => isi.split('/').map((b) => {
   return hasil
 })
 
-/** Uraian satu surah: [ayat][kata], keduanya mulai dari 0. */
-export const uraiSurah = (surah) => ayatUrai(surah).map((x) => x.split(' ').map(bacaKata))
+/** Uraian satu surah: [ayat][kata], keduanya mulai dari 0. Kata yang sama hanya dibaca sekali (hemat waktu CPU Worker di surah panjang). */
+export function uraiSurah(surah) {
+  const ada = new Map()
+  const baca = (isi) => { let u = ada.get(isi); if (!u) ada.set(isi, u = bacaKata(isi)); return u }
+  return ayatUrai(surah).map((x) => x.split(' ').map(baca))
+}
 
 /** Uraian satu kata; null bila tidak ada. */
 export function uraiKata(surah, a, p) {

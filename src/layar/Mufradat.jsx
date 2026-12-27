@@ -1,6 +1,7 @@
 import { createEffect, createMemo, createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import KartuKata from '../komponen/KartuKata.jsx'
+import { bunyikan, bunyiNyala, setBunyi } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
 import { keadaanBagian } from '../lib/mufradat/pelajaran.js'
@@ -20,6 +21,7 @@ export function AturMufradat(props) {
   const p = ringkasan()?.profil
   const [target, setTarget] = createSignal(p?.target ?? 'rutin')
   const [dengar, setDengar] = createSignal(p?.dengar ?? false)
+  const [bunyi, pilihBunyi] = createSignal(bunyiNyala())
   const [galat, setGalat] = createSignal(null)
   const [simpan, setSimpan] = createSignal(false)
   async function kirimAtur() {
@@ -42,6 +44,10 @@ export function AturMufradat(props) {
       <label class="flex items-center justify-between gap-3">
         <span><b>Latihan dengar</b><br /><span class="text-sm opacity-70">Dengarkan bacaan kata, lalu pilih artinya. Tidak ada latihan berbicara.</span></span>
         <input type="checkbox" class="toggle toggle-primary" checked={dengar()} onChange={(e) => setDengar(e.currentTarget.checked)} />
+      </label>
+      <label class="flex items-center justify-between gap-3">
+        <span><b>Bunyi saat belajar</b><br /><span class="text-sm opacity-70">Nada pendek saat jawaban diperiksa dan pelajaran selesai. Langsung berlaku di perangkat ini.</span></span>
+        <input type="checkbox" class="toggle toggle-primary" checked={bunyi()} onChange={(e) => { const nyala = e.currentTarget.checked; pilihBunyi(nyala); setBunyi(nyala); bunyikan('benar') }} />
       </label>
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <button class="btn btn-primary w-full" disabled={simpan()} onClick={kirimAtur}>{props.tombol ?? 'Simpan'}</button>
