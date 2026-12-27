@@ -2,17 +2,19 @@
 
 Isi oleh Dito. Pakai **rekaman contoh** (mis. membaca teks bebas), bukan rekaman peserta.
 
+> Halaman uji rekam (`#/uji`) sudah dihapus (27 Des 2026). Langkah di bawah sekarang dijalankan di layar **Setor** dengan akun peserta yang punya tugas; ustadz memutarnya di layar koreksi. Aplikasi memilih sendiri cara B, atau cara A bila browser tidak mendukung B, jadi baris cara yang tidak terpilih cukup diisi –.
+
 ## Cara menguji satu sel
 
 1. Buka tautan uji di cara buka yang diuji:
    - **Browser biasa:** salin tautan ke Safari (iPhone) atau Chrome (Android).
    - **Browser di dalam WhatsApp:** kirim tautan ke diri sendiri di WhatsApp, ketuk tautannya.
    - **Ikon layar utama:** iPhone: Safari > Bagikan > Tambah ke Layar Utama. Android: Chrome > ⋮ > Tambahkan ke layar utama / Instal aplikasi. Buka dari ikon; bila diminta token, tempel token dari tautan uji (bagian sesudah `#t=`).
-2. Pilih "Dibuka dari" sesuai cara buka, lalu pilih Cara A atau Cara B.
+2. Buka tab Matn, lalu layar Setor.
 3. **Rekam 10 menit** tanpa jeda (cukup letakkan HP sambil membaca atau memutar suara). Di tengahnya, sekali: tekan Jeda lalu Lanjut.
-4. **Putus sinyal:** ketuk Kirim, lalu segera nyalakan mode pesawat 5–10 detik, matikan lagi. Tunggu sampai "Terkirim utuh". Bila muncul "Belum terkirim", ketuk Kirim lagi; catat.
+4. **Putus sinyal:** ketuk Kirim, lalu segera nyalakan mode pesawat 5–10 detik, matikan lagi. Tunggu sampai "Terkirim". Bila muncul "Belum terkirim", ketuk Kirim lagi; catat.
 5. **Gangguan telepon** (rekaman terpisah, cukup 1–2 menit): saat merekam, minta orang menelepon atau kunci layar. Kembali ke halaman, ketuk "Lanjutkan merekam", rekam sebentar, Selesai, Kirim.
-6. **Putar silang:** di HP jenis lain (iPhone ↔ Android), buka tautan uji, bagian "Rekaman di server" > Putar. Putar dari awal, geser ke menit 8 (atau "Uji geser ke 90%"), ganti kecepatan 1,5x, dengarkan sampai akhir.
+6. **Putar silang:** di HP jenis lain (iPhone ↔ Android), masuk sebagai ustadz, buka setoran itu lewat Mulai koreksi. Putar dari awal, geser ke menit 8, ganti kecepatan 1,5x, dengarkan sampai akhir.
 
 Isi sel dengan ✅ (lolos), ❌ (gagal, tulis singkat apa yang terjadi), atau – (tidak bisa diuji).
 

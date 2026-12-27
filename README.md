@@ -1,6 +1,6 @@
 # Nafahat · Setoran Matn
 
-PWA setoran bacaan matn Al-'Aqidah Al-Wasithiyyah, kartu koreksi, dan latihan harian. Rencana dan spesifikasi per fase ada di `openspec/changes/`. Halaman uji rekam fase 0 ada di `#/uji` setelah masuk.
+PWA setoran bacaan matn Al-'Aqidah Al-Wasithiyyah, kartu koreksi, dan latihan harian. Rencana dan spesifikasi per fase ada di `openspec/changes/`.
 
 Teknologi: Solid 2 + daisyUI 5 (Tailwind 4, Vite 8), Cloudflare Worker + D1 (paket gratis), Vitest, pnpm.
 
@@ -45,12 +45,12 @@ Teks "Kitab Contoh" adalah **pengganti**, bukan matn: tiap kata satu huruf diula
 
 ```sh
 pnpm test                          # uji unit (pencocokan, penyimpanan) + uji Worker (API, hak akses, putus sinyal)
-pnpm build && pnpm test:e2e        # Chromium headless + mikrofon palsu melawan wrangler dev lokal
+pnpm build && pnpm test:e2e        # rekam di layar Setor (cara A dan B): jeda, latar belakang, muat ulang, putus sinyal; ustadz memutar
 pnpm build && pnpm test:alur        # alur penuh di Chromium: admin → ustadz menugaskan → setor → koreksi ketuk kata → kartu → latihan
 pnpm test:e2e -- --menit 10        # ditambah rekaman 10 menit cara A dan B (±12 menit)
 ```
 
-Uji e2e menyiapkan database lokal dengan tiga orang contoh (sesi `sesi-dito`, `sesi-ustadz`, `sesi-lain`). Butuh `ffmpeg`/`ffprobe` dan Playwright (dipakai dari instalasi global bila tidak ada di proyek).
+Uji e2e menghapus database lokal lalu mengisinya dengan tiga orang contoh (sesi `sesi-dito`, `sesi-ustadz`, `sesi-lain`). Butuh `ffmpeg`/`ffprobe` dan Playwright (dipakai dari instalasi global bila tidak ada di proyek).
 
 ## Pencocokan ayat (gerbang fase 0 b)
 
@@ -118,11 +118,11 @@ Tautan pribadi (`buat-admin.mjs`, `isi-demo`) hanya berlaku di lokal, yaitu saat
 
 ## Struktur
 
-- `src/` halaman uji (Solid), `src/lib/rekam/` perekam A/B, penyimpanan IndexedDB, antrean unggah
+- `src/` aplikasi (Solid), `src/lib/rekam/` perekam A/B, penyimpanan IndexedDB, antrean unggah
 - `src/lib/matn/` normalisasi, pembaca turath, penyejajaran, laporan
 - `worker/` Worker API + migrasi D1 (`utama` untuk metadata, `audio` untuk potongan ≤512 KB)
 - `data/quran/` sidik dan lisensi Tanzil, jumlah ayat per surah; `data/matn/` kunci uji dan nama surah
-- `docs/fase0/hasil-uji.md` matriks uji HP asli
+- `docs/fase0/hasil-uji.md` matriks uji HP asli (lewat layar Setor)
 
 ## Lisensi
 

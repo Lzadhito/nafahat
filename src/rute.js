@@ -17,6 +17,7 @@ const ALIAS = [
   [/^\/admin\/matn$/, '/kelas/matn'],
   [/^\/admin\/matn\/(.+)$/, '/kelas/matn/$1'],
   [/^\/pengaturan$/, '/akun'],
+  [/^\/uji$/, '/akun'],
   [/^\/kata\/belajar\/murajaah$/, '/kata/belajar/lanjut'],
 ]
 /** Pilihan ayat pada jalur /tilawah/<surah>/<dari>-<sampai>[/<ayat pertama surat>]. */
@@ -59,7 +60,6 @@ export function lembar(j) {
   if (j === '/tilawah/sumber') return { judul: 'Sumber tafsir', induk: '/tilawah' }
   const ayat = pilihanJalur(j)
   if (ayat) return { judul: `${namaSurah(ayat.s)} ${rentang(ayat.a, ayat.b)}`, induk: b[3] ? jalurPilihan(ayat) : '/tilawah' }
-  if (j === '/uji') return { judul: 'Uji rekam (fase 0)', induk: '/akun' }
   if (j === '/koreksi') return { judul: 'Buku koreksi', induk: '/' }
   if (b[0] === 'koreksi' && b[1]) return { judul: 'Hasil koreksi', induk: '/koreksi' }
   if (b[0] === 'ustadz' && b[1] === 'koreksi' && b[2]) return { judul: 'Koreksi setoran', induk: '/' }

@@ -19,6 +19,7 @@ describe('Router: sedikit layar untuk HP', () => {
     expect(rute.arahkan('/admin/matn')).toBe('/kelas/matn')
     expect(rute.arahkan('/admin/matn/h1')).toBe('/kelas/matn/h1')
     expect(rute.arahkan('/pengaturan')).toBe('/akun')
+    expect(rute.arahkan('/uji')).toBe('/akun')
     for (const tetap of ['/setor', '/latihan', '/koreksi/k1', '/ustadz/koreksi/k1', '/']) expect(rute.arahkan(tetap)).toBe(tetap)
   })
   it('kerja fokus dibuka sebagai lembar layar penuh dengan induk yang benar', () => {

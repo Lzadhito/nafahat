@@ -1,4 +1,4 @@
-// Info perangkat untuk laporan uji fase 0.
+// Info perangkat yang ikut dikirim bersama rekaman setoran.
 export function infoPerangkat() {
   const ua = navigator.userAgent
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
@@ -6,7 +6,7 @@ export function infoPerangkat() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
   const browser = /CriOS/.test(ua) ? 'Chrome iOS' : /FxiOS/.test(ua) ? 'Firefox iOS' : /SamsungBrowser/.test(ua) ? 'Samsung Internet'
     : /Edg/.test(ua) ? 'Edge' : /Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'lain'
-  // Browser di dalam WhatsApp tidak selalu bisa dikenali dari user agent; penguji memilihnya sendiri.
+  // Browser di dalam WhatsApp tidak selalu bisa dikenali dari user agent, jadi ini hanya tebakan.
   const wa = /WhatsApp/i.test(ua) || (android && /; wv\)/.test(ua))
   return {
     os: ios ? 'iOS' : android ? 'Android' : 'lain',
@@ -15,5 +15,3 @@ export function infoPerangkat() {
     ua,
   }
 }
-
-export const CARA_BUKA = { browser: 'Browser biasa', whatsapp: 'Browser di dalam WhatsApp', ikon: 'Ikon layar utama' }
