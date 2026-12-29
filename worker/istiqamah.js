@@ -1,9 +1,8 @@
 // Hari belajar untuk Istiqamah (aplikasi habit): tanggal ada pelajaran mufradat dan tanggal ada surat sirah yang selesai.
 // Pemanggil masuk di Istiqamah, bukan di sini. Tokennya diperiksa ke Supabase Istiqamah, lalu email Google-nya dicocokkan dengan orang.email.
 import { tambahHari, tanggalLokal } from '../src/lib/waktu.js'
-import { galat, json, sekarang } from './util.js'
+import { galat, json } from './util.js'
 
-const MAKS_HARI = 31
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization', 'access-control-allow-methods': 'GET, OPTIONS' }
 const denganCors = (res) => { for (const [k, v] of Object.entries(CORS)) res.headers.set(k, v); return res }
 
@@ -17,12 +16,13 @@ export async function emailIstiqamah(env, otorisasi, ambil = fetch) {
   return google?.email_verified === true && typeof google.email === 'string' ? google.email.toLowerCase() : null
 }
 
-/** { arabic, sirah }: daftar tanggal lokal orang itu sejak `sejak`. Kosong bila emailnya belum punya akun di sini. */
+const tanggalSah = (t) => /^\d{4}-\d{2}-\d{2}$/.test(t ?? '') && !Number.isNaN(Date.parse(`${t}T00:00:00Z`))
+
+/** { arabic, sirah }: daftar tanggal lokal orang itu sejak `sejak`; tanpa `sejak`, seluruh riwayatnya (untuk pindahan pertama ke Istiqamah). Kosong bila emailnya belum punya akun di sini. */
 export async function hariBelajar(env, email, sejak) {
   const o = await env.UTAMA.prepare('SELECT id, zona FROM orang WHERE email = ? AND aktif = 1').bind(email).first()
   if (!o) return { arabic: [], sirah: [] }
-  const awal = tambahHari(tanggalLokal(sekarang(), o.zona), -MAKS_HARI)
-  const mulai = /^\d{4}-\d{2}-\d{2}$/.test(sejak ?? '') && sejak > awal ? sejak : awal
+  const mulai = tanggalSah(sejak) ? sejak : '0001-01-01'
   const [kata, surat] = await env.UTAMA.batch([
     env.UTAMA.prepare("SELECT DISTINCT tanggal FROM mufradat_riwayat WHERE orang_id = ? AND tanggal >= ? AND jenis IN ('pelajaran', 'murajaah') ORDER BY tanggal").bind(o.id, mulai),
     // `waktu` instan UTC: ambil sehari lebih awal, lalu saring menurut tanggal lokal.

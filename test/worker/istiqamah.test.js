@@ -18,18 +18,25 @@ beforeAll(async () => {
   const surat = (orang, id, waktu) => env.UTAMA.prepare('INSERT INTO sirah_surat (orang_id, surat, waktu) VALUES (?, ?, ?)').bind(orang, id, waktu)
   await env.UTAMA.batch([
     riwayat('i1', 'dito', hari(-2), 'pelajaran'), riwayat('i2', 'dito', hari(-2), 'murajaah'), riwayat('i3', 'dito', hari(0), 'murajaah'),
-    riwayat('i4', 'dito', hari(-60), 'pelajaran'), riwayat('i5', 'lain', hari(-1), 'pelajaran'),
+    riwayat('i4', 'dito', hari(-60), 'pelajaran'), riwayat('i6', 'dito', hari(-400), 'pelajaran'), riwayat('i5', 'lain', hari(-1), 'pelajaran'),
     // 16.00 UTC masih hari yang sama di Jakarta, tetapi sudah esoknya di Seoul.
-    surat('dito', 'hijrah-1', `${hari(-3)}T16:00:00.000Z`), surat('dito', 'hijrah-2', `${hari(-3)}T16:30:00.000Z`), surat('korea', 'hijrah-1', `${hari(-3)}T16:00:00.000Z`),
+    surat('dito', 'wahyu-1', `${hari(-200)}T03:00:00.000Z`), surat('dito', 'hijrah-1', `${hari(-3)}T16:00:00.000Z`), surat('dito', 'hijrah-2', `${hari(-3)}T16:30:00.000Z`), surat('korea', 'hijrah-1', `${hari(-3)}T16:00:00.000Z`),
   ])
 })
 
 describe('Hari belajar untuk Istiqamah', () => {
   it('memberi tiap tanggal sekali, menurut zona orangnya, dan hanya miliknya', async () => {
-    expect(await hariBelajar(env, 'dito@contoh.id', null)).toEqual({ arabic: [hari(-2), hari(0)], sirah: [hari(-3)] })
+    expect(await hariBelajar(env, 'dito@contoh.id', hari(-14))).toEqual({ arabic: [hari(-2), hari(0)], sirah: [hari(-3)] })
     expect(await hariBelajar(env, 'kim@contoh.id', null)).toEqual({ arabic: [], sirah: [hari(-2)] })
     expect(await hariBelajar(env, 'dito@contoh.id', hari(-1))).toEqual({ arabic: [hari(0)], sirah: [] })
     expect(await hariBelajar(env, 'siapa@contoh.id', null)).toEqual({ arabic: [], sirah: [] })
+  })
+  it('tanpa tanggal awal memberi seluruh riwayat; tanggal awal yang lama tidak dipotong', async () => {
+    const semua = { arabic: [hari(-400), hari(-60), hari(-2), hari(0)], sirah: [hari(-200), hari(-3)] }
+    expect(await hariBelajar(env, 'dito@contoh.id', null)).toEqual(semua)
+    expect(await hariBelajar(env, 'dito@contoh.id', hari(-400))).toEqual(semua)
+    expect(await hariBelajar(env, 'dito@contoh.id', hari(-60))).toEqual({ arabic: semua.arabic.slice(1), sirah: [hari(-3)] })
+    expect(await hariBelajar(env, 'dito@contoh.id', '2026-99-99')).toEqual(semua)
   })
   it('hanya menerima email Google yang terverifikasi', async () => {
     const ambil = jawab(200, google({ email: 'Dito@Contoh.id', email_verified: true }))
