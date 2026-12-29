@@ -273,7 +273,7 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .sirah-pudar { --tulis: #b9a68d; --laut: #ece5d9; --ombak: #dccfbc; --pasir: #f7f3ec; --pasir2: #f1eadf; --bukit: #ebe1d3; --bukit2: #e3d6c4; --batu: #d6c8b4; --daun: #e2d7c6; --batang: #d3c3ad; --rumah: #f1e9dd; --teduh: #dfd2bf; --gelap: #cbbba4; --garis: #cbbba4; --kain: #dccfbc; --emasp: #e3d6c4; }
 .sirah-warna { --tulis: #fffcf7; --laut: #7d9ab5; --ombak: #bfd2e5; --pasir: #f0dfc0; --pasir2: #e8d0a6; --bukit: #d3a878; --bukit2: #b98760; --batu: #5b4a43; --daun: #5f8a66; --batang: #8a6146; --rumah: #fbf1de; --teduh: #d9bd95; --gelap: #3b2a22; --garis: #6b4735; --kain: #5a758f; --emasp: #d9a95b; }
 .sirah-gambar { display: block; width: 100%; height: auto; }
-.sirah-peta { position: relative; overflow: clip; }
+.sirah-peta { position: relative; overflow: clip; container-type: inline-size; }
 .sirah-peta svg { display: block; }
 .sirah-peta > div:not(.sirah-pena) > svg { width: 100%; height: auto; }
 .sirah-peta { flex: none; }
@@ -285,9 +285,9 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .sirah-bercak.usai { opacity: 0; }
 .sirah-hias { position: absolute; inset: 0; width: 100%; pointer-events: none; }
 .sirah-pena { position: absolute; left: -1px; top: -49px; opacity: 0; transition: opacity .3s; will-change: transform; pointer-events: none; }
-.sirah-henti { position: absolute; translate: -50% -50%; width: 7.4rem; display: grid; justify-items: center; gap: .25rem; cursor: pointer; }
+.sirah-henti { position: absolute; translate: -50% -50%; width: 7.4rem; display: grid; justify-items: center; justify-content: center; gap: .25rem; cursor: pointer; }
 .sirah-henti .ik { width: 60px; height: 60px; display: grid; place-items: center; transition: scale .3s; }
-.sirah-henti .nm { background: var(--color-base-200); border: 1.5px solid var(--tepi); border-radius: .5rem; padding: .1rem .6rem; font-weight: 800; font-size: .9rem; line-height: 1.4; white-space: nowrap; box-shadow: var(--bayang-kertas); }
+.sirah-henti .nm { background: var(--color-base-200); border: 1.5px solid var(--tepi); border-radius: .5rem; padding: .1rem .6rem; font-weight: 800; font-size: .9rem; line-height: 1.4; width: max-content; max-width: min(10.6rem, calc(var(--muat, 40) * 1cqw - .75rem)); text-align: center; text-wrap: balance; box-shadow: var(--bayang-kertas); }
 .sirah-henti.kunci { cursor: default; }
 .sirah-henti.kunci .ik { scale: .72; }
 .sirah-henti.kunci .nm { color: #7a6552; }

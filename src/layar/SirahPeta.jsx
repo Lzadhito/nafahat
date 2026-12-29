@@ -125,7 +125,7 @@ export default function SirahPeta(props) {
         <Show when={gambar.hias}>{(h) => <div class="sirah-hias" innerHTML={h()} />}</Show>
         <div class="sirah-pena" innerHTML={PENA} ref={(el) => { pena = el }} />
         <For each={SURAT}>{(s, i) => (
-          <button class={`sirah-henti ${keadaanHenti(i())} ${capBaru() === i() ? 'cap' : ''} ${cukup() ? 'tenang' : ''}`} style={{ left: `${titik[i()].x / 4}%`, top: `${(titik[i()].y / tinggi) * 100}%` }} disabled={keadaanHenti(i()) === 'kunci'} aria-label={LABEL(s.nama, keadaanHenti(i()))} onClick={() => pergi(`/sirah/${id}/${i() + 1}`)}>
+          <button class={`sirah-henti ${keadaanHenti(i())} ${capBaru() === i() ? 'cap' : ''} ${cukup() ? 'tenang' : ''}`} style={{ left: `${titik[i()].x / 4}%`, top: `${(titik[i()].y / tinggi) * 100}%`, '--muat': Math.min(titik[i()].x, 400 - titik[i()].x) / 2 }} disabled={keadaanHenti(i()) === 'kunci'} aria-label={LABEL(s.nama, keadaanHenti(i()))} onClick={() => pergi(`/sirah/${id}/${i() + 1}`)}>
             <span class="ik"><Show when={keadaanHenti(i()) === 'usai'} fallback={<Amplop siap={keadaanHenti(i()) === 'siap'} />}><span class="sirah-segel" lang="ar">{s.ar}</span></Show></span>
             <span class="nm">{s.nama}</span>
           </button>

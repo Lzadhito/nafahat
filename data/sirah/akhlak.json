@@ -1,0 +1,253 @@
+{
+ "perjalanan": 30,
+ "surat": [
+  {
+   "id": "akhlak-1",
+   "nama": "Wajah yang berseri",
+   "ar": "وجهه ﷺ",
+   "judul": "Lebih indah dari bulan",
+   "gambar": "langit",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Al-Bara’ berkata, “Beliau orang yang paling tampan wajahnya dan paling baik akhlaknya. Tidak terlalu tinggi, dan tidak pendek.”",
+     "hlm": 442,
+     "hadis": 3549
+    },
+    {
+     "jenis": "s",
+     "teks": "Al-Bara’ ditanya, “Apakah wajah beliau seperti pedang?” “Tidak. Seperti bulan.”",
+     "hlm": 442,
+     "hadis": 3552
+    },
+    {
+     "jenis": "s",
+     "teks": "Anas berkata, “Aku tidak pernah menyentuh sutra yang lebih lembut dari telapak tangan beliau, dan tidak pernah mencium wewangian yang lebih harum dari beliau.”",
+     "hlm": 443,
+     "sampai": 444,
+     "hadis": 3561
+    },
+    {
+     "jenis": "s",
+     "teks": "Jarir berkata, “Setiap kali beliau melihatku, beliau tersenyum.”",
+     "hlm": 447,
+     "hadis": 3036
+    }
+   ],
+   "tebak": {
+    "tanya": "Anas melayani Nabi ﷺ sepuluh tahun. Berapa kali ia dimarahi karena pekerjaannya?",
+    "pilihan": [
+     "Setiap hari",
+     "Sekali setahun",
+     "Tidak pernah"
+    ],
+    "benar": 2,
+    "jawab": "Kata “ah” pun tidak pernah ia dengar."
+   },
+   "bawa": "Yang diingat para sahabat bukan hanya wajahnya, tetapi senyumnya.",
+   "pelajaran": {
+    "teks": "Tersenyumlah saat bertemu orang, seperti Nabi ﷺ.",
+    "hadis": [
+     3036
+    ]
+   }
+  },
+  {
+   "id": "akhlak-2",
+   "nama": "Sepuluh tahun bersama Anas",
+   "ar": "أنس",
+   "judul": "Tidak pernah berkata “ah”",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Anas masih kecil saat dibawa kepada Nabi ﷺ untuk membantunya. “Sepuluh tahun aku melayaninya. Beliau tidak pernah berkata ‘ah’, dan tidak pernah berkata ‘kenapa kamu lakukan itu?’”",
+     "hlm": 446,
+     "hadis": 6038
+    },
+    {
+     "jenis": "s",
+     "teks": "Suatu kali Anas disuruh pergi, tetapi ia berhenti melihat anak-anak bermain. Tiba-tiba seseorang memegang tengkuknya dari belakang. Nabi ﷺ, dan beliau tertawa.",
+     "hlm": 446,
+     "muslim": "2310"
+    },
+    {
+     "jenis": "s",
+     "teks": "Aisyah berkata, “Beliau tidak pernah memukul siapa pun dengan tangannya, baik perempuan maupun pelayan, kecuali saat berjihad di jalan Allah.”",
+     "hlm": 444,
+     "sampai": 445,
+     "muslim": "2328"
+    }
+   ],
+   "tebak": {
+    "tanya": "Seorang badui menarik selendang beliau sampai berbekas di pundaknya. Apa yang beliau lakukan?",
+    "pilihan": [
+     "Tertawa, lalu memberinya",
+     "Menyuruhnya ditangkap",
+     "Pergi dengan marah"
+    ],
+    "benar": 0,
+    "jawab": "“Berilah aku dari harta Allah yang ada padamu,” kata orang itu."
+   },
+   "bawa": "Akhlak seseorang paling jelas terlihat oleh orang yang melayaninya.",
+   "pelajaran": {
+    "teks": "Lembutlah kepada orang yang bekerja untukmu.",
+    "hadis": [
+     6038
+    ]
+   }
+  },
+  {
+   "id": "akhlak-3",
+   "nama": "Orang badui",
+   "ar": "الحلم",
+   "judul": "Selendang yang ditarik, masjid yang dikotori",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Anas berjalan bersama beliau. Seorang badui menarik selendangnya keras-keras sampai berbekas di pundaknya. “Berilah aku dari harta Allah yang ada padamu.” Beliau menoleh, tertawa, dan menyuruh orang memberinya.",
+     "hlm": 444,
+     "hadis": 3149
+    },
+    {
+     "jenis": "s",
+     "teks": "Seorang badui buang air kecil di masjid. Orang-orang hendak menghardiknya. “Biarkan dia. Siramlah dengan seember air.”",
+     "hlm": 444,
+     "hadis": 220,
+     "sabda": "“Kalian diutus untuk memudahkan, bukan untuk menyulitkan.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Aisyah berkata, “Kalau disuruh memilih antara dua hal, beliau memilih yang lebih mudah, selama bukan dosa. Beliau tidak pernah membalas untuk dirinya sendiri.”",
+     "hlm": 444,
+     "sampai": 445,
+     "hadis": 3560
+    }
+   ],
+   "tebak": {
+    "tanya": "Suatu malam terdengar suara menakutkan di Madinah. Siapa yang lebih dulu ke sana?",
+    "pilihan": [
+     "Para penjaga",
+     "Nabi ﷺ",
+     "Tidak ada yang berani"
+    ],
+    "benar": 1,
+    "jawab": "Orang-orang bertemu beliau saat beliau sudah berjalan pulang."
+   },
+   "bawa": "Beliau membela yang bersalah dari kemarahan, lalu mengajarinya.",
+   "pelajaran": {
+    "teks": "Ajari orang yang belum tahu dengan lembut. Mudahkan, jangan sulitkan.",
+    "hadis": [
+     220
+    ]
+   }
+  },
+  {
+   "id": "akhlak-4",
+   "nama": "Paling berani, paling dermawan",
+   "ar": "أشجع الناس",
+   "judul": "“Jangan takut, jangan takut”",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Suatu malam penduduk Madinah terkejut oleh suara keras. Mereka keluar, dan Nabi ﷺ sudah kembali dari arah suara itu, di atas kuda tanpa pelana. “Jangan takut, jangan takut.”",
+     "hlm": 445,
+     "hadis": 6033
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau orang yang paling dermawan, dan lebih dermawan lagi di bulan Ramadhan, saat Jibril menemuinya tiap malam untuk mengulang Al-Quran. Lebih dermawan dari angin yang berembus.",
+     "hlm": 445,
+     "hadis": 6
+    },
+    {
+     "jenis": "s",
+     "teks": "Jabir berkata, “Tidak pernah beliau dimintai sesuatu lalu menjawab ‘tidak’.”",
+     "hlm": 445,
+     "hadis": 6034
+    },
+    {
+     "jenis": "s",
+     "teks": "Padahal beliau sangat pemalu, lebih pemalu dari gadis dalam pingitan. Kalau tidak menyukai sesuatu, itu hanya terlihat di wajahnya.",
+     "hlm": 445,
+     "hadis": 3562
+    }
+   ],
+   "tebak": {
+    "tanya": "Seseorang gemetar ketika berbicara dengan beliau. Apa kata beliau?",
+    "pilihan": [
+     "“Aku bukan raja”",
+     "“Berdirilah yang tegak”",
+     "“Datanglah lain kali”"
+    ],
+    "benar": 0,
+    "jawab": "“Aku hanya anak seorang perempuan yang makan daging kering.”"
+   },
+   "bawa": "Berani di depan bahaya, malu di depan manusia.",
+   "pelajaran": {
+    "teks": "Perbanyak kebaikan di bulan Ramadhan.",
+    "hadis": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "akhlak-5",
+   "nama": "Hamba Allah dan Rasul-Nya",
+   "ar": "عبد الله ورسوله",
+   "judul": "Teladan sampai hari akhir",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Seseorang gemetar saat berbicara dengan beliau. “Tenanglah. Aku bukan raja. Aku hanya anak seorang perempuan yang makan daging kering.”",
+     "hlm": 446,
+     "sunan": {
+      "id": "ibnmajah",
+      "no": "3312",
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau berpesan:",
+     "hlm": 446,
+     "hadis": 3445,
+     "sabda": "“Jangan memujiku berlebihan seperti orang Nasrani memuji putra Maryam. Aku hanya hamba. Katakanlah: hamba Allah dan Rasul-Nya.”"
+    },
+    {
+     "jenis": "q",
+     "teks": "Allah sendiri memuji akhlaknya:",
+     "hlm": 448,
+     "ayat": {
+      "ar": "وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٖ",
+      "arti": "“Dan sesungguhnya engkau benar-benar, berbudi pekerti yang luhur.”",
+      "surah": 68,
+      "ayat": 4,
+      "nama": "Al-Qalam"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "“Siapa yang bershalawat kepadaku satu kali, Allah bershalawat kepadanya sepuluh kali.”",
+     "hlm": 448,
+     "muslim": "408"
+    },
+    {
+     "jenis": "k",
+     "teks": "Kitab Ar-Rahiq Al-Makhtum ditutup dengan doa: “Ya Allah, limpahkan shalawat kepada Muhammad dan keluarga Muhammad, seperti Engkau melimpahkannya kepada Ibrahim dan keluarga Ibrahim.”",
+     "hlm": 448
+    }
+   ],
+   "bawa": "Perjalanan ini selesai dibaca. Mengikuti beliau baru dimulai.",
+   "pelajaran": {
+    "teks": "Cintai Nabi ﷺ tanpa berlebihan: beliau hamba Allah dan Rasul-Nya.",
+    "hadis": [
+     3445
+    ]
+   }
+  }
+ ]
+}

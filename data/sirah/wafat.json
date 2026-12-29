@@ -1,0 +1,293 @@
+{
+ "perjalanan": 28,
+ "surat": [
+  {
+   "id": "wafat-1",
+   "nama": "Tanda perpisahan",
+   "ar": "طلائع التوديع",
+   "judul": "Dua kali membaca Al-Quran",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Setiap Ramadhan, Jibril mengulang bacaan Al-Quran bersama Nabi ﷺ satu kali. Di tahun terakhir, dua kali. Beliau biasa i’tikaf sepuluh hari, dan tahun itu dua puluh hari.",
+     "hlm": 426,
+     "hadis": 4998
+    },
+    {
+     "jenis": "s",
+     "teks": "Awal tahun 11, beliau pergi ke Uhud dan mendoakan para syuhada, seperti orang yang berpamitan. Lalu beliau naik mimbar.",
+     "hlm": 426,
+     "hadis": 1344,
+     "sabda": "“Aku tidak khawatir kalian menyekutukan Allah setelahku. Yang kukhawatirkan, kalian berebut dunia.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Akhir bulan Safar, sepulang dari pemakaman Baqi’, kepala beliau sakit dan demamnya tinggi. Beliau tetap mengimami shalat selama sebelas hari.",
+     "hlm": 426
+    }
+   ],
+   "tebak": {
+    "tanya": "Beliau berkata, seorang hamba disuruh memilih dunia atau yang di sisi Allah. Kenapa Abu Bakar menangis?",
+    "pilihan": [
+     "Ia sedang sakit",
+     "Ia teringat Khadijah",
+     "Ia paham siapa hamba itu"
+    ],
+    "benar": 2,
+    "jawab": "Hamba itu Nabi ﷺ sendiri."
+   },
+   "bawa": "Beliau menyiapkan umatnya, sedikit demi sedikit, untuk berpisah.",
+   "pelajaran": {
+    "teks": "Berebut dunia itulah yang beliau khawatirkan atas umatnya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 296,
+      "page": 289
+     }
+    ]
+   }
+  },
+  {
+   "id": "wafat-2",
+   "nama": "Sakit di rumah Aisyah",
+   "ar": "المرض",
+   "judul": "Seorang hamba disuruh memilih",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Saat sakitnya berat, beliau meminta izin istri-istrinya untuk dirawat di rumah Aisyah. Beliau berjalan dipapah dua orang, kakinya terseret di tanah.",
+     "hlm": 427,
+     "hadis": 4442
+    },
+    {
+     "jenis": "s",
+     "teks": "“Siramkan tujuh kantong air kepadaku, supaya aku bisa berpesan kepada orang-orang.” Beliau pun keluar dan berbicara.",
+     "hlm": 427,
+     "hadis": 4442
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau berpesan agar kuburan para nabi tidak dijadikan tempat ibadah, dan berpesan tentang kaum Anshar. “Terimalah yang baik dari mereka, dan maafkan yang salah.”",
+     "hlm": 427,
+     "sampai": 428,
+     "hadis": 3799
+    },
+    {
+     "jenis": "s",
+     "teks": "“Allah memberi seorang hamba pilihan antara dunia dan yang ada di sisi-Nya. Hamba itu memilih yang ada di sisi Allah.” Abu Bakar menangis. Orang-orang heran, sampai mereka paham.",
+     "hlm": 428,
+     "hadis": 466
+    }
+   ],
+   "tebak": {
+    "tanya": "Beliau tidak sanggup lagi ke masjid. Siapa yang beliau minta mengimami shalat?",
+    "pilihan": [
+     "Ali",
+     "Abu Bakar",
+     "Umar"
+    ],
+    "benar": 1,
+    "jawab": "Beliau mengulang perintah itu tiga kali."
+   },
+   "bawa": "Semua pesannya untuk orang lain, padahal beliau yang sedang sakit.",
+   "pelajaran": {
+    "teks": "Kuburan orang saleh tidak boleh dijadikan tempat ibadah.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 296,
+      "page": 289
+     }
+    ]
+   }
+  },
+  {
+   "id": "wafat-3",
+   "nama": "Abu Bakar menjadi imam",
+   "ar": "أبو بكر إماما",
+   "judul": "“Apakah orang-orang sudah shalat?”",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Beliau bertanya, “Apakah orang-orang sudah shalat?” “Belum, mereka menunggumu.” Beliau mandi, mencoba bangkit, lalu pingsan. Tiga kali begitu.",
+     "hlm": 429,
+     "hadis": 687
+    },
+    {
+     "jenis": "s",
+     "teks": "“Suruh Abu Bakar mengimami shalat.” Aisyah berkata ayahnya mudah menangis. Beliau mengulangnya sampai tiga kali.",
+     "hlm": 429,
+     "hadis": 664
+    },
+    {
+     "jenis": "s",
+     "teks": "Suatu hari beliau merasa ringan dan keluar dipapah dua orang. Abu Bakar hendak mundur, tetapi beliau memberi isyarat agar tetap di tempat, lalu duduk di sampingnya.",
+     "hlm": 429,
+     "hadis": 664
+    },
+    {
+     "jenis": "s",
+     "teks": "Baju besinya tergadai kepada seorang Yahudi untuk tiga puluh sha’ gandum. Beliau tidak meninggalkan dirham atau dinar.",
+     "hlm": 429,
+     "hadis": 4467
+    }
+   ],
+   "tebak": {
+    "tanya": "Senin pagi, tirai kamar beliau terbuka saat orang shalat Subuh. Apa yang mereka lihat?",
+    "pilihan": [
+     "Beliau tersenyum",
+     "Beliau menangis",
+     "Beliau tertidur"
+    ],
+    "benar": 0,
+    "jawab": "Wajahnya bersinar seperti lembaran mushaf."
+   },
+   "bawa": "Pertanyaan pertama setelah sadar adalah tentang shalat.",
+   "pelajaran": {
+    "teks": "Shalat berjamaah begitu penting sampai beliau datang dengan dipapah.",
+    "hadis": [
+     664
+    ]
+   }
+  },
+  {
+   "id": "wafat-4",
+   "nama": "Hari Senin",
+   "ar": "الرفيق الأعلى",
+   "judul": "“Bersama Ar-Rafiq Al-A’la”",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Saat Subuh, beliau membuka tirai dan melihat mereka berbaris shalat di belakang Abu Bakar. Beliau tersenyum. Mereka hampir membatalkan shalat karena gembira. Beliau memberi isyarat agar diteruskan, lalu menutup tirai.",
+     "hlm": 429,
+     "hadis": 680
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau membisiki Fathimah, dan ia menangis. Beliau membisikinya lagi, dan ia tertawa. Ia akan menjadi keluarga pertama yang menyusul beliau.",
+     "hlm": 430,
+     "hadis": 4433
+    },
+    {
+     "jenis": "s",
+     "teks": "Pesan yang terus beliau ulang di saat terakhir:",
+     "hlm": 430,
+     "sunan": {
+      "id": "ibnmajah",
+      "no": "2697",
+      "nilai": "sahih"
+     },
+     "sabda": "“Jagalah shalat, dan hamba sahaya yang kalian miliki.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Aisyah menyandarkan beliau di dadanya. Saudaranya masuk membawa siwak, dan beliau memandangnya. Aisyah melunakkannya, lalu beliau bersiwak. “La ilaha illallah. Sungguh kematian itu ada sekaratnya.”",
+     "hlm": 430,
+     "sampai": 431,
+     "hadis": 4449
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau mengangkat tangan dan memandang ke atas. “Bersama para nabi, orang yang jujur, syuhada, dan orang saleh. Ya Allah, Ar-Rafiq Al-A’la,” teman-teman di tempat tertinggi. Lalu tangannya terkulai. Usia beliau enam puluh tiga tahun ﷺ.",
+     "hlm": 431,
+     "hadis": 4437
+    }
+   ],
+   "tebak": {
+    "tanya": "Umar tidak percaya beliau sudah wafat. Siapa yang menenangkan orang-orang?",
+    "pilihan": [
+     "Utsman",
+     "Bilal",
+     "Abu Bakar"
+    ],
+    "benar": 2,
+    "jawab": "Ia membacakan satu ayat, dan semua orang seakan baru mendengarnya."
+   },
+   "bawa": "Beliau pergi dengan tersenyum melihat umatnya shalat.",
+   "pelajaran": {
+    "teks": "Shalat dan orang yang lemah adalah pesan yang beliau ulang di akhir hidupnya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 296,
+      "page": 289
+     }
+    ]
+   }
+  },
+  {
+   "id": "wafat-5",
+   "nama": "Setelah beliau wafat",
+   "ar": "بعد الوفاة",
+   "judul": "“Siapa yang menyembah Allah, Allah Mahahidup”",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Umar berdiri dan berkata Rasulullah ﷺ tidak wafat. Abu Bakar datang, masuk ke rumah Aisyah, membuka kain di wajah beliau, menciumnya, dan menangis.",
+     "hlm": 431,
+     "sampai": 432,
+     "hadis": 4452
+    },
+    {
+     "jenis": "s",
+     "teks": "Lalu ia keluar dan berkata:",
+     "hlm": 432,
+     "hadis": 4454,
+     "sabda": "“Siapa yang menyembah Muhammad, sungguh Muhammad telah wafat. Siapa yang menyembah Allah, sungguh Allah Mahahidup dan tidak mati.”"
+    },
+    {
+     "jenis": "q",
+     "teks": "Ia membacakan ayat ini, dan Umar pun terduduk lemas:",
+     "hlm": 432,
+     "hadis": 4454,
+     "ayat": {
+      "ar": "وَمَا مُحَمَّدٌ إِلَّا رَسُولٞ قَدۡ خَلَتۡ مِن قَبۡلِهِ ٱلرُّسُلُۚ أَفَإِيْن مَّاتَ أَوۡ قُتِلَ ٱنقَلَبۡتُمۡ عَلَىٰٓ أَعۡقَٰبِكُمۡۚ وَمَن يَنقَلِبۡ عَلَىٰ عَقِبَيۡهِ فَلَن يَضُرَّ ٱللَّهَ شَيۡـٔٗاۚ وَسَيَجۡزِي ٱللَّهُ ٱلشَّٰكِرِينَ",
+      "arti": "“Dan Muhammad hanyalah seorang Rasul; sebelumnya telah berlalu beberapa Rasul. Apakah jika dia wafat atau dibunuh, kamu berbalik ke belakang (murtad)? Barang siapa berbalik ke belakang, maka ia tidak akan merugikan Allah sedikit pun. Allah akan memberi balasan kepada orang yang bersyukur.”",
+      "surah": 3,
+      "ayat": 144,
+      "nama": "Ali ‘Imran"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Fathimah berkata, “Ayah, engkau telah memenuhi panggilan Rabbmu. Ayah, surga Firdaus tempatmu.” Setelah beliau dimakamkan ia bertanya, “Anas, tegakah kalian menaburkan tanah ke atas Rasulullah ﷺ?”",
+     "hlm": 431,
+     "hadis": 4462
+    },
+    {
+     "jenis": "s",
+     "teks": "Abu Bakar teringat sabda beliau bahwa nabi dimakamkan di tempat ia diwafatkan. Beliau pun dimakamkan di tempat tidurnya, di kamar Aisyah.",
+     "hlm": 433,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": "1018",
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Anas berkata, “Hari beliau masuk Madinah, segalanya bercahaya. Hari beliau wafat, segalanya gelap.”",
+     "hlm": 431,
+     "sunan": {
+      "id": "ibnmajah",
+      "no": "1631",
+      "nilai": "sahih"
+     }
+    }
+   ],
+   "bawa": "Nabi ﷺ wafat, tetapi yang beliau ajarkan untuk disembah tidak pernah mati.",
+   "pelajaran": {
+    "teks": "Kita mencintai Nabi ﷺ, dan hanya Allah yang kita sembah.",
+    "hadis": [
+     4454
+    ]
+   }
+  }
+ ]
+}

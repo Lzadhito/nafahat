@@ -21,6 +21,13 @@ import KHAIBAR from '../../../data/sirah/khaibar.json' with { type: 'json' }
 import UMRAH from '../../../data/sirah/umrah.json' with { type: 'json' }
 import MUTAH from '../../../data/sirah/mutah.json' with { type: 'json' }
 import FATH from '../../../data/sirah/fath.json' with { type: 'json' }
+import HUNAIN from '../../../data/sirah/hunain.json' with { type: 'json' }
+import TABUK from '../../../data/sirah/tabuk.json' with { type: 'json' }
+import DELEGASI from '../../../data/sirah/delegasi.json' with { type: 'json' }
+import HAJI from '../../../data/sirah/haji.json' with { type: 'json' }
+import WAFAT from '../../../data/sirah/wafat.json' with { type: 'json' }
+import RUMAH from '../../../data/sirah/rumah.json' with { type: 'json' }
+import AKHLAK from '../../../data/sirah/akhlak.json' with { type: 'json' }
 import KITAB_LAIN from '../../../data/sirah/kitab.json' with { type: 'json' }
 import KERANGKA from '../../../data/sirah/perjalanan.json' with { type: 'json' }
 import TERANG from '../../../data/sirah/terang.json' with { type: 'json' }
@@ -28,7 +35,7 @@ import WAHYU from '../../../data/sirah/wahyu.json' with { type: 'json' }
 
 export const BUKU = KERANGKA.buku
 export const BAGIAN = terjemahkan(KERANGKA.bagian)
-const SURAT = { arab: ARAB, muda: MUDA, wahyu: WAHYU, diam: DIAM, terang: TERANG, boikot: BOIKOT, luar: LUAR, isra: ISRA, aqabah: AQABAH, hijrah: HIJRAH, masyarakat: MASYARAKAT, badar: BADAR, jeda: JEDA, uhud: UHUD, raji: RAJI, khandaq: KHANDAQ, hudaibiyah: HUDAIBIYAH, musthaliq: MUSTHALIQ, raja: RAJA, khaibar: KHAIBAR, umrah: UMRAH, mutah: MUTAH, fath: FATH }
+const SURAT = { arab: ARAB, muda: MUDA, wahyu: WAHYU, diam: DIAM, terang: TERANG, boikot: BOIKOT, luar: LUAR, isra: ISRA, aqabah: AQABAH, hijrah: HIJRAH, masyarakat: MASYARAKAT, badar: BADAR, jeda: JEDA, uhud: UHUD, raji: RAJI, khandaq: KHANDAQ, hudaibiyah: HUDAIBIYAH, musthaliq: MUSTHALIQ, raja: RAJA, khaibar: KHAIBAR, umrah: UMRAH, mutah: MUTAH, fath: FATH, hunain: HUNAIN, tabuk: TABUK, delegasi: DELEGASI, haji: HAJI, wafat: WAFAT, rumah: RUMAH, akhlak: AKHLAK }
 
 /** Perjalanan yang sudah berisi, urut buku: { no, id, judul, isi, daftar }. Yang belum punya `id` tampil "Segera hadir". */
 export const PERJALANAN = BAGIAN.flatMap((b) => b.perjalanan).filter((p) => p.id).map((p) => ({ ...p, daftar: terjemahkan(SURAT[p.id].surat) }))
