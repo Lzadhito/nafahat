@@ -80,7 +80,9 @@ export default function App() {
               </main>
               <nav class="dock pb-[env(safe-area-inset-bottom)]">
                 <For each={tabUntuk()}>{(m) => (
-                  <button class={tabAktif(jalur(), m.j) ? 'dock-active' : ''} onClick={() => pergi(m.j)}>{IKON[m.j]()}<span class="dock-label">{m.t}</span></button>
+                  <button class={tabAktif(jalur(), m.j) ? 'dock-active' : ''} onClick={() => pergi(m.j)}>{IKON[m.j]()}<span class="dock-label">{m.t}</span>
+                    <Show when={m.beta}><span class="badge badge-warning badge-xs absolute top-1 left-1/2 ml-2 font-extrabold">{t('BETA')}</span></Show>
+                  </button>
                 )}</For>
               </nav>
             </div>
