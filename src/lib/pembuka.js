@@ -3,7 +3,7 @@
 const BACA = 3500 // lama hadis tampil sejak halaman dibuka
 const MAKS = 8000 // jaringan lambat: sesudah ini aplikasi tampil dengan tanda memuatnya sendiri
 /** Letak tulisan نفحات di dalam public/ikon.svg: titik tengah dan lebarnya, sebagai bagian dari sisi ikon. */
-const TULISAN = { x: 0.5, y: 0.344, lebar: 0.762 }
+const TULISAN = { x: 0.5, y: 0.5, lebar: 0.859 }
 
 const tidur = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
 
