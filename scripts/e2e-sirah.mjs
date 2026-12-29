@@ -36,7 +36,7 @@ try {
 
   const baru = await (await browser.newContext()).newPage()
   await baru.goto(ALAMAT)
-  await baru.getByRole('heading', { name: 'Understand the Quran you read' }).waitFor()
+  await baru.getByRole('heading', { name: 'Learn Islam, little by little' }).waitFor()
   catat(true, 'tanpa pilihan tersimpan, aplikasi tampil dalam bahasa Inggris')
   await baru.context().close()
 

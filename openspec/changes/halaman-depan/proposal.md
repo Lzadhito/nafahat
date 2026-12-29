@@ -2,7 +2,7 @@
 
 ## Why
 
-Orang yang baru datang langsung melihat pengaturan belajar tanpa tahu apa itu Nafahat. Radhiyya ingin halaman yang mempromosikan aplikasinya, dengan kaki halaman Lzadhito™.
+Orang yang baru datang langsung melihat pengaturan belajar tanpa tahu apa itu Nafahat. Radhiyya ingin halaman yang mempromosikan aplikasinya, dengan kaki halaman Lzadhito™. Pesan utamanya: belajar Islam secara perlahan.
 
 ## What Changes
 

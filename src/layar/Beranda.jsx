@@ -81,8 +81,8 @@ export default function Beranda() {
         </header>
         <main class="beranda-lebar grid items-end gap-x-12 gap-y-10 pt-10 lg:grid-cols-[1fr_1.05fr] lg:pt-16">
           <div class="space-y-5 lg:self-center lg:pb-16">
-            <h1 class="beranda-judul">{t("Pahami Al-Qur'an yang kamu baca")}</h1>
-            <p class="max-w-[46ch] text-lg">{t('Belajar bahasa Arab dari ayat yang kamu hafal, ikuti sirah surat demi surat, dan buka tafsir pendek dari ayat yang baru kamu baca.')}</p>
+            <h1 class="beranda-judul">{t('Belajar Islam secara perlahan')}</h1>
+            <p class="max-w-[46ch] text-lg">{t("Satu kata Al-Qur'an, satu surat sirah, satu tafsir pendek. Sedikit setiap hari, sesuai kemampuanmu, tanpa terburu-buru.")}</p>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-3"><a class="btn btn-lg text-primary" href="#/kata">{t('Mulai belajar')}</a><p class="font-bold">{t('Gratis, tanpa perlu akun.')}</p></div>
           </div>
           <AmplopAyat />
@@ -91,7 +91,7 @@ export default function Beranda() {
 
       <div class="kertas surat relative z-10 -mt-7">
         <section class="beranda-lebar beranda-bagian grid items-center gap-x-14 gap-y-8 lg:grid-cols-2">
-          <Teks judul={t('Bahasa Arab, kata demi kata')}>{t('Mulai dari Al-Fatihah, lalu Juz 30, 29, dan seterusnya. Kata yang sudah kamu pahami menyala di mushaf, dan yang mulai lupa muncul lagi pada waktunya.')}</Teks>
+          <Teks judul={t('Bahasa Arab, kata demi kata')}>{t('Cukup sekitar 5 menit sehari. Mulai dari Al-Fatihah, lalu Juz 30, 29, dan seterusnya. Kata yang sudah kamu pahami menyala di mushaf, dan yang mulai lupa muncul lagi pada waktunya.')}</Teks>
           <ContohSoal />
         </section>
 
@@ -135,8 +135,8 @@ export default function Beranda() {
 
       <section class="kertas"><div class="amplop beranda-tutup">
         <div class="tutup-amplop px-5 pt-14 pb-16 text-center">
-          <h2 class="text-3xl sm:text-4xl">{t('Mulai dari surah yang kamu baca setiap hari')}</h2>
-          <p class="mx-auto mt-3 max-w-[52ch] text-lg">{t('Pelajaran pertamamu Al-Fatihah. Progresnya tersimpan di perangkat ini, dan bisa dipindahkan ke akun kapan saja.')}</p>
+          <h2 class="text-3xl sm:text-4xl">{t('Tidak perlu terburu-buru. Mulai dari satu kata.')}</h2>
+          <p class="mx-auto mt-3 max-w-[52ch] text-lg">{t('Pelajaran pertamamu Al-Fatihah, yang kamu baca setiap hari. Progresnya tersimpan di perangkat ini, dan bisa dipindahkan ke akun kapan saja.')}</p>
           <a class="btn btn-primary btn-lg mt-6" href="#/kata">{t('Mulai belajar')}</a>
         </div>
       </div></section>
