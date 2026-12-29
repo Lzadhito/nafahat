@@ -2,7 +2,8 @@ import { For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
 import { BAGIAN, berikutnya, BUKU, perjalanan } from '../lib/sirah/isi.js'
-import { keadaan, muatSirah, terbuka } from '../lib/sirah/toko.js'
+import { cukup, keadaan, muatSirah, terbuka } from '../lib/sirah/toko.js'
+import { SirahCukup } from './SirahCukup.jsx'
 
 /** Tab Sirah: ajakan melanjutkan, lalu seluruh sirah sebagai satu jalan berisi 30 perjalanan. */
 export default function Sirah() {
@@ -21,7 +22,9 @@ export default function Sirah() {
           <div class="flex items-center gap-3" role="img" aria-label={t('{dibuka} dari {jumlah} kisah selesai', { dibuka: terbuka(p().id), jumlah: p().daftar.length })} data-kemajuan-sirah>
             <progress class="progress progress-primary flex-1" value={terbuka(p().id)} max={p().daftar.length} /><b>{terbuka(p().id)}/{p().daftar.length}</b>
           </div>
-          <button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${p().id}`)}>{terbuka(p().id) ? t('Lanjut: {nama}', { nama: p().daftar[terbuka(p().id)].nama }) : t('Mulai perjalanan')}</button>
+          <Show when={cukup()} fallback={<button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${p().id}`)}>{terbuka(p().id) ? t('Lanjut: {nama}', { nama: p().daftar[terbuka(p().id)].nama }) : t('Mulai perjalanan')}</button>}>
+            <SirahCukup beranda nama={p().daftar[terbuka(p().id)].nama} lanjut={() => pergi(`/sirah/${p().id}/${terbuka(p().id) + 1}`)} />
+          </Show>
         </div></div>
       )}</Show>
       <div>

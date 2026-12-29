@@ -77,7 +77,7 @@ async function belajar({ p, tombol }) {
   await tombol('+ Apa yang ingin kamu amalkan?').click()
   await p.getByRole('textbox').fill(`Catatan ${surat.id}`)
   await tombol('Kembali ke peta').click()
-  await tombol(/^Menuju|^Buka kisah/).first().waitFor()
+  await tombol(/^Menuju|^Buka kisah|^Lanjut membaca/).first().waitFor()
   await p.goto(`${ALAMAT}/#/tilawah/1/1-7/1`)
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('nafahat-tilawah-') ?? '{}').buka?.length)
   await p.goto(`${ALAMAT}/#/sirah`)
