@@ -60,9 +60,23 @@ try {
   await tombol('Buka kisah: Keluar Makkah').waitFor()
   catat(true, 'tautan ke surat yang belum terbuka kembali ke peta')
 
+  // Sesudah kisah baru hari ini, peta mengajak berhenti; melanjutkan lewat "Lanjut membaca".
+  const buka = (nama) => tombol(`Buka kisah: ${nama}`).or(tombol('Lanjut membaca')).click()
   for (const [i, s] of SURAT.entries()) {
-    if (i === 1) await p.emulateMedia({ reducedMotion: 'reduce' }) // surat pertama dengan gerakan, sisanya tanpa
-    await tombol(`Buka kisah: ${s.nama}`).click()
+    if (i === 1) {
+      await p.emulateMedia({ reducedMotion: 'reduce' }) // surat pertama dengan gerakan, sisanya tanpa
+      await p.getByText('Cukup untuk hari ini').waitFor()
+      await foto('4b-cukup')
+      await tombol('Kenapa?').click()
+      await p.getByRole('link', { name: 'Muslim 783' }).waitFor()
+      await foto('4c-kenapa')
+      await p.locator('dialog').getByRole('button', { name: 'Tutup' }).last().click()
+      await tombol('Selesai').click()
+      await p.getByText('Seluruh sirah').waitFor()
+      catat(await p.locator('[data-cukup]').count() === 1, 'sesudah satu kisah: cukup untuk hari ini, di peta dan di tab Sirah')
+      await tombol(/^Hijrah/).click()
+    }
+    await buka(s.nama)
     await p.locator('h2', { hasText: s.judul }).waitFor()
     if (i === 0) await p.locator('.sirah-amplop').waitFor({ state: 'hidden' })
     if (i > 0 && !(await p.locator('[data-hasil-tebakan]').isVisible())) catat(false, `hasil tebakan tidak tampil di surat ${i + 1}`)
@@ -83,7 +97,7 @@ try {
     }
     await tombol('Segel kisah ini').click()
     if (i === 0) { await tombol(/^Menuju Darun Nadwah/).waitFor(); await foto('4-jalan-digores') }
-    if (i === 5) { await tombol('Buka kisah: Jalur pesisir').waitFor(); await foto('5-peta-tengah') }
+    if (i === 5) { await p.getByText('Kisah berikutnya: Jalur pesisir').waitFor(); await foto('5-peta-tengah') }
   }
   await p.locator('[data-tamat-sirah]').waitFor()
   catat(true, '9 surat dibaca sampai tamat')
@@ -108,17 +122,17 @@ try {
   const satu = PERJALANAN[3]
   await p.goto(`${ALAMAT}/#/sirah/${satu.id}`)
   for (const s of satu.daftar) {
-    await tombol(`Buka kisah: ${s.nama}`).click()
+    await buka(s.nama)
     for (const a of s.adegan) { await p.getByText(a.teks, { exact: true }).waitFor(); if (a !== s.adegan.at(-1)) await tombol(/^Lanjut$/).click() }
     if (s.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(s.tebak.pilihan[s.tebak.benar]).click() }
     await tombol('Segel kisah ini').click()
   }
-  await tombol(`Perjalanan berikutnya: ${PERJALANAN[4].judul}`).waitFor()
+  await p.getByText(`Perjalanan berikutnya: ${PERJALANAN[4].judul}`).waitFor()
   catat(true, `${satu.judul}: dibaca sampai tamat, lalu ditawari perjalanan berikutnya`)
   await foto('8-tamat-lain')
   await p.goto(`${ALAMAT}/#/sirah`)
-  await tombol(`Buka kisah: ${PERJALANAN[4].daftar[0].nama}`).or(tombol('Mulai perjalanan')).waitFor()
-  catat(await p.locator('.amplop h2').innerText() === PERJALANAN[4].judul, 'tab Sirah mengajak ke perjalanan sesudahnya')
+  await tombol('Lanjut membaca').waitFor()
+  catat(await p.locator('.amplop h2').first().innerText() === PERJALANAN[4].judul, 'tab Sirah mengajak ke perjalanan sesudahnya')
   await foto('9-sirah-berjalan')
 
   await p.evaluate((selesai) => fetch('/api/sirah', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${localStorage.getItem('nafahat-sesi')}` }, body: JSON.stringify({ selesai }) }), PERJALANAN.flatMap((x) => x.daftar.map((s) => s.id)))

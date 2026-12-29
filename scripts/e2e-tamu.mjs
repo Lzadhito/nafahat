@@ -73,7 +73,7 @@ async function belajar({ p, tombol }) {
   for (const a of surat.adegan.slice(0, -1)) { await p.getByText(a.teks, { exact: true }).waitFor(); await tombol('Lanjut', { exact: true }).click() }
   if (surat.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(surat.tebak.pilihan[0]).click() }
   await tombol('Segel kisah ini').click()
-  await tombol(/^Menuju|^Buka kisah/).first().waitFor()
+  await tombol(/^Menuju|^Buka kisah|^Lanjut membaca/).first().waitFor()
   await p.goto(`${ALAMAT}/#/tilawah/1/1-7/1`)
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('nafahat-tilawah-') ?? '{}').buka?.length)
   await p.goto(`${ALAMAT}/#/sirah`)

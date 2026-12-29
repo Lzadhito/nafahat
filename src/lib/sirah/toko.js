@@ -1,6 +1,7 @@
 // Kemajuan Sirah: disimpan di perangkat dulu (tetap jalan saat luring), lalu disamakan dengan server bila punya akun.
 import { createSignal } from 'solid-js'
 import { api, saya } from '../../api.js'
+import { hariIni } from '../belajar.js'
 import { jumlahUrut, perjalanan } from './isi.js'
 
 const kunci = () => `nafahat-sirah-${saya()?.id ?? ''}`
@@ -43,16 +44,19 @@ export const simpanTebakan = (id, pilihan) => { const k = baca(); simpan({ ...k,
 export function segel(p, no) {
   const id = perjalanan(p).daftar[no - 1].id, k = baca()
   if (k.selesai.includes(id)) return
-  simpan({ ...k, selesai: [...k.selesai, id], ...(!saya() && { waktu: { ...k.waktu, [id]: new Date().toISOString() } }) })
+  simpan({ ...k, selesai: [...k.selesai, id], hariSegel: hariIni(), ...(!saya() && { waktu: { ...k.waktu, [id]: new Date().toISOString() } }) })
   baru = { id: p, no }
   if (saya()) api('/api/sirah', { method: 'POST', body: { selesai: [id] } }).catch(() => {})
 }
+
+/** Sudah ada kisah baru yang disegel hari ini (di perangkat ini). */
+export const cukup = () => keadaan().hariSegel === hariIni()
 
 /** Catatan yang dibuat tanpa akun: { selesai, tebak, waktu }. */
 const KUNCI_TAMU = 'nafahat-sirah-'
 export const sirahTamu = () => { try { return { ...KOSONG, ...JSON.parse(localStorage.getItem(KUNCI_TAMU) || '{}') } } catch { return KOSONG } }
 /** Hapus catatan tanpa akun. Bila dipakai akun, tebakannya (hanya ada di perangkat) ikut pindah; surat selesainya dimuat dari server. */
 export function lepasSirahTamu(dipakai) {
-  if (dipakai) localStorage.setItem(kunci(), JSON.stringify({ ...baca(), tebak: { ...baca().tebak, ...sirahTamu().tebak } }))
+  if (dipakai) localStorage.setItem(kunci(), JSON.stringify({ ...baca(), tebak: { ...baca().tebak, ...sirahTamu().tebak }, hariSegel: sirahTamu().hariSegel ?? baca().hariSegel }))
   localStorage.removeItem(KUNCI_TAMU)
 }
