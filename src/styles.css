@@ -128,7 +128,7 @@ h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock"
   }
   :where(.btn-primary) { --btn-tepi: var(--cokelat-gelap); }
   :where(.btn-success) { --btn-tepi: var(--hijau-gelap); }
-  :where(.btn-secondary, .btn-info) { --btn-tepi: var(--biru-tepi); }
+  :where(.btn-secondary, .btn-info) { --btn-tepi: var(--color-secondary); } /* sama persis dengan biru kepala layar, tanpa tepi biru tua */
   :where(.btn-error) { --btn-tepi: var(--merah-gelap); }
   :where(.btn-warning) { --btn-tepi: var(--oranye-gelap); }
   :where(.btn-accent) { --btn-tepi: #b98a3e; }
