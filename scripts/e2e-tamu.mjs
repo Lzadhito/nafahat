@@ -40,8 +40,9 @@ const galat = []
 let foto
 
 /** Perangkat baru dengan tombol Google tiruan; `siapa` = akun yang dipilih di Google. */
-async function perangkat(siapa) {
+async function perangkat(siapa, pembuka = false) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1, reducedMotion: 'reduce' })
+  if (!pembuka) await ctx.addInitScript(() => { try { sessionStorage.setItem('nafahat-lewati-pembuka', '1') } catch {} })
   await ctx.addInitScript(() => localStorage.getItem('nafahat-bahasa') ?? localStorage.setItem('nafahat-bahasa', 'id'))
   const p = await ctx.newPage()
   p.setDefaultTimeout(10000)
@@ -82,16 +83,20 @@ async function belajar({ p, tombol }) {
 try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
 
-  // Layar pembuka: hadisnya tampil, ketukan menutupnya, dan tidak tampil lagi saat dimuat ulang.
+  // Layar pembuka: hadisnya tampil, ketukan menutupnya, tampil lagi saat dimuat ulang, dan dilewati sesudah bahasa diganti.
   {
-    const { ctx, p } = await perangkat('baru'), layar = p.locator('#pembuka')
+    const { ctx, p } = await perangkat('baru', true), layar = p.locator('#pembuka')
     await p.goto(`${ALAMAT}/#/kata`)
     await layar.getByText('Rasulullah ﷺ bersabda:').waitFor()
     await layar.click()
     const tertutup = await layar.count() === 0
     await p.reload()
+    await layar.getByText('Rasulullah ﷺ bersabda:').waitFor()
+    await layar.click()
+    await p.evaluate(() => sessionStorage.setItem('nafahat-lewati-pembuka', '1')) // seperti gantiBahasa()
+    await p.reload()
     await p.locator('.dock').waitFor()
-    catat(tertutup && await layar.count() === 0, 'layar pembuka: hadis tampil sekali, tertutup saat diketuk')
+    catat(tertutup && await layar.count() === 0, 'layar pembuka: hadis tampil setiap dibuka, tertutup saat diketuk, dilewati sesudah ganti bahasa')
     await ctx.close()
   }
 
