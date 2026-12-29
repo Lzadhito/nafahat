@@ -98,7 +98,7 @@ Butuh akun Cloudflare (paket gratis, tanpa kartu kredit). Pemasangan berjalan ot
    - `QF_CLIENT_ID`, `QF_CLIENT_SECRET` (fitur mufradat; tanpa ini `/api/mufradat/surah` menjawab 503)
    - `GOOGLE_CLIENT_ID`, `ADMIN_EMAIL`: Client ID OAuth *Web application* dan email Google admin pertama
    - `ADMIN_NAMA` (opsional)
-   - `ISTIQAMAH_SUPABASE_URL`, `ISTIQAMAH_SUPABASE_ANON_KEY` (opsional; tanpa ini `/api/istiqamah` menjawab 503)
+   - `ISTIQAMAH_SUPABASE_URL`, `ISTIQAMAH_SUPABASE_ANON_KEY` (opsional; bawaannya proyek Istiqamah yang dipakai sekarang, lihat `worker/istiqamah.js`)
 4. Jalankan workflow. Ia menguji, membuat database D1 `nafahat-utama` dan `nafahat-audio` bila belum ada, menjalankan migrasi, build, deploy, lalu memasukkan admin pertama.
 5. Buka aplikasi lalu masuk dengan Google memakai `ADMIN_EMAIL`. Orang lain cukup masuk dengan Google (otomatis murid); ubah perannya di Kelola kelas > Orang.
 

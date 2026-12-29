@@ -3,13 +3,17 @@
 import { tambahHari, tanggalLokal } from '../src/lib/waktu.js'
 import { galat, json } from './util.js'
 
+// Nilai publik: sama dengan yang ikut di aplikasi Istiqamah. Bisa diganti lewat env dengan nama yang sama.
+const URL_BAWAAN = 'https://mpisiqsvlxicfmwvffop.supabase.co'
+const KUNCI_BAWAAN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1waXNpcXN2bHhpY2Ztd3ZmZm9wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgyNzA5MTMsImV4cCI6MjA5Mzg0NjkxM30.iTwbWiInb7Rz1c9IBur3qioLQYyFIQ5nOvbT43SDQPI'
+
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization', 'access-control-allow-methods': 'GET, OPTIONS' }
 const denganCors = (res) => { for (const [k, v] of Object.entries(CORS)) res.headers.set(k, v); return res }
 
 /** Email Google yang terverifikasi (huruf kecil) milik pemegang token Istiqamah, atau null. Melempar bila Istiqamah tidak bisa dihubungi. */
 export async function emailIstiqamah(env, otorisasi, ambil = fetch) {
   if (!otorisasi?.startsWith('Bearer ')) return null
-  const res = await ambil(`${env.ISTIQAMAH_SUPABASE_URL}/auth/v1/user`, { headers: { apikey: env.ISTIQAMAH_SUPABASE_ANON_KEY, authorization: otorisasi } })
+  const res = await ambil(`${env.ISTIQAMAH_SUPABASE_URL || URL_BAWAAN}/auth/v1/user`, { headers: { apikey: env.ISTIQAMAH_SUPABASE_ANON_KEY || KUNCI_BAWAAN, authorization: otorisasi } })
   if (res.status === 401 || res.status === 403) return null
   if (!res.ok) throw new Error(`Istiqamah: HTTP ${res.status}`)
   const google = (await res.json()).identities?.find((i) => i.provider === 'google')?.identity_data
@@ -37,7 +41,6 @@ export async function ruteIstiqamah(request, env, p) {
   if (p[0] !== 'istiqamah' || p.length > 1) return null
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   if (request.method !== 'GET') return denganCors(galat(405, 'Tidak ada'))
-  if (!env.ISTIQAMAH_SUPABASE_URL || !env.ISTIQAMAH_SUPABASE_ANON_KEY) return denganCors(galat(503, 'Istiqamah belum disiapkan.'))
   let email
   try { email = await emailIstiqamah(env, request.headers.get('authorization')) } catch (e) { console.error(e); return denganCors(galat(502, 'Istiqamah tidak bisa dihubungi.')) }
   if (!email) return denganCors(galat(401, 'Perlu masuk'))

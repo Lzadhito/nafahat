@@ -48,11 +48,11 @@ describe('Hari belajar untuk Istiqamah', () => {
     expect(await emailIstiqamah(siap, 'Bearer t', jawab(200, { email: 'dito@contoh.id', identities: [{ provider: 'email', identity_data: { email: 'dito@contoh.id', email_verified: true } }] }))).toBeNull()
     await expect(emailIstiqamah(siap, 'Bearer t', jawab(503))).rejects.toThrow('503')
   })
-  it('bisa dipanggil dari alamat lain; tanpa token ditolak; belum disiapkan menjawab 503', async () => {
+  it('bisa dipanggil dari alamat lain; tanpa token ditolak', async () => {
     const pra = await SELF.fetch(`${BASIS}/api/istiqamah`, { method: 'OPTIONS' })
     expect(pra.status).toBe(204)
     expect(pra.headers.get('access-control-allow-headers')).toBe('authorization')
-    expect((await SELF.fetch(`${BASIS}/api/istiqamah`)).status).toBe(503)
+    expect((await SELF.fetch(`${BASIS}/api/istiqamah`)).status).toBe(401)
     const r = await ruteIstiqamah(new Request(`${BASIS}/api/istiqamah`), siap, ['istiqamah'])
     expect(r.status).toBe(401)
     expect(r.headers.get('access-control-allow-origin')).toBe('*')
