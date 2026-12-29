@@ -1,4 +1,4 @@
-// Kemajuan Sirah: disimpan di perangkat dulu (tetap jalan saat luring), lalu disamakan dengan server.
+// Kemajuan Sirah: disimpan di perangkat dulu (tetap jalan saat luring), lalu disamakan dengan server bila punya akun.
 import { createSignal } from 'solid-js'
 import { api, saya } from '../../api.js'
 import { jumlahUrut, perjalanan } from './isi.js'
@@ -20,10 +20,18 @@ export const ambilBaru = (id) => { const b = baru; baru = null; return b?.id ===
 /** Tampilkan catatan perangkat dulu, lalu gabungkan dengan server. Gagal terhubung tidak mengganggu bacaan. */
 export async function muatSirah() {
   setKeadaan(baca())
+  if (!saya()) return // tanpa akun: hanya di perangkat
+  const milik = kunci()
   try {
-    let server = (await api('/api/sirah')).selesai
+    const r = await api('/api/sirah')
+    if (kunci() !== milik) return // sudah keluar atau berganti akun selagi menunggu
+    // Progres akun pernah diganti dari perangkat lain: simpanan lama di sini tidak dikirim balik.
+    const versi = r.versi ?? null
+    if ((baca().versi ?? null) !== versi) simpan({ ...baca(), selesai: r.selesai, versi })
+    let server = r.selesai
     const kurang = baca().selesai.filter((s) => !server.includes(s))
     if (kurang.length) server = (await api('/api/sirah', { method: 'POST', body: { selesai: kurang } })).selesai
+    if (kunci() !== milik) return
     const k = baca()
     simpan({ ...k, selesai: [...new Set([...k.selesai, ...server])] })
   } catch { /* luring: dicoba lagi saat layar dibuka lagi */ }
@@ -35,7 +43,16 @@ export const simpanTebakan = (id, pilihan) => { const k = baca(); simpan({ ...k,
 export function segel(p, no) {
   const id = perjalanan(p).daftar[no - 1].id, k = baca()
   if (k.selesai.includes(id)) return
-  simpan({ ...k, selesai: [...k.selesai, id] })
+  simpan({ ...k, selesai: [...k.selesai, id], ...(!saya() && { waktu: { ...k.waktu, [id]: new Date().toISOString() } }) })
   baru = { id: p, no }
-  api('/api/sirah', { method: 'POST', body: { selesai: [id] } }).catch(() => {})
+  if (saya()) api('/api/sirah', { method: 'POST', body: { selesai: [id] } }).catch(() => {})
+}
+
+/** Catatan yang dibuat tanpa akun: { selesai, tebak, waktu }. */
+const KUNCI_TAMU = 'nafahat-sirah-'
+export const sirahTamu = () => { try { return { ...KOSONG, ...JSON.parse(localStorage.getItem(KUNCI_TAMU) || '{}') } } catch { return KOSONG } }
+/** Hapus catatan tanpa akun. Bila dipakai akun, tebakannya (hanya ada di perangkat) ikut pindah; surat selesainya dimuat dari server. */
+export function lepasSirahTamu(dipakai) {
+  if (dipakai) localStorage.setItem(kunci(), JSON.stringify({ ...baca(), tebak: { ...baca().tebak, ...sirahTamu().tebak } }))
+  localStorage.removeItem(KUNCI_TAMU)
 }

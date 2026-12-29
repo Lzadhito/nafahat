@@ -3,11 +3,12 @@ import KERANGKA from '../data/sirah/perjalanan.json' with { type: 'json' }
 import { bacaJson, galat, json, sekarang } from './util.js'
 
 // Id surat selalu <id perjalanan>-<nomor urut>.
-const SURAT = new Set(KERANGKA.bagian.flatMap((b) => b.perjalanan).flatMap((p) => (p.surat ?? []).map((_, i) => `${p.id}-${i + 1}`)))
+export const SURAT = new Set(KERANGKA.bagian.flatMap((b) => b.perjalanan).flatMap((p) => (p.surat ?? []).map((_, i) => `${p.id}-${i + 1}`)))
 
 const selesai = async (env, orang) => {
   const { results } = await env.UTAMA.prepare('SELECT surat FROM sirah_surat WHERE orang_id = ? ORDER BY waktu, rowid').bind(orang.id).all()
-  return { selesai: results.map((r) => r.surat) }
+  const o = await env.UTAMA.prepare('SELECT progres_versi FROM orang WHERE id = ?').bind(orang.id).first()
+  return { selesai: results.map((r) => r.surat), versi: o.progres_versi }
 }
 
 export async function ruteSirah(request, env, p, orang) {

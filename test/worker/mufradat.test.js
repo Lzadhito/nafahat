@@ -11,8 +11,9 @@ const saya = async (f) => (await f('/api/mufradat/saya')).json()
 const DATA = { surah: 114, ayat: [{ a: 1, terjemah: 'terjemah uji', kata: [{ p: 1, ar: 'ابت', arti: 'arti satu' }, { p: 2, ar: 'ثجح', arti: 'arti dua' }] }], sumber: {} }
 
 describe('Data surah', () => {
-  it('tanpa kunci Quran Foundation: 503 dengan pesan jelas; perlu masuk', async () => {
-    expect((await tanpa('/api/mufradat/surah/113')).status).toBe(401)
+  it('tanpa kunci Quran Foundation: 503 dengan pesan jelas, juga tanpa akun', async () => {
+    expect((await tanpa('/api/mufradat/surah/113')).status).toBe(503)
+    for (const j of ['saya', 'bonus?kata=79:2:1']) expect((await tanpa(`/api/mufradat/${j}`)).status).toBe(401)
     const r = await dito('/api/mufradat/surah/113')
     expect(r.status).toBe(503)
     expect((await r.json()).galat).toMatch(/kunci Quran Foundation/)
@@ -125,9 +126,9 @@ describe('Kartu Kata dan kata bonus', () => {
   // Surah 79 dengan huruf uji; akar kata 79:2:1 hanya ada di ayat itu, akar kata 79:1:1 ada juga di surah lain.
   const isiSurah = (surah, ayat) => env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (?, ?)').bind(surah, JSON.stringify({ surah, ayat, sumber: {} })).run()
   const ayatUji = (a) => ({ a, terjemah: `terjemah uji ${a}`, kata: [{ p: 1, ar: 'ابت', arti: `arti ${a}a` }, { p: 2, ar: 'ثجح', arti: `arti ${a}b` }] })
-  it('kartu: perlu masuk, lokasi diperiksa, akar dan ayat asal tampil', async () => {
+  it('kartu: terbuka tanpa akun, lokasi diperiksa, akar dan ayat asal tampil', async () => {
     await isiSurah(79, [ayatUji(1), ayatUji(2)])
-    expect((await tanpa('/api/mufradat/kartu/79:2:1')).status).toBe(401)
+    expect((await tanpa('/api/mufradat/kartu/79:2:1')).status).toBe(200)
     expect((await dito('/api/mufradat/kartu/115:1:1')).status).toBe(400)
     expect((await dito('/api/mufradat/kartu/79:9:1')).status).toBe(404)
     const r = await dito('/api/mufradat/kartu/79:2:1')
@@ -136,8 +137,8 @@ describe('Kartu Kata dan kata bonus', () => {
     expect(k).toMatchObject({ arti: 'arti 2a', terjemah: 'terjemah uji 2', akar: 'نشط', contoh: [], kurang: false })
     expect(k.mirip[0].map((x) => x.lokasi)).toEqual(['79:2:1', '79:1:1'])
   })
-  it('mirip: perlu masuk, lokasi diperiksa, pasangan untuk kata sesi', async () => {
-    expect((await tanpa('/api/mufradat/mirip?kata=79:2:1')).status).toBe(401)
+  it('mirip: terbuka tanpa akun, lokasi diperiksa, pasangan untuk kata sesi', async () => {
+    expect((await tanpa('/api/mufradat/mirip?kata=79:2:1')).status).toBe(200)
     expect((await dito('/api/mufradat/mirip?kata=x')).status).toBe(400)
     const { pasangan } = await (await dito('/api/mufradat/mirip?kata=79:2:1,1:1:3')).json()
     expect(pasangan.map((x) => [x.untuk, ...x.kata.map((k) => k.lokasi)])).toEqual([['79:2:1', '79:2:1', '79:1:1']])
@@ -152,6 +153,11 @@ describe('Kartu Kata dan kata bonus', () => {
     expect((await dito('/api/mufradat/bonus?kata=x')).status).toBe(400)
     const minta = async () => (await (await dito('/api/mufradat/bonus?kata=79:2:1')).json()).bonus
     const [b, ...lain] = await minta()
+    // Tanpa akun: kata yang sudah dikenal dikirim dari perangkat.
+    const tamu = async (dikenal) => (await (await kirimJson(tanpa, '/api/mufradat/bonus', 'POST', { kata: ['79:2:1'], dikenal })).json()).bonus
+    expect(await tamu([])).toEqual([b])
+    expect(await tamu([{ kunci: b.kunci, lokasi: b.lokasi }])).toEqual([])
+    expect((await kirimJson(tanpa, '/api/mufradat/bonus', 'POST', { kata: [1] })).status).toBe(400)
     expect(lain).toEqual([])
     expect(b).toMatchObject({ lokasi: '79:2:2', arti: 'dengan lemah lembut', satuan: true, dari: '79:2:1' })
     await selesai(dito, { jenis: 'pelajaran', pelajaran: 's79a1-2~1', kata: [{ kunci: b.kunci, lokasi: b.lokasi, benar: true }] })

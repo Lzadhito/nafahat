@@ -1,6 +1,7 @@
 import { For, Match, onSettled, Show, Switch } from 'solid-js'
-import { galatMasuk, mulaiSesi, saya, siap } from './api.js'
-import { bagianJalur, jalur, lembar, pergi, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
+import { galatMasuk, mulaiSesi, saya, setGalatMasuk, siap } from './api.js'
+import { bagianJalur, jalur, lembar, pergi, perluMasuk, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
+import { perluPindah } from './lib/pindah.js'
 import { t } from './bahasa/index.js'
 import Akun from './layar/Akun.jsx'
 import Masuk from './layar/Masuk.jsx'
@@ -9,6 +10,7 @@ import MufradatKenal from './layar/MufradatKenal.jsx'
 import MufradatPelajaran from './layar/MufradatPelajaran.jsx'
 import MufradatPilih from './layar/MufradatPilih.jsx'
 import MufradatSumber from './layar/MufradatSumber.jsx'
+import Pindah from './layar/Pindah.jsx'
 import Sirah from './layar/Sirah.jsx'
 import SirahPeta from './layar/SirahPeta.jsx'
 import SirahSumber from './layar/SirahSumber.jsx'
@@ -40,23 +42,39 @@ function Lembar(props) {
   )
 }
 
+/** Ajakan untuk yang belajar tanpa akun: progresnya hanya ada di perangkat ini. */
+function AjakMasuk() {
+  return (
+    <div class="card mt-6 bg-base-200" data-ajak-masuk><div class="card-body gap-2 p-4">
+      <p class="text-sm">{t('Progresmu hanya tersimpan di perangkat ini. Masuk supaya tidak hilang dan bisa dilanjutkan di perangkat lain.')}</p>
+      <button class="btn btn-sm self-start" onClick={() => pergi('/masuk')}>{t('Masuk')}</button>
+    </div></div>
+  )
+}
+
 export default function App() {
   onSettled(() => { mulaiSesi() })
+  const tanpaAkun = () => { setGalatMasuk(null); if (perluMasuk(jalur())) pergi('/kata') }
   return (
     <Show when={siap()} fallback={<div class="p-8 text-center"><span class="loading loading-dots" /></div>}>
-      <Show when={saya()} fallback={<Masuk galat={galatMasuk()} />}>
-        {(orang) => (
+      <Show when={saya() || !(galatMasuk() || perluMasuk(jalur()))} fallback={<Masuk galat={galatMasuk()} tanpaAkun={tanpaAkun} />}>
+        {/* Masuk, keluar, atau berganti akun memasang ulang layar, supaya isinya dimuat untuk pemilik yang baru. */}
+        <Show when={saya()?.id ?? 'tanpa-akun'} keyed>{(_pemilik) => (
+        <Show when={!perluPindah()} fallback={<Pindah />}>
           <Show when={lembar(jalur())} fallback={
             <div class="mx-auto flex min-h-dvh max-w-xl flex-col pt-[max(.75rem,env(safe-area-inset-top))]">
               <header class="di-biru mb-3 flex items-center justify-between gap-2 px-4">
                 <h1 class="flex shrink-0 items-center gap-2"><img src="/ikon.svg" alt="" class="size-9" /><img src="/nafahat.svg" alt="Nafahat" class="h-5 brightness-0 invert" /></h1>
-                <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-white/55" onClick={() => pergi('/akun')} aria-label={t('Akun dan pengaturan')}><span class="truncate">{orang().nama}</span> ⚙︎</button>
+                <Show when={saya()} fallback={<button class="btn btn-sm btn-ghost rounded-full border border-white/55" onClick={() => pergi('/masuk')}>{t('Masuk')}</button>}>
+                  <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-white/55" onClick={() => pergi('/akun')} aria-label={t('Akun dan pengaturan')}><span class="truncate">{saya()?.nama}</span> ⚙︎</button>
+                </Show>
               </header>
               <main class="kertas surat flex-1 p-4 pb-28">
                 <Switch fallback={<Mufradat />}>
                   <Match when={jalur() === '/sirah'}><Sirah /></Match>
                   <Match when={jalur() === '/tilawah'}><Tilawah /></Match>
                 </Switch>
+                <Show when={!saya()}><AjakMasuk /></Show>
               </main>
               <nav class="dock pb-[env(safe-area-inset-bottom)]">
                 <For each={tabUntuk()}>{(m) => (
@@ -82,7 +100,8 @@ export default function App() {
               </Switch>
             </Lembar>
           )}</Show>
-        )}
+        </Show>
+        )}</Show>
       </Show>
     </Show>
   )

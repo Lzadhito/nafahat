@@ -4,7 +4,8 @@ import { bacaJson, galat, json, sekarang } from './util.js'
 
 const dibuka = async (env, orang) => {
   const { results } = await env.UTAMA.prepare('SELECT surat FROM tilawah_surat WHERE orang_id = ? ORDER BY waktu, rowid').bind(orang.id).all()
-  return { buka: results.map((r) => r.surat) }
+  const o = await env.UTAMA.prepare('SELECT progres_versi FROM orang WHERE id = ?').bind(orang.id).first()
+  return { versi: o.progres_versi, buka: results.map((r) => r.surat) }
 }
 
 export async function ruteTilawah(request, env, p, orang) {

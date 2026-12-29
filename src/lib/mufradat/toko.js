@@ -1,7 +1,9 @@
-// Data mufradat di perangkat: cache surah (Cache API, supaya bisa luring), ringkasan progres, antrean kiriman.
+// Data mufradat di perangkat: cache surah (Cache API, supaya bisa luring), ringkasan progres, antrean kiriman,
+// dan progres yang dibuat tanpa akun.
 import { createSignal } from 'solid-js'
 import { bahasa, teksGalat } from '../../bahasa/index.js'
-import { api, kirim } from '../../api.js'
+import { api, kirim, saya } from '../../api.js'
+import { catatTamu, ringkasanTamu, TAMU_KOSONG } from '../tamu.js'
 import { istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk, ATURAN_MUFRADAT } from './jadwal.js'
 import { AL_FATIHAH } from './jalur.js'
 import { tanggalLokal } from '../waktu.js'
@@ -42,11 +44,32 @@ export async function muatKartu(lokasi) {
 }
 // Kutipan tafsir pembeda kata mirip hanya ada dalam bahasa Indonesia.
 export const muatMirip = async (kata) => (bahasa !== 'id' ? [] : await api(`/api/mufradat/mirip?kata=${kata.map((k) => k.lokasi).join(',')}`)).pasangan
-export const muatBonus = async (kata) => (await api(`/api/mufradat/bonus?kata=${kata.map((k) => k.lokasi).join(',')}&${BAHASA}`)).bonus
+export const muatBonus = async (kata) => {
+  const lokasi = kata.map((k) => k.lokasi)
+  if (saya()) return (await api(`/api/mufradat/bonus?kata=${lokasi.join(',')}&${BAHASA}`)).bonus
+  const dikenal = Object.entries(mufradatTamu().kata).map(([kunci, v]) => ({ kunci, lokasi: v.l }))
+  return (await api(`/api/mufradat/bonus?${BAHASA}`, { method: 'POST', body: { kata: lokasi, dikenal } })).bonus
+}
 
-export const [ringkasan, setRingkasan] = createSignal(null)
-export const muatRingkasan = async () => { const r = await api('/api/mufradat/saya'); setRingkasan(r); return r }
-export const simpanProfil = async (isi) => setRingkasan(await api('/api/mufradat/profil', { method: 'PUT', body: isi }))
+const KUNCI_TAMU = 'nafahat-mufradat-tamu'
+/** Progres yang dibuat tanpa akun (bentuknya di lib/tamu.js). */
+export const mufradatTamu = () => { try { return { ...TAMU_KOSONG, ...JSON.parse(localStorage.getItem(KUNCI_TAMU) || '{}') } } catch { return TAMU_KOSONG } }
+export const lepasMufradatTamu = () => localStorage.removeItem(KUNCI_TAMU)
+function simpanTamu(k) { localStorage.setItem(KUNCI_TAMU, JSON.stringify(k)); return pasang(ringkasanTamu(k), '') }
+
+// Ringkasan ditandai pemiliknya ('' = tanpa akun), supaya progres satu akun tidak pernah tampil sesudah keluar atau berganti akun.
+const pemilik = () => saya()?.id ?? ''
+const [termuat, setTermuat] = createSignal(null)
+const pasang = (r, milik) => { setTermuat({ r, milik }); return r }
+export const ringkasan = () => (termuat()?.milik === pemilik() ? termuat().r : null)
+export async function muatRingkasan() {
+  const milik = pemilik()
+  return pasang(milik ? await api('/api/mufradat/saya') : ringkasanTamu(mufradatTamu()), milik)
+}
+export async function simpanProfil(isi) {
+  const milik = pemilik()
+  return milik ? pasang(await api('/api/mufradat/profil', { method: 'PUT', body: isi }), milik) : simpanTamu({ ...mufradatTamu(), profil: isi })
+}
 
 const KUNCI = 'nafahat-antrean-mufradat'
 const baca = () => { try { return JSON.parse(localStorage.getItem(KUNCI) || '[]') } catch { return [] } }
@@ -78,23 +101,25 @@ function terapkanLokal(r, x, zona) {
 /** Simpan hasil pelajaran/murajaah: antre di perangkat, terapkan lokal, lalu kirim. */
 export function catatSelesai(isi, zona) {
   const x = { kunci: crypto.randomUUID().replace(/-/g, ''), waktu: new Date().toISOString(), ...isi }
+  if (!saya()) { simpanTamu(catatTamu(mufradatTamu(), x)); return }
   tulis([...baca(), x])
-  if (ringkasan()) setRingkasan(terapkanLokal(ringkasan(), x, zona))
+  if (ringkasan()) pasang(terapkanLokal(ringkasan(), x, zona), pemilik())
   kirimTertunda()
 }
 
 let berjalan = null
 export function kirimTertunda() {
   if (berjalan) return berjalan
+  const milik = pemilik()
   const tugas = (async () => {
     const daftar = baca()
-    if (!daftar.length) return 0
+    if (!daftar.length || !milik) return 0
     try {
       const r = await api('/api/mufradat/selesai', { method: 'POST', body: { daftar } })
       const beres = new Set(r.hasil.map((h) => h.kunci))
       const sisa = baca().filter((j) => !beres.has(j.kunci))
       tulis(sisa)
-      if (!sisa.length) setRingkasan(r.ringkasan)
+      if (!sisa.length) pasang(r.ringkasan, milik)
       return daftar.length
     } catch { return 0 }
   })()
