@@ -45,14 +45,13 @@ describe('Router: sedikit layar untuk HP', () => {
     for (const tetap of ['/tilawah', '/tilawah/sumber', '/tilawah/2/6-10/8']) expect(rute.arahkan(tetap)).toBe(tetap)
     for (const tab of ['/', '/kata', '/sirah', '/tilawah']) expect(rute.lembar(tab)).toBeNull()
   })
-  it('tab bawah hanya fitur utama; Tilawah baru untuk ustadz dan admin', () => {
-    expect(rute.tabUntuk(['peserta']).map((x) => [x.j, x.t])).toEqual([['/', 'Matn'], ['/kata', 'Mufradat'], ['/sirah', 'Sirah']])
-    for (const p of [['ustadz'], ['peserta', 'admin']]) expect(rute.tabUntuk(p).map((x) => x.t)).toEqual(['Matn', 'Mufradat', 'Sirah', 'Tilawah'])
+  it('tab bawah hanya fitur utama, sama untuk semua peran', () => {
+    expect(rute.tabUntuk().map((x) => [x.j, x.t])).toEqual([['/', 'Matn'], ['/kata', 'Bahasa Arab'], ['/sirah', 'Sirah'], ['/tilawah', 'Tafsir']])
     expect(rute.segmenKelas(['ustadz']).map((s) => s.k)).toEqual(['pekan', 'matn'])
     expect(rute.segmenKelas(['admin']).map((s) => s.k)).toEqual(['pekan', 'orang', 'matn', 'laporan'])
   })
-  it('tanpa akun: Mufradat dan Sirah terbuka, kelas dan akun perlu masuk', () => {
-    expect(rute.tabUntuk(null).map((x) => x.j)).toEqual(['/kata', '/sirah'])
+  it('tanpa akun: Mufradat, Sirah, dan Tilawah terbuka, kelas dan akun perlu masuk', () => {
+    expect(rute.tabUntuk(true).map((x) => x.j)).toEqual(['/kata', '/sirah', '/tilawah'])
     for (const j of ['/', '/kata', '/kata/belajar/lanjut', '/sirah/hijrah/2', '/tilawah/2/6-10']) expect(rute.perluMasuk(j)).toBe(false)
     for (const j of ['/masuk', '/akun', '/setor', '/latihan', '/koreksi/k1', '/kelas/pekan', '/ustadz/koreksi/k1', '/katalain']) expect(rute.perluMasuk(j)).toBe(true)
   })

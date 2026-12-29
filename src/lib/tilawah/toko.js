@@ -47,10 +47,15 @@ export async function muatTilawah({ maju = false } = {}) {
   if (!saya()) return // tanpa akun: hanya di perangkat
   const milik = kunci()
   try {
-    let server = (await api('/api/tilawah')).buka
+    const r = await api('/api/tilawah')
+    if (kunci() !== milik) return // sudah keluar atau berganti akun selagi menunggu
+    // Progres akun pernah diganti dari perangkat lain: simpanan lama di sini tidak dikirim balik.
+    const versi = r.versi ?? null
+    if ((baca().versi ?? null) !== versi) simpan({ ...baca(), buka: r.buka, versi })
+    let server = r.buka
     const kurang = baca().buka.filter((x) => !server.includes(x))
     if (kurang.length) server = (await api('/api/tilawah', { method: 'POST', body: { buka: kurang } })).buka
-    if (kunci() !== milik) return // sudah keluar atau berganti akun selagi menunggu
+    if (kunci() !== milik) return
     const k = baca()
     simpan({ ...k, buka: [...new Set([...server, ...k.buka])] })
     if (maju && !k.pilih) await majukan()
@@ -60,6 +65,15 @@ export async function muatTilawah({ maju = false } = {}) {
 export function bukaSurat(id) {
   const k = baca()
   if (k.buka.includes(id)) return
-  simpan({ ...k, buka: [...k.buka, id] })
+  simpan({ ...k, buka: [...k.buka, id], ...(!saya() && { waktu: { ...k.waktu, [id]: new Date().toISOString() } }) })
   if (saya()) api('/api/tilawah', { method: 'POST', body: { buka: [id] } }).catch(() => {})
+}
+
+/** Catatan yang dibuat tanpa akun: { pilih, buka, waktu }. */
+const KUNCI_TAMU = 'nafahat-tilawah-'
+export const tilawahTamu = () => { try { return { ...KOSONG, ...JSON.parse(localStorage.getItem(KUNCI_TAMU) || '{}') } } catch { return KOSONG } }
+/** Hapus catatan tanpa akun. Bila dipakai akun, pilihan ayatnya (hanya ada di perangkat) ikut pindah; surat yang dibuka dimuat dari server. */
+export function lepasTilawahTamu(dipakai) {
+  if (dipakai) localStorage.setItem(kunci(), JSON.stringify({ ...baca(), pilih: tilawahTamu().pilih ?? baca().pilih }))
+  localStorage.removeItem(KUNCI_TAMU)
 }

@@ -1,7 +1,6 @@
 // Router hash sederhana: #/jalur/bagian. Tautan masuk (#t=…) ditangani di api.js sebelum router jalan.
-// Tanpa akun hanya Mufradat dan Sirah yang tampil, dengan Mufradat sebagai layar awal.
-// Aplikasi hanya untuk HP. Tiga tab untuk semua peran, satu per fitur utama: Matn (setoran), Mufradat, dan Sirah.
-// Tab keempat, Tilawah, hanya untuk ustadz dan admin selama isinya belum diperiksa.
+// Tanpa akun tab Matn tidak tampil dan layar awalnya Bahasa Arab (Mufradat).
+// Aplikasi hanya untuk HP. Empat tab untuk semua peran, satu per fitur utama: Matn (setoran), Mufradat, Sirah, dan Tilawah.
 // Sisanya lembar layar penuh (tanpa tab): kerja fokus, arsip (Buku koreksi), dan pengelolaan (Kelola kelas).
 import { createSignal } from 'solid-js'
 import { t } from './bahasa/index.js'
@@ -70,18 +69,15 @@ export function lembar(j) {
   return null
 }
 
-/** Tilawah dibuka untuk murid sesudah ustadz memeriksa judul, pertanyaan, dan pengelompokan ayatnya. */
-export const bolehTilawah = (peran) => peran.some((x) => x === 'admin' || x === 'ustadz')
-
 /** Layar yang tetap butuh akun: kelas matn dan akun. Mufradat, Sirah, dan Tilawah terbuka tanpa masuk. */
 export const perluMasuk = (j) => !/^\/($|(kata|sirah|tilawah)(\/|$))/.test(j)
 
-/** Tab bawah: satu per fitur utama. `peran` null = tanpa akun. Peran hanya mengubah isi tab Matn dan menampilkan Tilawah. */
-export const tabUntuk = (peran) => [
-  ...(peran ? [{ j: '/', t: t('Matn') }] : []),
-  { j: '/kata', t: t('Mufradat') },
+/** Tab bawah: satu per fitur utama. Peran hanya mengubah isi tab Matn; tanpa akun (`tamu`) tab itu tidak ada. */
+export const tabUntuk = (tamu = false) => [
+  ...(tamu ? [] : [{ j: '/', t: t('Matn') }]),
+  { j: '/kata', t: t('Bahasa Arab') },
   { j: '/sirah', t: t('Sirah') },
-  ...(peran && bolehTilawah(peran) ? [{ j: '/tilawah', t: t('Tilawah') }] : []),
+  { j: '/tilawah', t: t('Tafsir') },
 ]
 export const tabAktif = (j, tab) => (tab === '/' ? j === '/' : j === tab || j.startsWith(tab + '/'))
 

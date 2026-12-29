@@ -33,13 +33,14 @@ describe('Pindahan progres tanpa akun', () => {
     await kirimJson(korea, '/api/mufradat/profil', 'PUT', { target: 'ringan' })
     await kirimJson(korea, '/api/mufradat/selesai', 'POST', pelajaran({ kata: [{ kunci: 'lama|lama', lokasi: '1:1:1', benar: true }], bagian_tuntas: 's1a1-7' }))
     await kirimJson(korea, '/api/sirah', 'POST', { selesai: ['terang-1', 'terang-2'] })
+    await kirimJson(korea, '/api/tilawah', 'POST', { buka: ['2:1'] })
     const awal = await saya(korea)
-    const m = belajar(pelajaran()), isi = { mufradat: m, sirah: { selesai: ['hijrah-1'] } }
+    const m = belajar(pelajaran()), isi = { mufradat: m, sirah: { selesai: ['hijrah-1'] }, tilawah: { buka: ['1:1', 'asing'], waktu: {} } }
     const r = await pindah(korea, isi)
     expect(r.status).toBe(409)
     const { akun } = await r.json()
-    expect(akun).toMatchObject({ kata: 1, pelajaran: 1, tuntas: ['s1a1-7'], istiqamah: 1, sirah: ['terang-1', 'terang-2'] })
-    expect(Object.keys(akun).sort()).toEqual(Object.keys(pratinjau(ringkasanTamu(m), [], null)).sort())
+    expect(akun).toMatchObject({ kata: 1, pelajaran: 1, tuntas: ['s1a1-7'], istiqamah: 1, sirah: 2, tafsir: 1 })
+    expect(Object.keys(akun).sort()).toEqual(Object.keys(pratinjau({ ringkasan: ringkasanTamu(m), sirah: [], tafsir: [] })).sort())
     expect(await saya(korea)).toEqual(awal)
     expect((await sirah(korea)).versi).toBeNull()
 
@@ -49,6 +50,7 @@ describe('Pindahan progres tanpa akun', () => {
     expect(s).toMatchObject({ tuntas: [], profil: { target: 'tekun' } })
     expect((await sirah(korea)).selesai).toEqual(['hijrah-1'])
     expect((await sirah(korea)).versi).toBeTruthy()
+    expect(await (await korea('/api/tilawah')).json()).toEqual({ buka: ['1:1'], versi: (await sirah(korea)).versi })
     expect(Object.keys((await saya(lain)).kata)).toHaveLength(2) // akun lain tidak tersentuh
   })
   it('baru memilih target, belum belajar: akun kosong mendapat targetnya, akun berisi tidak berubah', async () => {

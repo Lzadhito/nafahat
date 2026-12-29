@@ -41,7 +41,7 @@ export function ringkasanTamu(k, waktu = Date.now()) {
 }
 
 /** Isi pratinjau saat memilih antara progres akun dan progres perangkat. Dipakai server dan perangkat agar angkanya sebanding. */
-export const pratinjau = (ringkasan, sirah, terakhir) => ({
+export const pratinjau = ({ ringkasan, sirah, tafsir, terakhir }) => ({
   kata: Object.keys(ringkasan.kata).length, pelajaran: ringkasan.selesai.length, tuntas: ringkasan.tuntas,
-  istiqamah: ringkasan.istiqamah, sirah, terakhir: terakhir ?? null,
+  istiqamah: ringkasan.istiqamah, sirah: sirah.length, tafsir: tafsir.length, terakhir: terakhir ?? null,
 })

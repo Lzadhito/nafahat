@@ -72,7 +72,7 @@ Tab Sirah: 30 perjalanan mengikuti urutan Ar-Rahiq Al-Makhtum (`data/sirah/perja
 
 ## Tanpa akun
 
-Masuk tidak wajib. Tanpa akun, Mufradat dan Sirah terbuka dan progresnya disimpan di localStorage (`nafahat-mufradat-tamu`, `nafahat-sirah-`; bentuk dan aturannya di `src/lib/tamu.js`). Sesudah masuk, `src/layar/Pindah.jsx` mengirimnya ke `POST /api/pindah` (`worker/pindah.js`): akun kosong langsung diisi, akun yang sudah berisi dijawab 409 beserta pratinjaunya dan baru diganti bila orangnya memilih progres perangkat. `orang.progres_versi` menandai penggantian itu, supaya perangkat lain tidak mengirim balik surat sirah lama. Uji alurnya: `pnpm build && pnpm test:tamu`. Spesifikasi: `openspec/changes/tanpa-akun/`.
+Masuk tidak wajib. Tanpa akun, Mufradat, Sirah, dan Tilawah terbuka dan progresnya disimpan di localStorage (`nafahat-mufradat-tamu`, `nafahat-sirah-`, `nafahat-tilawah-`; bentuk dan aturannya di `src/lib/tamu.js`). Sesudah masuk, `src/layar/Pindah.jsx` mengirimnya ke `POST /api/pindah` (`worker/pindah.js`): akun kosong langsung diisi, akun yang sudah berisi dijawab 409 beserta pratinjaunya dan baru diganti bila orangnya memilih progres perangkat. `orang.progres_versi` menandai penggantian itu, supaya perangkat lain tidak mengirim balik surat lama. Uji alurnya: `pnpm build && pnpm test:tamu`. Spesifikasi: `openspec/changes/tanpa-akun/`.
 
 ## Istiqamah
 
@@ -80,7 +80,9 @@ Habit "Belajar bahasa Arab" dan "Belajar sirah" di Istiqamah tercentang sendiri 
 
 ## Tilawah
 
-Pembaca memilih surah dan rentang ayat, lalu membuka surat tafsir pendek yang mencakupnya. Isinya satu berkas statis per surah di `public/tilawah/<surah>.json`: `surat` (ayat `a`–`b`, judul, pertanyaan `tanya`, kutipan `isi` dengan `hlm` buku atau nomor `ayat` tafsir, opsional kalimat penghubung `sambung` dan ayat surah lain `kait`) dan `ayat` (`[Arab, terjemahan, tafsir]`). Kutipan ber-`hlm` dari Tafsīr Ijmāliyy 30 Juz (Nur Fajri Romadhon, nonkomersial); tafsir per ayat dari Al-Mukhtashar V1.0.0 dan terjemahan Kemenag V1.0.1, keduanya lewat QuranEnc.com. Surat satu surah wajib bersambung tanpa celah, dan kutipan Al-Mukhtashar wajib persis (dijaga `test/unit/tilawah.test.js`). Judul, pertanyaan, pilihan kutipan, dan pengelompokannya disusun dengan bantuan AI dan belum diperiksa ustadz, jadi tabnya baru tampil untuk ustadz dan admin; membukanya untuk murid cukup lewat `bolehTilawah` di `src/rute.js`. Uji alurnya: `pnpm build && pnpm test:tilawah`. Spesifikasi: `openspec/changes/tilawah/`.
+Tab ini berlabel "Tafsir" di aplikasi (jalurnya tetap `/tilawah`), dan tab `/kata` (mufradat) berlabel "Bahasa Arab" / "Arabic".
+
+Pembaca memilih surah dan rentang ayat, lalu membuka surat tafsir pendek yang mencakupnya. Isinya satu berkas statis per surah di `public/tilawah/<surah>.json`: `surat` (ayat `a`–`b`, judul, pertanyaan `tanya`, kutipan `isi` dengan `hlm` buku atau nomor `ayat` tafsir, opsional kalimat penghubung `sambung` dan ayat surah lain `kait`) dan `ayat` (`[Arab, terjemahan, tafsir]`). Kutipan ber-`hlm` dari Tafsīr Ijmāliyy 30 Juz (Nur Fajri Romadhon, nonkomersial); tafsir per ayat dari Al-Mukhtashar V1.0.0 dan terjemahan Kemenag V1.0.1, keduanya lewat QuranEnc.com. Surat satu surah wajib bersambung tanpa celah, dan kutipan Al-Mukhtashar wajib persis (dijaga `test/unit/tilawah.test.js`). Judul, pertanyaan, pilihan kutipan, dan pengelompokannya disusun dengan bantuan AI dan belum diperiksa ahli ilmu. Tabnya tampil untuk semua orang. Uji alurnya: `pnpm build && pnpm test:tilawah`. Spesifikasi: `openspec/changes/tilawah/`.
 
 ## Mengisi matn Al-Wasithiyyah
 

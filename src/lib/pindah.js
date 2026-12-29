@@ -4,9 +4,10 @@ import { teksGalat } from '../bahasa/index.js'
 import { kirim, saya } from '../api.js'
 import { kirimTertunda, lepasMufradatTamu, mufradatTamu } from './mufradat/toko.js'
 import { lepasSirahTamu, sirahTamu } from './sirah/toko.js'
+import { lepasTilawahTamu, tilawahTamu } from './tilawah/toko.js'
 import { pratinjau, ringkasanTamu } from './tamu.js'
 
-export const adaTamu = () => ['nafahat-mufradat-tamu', 'nafahat-sirah-'].some((k) => localStorage.getItem(k) !== null)
+export const adaTamu = () => ['nafahat-mufradat-tamu', 'nafahat-sirah-', 'nafahat-tilawah-'].some((k) => localStorage.getItem(k) !== null)
 
 const [beres, setBeres] = createSignal(0)
 const [ditunda, setDitunda] = createSignal(null) // orang yang memilih "Nanti saja"
@@ -17,12 +18,12 @@ export const nantiSaja = () => setDitunda(saya().id)
 /** Kirim progres perangkat. null = sudah tersimpan di akun; selain itu { akun, perangkat }: dua pratinjau untuk dipilih. */
 export async function pindahkan(ganti = false) {
   await kirimTertunda() // pelajaran akun ini yang belum terkirim ikut dihitung dalam pratinjaunya
-  const m = mufradatTamu(), s = sirahTamu()
-  const r = await kirim('/api/pindah', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mufradat: m, sirah: { selesai: s.selesai, waktu: s.waktu }, ganti }) })
+  const m = mufradatTamu(), s = sirahTamu(), f = tilawahTamu()
+  const r = await kirim('/api/pindah', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mufradat: m, sirah: { selesai: s.selesai, waktu: s.waktu }, tilawah: { buka: f.buka, waktu: f.waktu }, ganti }) })
   const d = await r.json().catch(() => null)
   if (r.status === 409 && d?.akun) {
-    const terakhir = [...m.riwayat.map((x) => x.waktu), ...Object.values(s.waktu ?? {})].sort().at(-1)
-    return { akun: d.akun, perangkat: pratinjau(ringkasanTamu(m), s.selesai, terakhir) }
+    const terakhir = [...m.riwayat.map((x) => x.waktu), ...Object.values(s.waktu ?? {}), ...Object.values(f.waktu ?? {})].sort().at(-1)
+    return { akun: d.akun, perangkat: pratinjau({ ringkasan: ringkasanTamu(m), sirah: s.selesai, tafsir: f.buka, terakhir }) }
   }
   if (!r.ok) throw new Error(teksGalat(d, r.status))
   lepas(true)
@@ -33,6 +34,7 @@ export async function pindahkan(ganti = false) {
 export function lepas(dipakai = false) {
   lepasMufradatTamu()
   lepasSirahTamu(dipakai)
+  lepasTilawahTamu(dipakai)
   setDitunda(null)
   setBeres((n) => n + 1)
 }

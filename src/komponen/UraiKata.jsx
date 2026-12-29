@@ -25,7 +25,7 @@ export default function UraiKata(props) {
             </div>
           )}</For>
         </div>
-        <p class="mt-2 text-xs opacity-60">{t('Arti tiap bagian disusun dengan bantuan AI, belum diperiksa ustadz.')}</p>
+        <p class="mt-2 text-xs opacity-60">{t('Arti tiap bagian disusun dengan bantuan AI, belum diperiksa ahli ilmu.')}</p>
       </div>
     </Show>
   )

@@ -14,7 +14,7 @@ describe('Progres tanpa akun', () => {
     const k = [3, 1, 0].reduce((s, n) => catatTamu(s, x({ waktu: hari(n) })), TAMU_KOSONG)
     const r = ringkasanTamu(k, kini)
     expect(r).toMatchObject({ istiqamah: 2, xp_hari_ini: 15, selesai: ['s114a1-6~1'] })
-    expect(pratinjau(r, ['hijrah-1'], hari(0))).toEqual({ kata: 1, pelajaran: 1, tuntas: [], istiqamah: 2, sirah: ['hijrah-1'], terakhir: hari(0) })
+    expect(pratinjau({ ringkasan: r, sirah: ['hijrah-1'], tafsir: [], terakhir: hari(0) })).toEqual({ kata: 1, pelajaran: 1, tuntas: [], istiqamah: 2, sirah: 1, tafsir: 0, terakhir: hari(0) })
   })
   it('tes penempatan: hanya bila lulus Al-Fatihah tuntas dan katanya masuk jadwal', () => {
     expect(ringkasanTamu(catatTamu(TAMU_KOSONG, tes(7)), kini)).toMatchObject({ tuntas: [], kata: {}, penempatan: { benar: 7, jumlah: 10 } })

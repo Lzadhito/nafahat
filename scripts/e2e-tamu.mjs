@@ -53,9 +53,9 @@ async function perangkat(siapa) {
   foto = async (nama) => { if (!o.gambar) return; mkdirSync(o.gambar, { recursive: true }); await tidur(500); await p.screenshot({ path: `${o.gambar}/${nama}.png` }) }
   const tombol = (n, x = {}) => p.getByRole('button', { name: n, ...x })
   const masuk = async () => { await p.goto(`${ALAMAT}/#/masuk`); await tombol('Masuk dengan Google').click() }
-  return { ctx, p, tombol, masuk, simpanan: () => p.evaluate(() => Object.keys(localStorage).filter((k) => ['nafahat-mufradat-tamu', 'nafahat-sirah-'].includes(k))) }
+  return { ctx, p, tombol, masuk, simpanan: () => p.evaluate(() => Object.keys(localStorage).filter((k) => ['nafahat-mufradat-tamu', 'nafahat-sirah-', 'nafahat-tilawah-'].includes(k))) }
 }
-/** Belajar tanpa akun lewat layar: pilih target, ikut tes penempatan, lalu segel surat pertama Hijrah. */
+/** Belajar tanpa akun lewat layar: pilih target, ikut tes penempatan, segel surat pertama Hijrah, lalu buka surat tafsir Al-Fatihah. */
 async function belajar({ p, tombol }) {
   await p.goto(`${ALAMAT}/`)
   await tombol('Mulai belajar').click()
@@ -72,6 +72,9 @@ async function belajar({ p, tombol }) {
   for (const a of surat.adegan.slice(0, -1)) { await p.getByText(a.teks, { exact: true }).waitFor(); await tombol('Lanjut', { exact: true }).click() }
   if (surat.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(surat.tebak.pilihan[0]).click() }
   await tombol('Segel surat ini').click()
+  await tombol(/^Menuju|^Buka surat/).first().waitFor()
+  await p.goto(`${ALAMAT}/#/tilawah/1/1-7/1`)
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('nafahat-tilawah-') ?? '{}').buka?.length)
   await p.goto(`${ALAMAT}/#/sirah`)
   await p.locator('[data-kemajuan-sirah]').or(p.getByText('Seluruh sirah')).first().waitFor()
 }
@@ -86,7 +89,7 @@ try {
     p.on('response', (r) => { if (r.url().includes('/api/') && r.status() >= 400) ditolak.push(`${r.status()} ${new URL(r.url()).pathname}`) })
     await p.goto(`${ALAMAT}/`)
     await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
-    catat(await p.locator('.dock button').allInnerTexts().then((x) => x.join() === 'Mufradat,Sirah'), 'tanpa akun: aplikasi langsung terbuka dengan tab Mufradat dan Sirah')
+    catat(await p.locator('.dock button').allInnerTexts().then((x) => x.join() === 'Bahasa Arab,Sirah,Tafsir'), 'tanpa akun: aplikasi langsung terbuka dengan tab Bahasa Arab, Sirah, dan Tafsir')
     await foto('1-tanpa-akun')
     await belajar(d)
     await p.reload()
@@ -116,13 +119,13 @@ try {
     await p.route('**/api/pindah', (r) => r.abort())
     await tombol('Masuk dengan Google').click()
     await tombol('Coba lagi').waitFor()
-    catat((await d.simpanan()).length === 2, 'pindahan gagal: progres masih di perangkat')
+    catat((await d.simpanan()).length === 3, 'pindahan gagal: progres masih di perangkat')
     await p.unroute('**/api/pindah')
     await tombol('Coba lagi').click()
     await p.locator('.mushaf').waitFor()
     const { sesi } = await bukaSesi('baru')
-    const [m, s] = [await kirim(sesi, '/api/mufradat/saya'), await kirim(sesi, '/api/sirah')]
-    catat(m.penempatan?.jumlah === 10 && m.profil && m.istiqamah === 1 && s.selesai.join() === 'hijrah-1', 'akun kosong: progres pindah ke database tanpa ditanya')
+    const [m, s, f] = [await kirim(sesi, '/api/mufradat/saya'), await kirim(sesi, '/api/sirah'), await kirim(sesi, '/api/tilawah')]
+    catat(f.buka.join() === '1:1' && m.penempatan?.jumlah === 10 && m.profil && m.istiqamah === 1 && s.selesai.join() === 'hijrah-1', 'akun kosong: progres pindah ke database tanpa ditanya')
     catat((await d.simpanan()).length === 0, 'sesudah pindah: catatan tanpa akun dihapus dari perangkat')
     await p.goto(`${ALAMAT}/#/akun`)
     await tombol('Logout').click()
@@ -152,7 +155,7 @@ try {
     await foto('4-pilih-progres')
     const teks = async (k) => (await p.locator(`[data-pilihan=${k}]`).innerText()).replace(/\s+/g, ' ')
     const [akun, sini] = [await teks('akun'), await teks('perangkat')]
-    catat(/yang kukenal 24 .*Surat sirah selesai 3 .*Al-Fatihah/.test(akun) && /Surat sirah selesai 1/.test(sini), 'akun berisi: dua pratinjau tampil', `${akun} | ${sini}`)
+    catat(/yang kukenal 24 .*Surat sirah selesai 3 .*Al-Fatihah/.test(akun) && /Surat sirah selesai 1 Surat tafsir dibuka 1/.test(sini), 'akun berisi: dua pratinjau tampil', `${akun} | ${sini}`)
     catat(await tombol('Pilih salah satu').isDisabled(), 'tidak ada pilihan bawaan')
     await p.reload()
     await p.locator('[data-pilihan=akun]').click()

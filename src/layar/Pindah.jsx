@@ -15,7 +15,8 @@ function Pilihan(props) {
     [t('Kata yang kukenal'), d().kata],
     [t('Pelajaran yang selesai'), d().pelajaran],
     [t('Istiqamah'), t('{n} hari', { n: d().istiqamah })],
-    [t('Surat sirah selesai'), d().sirah.length],
+    [t('Surat sirah selesai'), d().sirah],
+    [t('Surat tafsir dibuka'), d().tafsir],
   ]
   const tuntas = () => d().tuntas.slice(-MAKS_BAGIAN).map(namaBagian).join(', ') + (d().tuntas.length > MAKS_BAGIAN ? t(' dan {n} lainnya', { n: d().tuntas.length - MAKS_BAGIAN }) : '')
   return (

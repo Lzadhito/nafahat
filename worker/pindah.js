@@ -1,10 +1,11 @@
-// Pindahan progres belajar tanpa akun ke akun: POST /api/pindah { mufradat, sirah, ganti }.
+// Pindahan progres belajar tanpa akun ke akun: POST /api/pindah { mufradat, sirah, tilawah, ganti }.
 // Akun yang masih kosong langsung diisi. Akun yang sudah berisi dijawab 409 beserta pratinjaunya, dan baru diganti
-// bila orangnya memilih progres perangkat (ganti: true). Hanya mufradat dan sirah; data kelas tidak disentuh.
+// bila orangnya memilih progres perangkat (ganti: true). Hanya mufradat, sirah, dan tilawah; data kelas tidak disentuh.
 import { ATURAN_MUFRADAT } from '../src/lib/mufradat/jadwal.js'
 import { cariBagian } from '../src/lib/mufradat/jalur.js'
 import { soalPahamiAda } from '../src/lib/mufradat/pahami.js'
 import { pratinjau } from '../src/lib/tamu.js'
+import { idSah } from '../src/lib/tilawah/isi.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
 import { KUNCI_SAH, LOKASI_SAH, PELAJARAN_SAH, ringkasanMufradat } from './mufradat.js'
 import { SURAT } from './sirah.js'
@@ -23,6 +24,7 @@ function bersihkan(b, zona) {
   const iso = (w) => { const n = Date.parse(w); return new Date(Number.isFinite(n) && n < kini ? n : kini).toISOString() }
   const m = objek(b.mufradat), jadwalSah = (v) => bulat(v?.t, 1, 4) && tanggalSah(v.j)
   const p = m.profil
+  const surat = (daftar, waktu, sah) => [...new Set(Array.isArray(daftar) ? daftar : [])].filter(sah).map((k) => ({ k, w: iso(waktu?.[k]) }))
   return {
     profil: p && Object.hasOwn(ATURAN_MUFRADAT.target, p.target) ? { target: p.target, dengar: p.dengar ? 1 : 0, pilihan: cariBagian(p.pilihan)?.id ?? null } : null,
     kata: Object.entries(objek(m.kata)).filter(([k, v]) => k.length <= 200 && jadwalSah(v) && LOKASI_SAH.test(v.l ?? '')).slice(0, MAKS).map(([k, v]) => ({ k, l: v.l, t: v.t, j: v.j, w: iso(v.w) })),
@@ -30,7 +32,8 @@ function bersihkan(b, zona) {
       .slice(-MAKS).map((r) => { const w = iso(r.waktu); return { k: r.kunci, w, d: tanggalLokal(w, zona), j: r.jenis, p: r.jenis === 'pelajaran' ? r.pelajaran : null, x: r.xp, b: r.benar, n: r.jumlah } }),
     tuntas: Object.entries(objek(m.tuntas)).filter(([id]) => cariBagian(id)).map(([k, w]) => ({ k, w: iso(w) })),
     pahami: Object.entries(objek(m.pahami)).filter(([id, v]) => soalPahamiAda(id) && jadwalSah(v)).map(([k, v]) => ({ k, t: v.t, j: v.j, w: iso(v.w) })),
-    sirah: [...new Set(Array.isArray(b.sirah?.selesai) ? b.sirah.selesai : [])].filter((s) => SURAT.has(s)).map((k) => ({ k, w: iso(b.sirah.waktu?.[k]) })),
+    sirah: surat(b.sirah?.selesai, b.sirah?.waktu, (s) => SURAT.has(s)),
+    tilawah: surat(b.tilawah?.buka, b.tilawah?.waktu, idSah),
   }
 }
 
@@ -40,19 +43,20 @@ const SISIP = {
   tuntas: "INSERT OR IGNORE INTO mufradat_bagian (orang_id, bagian, tuntas) SELECT ?, value->>'k', value->>'w' FROM json_each(?)",
   pahami: "INSERT OR REPLACE INTO mufradat_pahami (orang_id, soal, tingkat, jatuh_tempo, terakhir) SELECT ?, value->>'k', value->>'t', value->>'j', value->>'w' FROM json_each(?)",
   sirah: "INSERT OR IGNORE INTO sirah_surat (orang_id, surat, waktu) SELECT ?, value->>'k', value->>'w' FROM json_each(?) ORDER BY key",
+  tilawah: "INSERT OR IGNORE INTO tilawah_surat (orang_id, surat, waktu) SELECT ?, value->>'k', value->>'w' FROM json_each(?) ORDER BY key",
 }
-const TABEL = ['mufradat_kata', 'mufradat_riwayat', 'mufradat_bagian', 'mufradat_pahami', 'sirah_surat']
+const TABEL = ['mufradat_kata', 'mufradat_riwayat', 'mufradat_bagian', 'mufradat_pahami', 'sirah_surat', 'tilawah_surat']
 
 /** Progres akun yang akan dibandingkan dengan progres perangkat. */
 async function progresAkun(env, orang) {
-  const [r, sirah] = await Promise.all([
+  const [r, ...tabel] = await Promise.all([
     ringkasanMufradat(env, orang),
-    env.UTAMA.prepare('SELECT surat, waktu FROM sirah_surat WHERE orang_id = ? ORDER BY waktu, rowid').bind(orang.id).all(),
+    ...['SELECT kunci AS k, waktu FROM mufradat_riwayat WHERE orang_id = ?', 'SELECT surat AS k, waktu FROM sirah_surat WHERE orang_id = ?', 'SELECT surat AS k, waktu FROM tilawah_surat WHERE orang_id = ?']
+      .map((sql) => env.UTAMA.prepare(sql).bind(orang.id).all().then((x) => x.results)),
   ])
-  const riwayat = await env.UTAMA.prepare('SELECT kunci, waktu FROM mufradat_riwayat WHERE orang_id = ?').bind(orang.id).all()
-  const surat = sirah.results.map((x) => x.surat)
-  const terakhir = [...riwayat.results, ...sirah.results].map((x) => x.waktu).sort().at(-1)
-  return { berisi: riwayat.results.length + surat.length > 0, profil: r.profil, kunci: new Set(riwayat.results.map((x) => x.kunci)), surat: new Set(surat), pratinjau: pratinjau(r, surat, terakhir) }
+  const [riwayat, sirah, tilawah] = tabel.map((x) => new Set(x.map((y) => y.k)))
+  const terakhir = tabel.flat().map((x) => x.waktu).sort().at(-1)
+  return { berisi: tabel.flat().length > 0, profil: r.profil, riwayat, sirah, tilawah, pratinjau: pratinjau({ ringkasan: r, sirah: [...sirah], tafsir: [...tilawah], terakhir }) }
 }
 
 export async function rutePindah(request, env, p, orang) {
@@ -64,12 +68,12 @@ export async function rutePindah(request, env, p, orang) {
   const tulisProfil = () => env.UTAMA.prepare('INSERT INTO mufradat_profil (orang_id, target, dengar, pilihan) VALUES (?, ?, ?, ?) ON CONFLICT (orang_id) DO UPDATE SET target = excluded.target, dengar = excluded.dengar, pilihan = excluded.pilihan')
     .bind(orang.id, baru.profil.target, baru.profil.dengar, baru.profil.pilihan)
   // Perangkat baru memilih target saja, belum belajar: tidak ada yang perlu ditanyakan.
-  if (!baru.riwayat.length && !baru.sirah.length) {
+  if (!baru.riwayat.length && !baru.sirah.length && !baru.tilawah.length) {
     if (baru.profil && !akun.profil && !akun.berisi) await tulisProfil().run()
     return json({ ok: true })
   }
   // Semuanya sudah ada di akun, misalnya jawaban pindahan sebelumnya tidak sampai ke perangkat.
-  if (baru.riwayat.every((r) => akun.kunci.has(r.k)) && baru.sirah.every((s) => akun.surat.has(s.k))) return json({ ok: true })
+  if (['riwayat', 'sirah', 'tilawah'].every((n) => baru[n].every((x) => akun[n].has(x.k)))) return json({ ok: true })
   if (akun.berisi && b.ganti !== true) return json({ akun: akun.pratinjau }, 409)
   const stmt = TABEL.map((n) => env.UTAMA.prepare(`DELETE FROM ${n} WHERE orang_id = ?`).bind(orang.id))
   if (baru.profil) stmt.push(tulisProfil())

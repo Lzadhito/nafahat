@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Masuk tidak wajib
-Aplikasi SHALL membuka Mufradat dan Sirah tanpa akun, dan SHALL menyimpan progresnya di perangkat.
+Aplikasi SHALL membuka Mufradat, Sirah, dan Tilawah tanpa akun, dan SHALL menyimpan progresnya di perangkat.
 
 #### Scenario: Pertama kali membuka aplikasi
 - **WHEN** orang tanpa akun membuka aplikasi
@@ -14,7 +14,7 @@ Saat orang masuk ke akun yang belum punya progres, progres perangkat SHALL disim
 
 #### Scenario: Mendaftar sesudah belajar
 - **WHEN** orang yang sudah belajar tanpa akun masuk untuk pertama kali
-- **THEN** kata, jadwal ulang, istiqamah, dan surat sirahnya ada di akun
+- **THEN** kata, jadwal ulang, istiqamah, surat sirah, dan surat tafsirnya ada di akun
 
 #### Scenario: Jaringan gagal
 - **WHEN** pindahan gagal

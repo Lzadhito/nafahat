@@ -98,16 +98,13 @@ function terapkanLokal(r, x, zona) {
   }
 }
 
-/** Simpan hasil pelajaran/murajaah: antre di perangkat, terapkan lokal, lalu kirim. Mengembalikan XP yang didapat. */
+/** Simpan hasil pelajaran/murajaah: antre di perangkat, terapkan lokal, lalu kirim. */
 export function catatSelesai(isi, zona) {
   const x = { kunci: crypto.randomUUID().replace(/-/g, ''), waktu: new Date().toISOString(), ...isi }
-  if (!saya()) simpanTamu(catatTamu(mufradatTamu(), x))
-  else {
-    tulis([...baca(), x])
-    if (ringkasan()) pasang(terapkanLokal(ringkasan(), x, zona), pemilik())
-    kirimTertunda()
-  }
-  return xpUntuk(x.jenis, x.kata.some((k) => !k.benar))
+  if (!saya()) { simpanTamu(catatTamu(mufradatTamu(), x)); return }
+  tulis([...baca(), x])
+  if (ringkasan()) pasang(terapkanLokal(ringkasan(), x, zona), pemilik())
+  kirimTertunda()
 }
 
 let berjalan = null

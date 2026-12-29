@@ -37,7 +37,7 @@ export function AturMufradat(props) {
         <div class="grid gap-2">
           <For each={PILIHAN_TARGET}>{(o) => (
             <button type="button" class={`btn pilihan h-auto min-h-14 w-full justify-between ${target() === o.k ? 'pilihan-aktif' : ''}`} aria-pressed={target() === o.k} onClick={() => setTarget(o.k)}>
-              <span><b>{o.t}</b> · <span class="font-semibold">{o.m}</span></span><span class="text-sm opacity-70">{ATURAN_MUFRADAT.target[o.k]} XP</span>
+              <span><b>{o.t}</b> · <span class="font-semibold">{o.m}</span></span>
             </button>
           )}</For>
         </div>
