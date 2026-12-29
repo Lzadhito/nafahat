@@ -382,6 +382,118 @@
   "uhud-8": {
    "teks": "8 Syawal tahun 3 Hijriah",
    "hlm": 258
+  },
+  "raji-1": {
+   "teks": "Safar tahun 4 Hijriah",
+   "hlm": 265
+  },
+  "raji-2": {
+   "teks": "Safar tahun 4 Hijriah",
+   "hlm": 265
+  },
+  "raji-3": {
+   "teks": "Safar tahun 4 Hijriah",
+   "hlm": 267
+  },
+  "raji-4": {
+   "teks": "Rabiul Awal tahun 4 Hijriah",
+   "hlm": 270
+  },
+  "raji-5": {
+   "teks": "Sya’ban tahun 4 Hijriah",
+   "hlm": 272,
+   "adegan": {
+    "4": {
+     "teks": "Rabiul Awal tahun 5 Hijriah",
+     "hlm": 273
+    }
+   }
+  },
+  "khandaq-1": {
+   "teks": "Syawal tahun 5 Hijriah",
+   "hlm": 275
+  },
+  "khandaq-2": {
+   "teks": "Syawal tahun 5 Hijriah",
+   "hlm": 275
+  },
+  "khandaq-3": {
+   "teks": "Syawal tahun 5 Hijriah",
+   "hlm": 275
+  },
+  "khandaq-4": {
+   "teks": "Syawal tahun 5 Hijriah",
+   "hlm": 275
+  },
+  "khandaq-5": {
+   "teks": "Syawal tahun 5 Hijriah",
+   "hlm": 275
+  },
+  "khandaq-6": {
+   "teks": "Dzulqa’dah tahun 5 Hijriah",
+   "hlm": 287
+  },
+  "khandaq-7": {
+   "teks": "Dzulqa’dah tahun 5 Hijriah",
+   "hlm": 287
+  },
+  "khandaq-8": {
+   "teks": "Muharram tahun 6 Hijriah",
+   "hlm": 295,
+   "adegan": {
+    "3": {
+     "teks": "Sebelum Hudaibiyah",
+     "hlm": 297
+    }
+   }
+  },
+  "hudaibiyah-1": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-2": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-3": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-4": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-5": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-6": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-7": {
+   "teks": "Setelah kembali ke Madinah",
+   "hlm": 317
+  },
+  "musthaliq-1": {
+   "teks": "Sya’ban tahun 6 Hijriah",
+   "hlm": 298
+  },
+  "musthaliq-2": {
+   "teks": "Sya’ban tahun 6 Hijriah",
+   "hlm": 298
+  },
+  "musthaliq-3": {
+   "teks": "Sya’ban tahun 6 Hijriah",
+   "hlm": 298
+  },
+  "musthaliq-4": {
+   "teks": "Sebulan setelahnya",
+   "hlm": 304
+  },
+  "musthaliq-5": {
+   "teks": "Sebulan setelahnya",
+   "hlm": 305
   }
  }
 }
