@@ -10,7 +10,7 @@ const SUMBER = [
 export default function TilawahSumber() {
   return (
     <div class="space-y-4">
-      <div role="note" class="alert alert-warning text-sm">{t('Judul, pertanyaan, pilihan kutipan, dan pengelompokan ayat disusun dengan bantuan AI dan belum diperiksa ustadz.')}</div>
+      <div role="note" class="alert alert-warning text-sm">{t('Judul, pertanyaan, pilihan kutipan, dan pengelompokan ayat disusun dengan bantuan AI dan belum diperiksa ahli ilmu.')}</div>
       {SUMBER.map((s) => <div class="card bg-base-100"><div class="card-body gap-1 p-4"><h2 class="text-lg font-bold">{s.n}</h2><p>{s.t}</p>{s.u && <a class="link break-all" href={s.u} target="_blank" rel="noreferrer">{s.u.replace('https://', '')}</a>}</div></div>)}
       <p>{t('Setiap surah dibagi menjadi surat-surat yang bersambung, jadi semua ayat punya tafsir. Bila ayat pilihanmu berada di tengah satu pembahasan, seluruh pembahasan itu ikut dibuka.')}</p>
     </div>
