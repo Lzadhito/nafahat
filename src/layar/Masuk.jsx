@@ -45,7 +45,7 @@ export default function Masuk(props) {
   return (
     <div class="amplop mx-auto flex min-h-dvh max-w-xl flex-col">
       <div class="tutup-amplop flex min-h-[52dvh] flex-col justify-center gap-2 !rounded-b-[4.5rem] p-8 pb-14 text-center">
-        <h1><img src="/nafahat.svg" alt="Nafahat" class="mx-auto h-12" /></h1>
+        <h1><img src="/nafahat-arab.svg" alt="Nafahat" class="mx-auto h-28" /></h1>
       </div>
       <div class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 p-6 pt-20">
       <Show when={galat() ?? props.galat}><div role="alert" class="alert alert-warning text-sm">{galat() ?? props.galat}</div></Show>

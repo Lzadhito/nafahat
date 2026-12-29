@@ -97,7 +97,7 @@ export default function SirahPeta(props) {
   })
 
   const keadaanHenti = (i) => (i < terbuka(id) ? 'usai' : i === terbuka(id) && menuju() == null ? 'siap' : 'kunci')
-  const LABEL = (nama, k) => ({ usai: t('{nama}, sudah dibuka', { nama }), siap: t('{nama}, buka surat', { nama }), kunci: t('{nama}, belum terbuka', { nama }) })[k]
+  const LABEL = (nama, k) => ({ usai: t('{nama}, sudah dibuka', { nama }), siap: t('{nama}, buka kisah', { nama }), kunci: t('{nama}, belum terbuka', { nama }) })[k]
   return (
     <div class="-m-3 flex min-h-[calc(100%+1.5rem)] flex-col">
       <Show when={terbuka(id) === N}>
@@ -128,7 +128,7 @@ export default function SirahPeta(props) {
       </div>
       <div class="sirah-bawah">
         <button class="btn w-full" disabled={menuju() != null} onClick={() => pergi(terbuka(id) === N ? '/sirah' : `/sirah/${id}/${terbuka(id) + 1}`)}>
-          {menuju() != null ? t('Menuju {nama} …', { nama: SURAT[menuju()].nama }) : terbuka(id) === N ? t('Lihat seluruh sirah') : t('Buka surat: {nama}', { nama: SURAT[terbuka(id)].nama })}
+          {menuju() != null ? t('Menuju {nama} …', { nama: SURAT[menuju()].nama }) : terbuka(id) === N ? t('Lihat seluruh sirah') : t('Buka kisah: {nama}', { nama: SURAT[terbuka(id)].nama })}
         </button>
       </div>
     </div>

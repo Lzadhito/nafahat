@@ -29,8 +29,20 @@ export const arahkan = (j) => {
   return sirah && sirah !== 'sumber' && !perjalanan(sirah) ? '/sirah' : j
 }
 
+/**
+ * Halaman depan tampil di alamat polos hanya untuk yang baru pertama kali datang lewat browser. Siapa pun yang sudah pernah
+ * membuka aplikasinya (punya catatan `nafahat-…` selain pilihan bahasa) atau memasangnya di HP langsung ke layar awal.
+ */
+export const BERANDA = '/tentang'
+const PERNAH = 'nafahat-pernah-buka'
+export const pengunjungBaru = () => {
+  try { return !window.matchMedia('(display-mode: standalone)').matches && !Object.keys(localStorage).some((k) => k.startsWith('nafahat-') && k !== 'nafahat-bahasa') } catch { return false }
+}
+
 const baca = () => {
   const mentah = location.hash.replace(/^#/, '').split('?')[0] || '/'
+  if (mentah === BERANDA || (mentah === '/' && pengunjungBaru())) return BERANDA
+  try { localStorage.setItem(PERNAH, '1') } catch { /* penyimpanan ditutup: halaman depan tidak pernah tampil di alamat polos */ }
   const baru = tautanKelas(mentah) ? '/sirah' : arahkan(mentah)
   const kelas = tautanKelas(mentah)
   if (kelas) location.replace(kelas)
@@ -53,7 +65,7 @@ export function lembar(j) {
   if (j === '/kata/sumber') return { judul: t('Sumber dan atribusi'), induk: '/kata' }
   if (j === '/sirah/sumber') return { judul: t('Sumber sirah'), induk: '/sirah' }
   const sirah = b[0] === 'sirah' && b[1] && perjalanan(b[1])
-  if (sirah) return b[2] ? { judul: t('Surat {nomor}', { nomor: b[2] }), induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
+  if (sirah) return b[2] ? { judul: t('Kisah {nomor}', { nomor: b[2] }), induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
   if (j === '/tilawah/sumber') return { judul: t('Sumber tafsir'), induk: '/tilawah' }
   const ayat = pilihanJalur(j)
   if (ayat) return { judul: `${namaSurah(ayat.s)} ${rentang(ayat.a, ayat.b)}`, induk: b[3] ? jalurPilihan(ayat) : '/tilawah' }

@@ -16,7 +16,7 @@ export default function SirahSumber() {
       <div role="note" class="alert alert-warning text-sm">{t('Isi Sirah belum diperiksa ahli ilmu.')}</div>
       <div class="card bg-base-100"><div class="card-body gap-1 p-4">
         <h2 class="text-lg font-bold">{BUKU.judul}</h2>
-        <p>{t('Karya {penulis}, cetakan Dar wa Maktabah Al-Hilal. Urutan perjalanan dan judul surat mengikuti bab-bab buku ini. Nomor halamannya bisa berbeda dari cetakan lain.', { penulis: BUKU.penulis })}</p>
+        <p>{t('Karya {penulis}, cetakan Dar wa Maktabah Al-Hilal. Urutan perjalanan dan judul kisah mengikuti bab-bab buku ini. Nomor halamannya bisa berbeda dari cetakan lain.', { penulis: BUKU.penulis })}</p>
         <a class="link" href={BUKU.tautan} target="_blank" rel="noreferrer">{t('Baca teks Arabnya di Turath')}</a>
       </div></div>
       <p>{t('Ceritanya ditulis ulang dengan bantuan AI, bukan terjemahan kata demi kata. Ucapan dalam tanda petik adalah maknanya. Setiap adegan punya label dan tautan supaya bisa dicek langsung.')}</p>
