@@ -1,0 +1,110 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 152-166. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 10,
+  "singgahan": [
+    {
+      "nama": "Surah terakhirnya adalah tentang taubat", "ayat": "9:25-33",
+      "gambar": "senja>3:fajar | 0:masjid@200 ; 1:lembaran@80 ; 2:pintubuka@320 ; 3:cahaya@200,1,80",
+      "inti": {"kutip": "… tetapi Rasulullah justru memungkas misi beliau dengan istigfar.", "hlm": 154},
+      "soal": {"kutip": "… Al-Qur’an ternyata surah terakhirnya adalah tentang taubat …", "hlm": 154, "pilihan": ["9:27", {"ayat": "9:23", "potong": "Wahai orang-orang yang beriman! Janganlah kamu jadikan bapak-bapakmu dan saudara-saudaramu sebagai pelindung, jika mereka lebih menyukai kekafiran daripada keimanan."}, "9:33"], "benar": 0},
+      "bacaan": [
+        [{"kutip": "… tema besar sūrah at-Taubah yaitu “Berlepas dirinya mukmin dari munafik, Ahli Kitab dan musyrikin meski pintu taubat selalu terbuka bagi semua.”", "hlm": 153}],
+        [{"kutip": "Tetapi at-Taubah ayat pertamanya saja itu turun terakhir, menurut pendapat terkuat itu turun terakhir (secara satu surah). Wallāhu a’lam biṣṣawāb. Karena dia terakhir maka menyebutkan munafik secara topik utamanya dan menyinggung juga musyrikin dan Ahli Kitab. Seraya menyebutkan bahwa pintu taubat selalu terbuka bagi siapapun.", "hlm": 153}],
+        ["9:27", {"kutip": "… Ketika Nabi sudah sukses berdakwah, Allah perintahkan memohon ampun karena sesungguhnya Allah Maha Penerima Taubat, tepat surah terakhir turun at-Taubah. Ini bentuk tawaduknya Islam, terakhir turun tapi tidak pesta11, padahal betapa kesuksesan terbesar manusia itu tidak ada yang menyamai kesuksesannya Rasulullah, tetapi Rasulullah justru memungkas misi beliau dengan istigfar.", "hlm": 154}]
+      ],
+      "sambung": {"kutip": "… konsep “Al-Qur’an adalah kalāmullāh.”", "hlm": 155}
+    },
+    {
+      "nama": "Al-Qur’an adalah kalāmullāh", "ayat": "9:6",
+      "gambar": "malam>2:fajar | 0:kemah@90 ; 0:pelita@150 ; 1:mushaf@230 ; 2:cahaya@230",
+      "inti": {"kutip": "… karena isu diskusi para ulama tentang kalāmullāh.", "hlm": 155},
+      "soal": {"kutip": "… Konsep akidah yang juga ditekankan adalah konsep “Al-Qur’an adalah kalāmullāh.”", "hlm": 155, "pilihan": [{"ayat": "9:6", "potong": "Dan jika di antara kaum musyrikin ada yang meminta perlindungan kepadamu, maka lindungilah agar dia dapat mendengar firman Allah, kemudian antarkanlah dia ke tempat yang aman baginya."}, {"ayat": "9:18", "potong": "Sesungguhnya yang memakmurkan masjid Allah hanyalah orang-orang yang beriman kepada Allah dan hari kemudian, serta (tetap) melaksanakan salat, menunaikan zakat dan tidak takut (kepada apa"}, "9:32"], "benar": 0},
+      "bacaan": [
+        ["9:6", {"kutip": "… Konsep akidah yang juga ditekankan adalah konsep “Al-Qur’an adalah kalāmullāh.” Jadi konsep akidah ini sudah menjadi isu advance, bahkan ilmu kalampun jadi sebuah ilmu yang benar-benar terpisah sendiri.", "hlm": 155}],
+        [{"kutip": "Bahkan sebagian ulama membedakannya dari ilmu akidah dan ilmu tauhid karena sudah nampak beberapa perbedaan. Lahirnya itu (sebagaimana yang dikatakan oleh Al-Imam Taftazani) karena isu diskusi para ulama tentang kalāmullāh.", "hlm": 155}]
+      ],
+      "sambung": {"kutip": "… Konsep walā' terhadap orang beriman …", "hlm": 156}
+    },
+    {
+      "nama": "Konsep walā' dan barā'", "ayat": "9:23-24",
+      "gambar": "siang>3:pagi | 0:rumah@90 ; 0:kurma@140 ; 2:harta@300 ; 2:jalan@200 ; 3:cahaya@200,1,90",
+      "inti": {"kutip": "… semua loyalitas tidak ada yang sebanding dengan loyalitas terhadap agama.", "hlm": 157},
+      "soal": {"kutip": "… Allah menyebutkan 10 hal yang membuat manusia bingung memilih Allah atau 10 hal tersebut.", "hlm": 157, "pilihan": [{"ayat": "9:24", "potong": "Katakanlah, \"Jika bapak-bapakmu, anak-anakmu, saudara-saudaramu, istri-istrimu, keluargamu, harta kekayaan yang kamu usahakan, perdagangan yang kamu khawatirkan kerugiannya, dan rumah-rumah"}, {"ayat": "9:38", "potong": "Wahai orang-orang yang beriman! Mengapa apabila dikatakan kepada kamu, \"Berangkatlah (untuk berperang) di jalan Allah,\" kamu merasa berat dan ingin tinggal di tempatmu?"}, "9:20"], "benar": 0},
+      "bacaan": [
+        [{"kutip": "… Konsep walā' terhadap orang beriman, kalau orang beriman fasik maka yang dibenci itu kefasikannya dan dia dicintai sesuai dengan kadar keimanannya.", "hlm": 156}],
+        ["9:23", {"kutip": "Bahkan barā' ini dikedepankan daripada hubungan kekerabatan. Allah firmankan “Wahai orang-orang yang beriman kalau seandainya ayah-ayah kalian, anak-anak kalian dan saudara-saudara kalian itu lebih suka kekafiran daripada iman maka kalian jangan ikuti, jangan kalian kemudian lebih cenderung kepada ayah, kerabat daripada kepada agama.”", "hlm": "156–157"}],
+        ["9:24", {"kutip": "Jadi luar biasa dalam Islam loyalitas kita pada Allah diuji, semua loyalitas tidak ada yang sebanding dengan loyalitas terhadap agama.", "hlm": 157}],
+        [{"kutip": "Dan tenang saja, tidak perlu merasa terzalimi kalau ada yang loyal terhadap agama, karena orang Islam ketika dia loyal dengan agama tidak mungkin diskriminatif. Justru dengan dia semakin dekat dengan agama, dia tidak akan diskriminatif. Dia akan semakin toleran karena Islam itu agama toleran bukan agama diskriminatif.", "hlm": 157}]
+      ],
+      "sambung": {"kutip": "… Memantapkan diri, menyiapkan diri.", "hlm": 158}
+    },
+    {
+      "nama": "Konsep meraih kemenangan", "ayat": "8:45-47",
+      "gambar": "pagi | 0:kemah@80 ; 1:panji@140 ; 1:panji@260 ; 2:tali@200,1,120 ; 3:barisan@320 ; 4:matahari@90",
+      "inti": {"kutip": "… Meraih kemenangan harus sabar …", "hlm": 159},
+      "soal": {"kutip": "… Zikir dengan makna yang luas, tetapi tetap zikir dengan lisan …", "hlm": 158, "pilihan": ["8:45", {"ayat": "8:41", "potong": "Dan ketahuilah, sesungguhnya segala yang kamu peroleh sebagai rampasan perang, maka seperlima untuk Allah, Rasul, kerabat Rasul, anak yatim, orang miskin dan ibnu sabil, (demikian) jika"}, {"ayat": "8:63", "potong": "dan Dia (Allah) yang mempersatukan hati mereka (orang yang beriman)."}], "benar": 0},
+      "bacaan": [
+        ["8:45", {"kutip": "… Memantapkan diri, menyiapkan diri.", "hlm": 158}, {"kutip": "… Zikir dengan makna yang luas, tetapi tetap zikir dengan lisan adalah salah satu elemen penting yang tidak boleh diremehkan dan amat sangat rugi jika orang yang hidupnya tidak memaksimalkan waktu dengan berzikir. Hadis riwayat Aṭ-Ṭabarāni bahwa nanti manusia akan menyesali setiap saat yang berlalu dalam hidupnya dia tidak berzikir.", "hlm": 158}],
+        ["8:46", {"kutip": "… Ikuti Al-Qur’an dan ikuti As-Sunnah. Al-Qur’an bilang sesuatu, maka jangan berpikir atau menakwil Al-Qur’an semau hawa nafsunya.", "hlm": 158}],
+        [{"kutip": "… Jangan saling cekcok. Allah tidak bilang … dalam arti perbedaan pendapat. Pada akhirnya perbedaan pendapat adalah hal yang wajar bisa dimaklumi.", "hlm": 158}],
+        ["8:47", {"kutip": "… Meraih kemenangan harus sabar, banyak ayat yang menegaskan tentang meraih kemenangan dengan kesabaran.", "hlm": 159}]
+      ],
+      "sambung": {"kutip": "Yaitu ganimah itu dibagi 5 …", "hlm": 159}
+    },
+    {
+      "nama": "Khumus ganimah", "ayat": "8:41",
+      "gambar": "siang | 0:kemah@90 ; 1:kantong@250 ; 2:harta@320",
+      "inti": {"kutip": "… ganimah itu dibagi 5, maka 1/5 bagian (20%) ini dinamakan khumus …", "hlm": 159},
+      "soal": {"kutip": "… Apa itu khumus?", "hlm": 159, "pilihan": [{"ayat": "8:41", "potong": "Dan ketahuilah, sesungguhnya segala yang kamu peroleh sebagai rampasan perang, maka seperlima untuk Allah, Rasul, kerabat Rasul, anak yatim, orang miskin dan ibnu sabil, (demikian) jika"}, {"ayat": "8:60", "potong": "Dan persiapkanlah segala kemampuan untuk menghadapi mereka dengan kekuatan yang kamu miliki dan dari pasukan berkuda yang dapat menggentarkan musuh Allah, musuhmu dan orang-orang selain"}, "8:69"], "benar": 0},
+      "bacaan": [
+        [{"kutip": "… Apa itu khumus? Yaitu ganimah itu dibagi 5, maka 1/5 bagian (20%) ini dinamakan khumus (nanti akan dijelaskan), dan 4/5 bagian (80%)12 itu untuk pasukan.", "hlm": 159}],
+        ["8:41", {"kutip": "… Rasul-Nya, kerabat Rasul, anak-anak yatim, orang-orang miskin dan ibnusabil. Masing-masing mendapat 1/5 dari khumus yakni 1/5 dari 1/5 = 4% ganimah.", "hlm": 160}]
+      ],
+      "sambung": {"kutip": "… Juga ada ayat tentang persiapan militer …", "hlm": 160}
+    },
+    {
+      "nama": "Persiapan militer", "ayat": "8:60",
+      "gambar": "senja | 0:benteng@200 ; 1:perisai@90 ; 1:panji@320",
+      "inti": {"kutip": "… justru Ahlussunnah wal Jamaah pun melakukan persiapan militer.", "hlm": 160},
+      "soal": {"kutip": "… Juga ada ayat tentang persiapan militer …", "hlm": 160, "pilihan": [{"ayat": "8:60", "potong": "Dan persiapkanlah segala kemampuan untuk menghadapi mereka dengan kekuatan yang kamu miliki dan dari pasukan berkuda yang dapat menggentarkan musuh Allah, musuhmu dan orang-orang selain"}, "8:61", {"ayat": "8:65", "potong": "Wahai Nabi (Muhammad)! Kobarkanlah semangat para mukmin untuk berperang. Jika ada dua puluh orang yang sabar di antara kamu, niscaya mereka dapat mengalahkan dua ratus orang musuh."}], "benar": 0},
+      "bacaan": [
+        ["8:60", {"kutip": "… Juga ada ayat tentang persiapan militer dan ini jangan dipahami bahwa ini adalah kegiatan yang dilakukan oleh kelompok menyimpang dari Ahlussunnah wal Jamaah. Tidak, justru Ahlussunnah wal Jamaah pun melakukan persiapan militer. Ini sesuatu yang Islami.", "hlm": 160}]
+      ],
+      "sambung": {"kutip": "Delapan golongan yang kita semua mengetahuinya …", "hlm": 162}
+    },
+    {
+      "nama": "Delapan mustahik zakat", "ayat": "9:60",
+      "gambar": "pagi | 0:desa@200 ; 1:gandum@320 ; 1:keranjang@90",
+      "inti": {"kutip": "… yaitu delapan mustahik zakat.", "hlm": 162},
+      "soal": {"kutip": "Delapan golongan yang kita semua mengetahuinya …", "hlm": 162, "pilihan": [{"ayat": "9:60", "potong": "Sesungguhnya zakat itu hanyalah untuk orang-orang fakir, orang miskin, amil zakat, orang yang dilunakkan hatinya (mualaf), untuk (memerdekakan) hamba sahaya, untuk (membebaskan) orang yang"}, {"ayat": "9:71", "potong": "Dan orang-orang yang beriman, laki-laki dan perempuan, sebagian mereka menjadi penolong bagi sebagian yang lain."}, {"ayat": "9:79", "potong": "(Orang munafik) yaitu mereka yang mencela orang-orang beriman yang memberikan sedekah dengan sukarela dan yang (mencela) orang-orang yang hanya punya (untuk disedekahkan) sekedar"}], "benar": 0},
+      "bacaan": [
+        ["9:60", {"kutip": "… Ada juga mustahik zakat, Allah firmankan: Delapan golongan yang kita semua mengetahuinya yaitu delapan mustahik zakat.", "hlm": 162}]
+      ],
+      "sambung": {"kutip": "Perangai orang munafik dijelaskan dalam dua surah ini …", "hlm": 162}
+    },
+    {
+      "nama": "Perangai orang munafik", "ayat": "9:42-74",
+      "gambar": "siang>4:badai | 0:kota@200 ; 1:jalan@200 ; 1:kemah@330 ; 2:asap@90,1,150 ; 3:kabut@200,1,120",
+      "inti": {"kutip": "Disengaja dulu membuat ulah, setelah banyak reaksi baru meminta maaf itu adalah perangai kemunafikan.", "hlm": 164},
+      "soal": {"kutip": "… Kalau dekat, mereka mau ikut berperang tapi kalau jauh tidak mau …", "hlm": 163, "pilihan": [{"ayat": "9:42", "potong": "Sekiranya (yang kamu serukan kepada mereka) ada keuntungan yang mudah diperoleh dan perjalanan yang tidak seberapa jauh, niscaya mereka mengikutimu, tetapi tempat yang dituju itu terasa"}, "9:44", {"ayat": "9:52", "potong": "Katakanlah (Muhammad), \"Tidak ada yang kamu tunggu-tunggu bagi kami, kecuali salah satu dari dua kebaikan (menang atau mati syahid)."}], "benar": 0},
+      "bacaan": [
+        ["9:42", {"kutip": "… Kalau dekat, mereka mau ikut berperang tapi kalau jauh tidak mau, apalagi Perang Tabuk …", "hlm": 163}],
+        ["9:65", {"kutip": "Suka mengolok-olok agama meskipun bercanda, menjadikan agama Islam sebagai bahan olok-olok membuktikan bahwa mereka tidak kreatif, tidak cerdas dan mereka juga tidak ada pengagungan terhadap Allah.", "hlm": 163}],
+        ["9:67", {"kutip": "Mereka justru dibalik, menyuruh berbuat yang mungkar dan melarang berbuat yang makruf.", "hlm": 164}],
+        ["9:74", {"kutip": "Dan diantara kaum munafik itu sengaja membuat ulah dulu lalu nanti membuat klarifikasi meminta maaf. Diperintahkan untuk jihad tapi tidak ikut berangkat jihad, diam-diam nanti baru minta maaf. Mencela Nabi lalu minta maaf. Mencela sahabat baru kemudian minta maaf. Disengaja dulu membuat ulah, setelah banyak reaksi baru meminta maaf itu adalah perangai kemunafikan.", "hlm": 164}]
+      ],
+      "sambung": {"kutip": "… Perang yang menjadi topik utama di sūrah at-Taubah …", "hlm": 165}
+    },
+    {
+      "nama": "Perang Tabuk", "ayat": "9:81-92",
+      "gambar": "siang>3:pagi | 0:kota@90 ; 0:jalan@200 ; 1:jejak@200 ; 2:gunung@320 ; 3:kemah@320",
+      "inti": {"kutip": "… sūrah al-Anfāl mengisahkan awal mula terbentuknya kemunafikan …", "hlm": "165–166"},
+      "soal": {"kutip": "… surah yang membongkar aib kaum munafik.", "hlm": 166, "pilihan": [{"ayat": "9:64", "potong": "Orang-orang munafik itu takut jika diturunkan suatu surah yang menerangkan apa yang tersembunyi di dalam hati mereka."}, {"ayat": "9:81", "potong": "Orang-orang yang ditinggalkan (tidak ikut berperang), merasa gembira duduk-duduk diam sepeninggal Rasulullah."}, {"ayat": "9:91", "potong": "Tidak ada dosa (karena tidak pergi berperang) atas orang yang lemah, orang yang sakit dan orang-orang yang tidak memperoleh apa yang akan mereka infakkan, apabila mereka berlaku ikhlas"}], "benar": 0},
+      "bacaan": [
+        ["9:81", {"kutip": "… Perang yang menjadi topik utama di sūrah at-Taubah adalah Perang Tabuk, kalau sūrah al-Anfāl Perang Badar. Dan menarik hubungannya antara sūrah al-Anfāl dengan At-Taubah yang menjadi bahasan kita kali ini bahwa sūrah al-Anfāl mengisahkan awal mula terbentuknya kemunafikan, karena awalnya orang munafik itu tadinya tidak ada sampai Perang Badar selesai.", "hlm": "165–166"}],
+        [{"kutip": "Orang Madinah awalnya jika tidak mau masuk Islam (karena faktor apapun) mereka bersikap terang-terangan saja, karena bagi mereka Nabi Muhammad adalah pendatang, tidak jelas masa depannya, belum memiliki kekuatan, dianggap tidak mampu berperang15 melawan Quraisy (bangsa Arab yang hebat dalam perang, pemimpin Arab). Menurut orang-orang kafir Madinah, nanti orang Islam akan kalah dan mereka biarkan saja.", "hlm": 166}],
+        ["9:64", {"kutip": "Ternyata orang Islam malah menang dengan kejayaan gemilang sehingga membuat mereka takut, mereka berpikir jika tidak segera masuk Islam mereka akan terancam sehingga mereka masuk Islam hanya berpura-pura, itulah kemunafikan muncul setelah Perang Badar. Dan sūrah at-Taubah itu menguaknya sampai Ibnu Abbas berkata surah ini nama lainnya sūrah al-Faḍiḥ yaitu surah yang membongkar aib kaum munafik.", "hlm": 166}]
+      ]
+    }
+  ]
+}
