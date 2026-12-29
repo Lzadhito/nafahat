@@ -79,6 +79,6 @@ export const perluMasuk = (j) => j === '/masuk' || j === '/akun'
 export const tabUntuk = () => [
   { j: '/kata', t: t('Bahasa Arab') },
   { j: '/sirah', t: t('Sirah') },
-  { j: '/tilawah', t: t('Tafsir') },
+  { j: '/tilawah', t: t('Tafsir'), beta: true },
 ]
 export const tabAktif = (j, tab) => j === tab || j.startsWith(tab + '/')

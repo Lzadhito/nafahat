@@ -53,6 +53,12 @@ Habit "Belajar bahasa Arab" dan "Belajar sirah" di Istiqamah tercentang sendiri 
 
 Di Nafahat, hitungan istiqamah di kepala layar mencakup bahasa Arab, Sirah, dan Tafsir (`/api/belajar`, `src/lib/belajar.js`). Panggilan dari Istiqamah dicatat di `orang.istiqamah_sinkron`, supaya yang sudah tersambung tidak diajak lagi. Kartu ajakan baru tampil sejak `MULAI_KARTU` (`src/lib/istiqamah.js`).
 
+## Layar pembuka
+
+Saat aplikasi dibuka (sekali per sesi tab), layar pembuka menampilkan hadis tentang nafahat, lalu kata نفحات terbang dan menjadi ikon aplikasi. Teksnya ditulis langsung di `index.html` supaya tampil sebelum JS dimuat; animasinya di `src/lib/pembuka.js`. Ketukan atau tombol apa pun menutupnya.
+
+Sumber: ath-Thabrani, al-Mu'jam al-Kabir 720, dari Anas bin Malik ([Turath](https://app.turath.io/book/1733?page=841)). Dinilai hasan oleh al-Albani dalam as-Silsilah ash-Shahihah 1890 karena syawahidnya, meski sanad ini sendiri beliau nilai lemah ([Turath](https://app.turath.io/book/9442?page=2705)). Lafal yang mirip, "Uthlubul khaira dahrakum kullah…", beliau nilai lemah di Dha'if al-Jami' 902. Terjemahannya disusun dengan bantuan AI.
+
 ## Tilawah
 
 Tab ini berlabel "Tafsir" di aplikasi (jalurnya tetap `/tilawah`), dan tab `/kata` (mufradat) berlabel "Bahasa Arab" / "Arabic".
