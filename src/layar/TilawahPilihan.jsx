@@ -4,7 +4,7 @@ import { t, tj } from '../bahasa/index.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { cocok, idSurat, jalurPilihan, rentang, tambahan } from '../lib/tilawah/isi.js'
 import { dibuka, muatSurah, muatTilawah, simpanPilihan } from '../lib/tilawah/toko.js'
-import { BarisSurat } from './Tilawah.jsx'
+import { BarisSurat } from './TilawahPilih.jsx'
 
 export const Muat = (props) => (
   <Show when={props.gagal} fallback={<span class="loading loading-dots" />}>
@@ -45,7 +45,7 @@ export default function TilawahPilihan(props) {
           <h2 class="text-xl">{kini() ? t('Urutan suratnya') : t('Sudah kamu buka')}</h2>
           <ol class="space-y-2"><For each={surat()}>{(x) => <BarisSurat s={p.s} x={x} p={p} />}</For></ol>
         </Show>
-        <button class={`btn w-full ${kini() ? '' : 'btn-primary'}`} onClick={() => pergi('/tilawah')}>{kini() ? t('Pilih ayat lain') : t('Lanjut ke ayat berikutnya')}</button>
+        <button class={`btn w-full ${kini() ? '' : 'btn-primary'}`} onClick={() => pergi('/tilawah/pilih')}>{kini() ? t('Pilih ayat lain') : t('Lanjut ke ayat berikutnya')}</button>
       </div>
     </Show>
   )

@@ -2,15 +2,21 @@
 import { createSignal } from 'solid-js'
 import { api, saya } from '../../api.js'
 import { berikut, cocok, idSurat } from './isi.js'
-import { catatHari } from '../belajar.js'
+import { jatuhTempoTafsir, juz, singgahan } from './perjalanan.js'
+import { catatHari, hariIni } from '../belajar.js'
+import { jadwalSesudah } from '../mufradat/jadwal.js'
 
 const kunci = () => `nafahat-tilawah-${saya()?.id ?? ''}`
-const KOSONG = { pilih: null, buka: [] }
+// tebak: { id singgahan: nomor jawaban }, ulang: { id singgahan: jadwal }. Keduanya hanya di perangkat.
+const KOSONG = { pilih: null, buka: [], tebak: {}, ulang: {} }
 const AWAL = { s: 1, a: 1, b: 7 }
 const baca = () => { try { return { ...KOSONG, ...JSON.parse(localStorage.getItem(kunci()) || '{}') } } catch { return KOSONG } }
 
 const [keadaan, setKeadaan] = createSignal(KOSONG)
 export const dibuka = () => keadaan().buka
+export const tebakan = (id) => keadaan().tebak[id]
+/** Singgahan yang soalnya perlu diulang hari ini. */
+export const perluUlang = () => jatuhTempoTafsir(keadaan().buka, keadaan().ulang, hariIni())
 export const pilihan = () => keadaan().pilih ?? AWAL
 const simpan = (k) => { localStorage.setItem(kunci(), JSON.stringify(k)); setKeadaan(k) }
 export const simpanPilihan = (pilih) => simpan({ ...baca(), pilih })
@@ -29,10 +35,13 @@ export function muatSurah(s) {
   return surah.get(s)
 }
 
+/** Beberapa surah sekaligus, sebagai Map nomor surah → isinya. */
+export const muatSurahBanyak = (daftar) => Promise.all([...new Set(daftar)].map(async (s) => [s, await muatSurah(s)])).then((x) => new Map(x))
+
 /** Bila semua surat pada pilihan terakhir sudah dibuka, maju ke ayat sesudahnya. */
 async function majukan() {
   const { pilih, buka } = baca()
-  const [s, a] = buka.at(-1)?.split(':').map(Number) ?? []
+  const [s, a] = buka.findLast((x) => !singgahan(x))?.split(':').map(Number) ?? []
   const p = pilih ?? (s ? { s, a, b: a } : null) // perangkat baru: lanjut dari surat yang terakhir dibuka
   if (!p) return
   const kena = cocok((await muatSurah(p.s)).surat, p)
@@ -71,11 +80,31 @@ export function bukaSurat(id) {
   if (saya()) api('/api/tilawah', { method: 'POST', body: { buka: [id] } }).catch(() => {})
 }
 
-/** Catatan yang dibuat tanpa akun: { pilih, buka, waktu }. */
+export const simpanTebakan = (id, jawab) => { const k = baca(); simpan({ ...k, tebak: { ...k.tebak, [id]: jawab } }) }
+
+/** Jadwal ulang satu soal sesudah dijawab: 1, 3, 7, lalu 30 hari, sama dengan mufradat. */
+export function catatUlang(id, benar) {
+  const k = baca()
+  simpan({ ...k, ulang: { ...k.ulang, [id]: jadwalSesudah(k.ulang[id] ?? null, benar, hariIni()) } })
+}
+
+/** Singgahan yang baru saja disegel; dipakai peta untuk mengecapnya sekali. */
+let baru = null
+export const ambilBaru = (no) => { const b = baru; baru = null; return b?.juz === no ? b.no : null }
+
+/** Segel satu singgahan. Soalnya kembali besok, benar atau salah tebakannya. */
+export function segelSinggahan(x) {
+  const k = baca()
+  if (!k.buka.includes(x.id)) { catatUlang(x.id, k.tebak[x.id] === x.soal.benar); baru = x }
+  bukaSurat(x.id)
+}
+export const juzTerbuka = (no, nomor) => nomor <= juz(no).daftar.length && juz(no).daftar.slice(0, nomor - 1).every((x) => baca().buka.includes(x.id))
+
+/** Catatan yang dibuat tanpa akun: { pilih, buka, waktu, tebak, ulang }. */
 const KUNCI_TAMU = 'nafahat-tilawah-'
 export const tilawahTamu = () => { try { return { ...KOSONG, ...JSON.parse(localStorage.getItem(KUNCI_TAMU) || '{}') } } catch { return KOSONG } }
-/** Hapus catatan tanpa akun. Bila dipakai akun, pilihan ayatnya (hanya ada di perangkat) ikut pindah; surat yang dibuka dimuat dari server. */
+/** Hapus catatan tanpa akun. Bila dipakai akun, pilihan ayat, tebakan, dan jadwal ulangnya (hanya ada di perangkat) ikut pindah; surat yang dibuka dimuat dari server. */
 export function lepasTilawahTamu(dipakai) {
-  if (dipakai) localStorage.setItem(kunci(), JSON.stringify({ ...baca(), pilih: tilawahTamu().pilih ?? baca().pilih }))
+  if (dipakai) localStorage.setItem(kunci(), JSON.stringify({ ...baca(), pilih: tilawahTamu().pilih ?? baca().pilih, tebak: { ...baca().tebak, ...tilawahTamu().tebak }, ulang: { ...baca().ulang, ...tilawahTamu().ulang } }))
   localStorage.removeItem(KUNCI_TAMU)
 }

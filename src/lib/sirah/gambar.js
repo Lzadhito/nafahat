@@ -116,3 +116,6 @@ export function pemandangan(id,no,kunci){
   const tanah=atas?P('M0 226Q60 196 120 220T250 214T400 222V250H0Z','#7d9ab5'):P('M0 184Q200 166 400 186V250H0Z',malam?'#8a6c5c':'var(--pasir)')+P('M0 222Q180 204 400 226V250H0Z',malam?'#6f5a55':'var(--pasir2)');
   return bingkai(langit,benda+jauh+tanah+T(200,atas?206:208,atas?2.1:1.75,TENGARA[kunci]()),atas?'#7d9ab5':malam?'#6f5a55':undefined);
 }
+
+/* Bagian yang dipakai juga oleh gambar perjalanan tafsir (src/lib/tilawah/gambar.js) */
+export { awan, batu, benteng, g, gunung, kurma, P, rumah, T, tenda };

@@ -1,6 +1,6 @@
 import { For, Match, onSettled, Show, Switch } from 'solid-js'
 import { baruMasuk, galatMasuk, mulaiSesi, saya, setBaruMasuk, setGalatMasuk, siap } from './api.js'
-import { bagianJalur, BERANDA, jalur, lembar, pergi, perluMasuk, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
+import { bagianJalur, BERANDA, jalur, juzJalur, lembar, pergi, perluMasuk, pilihanJalur, singgahanJalur, tabAktif, tabUntuk } from './rute.js'
 import { perluPindah } from './lib/pindah.js'
 import { kenalanTampil } from './lib/kenalan.js'
 import { t } from './bahasa/index.js'
@@ -22,9 +22,13 @@ import SirahPeta from './layar/SirahPeta.jsx'
 import SirahSumber from './layar/SirahSumber.jsx'
 import SirahSurat from './layar/SirahSurat.jsx'
 import Tilawah from './layar/Tilawah.jsx'
+import TilawahJuz from './layar/TilawahJuz.jsx'
+import TilawahPilih from './layar/TilawahPilih.jsx'
 import TilawahPilihan from './layar/TilawahPilihan.jsx'
+import TilawahSinggahan from './layar/TilawahSinggahan.jsx'
 import TilawahSumber from './layar/TilawahSumber.jsx'
 import TilawahSurat from './layar/TilawahSurat.jsx'
+import TilawahUlang from './layar/TilawahUlang.jsx'
 
 const IKON = {
   // Mufradat: huruf غ dari Baloo Bhaijaan 2 Bold (SIL OFL 1.1), disimpan sebagai garis luar supaya sama di semua HP.
@@ -105,6 +109,10 @@ export default function App() {
                 <Match when={bagianJalur()[0] === 'sirah' && !bagianJalur()[2] && bagianJalur()[1]} keyed>{(id) => <SirahPeta id={id} />}</Match>
                 <Match when={bagianJalur()[0] === 'sirah' && bagianJalur()[2] && jalur()} keyed>{(j) => <SirahSurat id={j.split('/')[2]} no={Number(j.split('/')[3])} hal={Number(j.split('/')[4]) || 0} />}</Match>
                 <Match when={jalur() === '/tilawah/sumber'}><TilawahSumber /></Match>
+                <Match when={jalur() === '/tilawah/pilih'}><TilawahPilih /></Match>
+                <Match when={jalur() === '/tilawah/ulang'}><TilawahUlang /></Match>
+                <Match when={singgahanJalur(jalur())} keyed>{(x) => <TilawahSinggahan x={x} />}</Match>
+                <Match when={juzJalur(jalur())} keyed>{(j) => <TilawahJuz juz={j} />}</Match>
                 <Match when={bagianJalur()[0] === 'tilawah' && !bagianJalur()[3] && jalur()} keyed>{(j) => <TilawahPilihan p={pilihanJalur(j)} />}</Match>
                 <Match when={bagianJalur()[0] === 'tilawah' && jalur()} keyed>{(j) => <TilawahSurat p={pilihanJalur(j)} a={Number(j.split('/')[4])} asal={adeganAsal(j)} />}</Match>
               </Switch>
