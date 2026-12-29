@@ -1,0 +1,113 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 1-13. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 1,
+  "singgahan": [
+    {
+      "nama": "Ringkasan dari Al-Qur’an", "ayat": "1:1-7",
+      "inti": { "kutip": "… sūrah al-Fātiḥah ibarat abstrak dari Al-Qur’an (ringkasan dari Al-Qur’an) …", "hlm": 2 },
+      "soal": { "kutip": "Di mana ibadah dan minta pertolongan ini adalah salah satu unsur terpenting dalam syariat.", "hlm": 3, "pilihan": ["1:2", "1:5", "1:6"], "benar": 1 },
+      "bacaan": [
+        [{ "kutip": "… halaman pertama dari Al-Qur’an ibarat prolog dari Al-Qur’an. Atau jika diumpamakan sebuah jurnal maka sūrah al-Fātiḥah ibarat abstrak dari Al-Qur’an (ringkasan dari Al-Qur’an) karena Al-Qur’an memiliki tiga kandungan yang besar …", "hlm": 2 }],
+        [{ "kutip": "Pembahasan akidah terletak pada ayat 1-4 yaitu menyebut nama Allah dan menyebutkan sifat-sifatNya.", "hlm": 2 }, "1:1", "1:2", "1:3", "1:4"],
+        ["1:5", { "kutip": "Pembahasan tentang syariat di ayat ke-5 “Hanya Engkaulah yang kami sembah, dan hanya kepada Engkaulah kami meminta pertolongan”. Di mana ibadah dan minta pertolongan ini adalah salah satu unsur terpenting dalam syariat.", "hlm": 3 }],
+        ["1:6", "1:7", { "kutip": "… kelak semua hikayat di Al-Qur’an kembali kepada tiga hikayat ini, yaitu hikayat tentang orang-orang yang telah Allah beri nikmat atau hikayat tentang orang-orang yang dimurkai Allah atau hikayat tentang orang-orang yang sesat.", "hlm": 3 }]
+      ],
+      "sambung": { "kutip": "Kemudian, seolah-olah doa yang kita aminkan di ayat ke-6 sūrah al-Fātiḥah … ini langsung terkabul …", "hlm": 3 }
+    },
+    {
+      "nama": "Langsung terkabul", "ayat": "2:1-2",
+      "inti": { "kutip": "… “berilah kami hidayah (petunjuk)” ini langsung terkabul …", "hlm": 3 },
+      "soal": { "kutip": "Seolah-olah ketika kita katakan “Ya Allah, berilah kami petunjuk”, maka Allah menjawab …", "hlm": 3, "pilihan": ["2:2", "2:51", "2:134"], "benar": 0 },
+      "bacaan": [
+        ["1:6", { "kutip": "Kemudian, seolah-olah doa yang kita aminkan di ayat ke-6 sūrah al-Fātiḥah … “berilah kami hidayah (petunjuk)” ini langsung terkabul, karena langsung di halaman setelahnya Allah firmankan …", "hlm": 3 }],
+        ["2:1", "2:2", { "kutip": "… sebagai isyarat betapa tingginya Al-Qur’an, sampai-sampai untuk menunjuknya pun harus dengan itu tidak dengan ini.", "hlm": 4 }],
+        [{ "kutip": "Sūrah al-Baqarah tema besarnya adalah “Al-Qur’an sebagai pedoman terbaik manusia dalam menjadi khalifah di bumi”.", "hlm": 4 }]
+      ],
+      "sambung": { "kutip": "Hikayat pertama yang muncul di Al-Qur’an adalah hikayat Nabi Adam …", "hlm": 4 }
+    },
+    {
+      "nama": "Dari mana asal kita?", "ayat": "2:30-37",
+      "inti": { "kutip": "Adapun orang-orang beriman maka mereka tidak bingung karena Allah memberi tahu secara tegas asal kita.", "hlm": 5 },
+      "soal": { "kutip": "… kisah pertama yang menjawab pertanyaan terbesar yang ada di benak setiap manusia. Dari mana asal kita?", "hlm": 5, "pilihan": ["2:127", "2:30", "2:51"], "benar": 1 },
+      "bacaan": [
+        ["2:30", { "kutip": "Maka kisah Nabi Adam adalah kisah pertama yang menjawab pertanyaan terbesar yang ada di benak setiap manusia. Dari mana asal kita?", "hlm": 5 }],
+        [{ "kutip": "Iblis ketika bersalah melanggar perintah Allah untuk bersujud justru enggan untuk mengakui kesalahan, justru arogan, sombong bahkan menjadi orang kafir.", "hlm": "4–5" }, "2:37", { "kutip": "Sungguh berbeda dua orang yang bersalah, yang satu tidak mau mengakui kesalahannya justru mencari pembenaran, justru arogan, justru semakin ingkar dan yang satu lagi mengakui kesalahan, mencari jalan untuk memperbaiki diri dan segera kembali bertaubat kepada Allah.", "hlm": 5 }]
+      ],
+      "sambung": { "kutip": "Pertanyaan besar yang berikutnya adalah mau ke mana kita?", "hlm": 5 }
+    },
+    {
+      "nama": "Mau ke mana kita?", "ayat": "2:38",
+      "inti": { "kutip": "Barang siapa yang mengikuti petunjuk tersebut maka ia mendapatkan kebahagiaan dunia dan akhirat.", "hlm": "5–6" },
+      "soal": { "kutip": "Pertanyaan besar yang berikutnya adalah mau ke mana kita?", "hlm": 5, "pilihan": ["2:58", "2:125", "2:38"], "benar": 2 },
+      "bacaan": [
+        ["2:38"],
+        [{ "kutip": "… petunjuk dariKu, yaitu maksudnya wahyu Al-Qur’an. Al-Qur’an pedoman terbaik manusia menjadi khalifah di muka bumi.", "hlm": 5 }, { "kutip": "Barang siapa yang mengikuti petunjuk tersebut maka ia mendapatkan kebahagiaan dunia dan akhirat. Barang siapa yang ingkar maka mendapatkan kerugian dunia dan akhirat.", "hlm": "5–6" }]
+      ],
+      "sambung": { "kutip": "Hal tersebut kisah pertama yang dirangkai oleh Allah di juz ini dengan 6 kisah lainnya.", "hlm": 6 }
+    },
+    {
+      "nama": "Kisah Bani Israil", "ayat": "2:51-65",
+      "inti": { "kutip": "… agar jangan meniru langkah-langkahnya Bani Israil yang dahulu tidak mensyukuri Allah.", "hlm": 6 },
+      "soal": { "kutip": "… mereka masuk ke dalam kota dengan membelakangi kota seraya menghina dan melecehkan Allah.", "hlm": 6, "pilihan": ["2:59", "2:65", "2:85"], "benar": 0 },
+      "bacaan": [
+        ["2:51", { "kutip": "Allah bebaskan mereka dari belenggu penjajahan Firaun tapi mereka justru malah menyembah berhala sapi emas.", "hlm": 6 }],
+        ["2:58", "2:59", { "kutip": "Allah bebaskan Al-Quds untuk mereka tapi ketika mereka disuruh masuk ke dalam kota tersebut dalam keadaan tunduk mengucapkan \"Ampuni aku Ya Allah\", mereka masuk ke dalam kota dengan membelakangi kota seraya menghina dan melecehkan Allah.", "hlm": 6 }],
+        [{ "kutip": "Karena itu Allah ingatkan juga dalam kisah lain yaitu kisah Aṣḥābus-Sabt walaupun sangat ringkas.", "hlm": 7 }, "2:65", { "kutip": "Kisah lengkapnya nanti akan ada di sūrah al-A’rāf.", "hlm": 7 }]
+      ],
+      "sambung": { "kutip": "Kemudian juga kisah yang bahkan menjadi nama sūrah al-Baqarah yaitu kisah baqarah.", "hlm": 7 }
+    },
+    {
+      "nama": "Kisah baqarah", "ayat": "2:67-73",
+      "inti": { "kutip": "Demikianlah Allah menghidupkan yang telah mati dan memperlihatkan ayat-ayat dan kekuasaanNya.", "hlm": 8 },
+      "soal": { "kutip": "… mereka terus mempertanyakan bagaimana deskripsi, sifat dan kriteria lain …", "hlm": 7, "pilihan": ["2:51", "2:84", "2:67"], "benar": 2 },
+      "bacaan": [
+        ["2:67", { "kutip": "… mereka terus mempertanyakan bagaimana deskripsi, sifat dan kriteria lain dari sapi tersebut … sampai-sampai mereka hampir tidak menemukan.", "hlm": 7 }],
+        [{ "kutip": "Mungkin muncul pertanyaan “Ada apa gerangan sampai Nabi Musa menyuruh mereka untuk menyembelih seekor sapi?”.", "hlm": 7 }, "2:73", { "kutip": "Ketika terbunuh seorang laki-laki, tidak ada yang tahu siapa pembunuhnya sehingga kemudian mereka meminta Nabi Musa untuk memberitahu siapa yang membunuhnya.", "hlm": 8 }, { "kutip": "Demikianlah Allah menghidupkan yang telah mati dan memperlihatkan ayat-ayat dan kekuasaanNya.", "hlm": 8 }]
+      ],
+      "sambung": { "kutip": "Allah juga sebutkan bahwa orang-orang Yahudi menyudutkan Nabi Sulaiman …", "hlm": 8 }
+    },
+    {
+      "nama": "Nama baik Nabi Sulaiman", "ayat": "2:102",
+      "inti": { "kutip": "Tetapi Al-Qur’an kemudian menjernihkan nama baik Nabi Sulaiman.", "hlm": 8 },
+      "soal": { "kutip": "Dua malaikat ini Allah tugaskan untuk menjadi ujian bagi manusia …", "hlm": 9, "pilihan": ["2:30", { "ayat": "2:102", "potong": "Padahal keduanya tidak mengajarkan sesuatu kepada seseorang sebelum mengatakan, \"Sesungguhnya kami hanyalah cobaan (bagimu), sebab itu janganlah kafir!\"" }, "2:114"], "benar": 1 },
+      "bacaan": [
+        [{ "kutip": "… orang-orang Yahudi menyudutkan Nabi Sulaiman, mereka menuduhnya telah berbuat kekafiran, menuduhnya telah menyembah berhala, bahkan menuduh Nabi Sulaiman mengajari sihir dan mempraktikkan sihir.", "hlm": 8 }],
+        ["2:102"],
+        [{ "kutip": "Nabi Sulaiman tidaklah kafir tetapi setan-setan di zaman beliaulah yang kafir, meskipun setan-setan itu tunduk terhadap Nabi Sulaiman.", "hlm": 9 }, { "kutip": "Dua malaikat ini Allah tugaskan untuk menjadi ujian bagi manusia …", "hlm": 9 }, { "kutip": "Tetapi Al-Qur’an kemudian menjernihkan nama baik Nabi Sulaiman.", "hlm": 8 }]
+      ],
+      "sambung": { "kutip": "Kemudian Allah menyebutkan juga dua kisah yang saling bertolak belakang …", "hlm": 10 }
+    },
+    {
+      "nama": "Dua hal yang kontras", "ayat": "2:114-127",
+      "inti": { "kutip": "Meskipun Nabi Ibrahim melakukan hal yang begitu mulia tetapi beliau tidak pongah, tidak arogan …", "hlm": 11 },
+      "soal": { "kutip": "… beliau tidak pongah, tidak arogan, justru mengatakan …", "hlm": 11, "pilihan": ["2:67", "2:127", "2:14"], "benar": 1 },
+      "bacaan": [
+        ["2:114", { "kutip": "Allah bandingkan dua kisah yang saling bertolak belakang yaitu kisah Nebukadnezar yang menghancurkan Baitul Maqdis dengan kisah Nabi Ibrahim yang membangun Ka’bah.", "hlm": 10, "rinci": "Nebukadnezar" }],
+        ["2:125", { "kutip": "Nabi Ibrahim yang telah lulus dari berbagai ujian Allah, Allah perintahkan membangun Ka’bah …", "hlm": 11 }],
+        ["2:127", { "kutip": "Siapa yang lebih mulia amal ibadahnya dari pada Nabi Ibrahim?", "hlm": 11 }, { "kutip": "Meskipun Nabi Ibrahim melakukan hal yang begitu mulia tetapi beliau tidak pongah, tidak arogan, justru mengatakan: … “Ya Allah terimalah dari kami.”", "hlm": 11 }]
+      ],
+      "sambung": { "kutip": "Allah kisahkan kisah Nabi Yakub di mana Nabi Yakub sama seperti kakek beliau (Nabi Ibrahim) bertanya kepada keturunan beliau …", "hlm": 11 }
+    },
+    {
+      "nama": "Hidup dengan tauhid", "ayat": "2:133",
+      "inti": { "kutip": "… mengawali masuk ke dunia dengan tauhid, hidup dengan tauhid, wafat dengan melafazkan kalimat tauhid.", "hlm": 12 },
+      "soal": { "kutip": "… tetap tauhid adalah prioritas yang pertama …", "hlm": 12, "pilihan": ["2:84", "2:58", "2:133"], "benar": 2 },
+      "bacaan": [
+        ["2:133"],
+        [{ "kutip": "Dan ini sekaligus menjadi pengingat bagi kita bahwa meskipun ayat dan surah ini turun di Madinah ketika masyarakat Madinah mayoritas sudah muslim bertauhid, tetap tauhid adalah prioritas yang pertama, mengawali masuk ke dunia dengan tauhid, hidup dengan tauhid, wafat dengan melafazkan kalimat tauhid.", "hlm": 12 }]
+      ],
+      "sambung": { "kutip": "Dan ini mengajak kita untuk menengok kembali ke awal juz di mana tidak mungkin bisa istikamah di atas tauhid kalau justru memilih jalan kemunafikan.", "hlm": 12 }
+    },
+    {
+      "nama": "Menengok kembali ke awal juz", "ayat": "2:5-17",
+      "inti": { "kutip": "… tidak perlu sibuk melihat ke belakang kecuali untuk mengambil pelajaran, bukan untuk menimpakan kesalahan.", "hlm": 13 },
+      "soal": { "kutip": "… mereka mencoba menyalakan iman dengan lafaz dan lisan mereka tapi hati mereka justru tetap kafir …", "hlm": 13, "pilihan": ["2:17", "2:37", "2:134"], "benar": 0 },
+      "bacaan": [
+        [{ "kutip": "Karenanya Allah sebutkan bahwa di dalam Al-Qur’an kelak akan dijumpai tiga kelompok …", "hlm": 12 }, "2:5", "2:6"],
+        ["2:14", { "kutip": "Mereka inilah orang-orang yang mengaku Islam, mencoba melafazkan kalimat tauhid tetapi tidak tulus karena di hatinya adalah kafir …", "hlm": 12 }],
+        ["2:17", { "kutip": "Allah umpamakan mereka seperti orang yang menyalakan api unggun, tetapi kemudian api unggun tersebut Allah matikan. Sama halnya, mereka mencoba menyalakan iman dengan lafaz dan lisan mereka tapi hati mereka justru tetap kafir, maka Allah padamkan iman tersebut dari mereka.", "hlm": 13 }],
+        ["2:134", { "kutip": "Demikianlah pada akhirnya setiap kita akan dimintai tanggung jawab amal kita masing-masing, maka tidak perlu sibuk melihat ke belakang kecuali untuk mengambil pelajaran, bukan untuk menimpakan kesalahan.", "hlm": 13 }]
+      ]
+    }
+  ]
+}
