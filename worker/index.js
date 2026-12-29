@@ -3,6 +3,7 @@ import { ruteAdmin } from './admin.js'
 import { ruteBeranda } from './beranda.js'
 import { rutePublik, ruteSaya, siapa } from './auth.js'
 import { ruteCek } from './cek.js'
+import { ruteIstiqamah } from './istiqamah.js'
 import { ruteKoreksi } from './koreksi.js'
 import { ruteLatihan } from './latihan.js'
 import { ruteMatn } from './matn.js'
@@ -39,6 +40,8 @@ async function api(request, env, url) {
   if (p[0] === 'sehat' && request.method === 'GET') return json({ ok: true })
   const publik = await rutePublik(request, env, p)
   if (publik) return publik
+  const istiqamah = await ruteIstiqamah(request, env, p)
+  if (istiqamah) return istiqamah
   const orang = await siapa(request, env)
   if (!orang) return galat(401, 'Perlu masuk')
   for (const rute of RUTE) {

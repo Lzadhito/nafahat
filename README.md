@@ -70,6 +70,10 @@ Harakat halaman setoran terbuka untuk murid hanya sesudah setorannya terkirim (`
 
 Tab Sirah: 30 perjalanan mengikuti urutan Ar-Rahiq Al-Makhtum (`data/sirah/perjalanan.json`), perjalanan 1–10 (sampai akhir masa Makkah) sudah berisi 62 surat di `data/sirah/<id>.json`; perjalanan tanpa `id` tampil "Segera hadir". Menambah perjalanan: beri `id` dan daftar nama `surat` di `perjalanan.json`, tulis `data/sirah/<id>.json`, lalu daftarkan di `src/lib/sirah/isi.js`. Setiap surat memilih `gambar` dari `TENGARA` di `gambar.js`; hanya peta Hijrah yang geografis. Setiap adegan wajib punya `jenis` dan halaman buku; `s` wajib punya nomor hadis (al-Bukhari atau Muslim) dan `q` wajib punya ayat (dijaga `test/unit/sirah.test.js`). Teksnya ditulis ulang, bukan salinan buku, dan belum diperiksa ustadz. Gambar (`src/lib/sirah/gambar.js`) hanya memuat tempat dan benda. Uji alurnya: `pnpm build && pnpm test:sirah`. Spesifikasi: `openspec/changes/sirah/`.
 
+## Istiqamah
+
+Habit "Belajar bahasa Arab" dan "Belajar sirah" di Istiqamah tercentang sendiri lewat `GET /api/istiqamah?since=YYYY-MM-DD` (`worker/istiqamah.js`). Jawabannya hanya tanggal: hari dengan pelajaran atau murajaah mufradat yang selesai, dan hari dengan surat sirah yang selesai untuk pertama kali. Tanpa `since` jawabannya seluruh riwayat, dipakai Istiqamah untuk memindahkan hari-hari lama saat orangnya baru mulai memakai Istiqamah. Pemanggil memakai sesi Istiqamah; sesi itu diperiksa ke Supabase Istiqamah lalu dicocokkan lewat email Google, jadi kedua aplikasi harus memakai akun Google yang sama.
+
 ## Tilawah
 
 Pembaca memilih surah dan rentang ayat, lalu membuka surat tafsir pendek yang mencakupnya. Isinya satu berkas statis per surah di `public/tilawah/<surah>.json`: `surat` (ayat `a`–`b`, judul, pertanyaan `tanya`, kutipan `isi` dengan `hlm` buku atau nomor `ayat` tafsir, opsional kalimat penghubung `sambung` dan ayat surah lain `kait`) dan `ayat` (`[Arab, terjemahan, tafsir]`). Kutipan ber-`hlm` dari Tafsīr Ijmāliyy 30 Juz (Nur Fajri Romadhon, nonkomersial); tafsir per ayat dari Al-Mukhtashar V1.0.0 dan terjemahan Kemenag V1.0.1, keduanya lewat QuranEnc.com. Surat satu surah wajib bersambung tanpa celah, dan kutipan Al-Mukhtashar wajib persis (dijaga `test/unit/tilawah.test.js`). Judul, pertanyaan, pilihan kutipan, dan pengelompokannya disusun dengan bantuan AI dan belum diperiksa ustadz, jadi tabnya baru tampil untuk ustadz dan admin; membukanya untuk murid cukup lewat `bolehTilawah` di `src/rute.js`. Uji alurnya: `pnpm build && pnpm test:tilawah`. Spesifikasi: `openspec/changes/tilawah/`.
@@ -94,6 +98,7 @@ Butuh akun Cloudflare (paket gratis, tanpa kartu kredit). Pemasangan berjalan ot
    - `QF_CLIENT_ID`, `QF_CLIENT_SECRET` (fitur mufradat; tanpa ini `/api/mufradat/surah` menjawab 503)
    - `GOOGLE_CLIENT_ID`, `ADMIN_EMAIL`: Client ID OAuth *Web application* dan email Google admin pertama
    - `ADMIN_NAMA` (opsional)
+   - `ISTIQAMAH_SUPABASE_URL`, `ISTIQAMAH_SUPABASE_ANON_KEY` (opsional; bawaannya proyek Istiqamah yang dipakai sekarang, lihat `worker/istiqamah.js`)
 4. Jalankan workflow. Ia menguji, membuat database D1 `nafahat-utama` dan `nafahat-audio` bila belum ada, menjalankan migrasi, build, deploy, lalu memasukkan admin pertama.
 5. Buka aplikasi lalu masuk dengan Google memakai `ADMIN_EMAIL`. Orang lain cukup masuk dengan Google (otomatis murid); ubah perannya di Kelola kelas > Orang.
 

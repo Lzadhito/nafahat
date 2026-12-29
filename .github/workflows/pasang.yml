@@ -4,6 +4,7 @@
 #   CLOUDFLARE_ACCOUNT_ID  wajib
 #   QF_CLIENT_ID, QF_CLIENT_SECRET   untuk fitur mufradat (Quran Foundation API)
 #   GOOGLE_CLIENT_ID       Client ID OAuth "Web application" untuk tombol Masuk dengan Google
+#   ISTIQAMAH_SUPABASE_URL, ISTIQAMAH_SUPABASE_ANON_KEY   untuk habit di Istiqamah (opsional)
 #   ADMIN_EMAIL            email Google admin pertama (masuk dengan Google)
 #   ADMIN_TOKEN            tidak dipakai lagi bila GOOGLE_CLIENT_ID diisi (tautan pribadi ditolak)
 #   ADMIN_NAMA             nama admin pertama (opsional)
@@ -79,6 +80,8 @@ jobs:
           QF_CLIENT_ID: ${{ secrets.QF_CLIENT_ID }}
           QF_CLIENT_SECRET: ${{ secrets.QF_CLIENT_SECRET }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          ISTIQAMAH_SUPABASE_URL: ${{ secrets.ISTIQAMAH_SUPABASE_URL }}
+          ISTIQAMAH_SUPABASE_ANON_KEY: ${{ secrets.ISTIQAMAH_SUPABASE_ANON_KEY }}
         run: |
           node scripts/rahasia-deploy.mjs "$RUNNER_TEMP/rahasia.json"
           pnpm exec wrangler deploy --secrets-file "$RUNNER_TEMP/rahasia.json"
