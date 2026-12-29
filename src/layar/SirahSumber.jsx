@@ -30,6 +30,15 @@ export default function SirahSumber() {
       <dl class="space-y-3">
         <For each={Object.keys(JENIS)}>{(j) => <div><dt><span class={`sirah-cap sirah-${j}`}>{JENIS[j]}</span></dt><dd class="mt-1">{ARTI[j]}</dd></div>}</For>
       </dl>
+      <div class="space-y-2">
+        <h2 class="text-lg font-bold">{t('Tahun dan umur')}</h2>
+        <p>{t('Menghitung “tahun ke sekian kenabian” adalah cara ulama belakangan. Para sahabat menghitung sejak Nabi ﷺ tiba di Madinah (al-Bukhari 3934).')}</p>
+        <p>{t('Umur yang ditulis “sekitar” adalah hitungan: 39 ditambah tahun kenabian. Tahun dan bulan sebagian besar dari Ar-Rahiq.')}</p>
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-lg font-bold">{t('Kartu nama')}</h2>
+        <p>{t('Ketuk nama bergaris titik-titik untuk tahu siapa dia. Isinya dari Sahih al-Bukhari, Sahih Muslim, Siyar A’lam An-Nubala, Zad Al-Ma’ad, dan Ar-Rahiq, dengan tautan di setiap kartu.')}</p>
+      </div>
       <p>{t('Peta dan gambar hanya memuat tempat dan benda, sebagai ilustrasi dan bukan bentuk aslinya. Hanya peta Hijrah yang mengikuti letak sebenarnya, dengan Jalur pesisir sebagai perkiraan dan jarak di sekitar Makkah diperbesar. Jalan di perjalanan lain menunjukkan urutan peristiwa, bukan letaknya.')}</p>
     </div>
   )

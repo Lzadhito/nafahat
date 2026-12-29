@@ -1,0 +1,303 @@
+{
+ "waktu": {
+  "arab-1": {
+   "teks": "Sebelum kelahiran Nabi ﷺ"
+  },
+  "arab-2": {
+   "teks": "Zaman Nabi Ibrahim dan Ismail"
+  },
+  "arab-3": {
+   "teks": "Sebelum kelahiran Nabi ﷺ"
+  },
+  "arab-4": {
+   "teks": "Sebelum kenabian"
+  },
+  "arab-5": {
+   "teks": "Sebelum kenabian"
+  },
+  "muda-1": {
+   "teks": "Sebelum kelahiran Nabi ﷺ"
+  },
+  "muda-2": {
+   "teks": "Tahun Gajah, sebelum Nabi ﷺ lahir",
+   "hlm": 42
+  },
+  "muda-3": {
+   "teks": "Tahun Gajah · kelahiran Nabi ﷺ, hari Senin",
+   "muslim": "1162",
+   "lain": [
+    {
+     "t": "Al-Albani, Sahih As-Sirah hlm. 13",
+     "tautan": "https://turath.io/book/592?page=11"
+    }
+   ]
+  },
+  "muda-4": {
+   "teks": "Masa kecil Nabi ﷺ di Bani Sa’d"
+  },
+  "muda-5": {
+   "teks": "Nabi ﷺ berumur 6 tahun",
+   "hlm": 48,
+   "adegan": {
+    "3": {
+     "teks": "Nabi ﷺ berumur 6 sampai 8 tahun",
+     "hlm": 48
+    },
+    "4": {
+     "teks": "Nabi ﷺ berumur 6 sampai 8 tahun",
+     "hlm": 48
+    },
+    "5": {
+     "teks": "Nabi ﷺ berumur 8 tahun",
+     "hlm": 48
+    },
+    "6": {
+     "teks": "Nabi ﷺ berumur 12 tahun",
+     "hlm": 49
+    }
+   }
+  },
+  "muda-6": {
+   "teks": "Masa muda Nabi ﷺ",
+   "adegan": {
+    "4": {
+     "teks": "Nabi ﷺ berumur 25 tahun",
+     "hlm": 51
+    },
+    "5": {
+     "teks": "Nabi ﷺ berumur 25 tahun",
+     "hlm": 51
+    },
+    "6": {
+     "teks": "Nabi ﷺ berumur 25 tahun",
+     "hlm": 51
+    }
+   }
+  },
+  "muda-7": {
+   "teks": "5 tahun sebelum kenabian · Nabi ﷺ berumur 35 tahun",
+   "hlm": 52
+  },
+  "wahyu-1": {
+   "teks": "Menjelang kenabian · Nabi ﷺ menjelang 40 tahun",
+   "hadis": 3851
+  },
+  "wahyu-2": {
+   "teks": "Tahun ke-1 kenabian · Nabi ﷺ berumur 40 tahun",
+   "hadis": 3851
+  },
+  "wahyu-3": {
+   "teks": "Tahun ke-1 kenabian · Nabi ﷺ berumur 40 tahun",
+   "hadis": 3851
+  },
+  "wahyu-4": {
+   "teks": "Tahun ke-1 kenabian · Nabi ﷺ berumur 40 tahun",
+   "hadis": 3851
+  },
+  "wahyu-5": {
+   "teks": "Tahun ke-1 kenabian · Nabi ﷺ berumur 40 tahun",
+   "hadis": 3851
+  },
+  "diam-1": {
+   "teks": "Tahun ke-1 sampai ke-3 kenabian · Nabi ﷺ berumur sekitar 40 sampai 42 tahun",
+   "hlm": 67,
+   "lain": [
+    {
+     "t": "Zad Al-Ma’ad 1/84",
+     "tautan": "https://turath.io/book/21713?page=50"
+    }
+   ]
+  },
+  "diam-2": {
+   "teks": "Tahun ke-1 sampai ke-3 kenabian · Nabi ﷺ berumur sekitar 40 sampai 42 tahun",
+   "hlm": 67,
+   "lain": [
+    {
+     "t": "Zad Al-Ma’ad 1/84",
+     "tautan": "https://turath.io/book/21713?page=50"
+    }
+   ]
+  },
+  "diam-3": {
+   "teks": "Tahun ke-1 sampai ke-3 kenabian · Nabi ﷺ berumur sekitar 40 sampai 42 tahun",
+   "hlm": 67,
+   "lain": [
+    {
+     "t": "Zad Al-Ma’ad 1/84",
+     "tautan": "https://turath.io/book/21713?page=50"
+    }
+   ]
+  },
+  "terang-1": {
+   "teks": "Sekitar tahun ke-4 kenabian · Nabi ﷺ berumur sekitar 43 tahun",
+   "hlm": 74
+  },
+  "terang-2": {
+   "teks": "Sekitar tahun ke-4 kenabian · Nabi ﷺ berumur sekitar 43 tahun",
+   "hlm": 74
+  },
+  "terang-3": {
+   "teks": "Sekitar tahun ke-4 kenabian · Nabi ﷺ berumur sekitar 43 tahun",
+   "hlm": 74
+  },
+  "terang-4": {
+   "teks": "Sekitar tahun ke-4 kenabian · Nabi ﷺ berumur sekitar 43 tahun",
+   "hlm": 74
+  },
+  "terang-5": {
+   "teks": "Mulai tahun ke-4 kenabian · Nabi ﷺ berumur sekitar 43 tahun",
+   "hlm": 81
+  },
+  "terang-6": {
+   "teks": "Rajab tahun ke-5 kenabian · Nabi ﷺ berumur sekitar 44 tahun",
+   "hlm": 81
+  },
+  "terang-7": {
+   "teks": "Sesudah hijrah ke Habasyah"
+  },
+  "terang-8": {
+   "teks": "Sekitar tahun ke-6 kenabian · Nabi ﷺ berumur sekitar 45 tahun",
+   "hlm": 86
+  },
+  "terang-9": {
+   "teks": "Akhir tahun ke-6 kenabian · Nabi ﷺ berumur sekitar 45 tahun",
+   "hlm": 89
+  },
+  "terang-10": {
+   "teks": "Sesudah Hamzah dan Umar masuk Islam"
+  },
+  "boikot-1": {
+   "teks": "Muharram tahun ke-7 kenabian · Nabi ﷺ berumur sekitar 45 tahun",
+   "hlm": 97
+  },
+  "boikot-2": {
+   "teks": "Tahun ke-7 sampai ke-10 kenabian · Nabi ﷺ berumur sekitar 46 sampai 49 tahun",
+   "hlm": 97
+  },
+  "boikot-3": {
+   "teks": "Muharram tahun ke-10 kenabian · Nabi ﷺ berumur 49 tahun, ada yang menyebut 48",
+   "hlm": 98,
+   "lain": [
+    {
+     "t": "Zad Al-Ma’ad 1/95",
+     "tautan": "https://turath.io/book/21713?page=61"
+    }
+   ]
+  },
+  "boikot-4": {
+   "teks": "Rajab tahun ke-10 kenabian · Nabi ﷺ berumur sekitar 49 tahun",
+   "hlm": 103
+  },
+  "boikot-5": {
+   "teks": "Ramadan tahun ke-10 kenabian · Nabi ﷺ pada umur ke-50",
+   "hlm": 104,
+   "hadis": 3896
+  },
+  "boikot-6": {
+   "teks": "Masa Makkah"
+  },
+  "luar-1": {
+   "teks": "Syawal tahun ke-10 kenabian · Nabi ﷺ berumur sekitar 49 tahun",
+   "hlm": 113
+  },
+  "luar-2": {
+   "teks": "Syawal tahun ke-10 kenabian · Nabi ﷺ berumur sekitar 49 tahun",
+   "hlm": 113
+  },
+  "luar-3": {
+   "teks": "Syawal tahun ke-10 kenabian · Nabi ﷺ berumur sekitar 49 tahun",
+   "hlm": 113
+  },
+  "luar-4": {
+   "teks": "Dzulqa’dah tahun ke-10 kenabian · Nabi ﷺ berumur sekitar 49 tahun",
+   "hlm": 117
+  },
+  "luar-5": {
+   "teks": "Musim-musim haji sebelum Hijrah",
+   "hlm": 117
+  },
+  "luar-6": {
+   "teks": "Sebelum Hijrah"
+  },
+  "luar-7": {
+   "teks": "Musim haji tahun ke-11 kenabian · Nabi ﷺ berumur sekitar 50 tahun",
+   "hlm": 121
+  },
+  "isra-1": {
+   "teks": "Sebelum Hijrah · tahunnya diperselisihkan",
+   "hlm": 124
+  },
+  "isra-2": {
+   "teks": "Sebelum Hijrah · tahunnya diperselisihkan",
+   "hlm": 124
+  },
+  "isra-3": {
+   "teks": "Sebelum Hijrah · tahunnya diperselisihkan",
+   "hlm": 124
+  },
+  "isra-4": {
+   "teks": "Sebelum Hijrah · tahunnya diperselisihkan",
+   "hlm": 124
+  },
+  "aqabah-1": {
+   "teks": "Sekitar tahun ke-12 kenabian · Nabi ﷺ berumur sekitar 51 tahun",
+   "hlm": 129
+  },
+  "aqabah-2": {
+   "teks": "Sekitar tahun ke-12 kenabian · Nabi ﷺ berumur sekitar 51 tahun",
+   "hlm": 129
+  },
+  "aqabah-3": {
+   "teks": "Sekitar tahun ke-12 kenabian · Nabi ﷺ berumur sekitar 51 tahun",
+   "hlm": 129
+  },
+  "aqabah-4": {
+   "teks": "Musim haji tahun ke-13 kenabian · Nabi ﷺ berumur sekitar 52 tahun",
+   "hlm": 133
+  },
+  "aqabah-5": {
+   "teks": "Musim haji tahun ke-13 kenabian · Nabi ﷺ berumur sekitar 52 tahun",
+   "hlm": 133
+  },
+  "aqabah-6": {
+   "teks": "Musim haji tahun ke-13 kenabian · Nabi ﷺ berumur sekitar 52 tahun",
+   "hlm": 133
+  },
+  "hijrah-1": {
+   "teks": "Tahun ke-13 sampai ke-14 kenabian · Nabi ﷺ berumur sekitar 52 tahun",
+   "hlm": 141
+  },
+  "hijrah-2": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 143
+  },
+  "hijrah-3": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 143
+  },
+  "hijrah-4": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 148
+  },
+  "hijrah-5": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 148
+  },
+  "hijrah-6": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 148
+  },
+  "hijrah-7": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 148
+  },
+  "hijrah-8": {
+   "teks": "Rabiul Awal tahun 1 Hijriah · Nabi ﷺ berumur 53 tahun",
+   "hlm": 154
+  },
+  "hijrah-9": {
+   "teks": "Rabiul Awal tahun 1 Hijriah · Nabi ﷺ berumur 53 tahun",
+   "hlm": 154
+  }
+ }
+}

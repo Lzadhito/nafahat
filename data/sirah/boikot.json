@@ -263,8 +263,8 @@
   },
   {
    "id": "boikot-5",
-   "nama": "Tahun Duka",
-   "ar": "عام الحزن",
+   "nama": "Wafatnya Khadijah",
+   "ar": "خديجة",
    "judul": "Kehilangan Khadijah",
    "gambar": "malam",
    "adegan": [
@@ -293,7 +293,7 @@
     },
     {
      "jenis": "k",
-     "teks": "Tahun itu dikenal sebagai Tahun Duka. Pada bulan Syawal, beliau menikah dengan Saudah binti Zam’ah, janda yang pernah hijrah ke Habasyah.",
+     "teks": "Pada bulan Syawal, beliau menikah dengan Saudah binti Zam’ah, janda yang pernah hijrah ke Habasyah.",
      "hlm": 105
     }
    ],

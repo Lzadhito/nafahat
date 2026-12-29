@@ -47,7 +47,7 @@ export function rujukanPelajaran(p) {
   ]
 }
 
-/** Rujukan satu adegan sebagai tautan: ayat, hadis, lalu halaman buku. */
+/** Rujukan satu adegan sebagai tautan: ayat, hadis, halaman buku, lalu kitab lain (`lain`). */
 export function rujukan(a) {
   const r = []
   if (a.ayat) r.push({ t: t(a.ayat.potongan ? 'Potongan {surah} ayat {a}' : '{surah} ayat {a}', { surah: a.ayat.nama, a: String(a.ayat.ayat).replace('-', '–') }), u: `https://quran.com/${a.ayat.surah}/${a.ayat.ayat}` })
@@ -56,6 +56,7 @@ export function rujukan(a) {
   if (a.sunan) r.push({ t: t('{kitab} {no} ({nilai} menurut Al-Albani)', { kitab: SUNAN[a.sunan.id], no: a.sunan.no, nilai: a.sunan.nilai }), u: `https://sunnah.com/${a.sunan.id}:${a.sunan.no}` })
   if (a.hlm) r.push({ t: t(a.sampai ? 'Ar-Rahiq hlm. {hlm}–{sampai}' : 'Ar-Rahiq hlm. {hlm}', { hlm: a.hlm, sampai: a.sampai }), u: `${BUKU.tautan}?page=${halamanTurath(a.hlm)}` })
   for (const k of a.kitab ?? []) r.push({ t: t(k.bagian ? '{kitab} {bagian}/{hlm}' : '{kitab} hlm. {hlm}', { kitab: KITAB[k.id].singkat, bagian: k.bagian, hlm: k.hlm }), u: `https://turath.io/book/${KITAB[k.id].no}?page=${k.page}` })
+  for (const l of a.lain ?? []) r.push({ t: l.t, u: l.tautan })
   return r
 }
 
