@@ -26,7 +26,7 @@ function Pilihan(props) {
         <For each={baris()}>{([nama, isi]) => <span class="flex justify-between gap-3"><span>{nama}</span><b class="shrink-0">{isi}</b></span>}</For>
         <Show when={d().tuntas.length}><span class="flex justify-between gap-3"><span class="shrink-0">{t('Surah tuntas')}</span><b class="text-end">{tuntas()}</b></span></Show>
       </span>
-      <span class={`mt-1 flex min-h-11 items-center justify-center rounded-full font-bold ${props.dipilih ? 'bg-white text-[var(--biru-gelap)]' : 'bg-secondary text-secondary-content'}`}>{props.dipilih ? `✓ ${t('Dipilih')}` : t('Pilih ini')}</span>
+      <span class={`mt-1 flex min-h-11 items-center justify-center rounded-full font-bold ${props.dipilih ? 'bg-white text-base-content' : 'bg-secondary text-secondary-content'}`}>{props.dipilih ? `✓ ${t('Dipilih')}` : t('Pilih ini')}</span>
     </button>
   )
 }

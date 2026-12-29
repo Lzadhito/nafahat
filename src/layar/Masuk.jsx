@@ -53,7 +53,7 @@ export default function Masuk(props) {
         <div ref={wadah} class="flex min-h-11 w-full justify-center" data-uji="tombol-google" />
         <Show when={sibuk()}><p class="text-center text-sm opacity-70">{t('Memeriksa…')}</p></Show>
       </Show>
-      <button class="btn btn-ghost border border-white/55 text-white" onClick={() => props.tanpaAkun()}>{t('Lanjut tanpa akun')}</button>
+      <button class="btn btn-ghost border border-primary/45" onClick={() => props.tanpaAkun()}>{t('Lanjut tanpa akun')}</button>
       <PilihBahasa bendera />
       </div>
     </div>

@@ -17,7 +17,7 @@ export default function UraiKata(props) {
         </Show>
         <div class="flex flex-wrap justify-center gap-2" dir="rtl">
           <For each={bagian()}>{(b) => (
-            <div class={`min-w-16 max-w-32 rounded-xl px-3 py-1 ${b.imbuhan ? 'bg-base-200' : 'bg-[color-mix(in_oklab,var(--color-accent)_30%,var(--color-base-200))]'}`}>
+            <div class={`min-w-16 max-w-32 rounded-xl px-3 py-1 ${b.imbuhan ? 'bg-base-200' : 'bg-accent/30'}`}>
               <Arab class="text-2xl">{b.ar}</Arab>
               <p class="text-xs font-bold" dir="ltr">{b.arti ?? '–'}</p>
               <Show when={b.pasif}><p class="text-xs opacity-70" dir="ltr">{t('bentuk pasif (di…)')}</p></Show>
