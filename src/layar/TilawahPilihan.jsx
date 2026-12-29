@@ -34,7 +34,6 @@ export default function TilawahPilihan(props) {
         <p data-cakupan>{surat().length === 1 ? t('Ada satu surat, mencakup ayat {rentang} tanpa terputus.', { rentang: rentang(surat()[0].a, surat().at(-1).b) }) : t('Ada {n} surat, mencakup ayat {rentang} tanpa terputus.', { n: surat().length, rentang: rentang(surat()[0].a, surat().at(-1).b) })}</p>
         <Show when={kini()}>{(x) => (
           <>
-            <p class="text-center text-xl font-bold">{x().tanya}</p>
             <button class={`tilawah-amplop ${terbuka() ? 'buka' : ''}`} aria-label={t('Buka surat {surah} {rentang}', { surah: namaSurah(p.s), rentang: rentang(x().a, x().b) })} onClick={() => buka(x())}>
               <span class="isi" /><span class="depan" /><span class="tutup" /><span class="segel" lang="ar" aria-hidden="true">ن</span>
               <span class="nama">{namaSurah(p.s)} {rentang(x().a, x().b)}</span>

@@ -7,7 +7,7 @@ import { ayatSurat, dipilih, idSurat, jalurPilihan, rentang } from '../lib/tilaw
 import { bukaSurat, muatSurah, muatTilawah } from '../lib/tilawah/toko.js'
 import { Muat } from './TilawahPilihan.jsx'
 
-/** Satu surat: kutipan yang menjawab pertanyaannya, lalu setiap ayat dengan terjemahan dan tafsirnya. */
+/** Satu surat: kutipan tafsir, lalu setiap ayat dengan terjemahan dan tafsirnya. */
 export default function TilawahSurat(props) {
   const p = props.p, kembali = jalurPilihan(p)
   const [isi, setIsi] = createSignal(null)
@@ -25,13 +25,12 @@ export default function TilawahSurat(props) {
   return (
     <Show when={isi()} fallback={<Muat gagal={gagal()} ulang={muat} />}>{(d) => (
       <article class="space-y-4 p-1">
-        <div><p class="font-bold opacity-70">{namaSurah(p.s)} {rentang(d().x.a, d().x.b)}</p><h2 class="text-3xl text-primary">{d().x.judul}</h2></div>
+        <h2 class="text-3xl text-primary">{namaSurah(p.s)} {rentang(d().x.a, d().x.b)}</h2>
         <div class="tilawah-surat space-y-4">
           <For each={d().x.isi}>{(k) => (
             <figure><blockquote class="text-lg font-bold leading-relaxed">{k.kutip}</blockquote><figcaption class="mt-2 text-sm opacity-80">{k.hlm ? t('Tafsīr Ijmāliyy 30 Juz, Nur Fajri Romadhon, hlm. {hlm}', { hlm: k.hlm }) : t('Al-Mukhtashar fi Tafsir, ayat {ayat}', { ayat: k.ayat })}</figcaption></figure>
           )}</For>
         </div>
-        <Show when={d().x.sambung}><p class="rounded-box bg-secondary p-3 font-bold text-white">{d().x.sambung}</p></Show>
         <h2 class="text-2xl text-primary">{t('Ayat dan tafsirnya')}</h2>
         <For each={d().ayat}>{(v) => (
           <section class="border-b-2 border-base-300 pb-3 text-center" data-ayat={`${v.s}:${v.n}`}>

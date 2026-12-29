@@ -36,7 +36,7 @@ try {
     return p
   }
   const murid = await masuk('murid')
-  catat(await murid.locator('.dock button').count() === 3, 'murid belum melihat tab Tilawah')
+  catat(await murid.locator('.dock button').count() === 4, 'murid melihat tab Tilawah')
   const ustadz = await masuk('ustadz')
   catat(await ustadz.locator('.dock button').count() === 4, 'ustadz melihat tab Tilawah')
 
@@ -45,7 +45,7 @@ try {
   const tombol = (n) => p.getByRole('button', { name: n })
   const isian = async () => [Number(await p.locator('select').inputValue()), ...(await p.locator('input[type=number]').evaluateAll((e) => e.map((x) => Number(x.value))))].join()
   await tombol('Murid').click()
-  catat(await p.locator('.dock button').count() === 4, 'admin tetap melihat Tilawah di tampilan Murid')
+  catat(await p.locator('.dock button').count() === 4, 'admin melihat Tilawah di tampilan Murid')
   await tombol('Tilawah').click()
   await p.getByText('Kamu mau memahami yang mana?').waitFor()
   await foto('1-pilih')
