@@ -82,6 +82,19 @@ async function belajar({ p, tombol }) {
 try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
 
+  // Layar pembuka: hadisnya tampil, ketukan menutupnya, dan tidak tampil lagi saat dimuat ulang.
+  {
+    const { ctx, p } = await perangkat('baru'), layar = p.locator('#pembuka')
+    await p.goto(`${ALAMAT}/#/kata`)
+    await layar.getByText('Rasulullah ﷺ bersabda:').waitFor()
+    await layar.click()
+    const tertutup = await layar.count() === 0
+    await p.reload()
+    await p.locator('.dock').waitFor()
+    catat(tertutup && await layar.count() === 0, 'layar pembuka: hadis tampil sekali, tertutup saat diketuk')
+    await ctx.close()
+  }
+
   // 1. Tanpa akun, lalu masuk ke akun kosong.
   {
     const d = await perangkat('baru'), { p, tombol } = d
