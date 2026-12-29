@@ -22,10 +22,10 @@ describe('Isi Tilawah', () => {
     }
     expect(n).toBe(6236)
   })
-  it('setiap surat punya judul, pertanyaan, dan kutipan bersumber; kutipan Al-Mukhtashar persis dari tafsir ayatnya', () => {
+  it('setiap surat punya kutipan bersumber tanpa judul atau pertanyaan buatan; kutipan Al-Mukhtashar persis dari tafsir ayatnya', () => {
     for (const s of SURAH) for (const x of DATA[s].surat) {
       const di = `${s}:${x.a}`
-      expect(x.judul, di).toBeTruthy(); expect(x.tanya, di).toMatch(/\?$/); expect(x.isi.length, di).toBeGreaterThan(0)
+      expect(Object.keys(x).filter((k) => !['a', 'b', 'isi', 'kait'].includes(k)), di).toEqual([]); expect(x.isi.length, di).toBeGreaterThan(0)
       for (const k of x.isi) {
         if (k.hlm) { expect(k.hlm, di).toBeLessThan(500); continue }
         expect(k.ayat >= x.a && k.ayat <= x.b, di).toBe(true)

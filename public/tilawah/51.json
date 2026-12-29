@@ -1,9 +1,9 @@
 {"surat":[
-{"a":1,"b":14,"judul":"Janji yang pasti","tanya":"Apa isi janji yang disumpahi di awal surah ini?","isi":[{"kutip":"Sesunguhnya hari perhitungan dan pembalasan yang dijanjikan Tuhan kalian kepada kalian adalah benar adanya, tidak ada keraguan padanya sama sekali.","ayat":5}]},
-{"a":15,"b":23,"judul":"Sedikit tidur","tanya":"Apa kebiasaan orang bertakwa di malam hari?","isi":[{"kutip":"Mereka dahulu salat di malam hari, tidak tidur kecuali hanya sebentar saja.","ayat":17}]},
-{"a":24,"b":37,"judul":"Tamu yang dimuliakan","tanya":"Apa yang disajikan Ibrahim kepada tamunya?","isi":[{"kutip":"Lalu Ibrahim masuk menemui keluarganya dengan diam-diam, kemudian beliau kembali dengan membawa daging anak sapi yang gemuk karena beliau mengira bahwa tamunya adalah manusia.","ayat":26}]},
-{"a":38,"b":46,"judul":"Angin yang membinasakan","tanya":"Apa yang ditiupkan kepada kaum Ad?","isi":[{"kutip":"Pada kaum 'Ād yang merupakan kaum Nabi Hud terdapat tanda bagi orang yang takut terhadap siksa yang menyakitkan saat Kami kirimkan kepada mereka angin yang tidak membawa hujan, tidak membuahi pepohonan, dan tidak pula ada berkah padanya.","ayat":41}]},
-{"a":47,"b":60,"judul":"Untuk apa kita dicipta","tanya":"Untuk apa jin dan manusia diciptakan?","isi":[{"kutip":"Tidaklah Aku ciptakan jin dan manusia melainkan untuk beribadah kepada-Ku semata, tidaklah Aku menciptakan mereka agar mereka mengadakan sekutu bagi-Ku.","ayat":56}]}
+{"a":1,"b":14,"isi":[{"kutip":"Sesunguhnya hari perhitungan dan pembalasan yang dijanjikan Tuhan kalian kepada kalian adalah benar adanya, tidak ada keraguan padanya sama sekali.","ayat":5}]},
+{"a":15,"b":23,"isi":[{"kutip":"Mereka dahulu salat di malam hari, tidak tidur kecuali hanya sebentar saja.","ayat":17}]},
+{"a":24,"b":37,"isi":[{"kutip":"Lalu Ibrahim masuk menemui keluarganya dengan diam-diam, kemudian beliau kembali dengan membawa daging anak sapi yang gemuk karena beliau mengira bahwa tamunya adalah manusia.","ayat":26}]},
+{"a":38,"b":46,"isi":[{"kutip":"Pada kaum 'Ād yang merupakan kaum Nabi Hud terdapat tanda bagi orang yang takut terhadap siksa yang menyakitkan saat Kami kirimkan kepada mereka angin yang tidak membawa hujan, tidak membuahi pepohonan, dan tidak pula ada berkah padanya.","ayat":41}]},
+{"a":47,"b":60,"isi":[{"kutip":"Tidaklah Aku ciptakan jin dan manusia melainkan untuk beribadah kepada-Ku semata, tidaklah Aku menciptakan mereka agar mereka mengadakan sekutu bagi-Ku.","ayat":56}]}
 ],"ayat":[
 ["وَٱلذَّٰرِيَٰتِ ذَرۡوٗا","Demi (angin) yang menerbangkan debu,","Allah bersumpah dengan angin yang menerbangkan debu,"],
 ["فَٱلۡحَٰمِلَٰتِ وِقۡرٗا","dan awan yang mengandung (hujan),","dengan awan yang mengandung air hujan yang banyak,"],

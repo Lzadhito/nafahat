@@ -7,14 +7,14 @@ import { dibuka, muatSurah, muatTilawah, pilihan, simpanPilihan } from '../lib/t
 
 const SURAH = Array.from({ length: 114 }, (_, i) => i + 1)
 
-/** Satu surat di daftar: tanda sudah dibuka, judul atau pertanyaannya, dan ayatnya. */
+/** Satu surat di daftar: tanda sudah dibuka dan ayatnya. */
 export function BarisSurat(props) {
   const sudah = () => dibuka().includes(idSurat(props.s, props.x))
   return (
     <li>
       <button class="card w-full flex-row items-center gap-3 bg-base-100 p-3 text-start" onClick={() => pergi(`${jalurPilihan(props.p)}/${props.x.a}`)}>
         <span class={`grid size-9 shrink-0 place-items-center rounded-full font-extrabold text-white ${sudah() ? 'bg-success' : 'bg-secondary'}`} aria-label={sudah() ? t('sudah dibuka') : t('belum dibuka')}>{sudah() ? '✓' : '✉\uFE0E'}</span>
-        <span><b class="block">{sudah() ? props.x.judul : props.x.tanya}</b><span class="text-sm opacity-70">{namaSurah(props.s)} {rentang(props.x.a, props.x.b)}</span></span>
+        <b>{namaSurah(props.s)} {rentang(props.x.a, props.x.b)}</b>
       </button>
     </li>
   )
@@ -56,7 +56,7 @@ export default function Tilawah() {
         <h2 class="pt-2 text-xl">{t('Sudah kamu buka di {surah}', { surah: namaSurah(pilihan().s) })}</h2>
         <ol class="space-y-2"><For each={lama()}>{(x) => <BarisSurat s={data().s} x={x} p={{ s: data().s, a: x.a, b: x.b }} />}</For></ol>
       </Show>
-      <div class="text-center"><p class="text-sm opacity-70">{t('Judul, pertanyaan, dan pengelompokan ayat belum diperiksa ahli ilmu.')}</p><button type="button" class="btn btn-ghost btn-sm" onClick={() => pergi('/tilawah/sumber')}>{t('Sumber tafsir')}</button></div>
+      <div class="text-center"><p class="text-sm opacity-70">{t('Pengelompokan ayat belum diperiksa ahli ilmu.')}</p><button type="button" class="btn btn-ghost btn-sm" onClick={() => pergi('/tilawah/sumber')}>{t('Sumber tafsir')}</button></div>
     </form>
   )
 }
