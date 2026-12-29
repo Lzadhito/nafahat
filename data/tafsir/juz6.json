@@ -1,0 +1,121 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 85-101. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 6,
+  "singgahan": [
+    {
+      "nama": "Argumentasinya menghadapi Ahli Kitab", "ayat": "4:157-171",
+      "gambar": "hijau | 0:gulungan@90 ; 0:gulungan@310 ; 1:mushaf@200 ; 2:cahaya@200,1,130",
+      "inti": {"kutip": "… keempatnya adalah surah yang begitu kuat argumentasinya menghadapi Ahli Kitab yaitu Yahudi dan Nasrani.", "hlm": 89},
+      "soal": {"kutip": "… penekanan pada sūrah al-Baqarah dan an-Nisā' lebih terhadap Yahudi sedangkan penekanan pada sūrah Āli ‘Imrān dan al-Mā'idah lebih terhadap Nasrani.", "hlm": 89, "pilihan": [{"ayat": "4:157", "potong": "dan (Kami hukum juga) karena ucapan mereka, \"Sesungguhnya kami telah membunuh Al-Masih, Isa putra Maryam, Rasul Allah, padahal mereka tidak membunuhnya dan tidak (pula) menyalibnya, tetapi"}, {"ayat": "4:171", "potong": "Wahai Ahli Kitab! Janganlah kamu melampaui batas dalam agamamu, dan janganlah kamu mengatakan terhadap Allah kecuali yang benar."}, {"ayat": "4:176", "potong": "Mereka meminta fatwa kepadamu (tentang kalālah). Katakanlah, \"Allah memberi fatwa kepadamu tentang kalālah (yaitu), jika seseorang mati dan dia tidak mempunyai anak tetapi mempunyai saudara"}], "benar": 1},
+      "bacaan": [
+        [{"kutip": "Pada akhirnya 4 surah yang kita bahas yaitu al-Baqarah, Āli ‘Imrān, an-Nisā' dan al-Mā'idah, keempatnya adalah surah yang begitu kuat argumentasinya menghadapi Ahli Kitab yaitu Yahudi dan Nasrani. Hanya saja penekanan pada sūrah al-Baqarah dan an-Nisā' lebih terhadap Yahudi sedangkan penekanan pada sūrah Āli ‘Imrān dan al-Mā'idah lebih terhadap Nasrani.", "hlm": 89}],
+        ["4:171"]
+      ],
+      "sambung": {"kutip": "… Dan Allah hukum mereka karena perkataan mereka yang mencemooh …", "hlm": 90}
+    },
+    {
+      "nama": "Nabi Isa Allah angkat", "ayat": "4:157-159",
+      "gambar": "senja>3:fajar | 0:kota@200 ; 2:kabut@200,1,140 ; 3:awan@200 ; 3:cahaya@200,1,100",
+      "inti": {"kutip": "Adapun Nabi Isa Allah angkat kelangit.", "hlm": 90},
+      "soal": {"kutip": "… mereka tidak membunuhnya dan tidak (pula) menyalibnya, tetapi diserupakan …", "hlm": 90, "pilihan": [{"ayat": "4:157", "potong": "dan (Kami hukum juga) karena ucapan mereka, \"Sesungguhnya kami telah membunuh Al-Masih, Isa putra Maryam, Rasul Allah, padahal mereka tidak membunuhnya dan tidak (pula) menyalibnya, tetapi"}, {"ayat": "4:163", "potong": "Sesungguhnya Kami mewahyukan kepadamu (Muhammad) sebagaimana Kami telah mewahyukan kepada Nuh, dan Nabi-nabi setelahnya, dan Kami telah mewahyukan (pula) kepada Ibrahim, Ismail, Ishak,"}, "4:164"], "benar": 0},
+      "bacaan": [
+        [{"kutip": "… Dan Allah hukum mereka karena perkataan mereka yang mencemooh dan tidak mengimani Nabi Isa sebagai utusan Allah, dengan tambahan “Rasul Allah” mengejek mungkin dengan senyum kecut.", "hlm": 90}],
+        ["4:157", {"kutip": "Dan Allah menjawabnya “mereka tidak membunuhnya dan tidak (pula) menyalibnya, tetapi diserupakan orang lain dengan Nabi Isa, kemudian mereka membunuhnya dan menyalibnya”.", "hlm": 90}],
+        ["4:158", {"kutip": "Adapun Nabi Isa Allah angkat kelangit.", "hlm": 90}]
+      ],
+      "sambung": {"kutip": "… Nabi Isa hanyalah Rasul.", "hlm": 95}
+    },
+    {
+      "nama": "Nabi Isa hanyalah Rasul", "ayat": "5:72-76",
+      "gambar": "siang | 0:desa@200 ; 1:kurma@80 ; 2:hidangan@300 ; 3:cahaya@200,0.8,100",
+      "inti": {"kutip": "Sebelumnya pun banyak rasul-rasul, tapi tidak kalian sembah.", "hlm": 95},
+      "soal": {"kutip": "… Nabi Isa hanyalah Rasul. Sebelumnya pun banyak rasul-rasul, tapi tidak kalian sembah.", "hlm": 95, "pilihan": [{"ayat": "5:73", "potong": "Sungguh, telah kafir orang-orang yang mengatakan bahwa Allah adalah salah satu dari yang tiga, padahal tidak ada tuhan (yang berhak disembah) selain Tuhan Yang Esa."}, {"ayat": "5:75", "potong": "Al-Masih putra Maryam hanyalah seorang Rasul. Sebelumnya pun sudah berlalu beberapa Rasul. Dan ibunya seorang yang berpegang teguh pada kebenaran. Keduanya biasa memakan makanan."}, {"ayat": "5:77", "potong": "Katakanlah (Muhammad), \"Wahai Ahli Kitab! Janganlah kamu berlebih-lebihan dengan cara tidak benar dalam agamamu."}], "benar": 1},
+      "bacaan": [
+        ["5:73"],
+        ["5:75", {"kutip": "… Nabi Isa hanyalah Rasul. Sebelumnya pun banyak rasul-rasul, tapi tidak kalian sembah. Kenapa hanya Nabi Isa saja? Ibunya pun bukan nabi dan rasul, beliau seorang yang sangat-sangat ṣāliḥah, keduanya bukanlah Tuhan.", "hlm": 95}],
+        [{"kutip": "Masalah akidah menjadi perhatian terus sampai masa-masa Madani, ini surah sudah Madaniyyah tapi akhirnya tidak pernah luput dari bahasan yang membuktikan bahwa tauhid adalah dakwah yang menjadi prioritas utama dan harus terus diperhatikan sampai akhir.", "hlm": 95}]
+      ],
+      "sambung": {"kutip": "Adapun aturan syariat di juz 6 ini cukup lengkap …", "hlm": 95}
+    },
+    {
+      "nama": "Kewajiban menepati perjanjian", "ayat": "5:1",
+      "gambar": "malam>2:fajar | 0:rumah@200,1.3 ; 0:pelita@320 ; 1:lembaran@90 ; 1:pena@130 ; 2:mushaf@200",
+      "inti": {"kutip": "… 1 ayat dalam 2 baris ini menghimpun perintah, larangan, panggilan …", "hlm": 96},
+      "soal": {"kutip": "… ditantang oleh murid-muridnya untuk membuat yang semisal Al-Qur'an …", "hlm": 95, "pilihan": [{"ayat": "4:176", "potong": "Mereka meminta fatwa kepadamu (tentang kalālah). Katakanlah, \"Allah memberi fatwa kepadamu tentang kalālah (yaitu), jika seseorang mati dan dia tidak mempunyai anak tetapi mempunyai saudara"}, {"ayat": "5:1", "potong": "Wahai orang-orang yang beriman! Penuhilah janji-janji! Hewan ternak dihalalkan bagimu, kecuali yang akan disebutkan kepadamu, dengan tidak menghalalkan berburu ketika kamu sedang berihram"}, {"ayat": "5:3", "potong": "Diharamkan bagimu (memakan) bangkai, darah, daging babi, dan (daging) hewan yang disembelih bukan atas (nama) Allah, yang tercekik, yang dipukul, yang jatuh, yang ditanduk, dan yang"}], "benar": 1},
+      "bacaan": [
+        [{"kutip": "Salah seorang filsuf bernama Al-Kindi pernah ditantang oleh murid-muridnya untuk membuat yang semisal Al-Qur'an, diberi waktu selama 3 hari. Al-Kindi kemudian tidak keluar rumah sama sekali, tidak mengajar, berfikir dan setelah 3 hari beliau datang kepada murid-muridnya dan berkata bahwa dia menyerah, tidak bisa membuatnya walaupun seayat.", "hlm": "95–96"}],
+        ["5:1", {"kutip": "Beliau berkata, 1 ayat dalam 2 baris ini menghimpun perintah, larangan, panggilan dan beragam variasi dari bahasa Arab, ini tidak bisa dibuat oleh manusia. Itulah pengakuan Al-Kindi, seorang filsuf besar dalam Islam.", "hlm": 96}]
+      ],
+      "sambung": {"kutip": "Kemudian Al-Mā'idah ayat 2 berbicara tentang haji dan umrah.", "hlm": 96}
+    },
+    {
+      "nama": "Aturan haji dan umrah", "ayat": "5:2",
+      "gambar": "pagi | 0:kabah@200 ; 0:bukit@70 ; 1:jalan@200 ; 1:kemah@330",
+      "inti": {"kutip": "… ibadah haji dan umrah adalah ibadah untuk menguatkan ta'awun antara umat Islam …", "hlm": 96},
+      "soal": {"kutip": "Dan di dalamnya ada pesan bahwa sejatinya ibadah haji dan umrah adalah ibadah untuk menguatkan ta'awun antara umat Islam …", "hlm": 96, "pilihan": [{"ayat": "5:2", "potong": "Wahai orang-orang yang beriman! Janganlah kamu melanggar syiar-syiar kesucian Allah, dan jangan (melanggar kehormatan) bulan-bulan haram, jangan (mengganggu) hadyu (hewan-hewan kurban) dan"}, {"ayat": "5:4", "potong": "Mereka bertanya kepadamu (Muhammad), \"Apakah yang dihalalkan bagi mereka?"}, {"ayat": "5:6", "potong": "Wahai orang-orang yang beriman! Apabila kamu hendak melaksanakan salat, maka basuhlah wajahmu dan tanganmu sampai ke siku, dan sapulah kepalamu dan (basuh) kedua kakimu sampai ke kedua mata kaki."}], "benar": 0},
+      "bacaan": [
+        ["5:2", {"kutip": "Kemudian Al-Mā'idah ayat 2 berbicara tentang haji dan umrah. Dan di dalamnya ada pesan bahwa sejatinya ibadah haji dan umrah adalah ibadah untuk menguatkan ta'awun antara umat Islam, antara umat yang awalnya berayah dan beribu sama (Adam dan Hawa) bahkan dari satu Jiwa.", "hlm": 96}]
+      ],
+      "sambung": {"kutip": "Di juz 6 juga ada terkait berburu dengan hewan …", "hlm": 96}
+    },
+    {
+      "nama": "Sembelihan dan menikahi Ahli Kitab", "ayat": "5:4-5",
+      "gambar": "siang>3:senja | 0:kemah@90 ; 1:hidangan@200 ; 2:rumah@310 ; 3:awan@200",
+      "inti": {"kutip": "… jika kalian menikahi wanita Ahli Kitab boleh saja tetapi hati-hati jangan sampai kalian terbawa murtad …", "hlm": 97},
+      "soal": {"kutip": "… bahwa diperkenankan bagi kita memakan sembelihan Ahli Kitab …", "hlm": 96, "pilihan": [{"ayat": "5:3", "potong": "Diharamkan bagimu (memakan) bangkai, darah, daging babi, dan (daging) hewan yang disembelih bukan atas (nama) Allah, yang tercekik, yang dipukul, yang jatuh, yang ditanduk, dan yang"}, {"ayat": "5:5", "potong": "Pada hari ini dihalalkan bagimu segala yang baik-baik. Makanan (sembelihan) Ahli Kitab itu halal bagimu, dan makananmu halal bagi mereka."}, {"ayat": "5:4", "potong": "Mereka bertanya kepadamu (Muhammad), \"Apakah yang dihalalkan bagi mereka?"}], "benar": 1},
+      "bacaan": [
+        ["5:4", {"kutip": "Di juz 6 juga ada terkait berburu dengan hewan …", "hlm": 96}],
+        ["5:5", {"kutip": "Di juz 6 juga ada terkait penyembelihan dan menikahi wanita Ahli Kitab (al-Mā'idah ayat 5), bahwa diperkenankan bagi kita memakan sembelihan Ahli Kitab (Nasrani dan Yahudi).", "hlm": 96}],
+        [{"kutip": "… Seolah-olah Allah menyampaikan, jika kalian menikahi wanita Ahli Kitab boleh saja tetapi hati-hati jangan sampai kalian terbawa murtad …", "hlm": 97}]
+      ],
+      "sambung": {"kutip": "Wuḍu dan tayamum satu ayat.", "hlm": 98}
+    },
+    {
+      "nama": "Wuḍu dan tayamum", "ayat": "5:6",
+      "gambar": "pagi | 0:mataair@200 ; 1:bejana@110",
+      "inti": {"kutip": "Wuḍu dan tayamum satu ayat.", "hlm": 98},
+      "soal": {"kutip": "Wuḍu dan tayamum satu ayat.", "hlm": 98, "pilihan": [{"ayat": "5:6", "potong": "Wahai orang-orang yang beriman! Apabila kamu hendak melaksanakan salat, maka basuhlah wajahmu dan tanganmu sampai ke siku, dan sapulah kepalamu dan (basuh) kedua kakimu sampai ke kedua mata kaki."}, {"ayat": "5:5", "potong": "Pada hari ini dihalalkan bagimu segala yang baik-baik. Makanan (sembelihan) Ahli Kitab itu halal bagimu, dan makananmu halal bagi mereka."}, {"ayat": "5:8", "potong": "Wahai orang-orang yang beriman! Jadilah kamu sebagai penegak keadilan karena Allah, (ketika) menjadi saksi dengan adil."}], "benar": 0},
+      "bacaan": [
+        ["5:6", {"kutip": "Wuḍu dan tayamum satu ayat.", "hlm": 98}]
+      ],
+      "sambung": {"kutip": "… Allah mengkritik Bani Israil, mereka tidak saling melarang …", "hlm": 98}
+    },
+    {
+      "nama": "Celaan bagi yang mengabaikan nahi mungkar", "ayat": "5:78-79",
+      "gambar": "badai>3:pagi | 0:desa@200 ; 1:hujan@200 ; 2:pelita@200 ; 3:matahari@320 ; 4:cahaya@200,1,120",
+      "inti": {"kutip": "Tidak disyaratkan bahwa nahi mungkar hanya bagi orang yang terbebas dari kesalahan.", "hlm": 98},
+      "soal": {"kutip": "… Allah mengkritik Bani Israil, mereka tidak saling melarang kemungkaran yang mereka sendiri kerjakan.", "hlm": 98, "pilihan": ["5:63", "5:79", "5:80"], "benar": 1},
+      "bacaan": [
+        ["5:79", {"kutip": "… Allah mengkritik Bani Israil, mereka tidak saling melarang kemungkaran yang mereka sendiri kerjakan. Seolah-olah Allah ingin berkata, andai ada sekelompok orang yang mereka melakukan kemungkaran maka tetap wajib bagi mereka untuk saling mengingatkan (nahi mungkar) satu sama lain.", "hlm": 98}],
+        [{"kutip": "Jika ada 3 orang mabuk maka salah satu dari mereka tetap wajib mengingatkan meskipun sedang mabuk juga (kata Ibnu Katsir) dengan gelas khamr ditangannya tetap dia wajib nahi mungkar. Orang yang sedang melakukan kemungkaran pun tetap wajib nahi mungkar, jika mereka tidak saling nahi mungkar atas kemungkaran mereka sendiri maka perbuatan ini termasuk celaan keras dari Allah.", "hlm": 98}],
+        [{"kutip": "Tidak disyaratkan bahwa nahi mungkar hanya bagi orang yang terbebas dari kesalahan. Bahkan jika dia adalah orang yang sedang berdosa karena mengerjakan suatu dosa yang mau ia larang, tetap hukumnya wajib baginya untuk nahi mungkar.", "hlm": 98}],
+        [{"kutip": "… setan lebih suka orang tidak nahi mungkar daripada orang nahi mungkar, setan ingin semua orang diam dan tidak nahi mungkar dengan cara setan membuat manusia memiliki dosa masing-masing, tidak percaya diri sehingga tidak nahi mungkar. Buruk sekali meninggalkan nahi mungkar.", "hlm": 99}]
+      ],
+      "sambung": {"kutip": "Dari dua belas naqīb tersebut …", "hlm": 100}
+    },
+    {
+      "nama": "Bani Israil enggan berjihad", "ayat": "5:12-26",
+      "gambar": "siang>3:senja | 0:kota@320,0.7 ; 0:batu@60 ; 1:kemah@90 ; 2:benteng@320,0.8 ; 3:jalan@200 ; 3:jejak@200",
+      "inti": {"kutip": "Dari dua belas naqīb tersebut ternyata 10 di antaranya pengecut, tidak mau berjihad …", "hlm": 100},
+      "soal": {"kutip": "… Allah menghukum mereka dengan doa Nabi Musa, 40 tahun mereka berputar-putar kebingungan …", "hlm": 100, "pilihan": [{"ayat": "5:12", "potong": "Dan sungguh, Allah telah mengambil perjanjian dari Bani Israil dan Kami telah mengangkat dua belas orang pemimpin diantara mereka. Dan Allah berfirman, \"Aku bersamamu."}, "5:24", {"ayat": "5:26", "potong": "(Allah) berfirman, \"(Jika demikian), maka (negeri) itu terlarang buat mereka selama empat puluh tahun, (selama itu) mereka akan mengembara kebingungan di bumi."}], "benar": 2},
+      "bacaan": [
+        ["5:12", {"kutip": "… setiap kabilah 9 masing-masing mengirim seorang naqīb (utusan/mata-mata) untuk melihat bagaimana kondisi al-Quds (Yerussalem), karena setelah eksodus dari Mesir mereka ingin menuju ke Yerussalem, kota yang dijanjikan.", "hlm": 100}],
+        ["5:24", {"kutip": "Dari dua belas naqīb tersebut ternyata 10 di antaranya pengecut, tidak mau berjihad, takut, merasa tidak mampu dan sebagainya. Hanya dua saja yaitu Kaleb dan Yusya’ yang siap berjihad.", "hlm": 100}],
+        ["5:26", {"kutip": "… Itulah kemudian Allah menghukum mereka dengan doa Nabi Musa, 40 tahun mereka berputar-putar kebingungan di padang pasir di Syam. Di situlah Nabi Harun wafat, Nabi Musa wafat dan setelah selesai 40 tahun barulah mereka bisa menaklukkan Al-Quds di bawah kepemimpinan Nabi Yusya’. Dan ini bukti bahwa mereka lagi-lagi melanggar perjanjian dengan Allah.", "hlm": 100}]
+      ],
+      "sambung": {"kutip": "Kisah terakhir di juz 6 Allah ceritakan kisah Qābīl dan Hābīl.", "hlm": 101}
+    },
+    {
+      "nama": "Qābīl dan Hābīl", "ayat": "5:27-32",
+      "gambar": "senja>4:malam | 0:gunung@200 ; 1:kemah@80 ; 2:gandum@140 ; 3:asap@260,1,190 ; 4:bintang@200,1,40",
+      "inti": {"kutip": "… melakukan dosa pertama dimuka bumi.", "hlm": 101},
+      "soal": {"kutip": "… hasil keputusannya ditentukan dengan pengorbanan siapa yang diterima Allah …", "hlm": 101, "pilihan": [{"ayat": "5:27", "potong": "Dan ceritakanlah (Muhammad) yang sebenarnya kepada mereka tentang kisah kedua putra Adam, ketika keduanya mempersembahkan kurban, maka (kurban) salah seorang dari mereka berdua (Habil)"}, {"ayat": "5:31", "potong": "Kemudian Allah mengutus seekor burung gagak menggali tanah untuk memperlihatkan kepadanya (Qabil) bagaimana dia seharusnya menguburkan mayat saudaranya. Qabil berkata, \"Oh, celaka aku!"}, {"ayat": "5:32", "potong": "Oleh karena itu Kami tetapkan (suatu hukum) bagi Bani Israil, bahwa barang siapa membunuh seseorang, bukan karena orang itu membunuh orang lain, atau bukan karena berbuat kerusakan di bumi,"}], "benar": 0},
+      "bacaan": [
+        [{"kutip": "Kisah terakhir di juz 6 Allah ceritakan kisah Qābīl dan Hābīl. Qābīl dan Hābīl adalah anak Nabi Adam. Qābīl adalah anak pertama dan Hābīl adalah anak kedua, dan anak Nabi Adam lahirnya selalu kembar yaitu Qābīl dan kembarnya (perempuan), Hābīl dan kembarnya (perempuan).", "hlm": 101}],
+        [{"kutip": "Dan dalam menikah karena tidak ada pilihan lain maka aturannya adalah harus perkawinan silang, tidak boleh menikah dengan kembarannya sendiri. Maka Qābīl harus menikah dengan saudarinya Hābīl, dan Hābīl harus menikah dengan saudarinya Qābīl. Itu aturannya.", "hlm": 101}],
+        ["5:27", {"kutip": "Tetapi Qābīl tidak mau, ia melanggar perjanjian karena bagi Qābīl saudarinya Hābīl tidak cantik, yang cantik adalah saudarinya sendiri. Maka Qābīl berebut dengan Hābīl dalam masalah pernikahan, hasil keputusannya ditentukan dengan pengorbanan siapa yang diterima Allah, yang akhirnya Allah terima korbannya Hābīl dan tidak terima korbannya Qābīl.", "hlm": 101}],
+        ["5:30", {"kutip": "Karena tidak rela maka Qābīlpun membunuh Hābīl, melakukan dosa pertama dimuka bumi.", "hlm": 101}]
+      ]
+    }
+  ]
+}
