@@ -1,4 +1,5 @@
 import { For, onSettled, Show } from 'solid-js'
+import GambarTafsir from '../komponen/GambarTafsir.jsx'
 import { pergi } from '../rute.js'
 import { bahasa, t } from '../bahasa/index.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
@@ -22,7 +23,7 @@ export default function Tilawah() {
       }>{(j) => {
         const berikut = () => j().daftar[segel(j())]
         return (
-          <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7">
+          <div class="card overflow-hidden bg-base-100"><Show when={berikut().id} keyed>{(id) => <GambarTafsir id={id} tahap={1} class="rata" />}</Show><div class="card-body p-4">
             <p class="font-bold">{t('Juz {no} · singgahan {n} dari {jumlah}', { no: j().no, n: berikut().no, jumlah: j().daftar.length })}</p>
             <h2 class="text-2xl" lang="id">{berikut().nama}</h2>
             <p>{ayatSinggahan(berikut())}</p>

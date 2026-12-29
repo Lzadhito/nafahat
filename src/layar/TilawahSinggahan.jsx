@@ -2,6 +2,7 @@ import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
 import { Arab } from '../komponen/AyatKata.jsx'
+import GambarTafsir from '../komponen/GambarTafsir.jsx'
 import KartuKata from '../komponen/KartuKata.jsx'
 import KutipanTafsir from '../komponen/KutipanTafsir.jsx'
 import SoalTafsir from '../komponen/SoalTafsir.jsx'
@@ -60,9 +61,13 @@ export default function TilawahSinggahan(props) {
   return (
     <Show when={surah()} fallback={<Muat gagal={gagal()} ulang={muat} />}>{(d) => (
       <article class="scroll-mt-20 space-y-4 px-1" ref={(el) => { atas = el }}>
+        <div class="tafsir-kepala">
+          <GambarTafsir id={x.id} tahap={segel() ? x.bacaan.length : hal() + 1 - awal()} />
+          <Show when={segel()}><span class="cap"><span class="sirah-segel" aria-hidden="true">✓</span></span></Show>
+        </div>
         <Show when={!segel()} fallback={
           <div class="sirah-adegan space-y-4" data-tersegel>
-            <div class="flex items-center gap-3"><span class="cap"><span class="sirah-segel sirah-segel-kecil" aria-hidden="true">✓</span></span><div><p class="text-sm font-bold opacity-70" lang="id">{x.nama}</p><h2 class="text-xl text-primary">{t('Singgahan ini tersegel')}</h2></div></div>
+            <div><p class="text-sm font-bold opacity-70" lang="id">{x.nama}</p><h2 class="text-xl text-primary">{t('Singgahan ini tersegel')}</h2></div>
             <div class={`rounded-box p-3 ${tepat() ? 'bg-success text-white' : 'bg-secondary text-secondary-content'}`} data-hasil-tebakan><b class="block">{tepat() ? t('Tebakanmu tepat.') : t('Ternyata bukan itu.')}</b>{t('Kalimat tadi membicarakan {surah} ayat {a}.', { surah: namaSurah(jawaban.s), a: jawaban.a })}</div>
             <Show when={x.sambung} fallback={<p>{t('Ini singgahan terakhir di juz ini.')}</p>}>
               <div class="space-y-2"><h3 class="font-bold">{t('Lalu ke mana?')}</h3><div class="tilawah-surat"><KutipanTafsir k={x.sambung} /></div></div>

@@ -25,3 +25,10 @@ Soal singgahan yang tersegel SHALL ditawarkan lagi sesudah 1, 3, 7, dan 30 hari,
 
 ### Requirement: Sumber
 Nama singgahan, soal, dan kalimat penyambung MUST berupa kutipan Tafsīr Ijmāliyy dengan halamannya. Layar SHALL menyebut bahwa pemilihan kutipan dan pembagian singgahan dibantu AI dan belum diperiksa ahli ilmu.
+
+### Requirement: Gambar bergerak
+Setiap singgahan SHALL punya satu gambar yang berubah mengikuti halaman yang dibaca. Gambar MUST NOT memuat makhluk bernyawa atau menggambarkan perkara gaib.
+
+#### Scenario: Gerakan dikurangi
+- **WHEN** perangkat meminta gerakan dikurangi
+- **THEN** gambarnya tetap berganti mengikuti halaman, tanpa animasi

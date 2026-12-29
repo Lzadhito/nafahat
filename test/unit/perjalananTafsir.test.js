@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { gambarTafsir } from '../../src/lib/tilawah/gambar.js'
 import { idSah, jumlahAyat } from '../../src/lib/tilawah/isi.js'
 import { jatuhTempoTafsir, JUZ, juz, juzBerikut, jumlahSegel, soalSinggahan, surahSinggahan, urai } from '../../src/lib/tilawah/perjalanan.js'
 
@@ -31,6 +32,16 @@ describe('Isi perjalanan tafsir', () => {
       expect(hal.length, s.id).toBeGreaterThan(0)
       for (const x of hal.filter((y) => typeof y === 'string')) { const { s: su, a } = urai(x); expect(a).toBeLessThanOrEqual(jumlahAyat(su)); expect(kunci([su, a])).toBeGreaterThanOrEqual(kunci(j.dari)); expect(kunci([su, a])).toBeLessThanOrEqual(kunci(j.sampai)) }
     }
+  })
+  it('tiap singgahan bergambar, dan gambarnya berubah paling banyak sampai halaman terakhirnya', () => {
+    for (const s of SINGGAHAN) {
+      const svg = gambarTafsir(s.id)
+      expect(svg, s.id).toMatch(/^<svg/)
+      expect(svg).not.toMatch(/undefined|NaN/)
+      const tahap = [...svg.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].match(/\b[mh]\d\b/g) ?? []).map((x) => Number(x[1]))
+      expect(Math.max(...tahap, 1), s.id).toBeLessThanOrEqual(s.bacaan.length)
+    }
+    expect(gambarTafsir('j30-1')).toBeNull()
   })
   it('hanya singgahan terakhir tanpa kalimat penyambung', () => {
     for (const j of JUZ) expect(j.daftar.map((s) => !s.sambung)).toEqual(j.daftar.map((_, i) => i === j.daftar.length - 1))
