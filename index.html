@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#5a758f" />
     <meta name="referrer" content="no-referrer" />
+    <link rel="preload" href="/src/fonts/UthmanicHafs1Ver18.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/ikon-kecil.svg" />
     <link rel="apple-touch-icon" href="/ikon-180.png" />
@@ -13,6 +14,25 @@
     <title>Nafahat</title>
   </head>
   <body>
+    <!-- Layar pembuka: tampil sebelum JS dimuat, sekali per sesi tab. Animasi dan penutupannya di src/lib/pembuka.js, sumber hadisnya di README. -->
+    <script>
+      try {
+        document.documentElement.lang = localStorage.getItem('nafahat-bahasa') === 'id' ? 'id' : 'en'
+        if (!sessionStorage.getItem('nafahat-pembuka')) document.documentElement.dataset.pembuka = ''
+      } catch {}
+    </script>
+    <div id="pembuka" class="pembuka kertas">
+      <div class="pembuka-hadis">
+        <p lang="en">The Messenger of Allah ﷺ said:</p>
+        <p lang="id">Rasulullah ﷺ bersabda:</p>
+        <p class="pembuka-arab arab-quran" lang="ar" dir="rtl">«… وَتَعَرَّضُوا <b>لِنَفَحَاتِ</b> رَحْمَةِ اللهِ، فَإِنَّ لِلَّهِ <b id="pembuka-kata">نَفَحَاتٍ</b> مِنْ رَحْمَتِهِ يُصِيبُ بِهَا مَنْ يَشَاءُ مِنْ عِبَادِهِ …»</p>
+        <p class="pembuka-arti" lang="en">“… and put yourselves in the way of the <b>nafahat</b> (gusts) of Allah’s mercy, for Allah has <b>nafahat</b> of His mercy, which He sends to whom He wills of His servants …”</p>
+        <p class="pembuka-arti" lang="id">“… dan songsonglah <b>nafahat</b> (embusan) rahmat Allah, karena Allah memiliki <b>nafahat</b> dari rahmat-Nya, yang Dia berikan kepada siapa yang Dia kehendaki di antara hamba-hamba-Nya …”</p>
+        <p class="pembuka-sumber" lang="en">At-Tabarani, al-Mu‘jam al-Kabir 720, from Anas ibn Malik. Graded hasan by al-Albani, as-Silsilah as-Sahihah 1890.</p>
+        <p class="pembuka-sumber" lang="id">HR. ath-Thabrani, al-Mu‘jam al-Kabir 720, dari Anas bin Malik. Dinilai hasan oleh al-Albani, as-Silsilah ash-Shahihah 1890.</p>
+      </div>
+      <img id="pembuka-ikon" src="/ikon.svg" alt="" width="136" height="136" />
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -177,6 +177,23 @@ h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock"
 @media (prefers-reduced-motion: reduce) { .lembar { animation: none; } }
 .kepala-lembar { height: calc(3.5rem + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
 
+/* Layar pembuka: hadis nafahat di atas kertas, lalu kata نفحات menjadi ikon. Markupnya di index.html. */
+.pembuka { display: none; position: fixed; inset: 0; z-index: 1000; padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom)); overflow: hidden; text-align: center; cursor: pointer; }
+[data-pembuka] .pembuka { display: grid; place-items: center; }
+[data-pembuka] body { overflow: hidden; }
+html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { display: none; }
+.pembuka > * { grid-area: 1 / 1; }
+.pembuka-hadis { max-width: 34rem; animation: pembuka-muncul .5s ease-out both; }
+.pembuka-arab { margin: 1rem 0 1.25rem; font-size: clamp(1.6rem, 7vw, 2.15rem); line-height: 1.95; color: var(--judul); }
+.pembuka-arab b { color: var(--color-primary); font-weight: 700; font-synthesis: weight; -webkit-text-stroke: .025em currentColor; }
+.pembuka-arti { font-size: 1.05rem; line-height: 1.55; text-wrap: balance; }
+.pembuka-arti b { color: var(--color-primary); }
+.pembuka-sumber { margin-top: 1.25rem; font-size: .8rem; text-wrap: balance; }
+#pembuka-ikon { opacity: 0; }
+.pembuka-terbang { position: fixed; margin: 0; white-space: nowrap; }
+@keyframes pembuka-muncul { from { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .pembuka-hadis { animation: none; } }
+
 /*
  * Mufradat: pilihan berupa kartu kertas, pilihan terpilih biru amplop, umpan balik hijau/bata pekat berteks putih di bilah bawah,
  * peta "Mushaf bercahaya": kata yang dipahami bertinta cokelat di atas beige, kata berikutnya berbingkai biru, sisanya tinta pudar.

@@ -7,6 +7,9 @@ const KUNCI = 'nafahat-sesi'
 
 export const [saya, setSaya] = createSignal(null)
 export const [siap, setSiap] = createSignal(false)
+/** Selesai begitu mulaiSesi() selesai; ditunggu layar pembuka. */
+let tandaiSiap
+export const sesiSiap = new Promise((r) => { tandaiSiap = r })
 export const [galatMasuk, setGalatMasuk] = createSignal(null)
 
 export const token = () => localStorage.getItem(KUNCI)
@@ -48,6 +51,7 @@ export async function mulaiSesi() {
     }
   }
   setSiap(true)
+  tandaiSiap()
 }
 export async function keluar() {
   // Perangkat dulu, baru server: layar tidak sempat memuat dengan sesi yang sudah dihapus.
