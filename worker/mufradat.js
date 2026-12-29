@@ -1,5 +1,5 @@
 // Belajar mufradat: data surah (cache), profil, progres per kata, XP harian, istiqamah.
-// Terbuka untuk semua orang yang masuk; progres hanya milik pemiliknya.
+// Isi kata terbuka juga tanpa akun; progres hanya milik pemiliknya.
 import { ATURAN_MUFRADAT, istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk } from '../src/lib/mufradat/jadwal.js'
 import { AL_FATIHAH, cariBagian } from '../src/lib/mufradat/jalur.js'
 import { soalPahamiAda } from '../src/lib/mufradat/pahami.js'
@@ -10,8 +10,10 @@ import { kartuKata, kataBonus, miripSesi } from './kartuKata.js'
 import { tempelUrai } from './urai.js'
 import { bacaJson, galat, json } from './util.js'
 
-const KUNCI_SAH = /^[A-Za-z0-9_-]{8,64}$/
-const LOKASI_SAH = /^\d{1,3}:\d{1,3}:\d{1,3}$/
+export const KUNCI_SAH = /^[A-Za-z0-9_-]{8,64}$/
+export const LOKASI_SAH = /^\d{1,3}:\d{1,3}:\d{1,3}$/
+
+export const PELAJARAN_SAH = /^s\d{1,3}a\d{1,3}-\d{1,3}~\d{1,4}$/
 
 const lokasiAda = (l) => { const s = Number(l.split(':')[0]); return LOKASI_SAH.test(l) && s >= 1 && s <= 114 }
 
@@ -80,7 +82,7 @@ export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
  */
 async function catatSelesai(env, orang, b) {
   if (!b || !KUNCI_SAH.test(b.kunci ?? '') || !['pelajaran', 'murajaah', 'penempatan'].includes(b.jenis) || !Array.isArray(b.kata) || b.kata.length > 60) return { galat: 'Isian tidak sah' }
-  if (b.jenis === 'pelajaran' && !/^s\d{1,3}a\d{1,3}-\d{1,3}~\d{1,4}$/.test(b.pelajaran ?? '')) return { galat: 'Pelajaran tidak sah' }
+  if (b.jenis === 'pelajaran' && !PELAJARAN_SAH.test(b.pelajaran ?? '')) return { galat: 'Pelajaran tidak sah' }
   if (b.jenis === 'penempatan' && b.kata.length > ATURAN_MUFRADAT.penempatan.soal) return { galat: 'Isian tidak sah' }
   const pahami = (Array.isArray(b.pahami) ? b.pahami.slice(0, 60) : []).filter((x) => soalPahamiAda(x?.id) && typeof x.benar === 'boolean')
   let kata = b.kata.filter((k) => typeof k?.kunci === 'string' && k.kunci.length <= 200 && LOKASI_SAH.test(k.lokasi ?? '') && typeof k.benar === 'boolean')
@@ -123,10 +125,12 @@ async function catatSelesai(env, orang, b) {
   return { ok: true }
 }
 
-export async function ruteMufradat(request, env, p, orang) {
+const bahasaArti = (request) => (new URL(request.url).searchParams.get('b') === 'en' ? 'en' : 'id')
+
+/** Isi kata (surah, Kartu Kata, kata mirip, kata seakar): tidak menyentuh data siapa pun, jadi terbuka tanpa masuk. */
+export async function ruteIsiMufradat(request, env, p) {
   if (p[0] !== 'mufradat') return null
-  const m = request.method
-  const bhs = new URL(request.url).searchParams.get('b') === 'en' ? 'en' : 'id' // bahasa arti
+  const m = request.method, bhs = bahasaArti(request)
   if (p[1] === 'surah' && m === 'GET') {
     const n = Number(p[2])
     if (!Number.isInteger(n) || n < 1 || n > 114) return galat(400, 'Nomor surah tidak sah')
@@ -156,6 +160,20 @@ export async function ruteMufradat(request, env, p, orang) {
     if (lokasi.length > 30 || !lokasi.every(lokasiAda)) return galat(400, 'Lokasi kata tidak sah')
     return json({ pasangan: miripSesi(lokasi) })
   }
+  // Kata seakar baru untuk yang belajar tanpa akun: kata yang sudah dikenalnya ikut dikirim, karena tidak ada di server.
+  if (p[1] === 'bonus' && m === 'POST') {
+    const b = await bacaJson(request)
+    const sah = (x, maks) => Array.isArray(x) && x.length <= maks
+    if (!sah(b?.kata, 8) || !b.kata.every((l) => typeof l === 'string' && lokasiAda(l)) || !sah(b.dikenal, 20000)) return galat(400, 'Lokasi kata tidak sah')
+    const dikenal = b.dikenal.filter((k) => typeof k?.kunci === 'string' && LOKASI_SAH.test(k.lokasi ?? ''))
+    try { return json({ bonus: await kataBonus(pemuat(env, bhs), b.kata, dikenal, bhs) }) } catch (e) { return galatSumber(e) }
+  }
+  return null
+}
+
+export async function ruteMufradat(request, env, p, orang) {
+  if (p[0] !== 'mufradat') return null
+  const m = request.method, bhs = bahasaArti(request)
   // Kata seakar baru untuk satu pelajaran: ?kata=surah:ayat:kata,…
   if (p[1] === 'bonus' && m === 'GET') {
     const lokasi = (new URL(request.url).searchParams.get('kata') ?? '').split(',')

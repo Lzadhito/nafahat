@@ -60,6 +60,9 @@ export function lembar(j) {
   return null
 }
 
+/** Layar yang butuh akun. Selain ini semuanya terbuka tanpa masuk. */
+export const perluMasuk = (j) => j === '/masuk' || j === '/akun'
+
 /** Tab bawah: satu per fitur utama, sama untuk semua orang. */
 export const tabUntuk = () => [
   { j: '/kata', t: t('Bahasa Arab') },

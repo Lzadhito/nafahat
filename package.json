@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:mufradat": "node scripts/e2e-mufradat.mjs",
     "test:sirah": "node scripts/e2e-sirah.mjs",
-    "test:tilawah": "node scripts/e2e-tilawah.mjs"
+    "test:tilawah": "node scripts/e2e-tilawah.mjs",
+    "test:tamu": "node scripts/e2e-tamu.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
