@@ -1,0 +1,122 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 246-259. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 16,
+  "singgahan": [
+    {
+      "nama": "Inilah saat perpisahan", "ayat": "18:76-78",
+      "gambar": "senja>2:malam | 0:rumah@90 ; 0:reruntuhan@300 ; 2:tembok@300 ; 3:jalan@200",
+      "inti": {"kutip": "Sudah tiga kali Nabi Musa melanggar kontrak belajar yang sudah diteken di awal.", "hlm": 247},
+      "soal": {"kutip": "Nabi Khidir dan Nabi Musa berhak diberikan jamuan karena mereka musafir …", "hlm": 246, "pilihan": [{"ayat": "18:77", "potong": "Maka keduanya berjalan; hingga ketika keduanya sampai kepada penduduk suatu negeri, mereka berdua meminta dijamu oleh penduduknya, tetapi mereka (penduduk negeri itu) tidak mau menjamu mereka."}, {"ayat": "18:71", "potong": "Maka berjalanlah keduanya, hingga ketika keduanya menaiki perahu lalu dia melubanginya. Dia (Musa) berkata, \"Mengapa engkau melubangi perahu itu, apakah untuk menenggelamkan penumpangnya?"}, {"ayat": "18:74", "potong": "Maka berjalanlah keduanya; hingga ketika keduanya berjumpa dengan seorang anak muda, maka dia membunuhnya."}], "benar": 0},
+      "bacaan": [
+        ["18:77", {"kutip": "Menjamu tamu di tempat tersebut adalah sebuah tradisi yang wajib ditunaikan setiap warga kampung terhadap tamu yang melintasi mereka. Nabi Khidir dan Nabi Musa berhak diberikan jamuan karena mereka musafir sesuai dengan tradisi kota tersebut. Tetapi mereka enggan.", "hlm": 246}],
+        ["18:76", {"kutip": "Sudah tiga kali Nabi Musa melanggar kontrak belajar yang sudah diteken di awal. Apa kontrak belajarnya? Tidak boleh bertanya, tapi Nabi Musa malah bertanya-tanya, malah mengingkari.", "hlm": 247}],
+        ["18:78", {"kutip": "… “Inilah saat perpisahan antara kita,” tegas Nabi Khidir kala Nabi Musa kembali mempertanyakan sikap sang guru yang membangunkan tembok hampir runtuh milik kaum yang sesungguhnya mereka tidak sudi menjamu mereka.", "hlm": 246}]
+      ],
+      "sambung": {"kutip": "… Adapun perahu yang beliau lubangi adalah milik nelayan-nelayan miskin.", "hlm": 247}
+    },
+    {
+      "nama": "Ketiga peristiwa yang tak kuasa kau sabari", "ayat": "18:79-82",
+      "gambar": "senja>2:fajar | 0:laut@200 ; 1:kapal@110 ; 3:tembok@320 ; 3:peti@340",
+      "inti": {"kutip": "… bagaimana Nabi Khidir memilih melakukan mudarat yang lebih kecil demi menghindari mudarat yang lebih besar.", "hlm": 248},
+      "soal": {"kutip": "… Adapun perahu yang beliau lubangi adalah milik nelayan-nelayan miskin.", "hlm": 247, "pilihan": ["18:79", "18:80", {"ayat": "18:82", "potong": "Dan adapun dinding rumah itu adalah milik dua anak yatim di kota itu, yang di bawahnya tersimpan harta bagi mereka berdua, dan ayahnya seorang yang saleh."}], "benar": 0},
+      "bacaan": [
+        ["18:79", {"kutip": "… Adapun perahu yang beliau lubangi adalah milik nelayan-nelayan miskin. Andai ia terus berlayar, niscaya perahu tadi akan dirampas oleh raja di seberang kecuali jika ia berlubang. Terlubanginya perahu tidak sampai membuat para penumpang tenggelam. Tetapi dirampasnya perahu membuat para nelayan kehilangan mata pencaharian. Maka tentu mudarat merusak perahu jauh lebih kecil dibanding mudarat membiarkan perahunya bagus sampai diseberang karena akan dirampas.", "hlm": "247–248"}],
+        ["18:80", {"kutip": "Dan memang anak-anak di usia sekitar SMP atau SMA sudah bisa memaksa orang tua melakukan sesuatu. Dalam hal ini memaksa orangtuanya murtad. Jika dibiarkan tumbuh, ia akan semakin menjerumuskan ayah-ibunya ke dalam jurang kekufuran. Maka Nabi Khidir menghukumnya mati. Lihat, bagaimana Nabi Khidir memilih melakukan mudarat yang lebih kecil demi menghindari mudarat yang lebih besar.", "hlm": 248}],
+        ["18:82", {"kutip": "Sementara itu, tembok nyaris runtuh yang beliau bangun itu sejatinya milik dua anak kecil yang orangtua mereka telah meninggal. Di balik dinding itu tersimpan harta warisan. Jika tersingkap (kita katakan peti harta warisan) sebelum kedua anak tumbuh balig, tentulah akan diambil orang jahat. Nabi Khidir diilhami Allah untuk menegakkan tembok tersebut meski tanpa upah sebagai balasan kebaikan atas kesalihan orangtua mereka.", "hlm": 248}]
+      ],
+      "sambung": {"kutip": "Allah berikan teladan sosok yang berhasil meredam fitnah jabatan …", "hlm": 250}
+    },
+    {
+      "nama": "Fitnah jabatan", "ayat": "18:86-97",
+      "gambar": "siang>2:senja>3:pagi>4:badai | 0:gunung@70,1.3 ; 0:gunung@330,1.3 ; 2:matahari@200 ; 4:benteng@200",
+      "inti": {"kutip": "… Allah pungkas surah ini dengan kisah kelima seputar fitnah jabatan, kisah Żulqarnain.", "hlm": 252},
+      "soal": {"kutip": "… Beliau ajak masyarakat setempat untuk bekerja sama membangun tembok besi …", "hlm": 252, "pilihan": ["18:95", {"ayat": "18:86", "potong": "Hingga ketika dia telah sampai di tempat matahari terbenam, dia melihatnya (matahari) terbenam di dalam laut yang berlumpur hitam, dan di sana ditemukannya suatu kaum (tidak beragama)."}, "18:90"], "benar": 0},
+      "bacaan": [
+        ["18:86", {"kutip": "Fitnah jabatan juga dapat menjerumuskan. Allah berikan teladan sosok yang berhasil meredam fitnah jabatan pada diri Żulqarnain (Cyrus the Great). Berkuasa sebagai Raja Persia sejak 559 SM, beliau menaklukkan banyak sekali kerajaan tetangga hingga menjadi raja paling digdaya di eranya sekaligus penguasa wilayah terluas dalam sejarah. Ini istimewanya Cyrus the Great, beliau penguasa paling luas wilayahnya sepanjang sejarah sampai hari ini.", "hlm": 250, "rinci": "Cyrus the Great"}],
+        ["18:87", "18:88", {"kutip": "… Matahari nampak di pandangan mata tenggelam di Laut Aega (Wallāhu a’lam biṣṣawāb, al-Faqīr meyakini sampai saat ini bahwa “ … ”adalah laut Aega). Di sana Żulqarnain mengalahkan Kerajaan Lydia. Beliau umumkan akan menghukum orang yang zalim.", "hlm": 250, "rinci": "Kerajaan Lydia"}],
+        ["18:90", {"kutip": "… Di sana Żulqarnain menemukan budak-budak Bani Israil yang tidak diberi pakaian oleh kerajaan Babilonia. Żulqarnain pun menaklukkan Babilonia dan membebaskan budak-budak tersebut dan dikembalikan ke Yerusalem (Al-Quds).", "hlm": 251}],
+        ["18:95", {"kutip": "… Selanjutnya Żulqarnain merangsek ke wilayah antara dua gunung di pegunungan Kaukasus, sebuah rantai pegunungan yang diapit antara Laut Kaspia dan Laut Hitam.", "hlm": 251}, {"kutip": "… Beliau ajak masyarakat setempat untuk bekerja sama membangun tembok besi berlapis tembaga. Ya'jūj dan Ma'jūj yang barbar nan pembuat onar itu pun terkurung di antara pegunungan. Mereka memang bisa tumbuh, berkembang biak, dan berperadaban di dalamnya, tetapi mereka tidak bisa mendaki, melompati, apalagi melubangi tembok tersebut hingga menjelang hari kiamat.", "hlm": 252, "rinci": "Kaukasus"}]
+      ],
+      "sambung": {"kutip": "Terkhusus kelahiran Nabi Isa, sūrah Maryam lebih panjang mengulas.", "hlm": 253}
+    },
+    {
+      "nama": "Kelahiran Nabi Isa", "ayat": "19:18-25",
+      "gambar": "pagi | 0:gunung@320 ; 1:kurma@200,1.3 ; 2:sungai@200 ; 3:kurma@80",
+      "inti": {"kutip": "Hikmahnya adalah ibu hamil harus ada aktifitas agar kuat saat bersalin.", "hlm": 254},
+      "soal": {"kutip": "… Maryam diperintah menggoyangkan pangkal pohon kurma untuk makan.", "hlm": 253, "pilihan": ["19:25", "19:18", "19:22"], "benar": 0},
+      "bacaan": [
+        ["19:18", "19:19", {"kutip": "Terkhusus kelahiran Nabi Isa, sūrah Maryam lebih panjang mengulas. Tersebutlah bahwa Maryam yang sedang khusyuk bermunajat di mihrab tetiba dikunjungi Jibril dalam paras lelaki rupawan. Maryam pun berta’awuż. Maryam berkata: “Sesungguhnya aku berlindung dari padamu kepada Tuhan Yang Maha Pemurah, jika kamu seorang yang bertakwa”. (QS Maryam: 18) Jibril menenangkan dan menerangkan tujuan kedatangannya.", "hlm": 253}],
+        ["19:22", {"kutip": "Allah suruh Maryam keluar menjauh dari Baitul Maqdis.", "hlm": 253}],
+        ["19:25", {"kutip": "… Inilah ayat-ayat kisah hamilnya Maryam menjadi inspirasi bagaimana mengurus atau menemani ibu hamil. Ibu hamil harus diajak beraktifitas ringan, rutin agar kuat ketika nanti bersalin. Allah di sūrah Āli ‘Imrān memberikan buah kepada Maryam tanpa diminta (sesuai karamahnya), buah musim panas ada di musim dingin, buah musim dingin ada di musim panas. Lalu di sini Allah perintahkan Maryam goyangkan pohon kurma, tidak langsung di sediakan buahnya. Hikmahnya adalah ibu hamil harus ada aktifitas agar kuat saat bersalin.", "hlm": 254}]
+      ],
+      "sambung": {"kutip": "Selepas melahirkan, Maryam dititahkan puasa bicara.", "hlm": 254}
+    },
+    {
+      "nama": "Aku ini hamba Allah", "ayat": "19:30-37",
+      "gambar": "siang | 0:kota@200 ; 1:pintubuka@320 ; 2:kabut@200,1,120 ; 3:gulungan@90",
+      "inti": {"kutip": "… Sayangnya banyak orang yang menyebut dirinya pengikut Nabi Isa tetapi nanti menyebut beliau putra Tuhan.", "hlm": 255},
+      "soal": {"kutip": "Bayinyalah yang tak dinyana angkat bicara bahwa dirinya adalah hamba Allah …", "hlm": 254, "pilihan": ["19:30", {"ayat": "19:26", "potong": "Maka makan, minum dan bersenanghatilah engkau. Jika engkau melihat seseorang, maka katakanlah, \"Sesungguhnya aku telah bernazar berpuasa untuk Tuhan Yang Maha Pengasih, maka aku tidak akan"}, "19:37"], "benar": 0},
+      "bacaan": [
+        ["19:26", {"kutip": "Selepas melahirkan, Maryam dititahkan puasa bicara. Ini menjadi inspirasi lagi bahwa ketika seseorang mengalami sesuatu isu kontroversial maka jangan banyak bicara.", "hlm": 254}],
+        ["19:30", {"kutip": "Ia pun memasuki kota dalam kondisi menimang bayi lelaki. Masyarakat gempar, karena ini Maryam, ustazah, wanita abdi dalamnya Baitul Maqdis, muridnya Nabi Zakaria, anak istimewa. Sebagian menghardik. Sebagian bertanya-tanya. Maryam diam tak menjawab bungkam seribu bahasa. Bayinyalah yang tak dinyana angkat bicara bahwa dirinya adalah hamba Allah dan Nabi-Nya. Sesudah klarifikasi yang gamblang ini …", "hlm": 254}],
+        ["19:37", {"kutip": "… Sayangnya banyak orang yang menyebut dirinya pengikut Nabi Isa tetapi nanti menyebut beliau putra Tuhan. Maka berselisihlah golongan-golongan (yang ada) di antara mereka. Maka kecelakaanlah bagi orang-orang kafir pada waktu menyaksikan hari yang besar. (QS Maryam: 37) Mereka saling berdebat tentang teori ketuhanan. Terutama setelah Kaisar Konstantinus I masuk agama Nasrani. Dan pertentangan tersebut harus dilerai dengan mengadakan rapat yang disebut Konsili Nicea tahun 325.", "hlm": 255, "rinci": "Konsili Nicea"}]
+      ],
+      "sambung": {"kutip": "… Hampir saja langit pecah, bumi terbelah …", "hlm": 256}
+    },
+    {
+      "nama": "Tidak layak bagi Allah mempunyai anak", "ayat": "19:88-93",
+      "gambar": "badai>2:fajar | 0:gunung@90 ; 0:gunung@310,0.8 ; 1:kilat@200 ; 2:cahaya@200,1,90",
+      "inti": {"kutip": "… Seandainya Allah memiliki anak, tentulah anaknya juga Tuhan, bukan hamba.", "hlm": 256},
+      "soal": {"kutip": "… Hampir saja langit pecah, bumi terbelah, dan gunung-gunung runtuh karena ucapan itu.", "hlm": 256, "pilihan": ["19:90", "19:93", "19:96"], "benar": 0},
+      "bacaan": [
+        ["19:90", {"kutip": "… Hampir saja langit pecah, bumi terbelah, dan gunung-gunung runtuh karena ucapan itu. Tidak layak bagi Allah mempunyai anak, Maha Suci Dia.", "hlm": 256}],
+        ["19:93", {"kutip": "… Tidaklah mungkin Allah Yang Maha Pengasih mempunyai anak. Tidak ada seorang pun di langit dan di bumi, melainkan akan datang kepada Allah Yang Maha Pengasih sebagai seorang hamba. Tidak ada seorangpun di langit dan di bumi, kecuali akan datang kepada Tuhan Yang Maha Pemurah selaku seorang hamba. (QS Maryam: 93) Seandainya Allah memiliki anak, tentulah anaknya juga Tuhan, bukan hamba.", "hlm": 256}]
+      ],
+      "sambung": {"kutip": "Iblis berhasil menggiring Bani Israil …", "hlm": 256}
+    },
+    {
+      "nama": "Inilah Tuhan kalian", "ayat": "20:88-97",
+      "gambar": "senja>3:badai | 0:gunung@320,1.2 ; 0:kemah@90 ; 1:harta@200 ; 2:api@200 ; 4:laut@200",
+      "inti": {"kutip": "… Berhala sapi emas itu dibakar kembali lelehan emas pembakarannya dibuang ke laut.", "hlm": 257},
+      "soal": {"kutip": "Samiri dengan cekatan membentuknya menjadi sapi emas.", "hlm": 257, "pilihan": ["20:88", {"ayat": "20:86", "potong": "Kemudian Musa kembali kepada kaumnya dengan marah dan bersedih hati. Dia (Musa) berkata, \"Wahai kaumku! Bukankah Tuhanmu telah menjanjikan kepadamu suatu janji yang baik?"}, {"ayat": "20:97", "potong": "Dia (Musa) berkata, \"Pergilah kau! Maka sesungguhnya di dalam kehidupan (di dunia) engkau (hanya dapat) mengatakan, ‘Janganlah menyentuh (aku)’!"}], "benar": 0},
+      "bacaan": [
+        [{"kutip": "Iblis berhasil menggiring Bani Israil yang ditinggal Nabi Musa ke Bukit Sinai selama 40 hari kepada penyembahan berhala sapi emas. Samiri (Zimri) mengambil tanah yang baru diinjak kuda Malaikat Jibril dalam jelmaannya menjelang eksodus dari Mesir. Tanah tersebut ia simpan. Sepeninggal Nabi Musa, Samiri menebarkan isu bahwa perhiasan emas yang dibawa Bani Israil dari rumah majikan-majikan Koptik mereka adalah barang haram yang harus dibakar.", "hlm": 256, "rinci": "Samiri"}],
+        ["20:88", {"kutip": "Lalu ia masukkan tanah bekas pijakan kaki kuda Jibril tadi ke dalam mulut patung sapi ini. Bersuaralah sapi emas tersebut. Samiri sontak berdusta, Kemudian Samiri mengeluarkan untuk mereka (dari lobang itu) anak lembu yang bertubuh dan bersuara, maka mereka berkata: “Inilah Tuhanmu dan Tuhan Musa, tetapi Musa telah lupa”. (QS Ṭā-hā: 88) “Sungguh inilah Tuhan kalian dan Tuhannya Musa tetapi Musa lupa dan tersesat mencarinya.” Bani Israil lalu menyembahnya.", "hlm": 257, "rinci": "Samiri"}],
+        ["20:86", {"kutip": "Nabi Harun yang melarang justru diancam dibunuh. Nabi Musa pulang dalam kondisi murka.", "hlm": 257}],
+        ["20:97", {"kutip": "… Berhala sapi emas itu dibakar kembali lelehan emas pembakarannya dibuang ke laut.", "hlm": 257}]
+      ],
+      "sambung": {"kutip": "Begitu pulalah tipu daya Iblis kepada ayah Nabi Ibrahim …", "hlm": 258}
+    },
+    {
+      "nama": "Wahai ayahku", "ayat": "19:42-45",
+      "gambar": "senja>1:fajar | 0:rumah@90 ; 1:pelita@160 ; 1:cahaya@200,1,100",
+      "inti": {"kutip": "Padahal sudah dinasihati dengan lembut oleh putranya.", "hlm": 258},
+      "soal": {"kutip": "… Jangan turuti Iblis, jangan turuti setan wahai ayahku!", "hlm": 258, "pilihan": ["19:44", "19:41", "19:48"], "benar": 0},
+      "bacaan": [
+        ["19:44", {"kutip": "Begitu pulalah tipu daya Iblis kepada ayah Nabi Ibrahim (sūrah Maryam) untuk tidak berhenti membuat berhala. Kata anaknya, Wahai bapakku, janganlah kamu menyembah setan. Sesungguhnya setan itu durhaka kepada Tuhan Yang Maha Pemurah. (QS Maryam: 44) Jangan turuti Iblis, jangan turuti setan wahai ayahku! Padahal sudah dinasihati dengan lembut oleh putranya.", "hlm": 258}]
+      ],
+      "sambung": {"kutip": "Maka kalian, wahai umat Islam, teruslah mohon tambahan ilmu.", "hlm": 258}
+    },
+    {
+      "nama": "Tambahkanlah kepadaku ilmu", "ayat": "20:114-124",
+      "gambar": "malam>2:fajar | 0:rumah@80 ; 0:pelita@140 ; 1:mushaf@250 ; 2:cahaya@250",
+      "inti": {"kutip": "Maka kalian, wahai umat Islam, teruslah mohon tambahan ilmu.", "hlm": 258},
+      "soal": {"kutip": "… Demi melindungi diri dari godaan Iblis dan setan.", "hlm": 258, "pilihan": ["20:114", "20:120", "20:116"], "benar": 0},
+      "bacaan": [
+        ["20:114", {"kutip": "Begitu pulalah tipu daya Iblis kepada Nabi Adam dan Hawa hingga makan buah terlarang. Maka kalian, wahai umat Islam, teruslah mohon tambahan ilmu.", "hlm": 258}],
+        ["20:124", {"kutip": "… Demi melindungi diri dari godaan Iblis dan setan. Jangan sekalipun berpaling dari peringatan-Ku.", "hlm": 258}]
+      ],
+      "sambung": {"kutip": "… Bertakwalah, sebab hanya orang bertakwa saja yang akan diselamatkan …", "hlm": 259}
+    },
+    {
+      "nama": "Bertakwalah", "ayat": "19:71-72",
+      "gambar": "senja>2:fajar | 0:jalan@200 ; 1:jembatan@200 ; 2:pintubuka@330",
+      "inti": {"kutip": "… sebab hanya orang bertakwa saja yang akan diselamatkan …", "hlm": 259},
+      "soal": {"kutip": "… Tidak ada seorang diantara kalian melainkan akan melintasi neraka.", "hlm": 259, "pilihan": ["19:71", {"ayat": "19:75", "potong": "Katakanlah (Muhammad), \"Barangsiapa berada dalam kesesatan, maka biarlah Tuhan Yang Maha Pengasih memperpanjang (waktu) baginya;"}, "19:68"], "benar": 0},
+      "bacaan": [
+        ["19:71", {"kutip": "… Bertakwalah, sebab hanya orang bertakwa saja yang akan diselamatkan kala kalian semua menyeberangi ṣirāṭ di atas neraka.", "hlm": 259}, {"kutip": "… Tidak ada seorang diantara kalian melainkan akan melintasi neraka. Demikian itu merupakan keputusan yang tegas, pasti.", "hlm": 259}],
+        ["19:72", "20:135", {"kutip": "… Namun sejelas apapun peringatan-Ku, musyrikin Quraisy tetap saja menentangmu, wahai Rasulullah. Sehingga katakan saja, “Masing-masing kita menanti! Kelak kalian pun akan mengetahui.", "hlm": 259}]
+      ]
+    }
+  ]
+}
