@@ -63,6 +63,10 @@ Saat aplikasi dibuka atau dimuat ulang (kecuali sesudah mengganti bahasa), layar
 
 Sumber: ath-Thabrani, al-Mu'jam al-Kabir 720, dari Anas bin Malik ([Turath](https://app.turath.io/book/1733?page=841)). Dinilai hasan oleh al-Albani dalam as-Silsilah ash-Shahihah 1890 karena syawahidnya, meski sanad ini sendiri beliau nilai lemah ([Turath](https://app.turath.io/book/9442?page=2705)). Lafal yang mirip, "Uthlubul khaira dahrakum kullah…", beliau nilai lemah di Dha'if al-Jami' 902. Terjemahannya disusun dengan bantuan AI.
 
+## Surat sebelum belajar
+
+Kisah Sirah yang baru dan setiap pelajaran Bahasa Arab didahului surat bersegel yang dibuka sendiri, lalu kertasnya membesar menjadi doa dari Thaha: 114 (`src/komponen/SuratBelajar.jsx`). Tampil setiap kali mulai belajar; tidak tampil saat membaca ulang kisah, kembali dari Tafsir, atau ikut tes penempatan. Ayatnya doa umum meminta ilmu, jadi layarnya tidak menyebutnya doa khusus sebelum belajar. Teks dan terjemahannya sama dengan `public/tilawah/20.json` (dijaga `test/unit/suratBelajar.test.js`). Spesifikasi: `openspec/changes/surat-belajar/`.
+
 ## Tilawah
 
 Tab ini berlabel "Tafsir" di aplikasi (jalurnya tetap `/tilawah`), dan tab `/kata` (mufradat) berlabel "Bahasa Arab" / "Arabic".
