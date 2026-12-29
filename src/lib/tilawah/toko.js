@@ -44,10 +44,13 @@ async function majukan() {
 export async function muatTilawah({ maju = false } = {}) {
   setKeadaan(baca())
   if (maju && baca().pilih) await majukan().catch(() => {})
+  if (!saya()) return // tanpa akun: hanya di perangkat
+  const milik = kunci()
   try {
     let server = (await api('/api/tilawah')).buka
     const kurang = baca().buka.filter((x) => !server.includes(x))
     if (kurang.length) server = (await api('/api/tilawah', { method: 'POST', body: { buka: kurang } })).buka
+    if (kunci() !== milik) return // sudah keluar atau berganti akun selagi menunggu
     const k = baca()
     simpan({ ...k, buka: [...new Set([...server, ...k.buka])] })
     if (maju && !k.pilih) await majukan()
@@ -58,5 +61,5 @@ export function bukaSurat(id) {
   const k = baca()
   if (k.buka.includes(id)) return
   simpan({ ...k, buka: [...k.buka, id] })
-  api('/api/tilawah', { method: 'POST', body: { buka: [id] } }).catch(() => {})
+  if (saya()) api('/api/tilawah', { method: 'POST', body: { buka: [id] } }).catch(() => {})
 }

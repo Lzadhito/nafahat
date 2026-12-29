@@ -14,7 +14,7 @@ const simpan = (sesi) => localStorage.setItem(KUNCI, sesi)
 export const hapusSesi = () => { localStorage.removeItem(KUNCI); setSaya(null) }
 
 export const kirim = (path, init = {}) =>
-  fetch(path, { ...init, headers: { ...init.headers, authorization: `Bearer ${token()}` } })
+  fetch(path, { ...init, headers: { ...init.headers, ...(token() && { authorization: `Bearer ${token()}` }) } })
 
 export async function api(path, init = {}) {
   const res = await kirim(path, init.body && typeof init.body === 'object' && !(init.body instanceof Uint8Array) ? { ...init, body: JSON.stringify(init.body), headers: { 'content-type': 'application/json', ...init.headers } } : init)

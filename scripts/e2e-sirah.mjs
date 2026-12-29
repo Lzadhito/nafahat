@@ -36,7 +36,7 @@ try {
 
   const baru = await (await browser.newContext()).newPage()
   await baru.goto(ALAMAT)
-  await baru.getByText('Sign in with your Google account.').waitFor()
+  await baru.getByRole('button', { name: 'Sign in' }).first().waitFor()
   catat(true, 'tanpa pilihan tersimpan, aplikasi tampil dalam bahasa Inggris')
   await baru.context().close()
 

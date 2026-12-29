@@ -51,6 +51,11 @@ describe('Router: sedikit layar untuk HP', () => {
     expect(rute.segmenKelas(['ustadz']).map((s) => s.k)).toEqual(['pekan', 'matn'])
     expect(rute.segmenKelas(['admin']).map((s) => s.k)).toEqual(['pekan', 'orang', 'matn', 'laporan'])
   })
+  it('tanpa akun: Mufradat dan Sirah terbuka, kelas dan akun perlu masuk', () => {
+    expect(rute.tabUntuk(null).map((x) => x.j)).toEqual(['/kata', '/sirah'])
+    for (const j of ['/', '/kata', '/kata/belajar/lanjut', '/sirah/hijrah/2', '/tilawah/2/6-10']) expect(rute.perluMasuk(j)).toBe(false)
+    for (const j of ['/masuk', '/akun', '/setor', '/latihan', '/koreksi/k1', '/kelas/pekan', '/ustadz/koreksi/k1', '/katalain']) expect(rute.perluMasuk(j)).toBe(true)
+  })
   it('tab aktif mengikuti awalan jalur', () => {
     expect(rute.tabAktif('/kata', '/kata')).toBe(true)
     expect(rute.tabAktif('/kata', '/')).toBe(false)

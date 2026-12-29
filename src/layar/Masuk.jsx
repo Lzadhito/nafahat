@@ -2,6 +2,8 @@ import { createSignal, onSettled, Show } from 'solid-js'
 import { bahasa, t } from '../bahasa/index.js'
 import PilihBahasa from '../komponen/PilihBahasa.jsx'
 import { baruKeluar, masukGoogle } from '../api.js'
+import { adaTamu } from '../lib/pindah.js'
+import { jalur, pergi } from '../rute.js'
 
 const SKRIP_GOOGLE = 'https://accounts.google.com/gsi/client'
 const muatSkrip = () => window.google?.accounts?.id ? Promise.resolve() : new Promise((jadi, gagal) => {
@@ -12,6 +14,7 @@ const muatSkrip = () => window.google?.accounts?.id ? Promise.resolve() : new Pr
 /**
  * Satu jalan masuk: tombol "Masuk dengan Google". Orang yang pernah masuk di browser ini
  * langsung dimasukkan otomatis (auto select), kecuali baru saja menekan Keluar.
+ * Masuk tidak wajib: `tanpaAkun` kembali ke belajar dengan progres di perangkat.
  */
 export default function Masuk(props) {
   const [galat, setGalat] = createSignal(null)
@@ -21,7 +24,8 @@ export default function Masuk(props) {
 
   async function terima({ credential }) {
     setSibuk(true); setGalat(null)
-    try { await masukGoogle(credential) } catch (e) { setGalat(e.message) } finally { setSibuk(false) }
+    const tujuan = adaTamu() ? '/kata' : '/' // yang sudah belajar tanpa akun kembali ke pelajarannya
+    try { await masukGoogle(credential); if (jalur() === '/masuk') pergi(tujuan) } catch (e) { setGalat(e.message) } finally { setSibuk(false) }
   }
 
   onSettled(() => {
@@ -54,6 +58,8 @@ export default function Masuk(props) {
         <Show when={sibuk()}><p class="text-center text-sm opacity-70">{t('Memeriksa…')}</p></Show>
       </Show>
       <p class="text-center text-sm">{t('Belum punya akun? Cukup masuk dengan Google; Anda otomatis terdaftar sebagai murid.')}</p>
+      <Show when={adaTamu()}><p class="text-center text-sm font-semibold">{t('Progres belajarmu di perangkat ini ikut dibawa ke akunmu.')}</p></Show>
+      <button class="btn btn-ghost border border-white/55 text-white" onClick={() => props.tanpaAkun()}>{t('Lanjut tanpa akun')}</button>
       <PilihBahasa />
       </div>
     </div>

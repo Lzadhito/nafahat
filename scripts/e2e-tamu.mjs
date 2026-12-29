@@ -1,0 +1,193 @@
+#!/usr/bin/env node
+// Uji alur belajar tanpa akun lalu masuk, di Chromium headless (390 px) melawan `wrangler dev` lokal dengan basis data bersih.
+// Skrip Google diganti tiruan; sesinya sungguhan (dibuka lewat tautan pribadi).
+// Pemakaian: pnpm build && node scripts/e2e-tamu.mjs [--gambar folder]
+import { execFileSync, spawn } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { parseArgs } from 'node:util'
+import { PERJALANAN } from '../src/lib/sirah/isi.js'
+import { chromium } from './pw.mjs'
+
+const { values: o } = parseArgs({ options: { gambar: { type: 'string' } } })
+const tanzil = createRequire(import.meta.url)('ar.tanzil.quran-simple.txt/content.json')
+const hasil = []
+const catat = (lolos, nama, rinci = '') => { hasil.push(!!lolos); console.log(`${lolos ? '✓' : '✗'} ${nama}${rinci ? ' · ' + rinci : ''}`) }
+const tidur = (ms) => new Promise((r) => setTimeout(r, ms))
+const sidik = (t) => createHash('sha256').update(t).digest('hex')
+const env = { ...process.env, WRANGLER_SEND_METRICS: 'false' }
+const wr = (...args) => execFileSync('pnpm', ['wrangler', ...args], { stdio: 'pipe', env })
+
+// Al-Fatihah: teks dari Tanzil, artinya penanda uji (bukan terjemahan).
+const surah1 = { surah: 1, sumber: { kata: 'uji' }, ayat: tanzil.slice(0, 7).map((teks, i) => ({ a: i + 1, terjemah: `terjemah uji ${i + 1}`, kata: teks.split(' ').map((ar, n) => ({ p: n + 1, ar, arti: `arti uji ${i + 1}-${n + 1}` })) })) }
+rmSync('.wrangler/state', { recursive: true, force: true })
+wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
+const sql = [`INSERT INTO mufradat_surah (surah, data) VALUES (1, '${JSON.stringify(surah1).replace(/'/g, "''")}')`]
+for (const id of ['baru', 'lama']) sql.push(`INSERT INTO orang (id, nama, peran, email) VALUES ('${id}', 'Orang ${id}', 'peserta', '${id}@contoh.id')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}')`)
+const berkasSql = join(mkdtempSync(join(tmpdir(), 'nafahat-')), 'isi.sql')
+writeFileSync(berkasSql, sql.join(';\n') + ';')
+wr('d1', 'execute', 'nafahat-utama', '--local', '--file', berkasSql)
+
+const ALAMAT = 'http://localhost:8787'
+const server = spawn('pnpm', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: 'ignore', env, detached: true })
+const browser = await chromium.launch()
+const kirim = (sesi, path, body) => fetch(ALAMAT + path, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${sesi}`, 'content-type': 'application/json' }, body: body && JSON.stringify(body) }).then((r) => r.json())
+const bukaSesi = (id) => fetch(`${ALAMAT}/api/masuk`, { method: 'POST', body: JSON.stringify({ token: `tautan-${id}` }) }).then((r) => r.json())
+const galat = []
+let foto
+
+/** Perangkat baru dengan tombol Google tiruan; `siapa` = akun yang dipilih di Google. */
+async function perangkat(siapa) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1, reducedMotion: 'reduce' })
+  await ctx.addInitScript(() => localStorage.getItem('nafahat-bahasa') ?? localStorage.setItem('nafahat-bahasa', 'id'))
+  const p = await ctx.newPage()
+  p.setDefaultTimeout(10000)
+  p.on('pageerror', (e) => { galat.push(e.message); console.log('  [pageerror]', e.message) })
+  await p.route('**/api/konfig', (r) => r.fulfill({ json: { google_client_id: 'klien-uji' } }))
+  await p.route('https://accounts.google.com/gsi/client', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.google = { accounts: { id: { initialize(o) { window.__g = o }, prompt() {},
+    renderButton(el) { const b = document.createElement('button'); b.textContent = 'Masuk dengan Google'; b.className = 'btn'; b.onclick = () => window.__g.callback({ credential: 'x' }); el.append(b) } } } }` }))
+  await p.route('**/api/masuk-google', async (r) => r.fulfill({ json: await bukaSesi(siapa) }))
+  foto = async (nama) => { if (!o.gambar) return; mkdirSync(o.gambar, { recursive: true }); await tidur(500); await p.screenshot({ path: `${o.gambar}/${nama}.png` }) }
+  const tombol = (n, x = {}) => p.getByRole('button', { name: n, ...x })
+  const masuk = async () => { await p.goto(`${ALAMAT}/#/masuk`); await tombol('Masuk dengan Google').click() }
+  return { ctx, p, tombol, masuk, simpanan: () => p.evaluate(() => Object.keys(localStorage).filter((k) => ['nafahat-mufradat-tamu', 'nafahat-sirah-'].includes(k))) }
+}
+/** Belajar tanpa akun lewat layar: pilih target, ikut tes penempatan, lalu segel surat pertama Hijrah. */
+async function belajar({ p, tombol }) {
+  await p.goto(`${ALAMAT}/`)
+  await tombol('Mulai belajar').click()
+  await tombol('Ikut tes penempatan').click()
+  for (let i = 0; i < 10; i++) {
+    await p.getByRole('radio').first().click()
+    await tombol('Periksa').click()
+    await tombol('Lanjut', { exact: true }).click()
+  }
+  await p.getByText(/^Kita mulai dari Al-Fatihah$|^Al-Fatihah dilewati!$/).waitFor()
+  await tombol('Lanjut', { exact: true }).click()
+  const surat = PERJALANAN.find((x) => x.id === 'hijrah').daftar[0]
+  await p.goto(`${ALAMAT}/#/sirah/hijrah/1`)
+  for (const a of surat.adegan.slice(0, -1)) { await p.getByText(a.teks, { exact: true }).waitFor(); await tombol('Lanjut', { exact: true }).click() }
+  if (surat.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(surat.tebak.pilihan[0]).click() }
+  await tombol('Segel surat ini').click()
+  await p.goto(`${ALAMAT}/#/sirah`)
+  await p.locator('[data-kemajuan-sirah]').or(p.getByText('Seluruh sirah')).first().waitFor()
+}
+
+try {
+  for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
+
+  // 1. Tanpa akun, lalu masuk ke akun kosong.
+  {
+    const d = await perangkat('baru'), { p, tombol } = d
+    const ditolak = []
+    p.on('response', (r) => { if (r.url().includes('/api/') && r.status() >= 400) ditolak.push(`${r.status()} ${new URL(r.url()).pathname}`) })
+    await p.goto(`${ALAMAT}/`)
+    await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
+    catat(await p.locator('.dock button').allInnerTexts().then((x) => x.join() === 'Mufradat,Sirah'), 'tanpa akun: aplikasi langsung terbuka dengan tab Mufradat dan Sirah')
+    await foto('1-tanpa-akun')
+    await belajar(d)
+    await p.reload()
+    await tombol(/^Hijrah/).waitFor()
+    catat((await tombol(/^Hijrah/).innerText()).includes('1/'), 'tanpa akun: surat sirah tetap tercatat sesudah dimuat ulang')
+    await p.goto(`${ALAMAT}/#/kata`)
+    await p.locator('[data-istiqamah]').waitFor()
+    catat((await p.locator('[data-istiqamah]').innerText()).includes('1'), 'tanpa akun: istiqamah dan bagian aktif tersimpan')
+    await p.locator('.mushaf').waitFor()
+    await foto('2-belajar-tanpa-akun')
+    const bonus = p.waitForResponse((r) => r.url().includes('/bonus') && r.request().method() === 'POST')
+    await tombol('Belajar', { exact: true }).click()
+    await bonus
+    await p.locator('progress.progress-success').waitFor()
+    catat(true, 'tanpa akun: pelajaran terbuka')
+    await p.goto(`${ALAMAT}/#/setor`)
+    await tombol('Masuk dengan Google').waitFor()
+    catat(true, 'tautan kelas tanpa akun: diminta masuk')
+    await tombol('Lanjut tanpa akun').click()
+    await p.locator('.mushaf').waitFor()
+    // Kata tanpa kunci Quran Foundation di uji ini menjawab 502/503; yang tidak boleh ada: 401.
+    catat(!ditolak.some((x) => x.startsWith('401')), 'tanpa akun: tidak ada permintaan yang ditolak karena belum masuk', ditolak.join(', '))
+    await tombol('Masuk').first().click()
+    await tombol('Masuk dengan Google').waitFor()
+    await foto('3-masuk')
+    // Jaringan gagal saat pindahan: progres tetap ada dan bisa dicoba lagi.
+    await p.route('**/api/pindah', (r) => r.abort())
+    await tombol('Masuk dengan Google').click()
+    await tombol('Coba lagi').waitFor()
+    catat((await d.simpanan()).length === 2, 'pindahan gagal: progres masih di perangkat')
+    await p.unroute('**/api/pindah')
+    await tombol('Coba lagi').click()
+    await p.locator('.mushaf').waitFor()
+    const { sesi } = await bukaSesi('baru')
+    const [m, s] = [await kirim(sesi, '/api/mufradat/saya'), await kirim(sesi, '/api/sirah')]
+    catat(m.penempatan?.jumlah === 10 && m.profil && m.istiqamah === 1 && s.selesai.join() === 'hijrah-1', 'akun kosong: progres pindah ke database tanpa ditanya')
+    catat((await d.simpanan()).length === 0, 'sesudah pindah: catatan tanpa akun dihapus dari perangkat')
+    await p.goto(`${ALAMAT}/#/akun`)
+    await tombol('Logout').click()
+    await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
+    catat(true, 'Logout: kembali ke tampilan tanpa akun, progres akun tidak tampil')
+    await d.masuk()
+    await p.getByText(/Assalamu/).first().waitFor()
+    catat(true, 'masuk lagi tanpa progres perangkat: tidak ditanya')
+    await d.ctx.close()
+  }
+
+  // 2. Akun sudah berisi: memilih progres akun, lalu di perangkat lain memilih progres perangkat.
+  const { sesi } = await bukaSesi('lama')
+  await kirim(sesi, '/api/sirah', { selesai: ['terang-1', 'terang-2', 'terang-3'] })
+  await kirim(sesi, '/api/mufradat/selesai', { kunci: 'uji-akun-lama-1', jenis: 'pelajaran', pelajaran: 's1a1-7~1', waktu: new Date(Date.now() - 2 * 86400000).toISOString(), bagian_tuntas: 's1a1-7', kata: Array.from({ length: 24 }, (_, i) => ({ kunci: `k${i}|arti`, lokasi: '1:1:1', benar: true })) })
+  await kirim(sesi, '/api/mufradat/selesai', { kunci: 'uji-akun-lama-2', jenis: 'murajaah', bagian_tuntas: 's114a1-6', kata: [] })
+  const akunAwal = JSON.stringify([await kirim(sesi, '/api/mufradat/saya'), await kirim(sesi, '/api/sirah')])
+  const lainnya = await perangkat('lama') // perangkat yang sudah menyimpan salinan progres akun
+  await lainnya.masuk()
+  await lainnya.p.goto(`${ALAMAT}/#/sirah`)
+  await lainnya.tombol(/^Dakwah|3\//).first().waitFor()
+  {
+    const d = await perangkat('lama'), { p, tombol } = d
+    await belajar(d)
+    await d.masuk()
+    await p.getByRole('heading', { name: 'Progres mana yang mau dipakai?' }).waitFor()
+    await foto('4-pilih-progres')
+    const teks = async (k) => (await p.locator(`[data-pilihan=${k}]`).innerText()).replace(/\s+/g, ' ')
+    const [akun, sini] = [await teks('akun'), await teks('perangkat')]
+    catat(/yang kukenal 24 .*Surat sirah selesai 3 .*Al-Fatihah/.test(akun) && /Surat sirah selesai 1/.test(sini), 'akun berisi: dua pratinjau tampil', `${akun} | ${sini}`)
+    catat(await tombol('Pilih salah satu').isDisabled(), 'tidak ada pilihan bawaan')
+    await p.reload()
+    await p.locator('[data-pilihan=akun]').click()
+    await p.getByText('Progres di perangkat ini akan dihapus').waitFor()
+    await tombol('Pakai progres akun').click()
+    await p.locator('.dock').waitFor()
+    catat((await d.simpanan()).length === 0 && JSON.stringify([await kirim(sesi, '/api/mufradat/saya'), await kirim(sesi, '/api/sirah')]) === akunAwal, 'pilih akun: database tidak berubah, catatan perangkat dihapus')
+    await d.ctx.close()
+  }
+  {
+    const d = await perangkat('lama'), { p, tombol } = d
+    await belajar(d)
+    await d.masuk()
+    await p.setViewportSize({ width: 320, height: 640 })
+    await p.locator('[data-pilihan=perangkat]').click()
+    catat(await p.evaluate(() => document.documentElement.scrollWidth <= 320), 'layar pilihan muat di 320 px')
+    await p.setViewportSize({ width: 390, height: 844 })
+    await foto('5-pilih-perangkat')
+    await tombol('Pakai progres perangkat ini').click()
+    await p.locator('.mushaf').waitFor()
+    const [m, s] = [await kirim(sesi, '/api/mufradat/saya'), await kirim(sesi, '/api/sirah')]
+    catat(m.penempatan?.jumlah === 10 && !m.kata['k0|arti'] && s.selesai.join() === 'hijrah-1', 'pilih perangkat: progres akun diganti')
+    await d.ctx.close()
+    await lainnya.p.reload()
+    await lainnya.tombol(/^Hijrah.*1\//).waitFor()
+    await tidur(500)
+    catat((await kirim(sesi, '/api/sirah')).selesai.join() === 'hijrah-1', 'perangkat lain tidak mengirim balik progres yang sudah diganti')
+  }
+  catat(!galat.length, 'tanpa galat halaman')
+} catch (e) {
+  catat(false, 'alur terhenti', e.message.split('\n').slice(0, 4).join(' '))
+  await foto?.('galat').catch(() => {})
+} finally {
+  await browser.close()
+  process.kill(-server.pid)
+}
+console.log(`${hasil.filter(Boolean).length}/${hasil.length} lolos`)
+process.exit(hasil.every(Boolean) ? 0 : 1)

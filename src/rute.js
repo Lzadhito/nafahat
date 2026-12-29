@@ -1,4 +1,5 @@
 // Router hash sederhana: #/jalur/bagian. Tautan masuk (#t=…) ditangani di api.js sebelum router jalan.
+// Tanpa akun hanya Mufradat dan Sirah yang tampil, dengan Mufradat sebagai layar awal.
 // Aplikasi hanya untuk HP. Tiga tab untuk semua peran, satu per fitur utama: Matn (setoran), Mufradat, dan Sirah.
 // Tab keempat, Tilawah, hanya untuk ustadz dan admin selama isinya belum diperiksa.
 // Sisanya lembar layar penuh (tanpa tab): kerja fokus, arsip (Buku koreksi), dan pengelolaan (Kelola kelas).
@@ -72,12 +73,15 @@ export function lembar(j) {
 /** Tilawah dibuka untuk murid sesudah ustadz memeriksa judul, pertanyaan, dan pengelompokan ayatnya. */
 export const bolehTilawah = (peran) => peran.some((x) => x === 'admin' || x === 'ustadz')
 
-/** Tab bawah: satu per fitur utama. Peran hanya mengubah isi tab Matn dan menampilkan Tilawah. */
+/** Layar yang tetap butuh akun: kelas matn dan akun. Mufradat, Sirah, dan Tilawah terbuka tanpa masuk. */
+export const perluMasuk = (j) => !/^\/($|(kata|sirah|tilawah)(\/|$))/.test(j)
+
+/** Tab bawah: satu per fitur utama. `peran` null = tanpa akun. Peran hanya mengubah isi tab Matn dan menampilkan Tilawah. */
 export const tabUntuk = (peran) => [
-  { j: '/', t: t('Matn') },
+  ...(peran ? [{ j: '/', t: t('Matn') }] : []),
   { j: '/kata', t: t('Mufradat') },
   { j: '/sirah', t: t('Sirah') },
-  ...(bolehTilawah(peran) ? [{ j: '/tilawah', t: t('Tilawah') }] : []),
+  ...(peran && bolehTilawah(peran) ? [{ j: '/tilawah', t: t('Tilawah') }] : []),
 ]
 export const tabAktif = (j, tab) => (tab === '/' ? j === '/' : j === tab || j.startsWith(tab + '/'))
 

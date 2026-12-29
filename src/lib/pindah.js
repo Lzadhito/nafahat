@@ -1,0 +1,38 @@
+// Memindahkan progres yang dibuat tanpa akun ke akun yang baru saja masuk.
+import { createSignal } from 'solid-js'
+import { teksGalat } from '../bahasa/index.js'
+import { kirim, saya } from '../api.js'
+import { kirimTertunda, lepasMufradatTamu, mufradatTamu } from './mufradat/toko.js'
+import { lepasSirahTamu, sirahTamu } from './sirah/toko.js'
+import { pratinjau, ringkasanTamu } from './tamu.js'
+
+export const adaTamu = () => ['nafahat-mufradat-tamu', 'nafahat-sirah-'].some((k) => localStorage.getItem(k) !== null)
+
+const [beres, setBeres] = createSignal(0)
+const [ditunda, setDitunda] = createSignal(null) // orang yang memilih "Nanti saja"
+/** Orangnya sudah masuk, tetapi progres tanpa akun di perangkat ini belum dipindahkan atau dilepas. */
+export const perluPindah = () => { beres(); return !!saya() && ditunda() !== saya().id && adaTamu() }
+export const nantiSaja = () => setDitunda(saya().id)
+
+/** Kirim progres perangkat. null = sudah tersimpan di akun; selain itu { akun, perangkat }: dua pratinjau untuk dipilih. */
+export async function pindahkan(ganti = false) {
+  await kirimTertunda() // pelajaran akun ini yang belum terkirim ikut dihitung dalam pratinjaunya
+  const m = mufradatTamu(), s = sirahTamu()
+  const r = await kirim('/api/pindah', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mufradat: m, sirah: { selesai: s.selesai, waktu: s.waktu }, ganti }) })
+  const d = await r.json().catch(() => null)
+  if (r.status === 409 && d?.akun) {
+    const terakhir = [...m.riwayat.map((x) => x.waktu), ...Object.values(s.waktu ?? {})].sort().at(-1)
+    return { akun: d.akun, perangkat: pratinjau(ringkasanTamu(m), s.selesai, terakhir) }
+  }
+  if (!r.ok) throw new Error(teksGalat(d, r.status))
+  lepas(true)
+  return null
+}
+
+/** Hapus progres tanpa akun dari perangkat; `dipakai` bila sudah tersimpan di akun. */
+export function lepas(dipakai = false) {
+  lepasMufradatTamu()
+  lepasSirahTamu(dipakai)
+  setDitunda(null)
+  setBeres((n) => n + 1)
+}

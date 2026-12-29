@@ -7,8 +7,9 @@ import { ruteIstiqamah } from './istiqamah.js'
 import { ruteKoreksi } from './koreksi.js'
 import { ruteLatihan } from './latihan.js'
 import { ruteMatn } from './matn.js'
-import { ruteMufradat } from './mufradat.js'
+import { ruteIsiMufradat, ruteMufradat } from './mufradat.js'
 import { jalankanPengingat, rutePengingat } from './pengingat.js'
+import { rutePindah } from './pindah.js'
 import { rutePenugasan } from './penugasan.js'
 import { ruteRekaman } from './rekaman.js'
 import { ruteSirah } from './sirah.js'
@@ -16,7 +17,7 @@ import { ruteTilawah } from './tilawah.js'
 import { galat, json } from './util.js'
 
 /** Rute berurutan; tiap rute mengembalikan Response, atau null bila bukan miliknya. */
-const RUTE = [ruteSaya, ruteAdmin, ruteRekaman, ruteMatn, ruteCek, rutePenugasan, ruteBeranda, ruteKoreksi, ruteLatihan, rutePengingat, ruteMufradat, ruteSirah, ruteTilawah]
+const RUTE = [ruteSaya, ruteAdmin, ruteRekaman, ruteMatn, ruteCek, rutePenugasan, ruteBeranda, ruteKoreksi, ruteLatihan, rutePengingat, ruteMufradat, ruteSirah, ruteTilawah, rutePindah]
 
 export default {
   async fetch(request, env) {
@@ -42,6 +43,8 @@ async function api(request, env, url) {
   if (publik) return publik
   const istiqamah = await ruteIstiqamah(request, env, p)
   if (istiqamah) return istiqamah
+  const isi = await ruteIsiMufradat(request, env, p)
+  if (isi) return isi
   const orang = await siapa(request, env)
   if (!orang) return galat(401, 'Perlu masuk')
   for (const rute of RUTE) {

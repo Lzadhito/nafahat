@@ -205,8 +205,8 @@ try {
     await tombol(p, 'Logout').click()
     await p.getByText(/Assalamu/).waitFor({ state: 'detached' })
     await p.goto(`${ALAMAT}/`); await p.reload()
-    await p.getByText('belum disiapkan').waitFor()
-    catat(await p.getByText(/Assalamu/).count() === 0, 'Akun: Logout kembali ke layar masuk')
+    await tombol(p, 'Masuk').first().waitFor()
+    catat(await p.getByText(/Assalamu/).count() === 0, 'Akun: Logout kembali ke tampilan tanpa akun')
     await ctx.close()
   }
 } catch (e) {
