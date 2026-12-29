@@ -1,0 +1,260 @@
+{
+ "perjalanan": 19,
+ "surat": [
+  {
+   "id": "raja-1",
+   "nama": "Cincin perak",
+   "ar": "الخاتم",
+   "judul": "Surat untuk para raja",
+   "gambar": "surat",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Damai dengan Quraisy memberi ruang baru. Sepulang dari Hudaibiyah, Nabi ﷺ menulis surat kepada para raja dan penguasa, mengajak mereka kepada Islam.",
+     "hlm": 319,
+     "sampai": 320
+    },
+    {
+     "jenis": "s",
+     "teks": "Orang berkata bahwa para raja tidak membaca surat tanpa cap. Maka beliau membuat cincin perak berukir “Muhammad Rasulullah”. Anas berkata, “Seakan-akan aku masih melihat putihnya cincin itu di tangan beliau.”",
+     "hlm": 320,
+     "hadis": 65
+    },
+    {
+     "jenis": "s",
+     "teks": "Surat itu dikirim kepada Kisra di Persia, Kaisar di Romawi, Najasyi di Habasyah, dan para penguasa lain. Semuanya diajak kepada Allah.",
+     "hlm": 320,
+     "muslim": "1774"
+    },
+    {
+     "jenis": "q",
+     "teks": "Ayat ini tertulis dalam surat beliau kepada penguasa Ahli Kitab:",
+     "hlm": 325,
+     "hadis": 7,
+     "ayat": {
+      "ar": "قُلۡ يَٰٓأَهۡلَ ٱلۡكِتَٰبِ تَعَالَوۡاْ إِلَىٰ كَلِمَةٖ سَوَآءِۭ بَيۡنَنَا وَبَيۡنَكُمۡ أَلَّا نَعۡبُدَ إِلَّا ٱللَّهَ وَلَا نُشۡرِكَ بِهِۦ شَيۡـٔٗا وَلَا يَتَّخِذَ بَعۡضُنَا بَعۡضًا أَرۡبَابٗا مِّن دُونِ ٱللَّهِۚ فَإِن تَوَلَّوۡاْ فَقُولُواْ ٱشۡهَدُواْ بِأَنَّا مُسۡلِمُونَ",
+      "arti": "“Katakanlah (Muhammad), \"Wahai Ahli Kitab! Marilah (kita) menuju kepada satu kalimat (pegangan) yang sama antara kami dan kamu, bahwa kita tidak menyembah selain Allah dan kita tidak mempersekutukan-Nya dengan sesuatu pun, dan bahwa kita tidak menjadikan satu sama lain tuhan-tuhan selain Allah. Jika mereka berpaling maka katakanlah (kepada mereka), \"Saksikanlah, bahwa kami adalah orang Muslim.\"”",
+      "surah": 3,
+      "ayat": 64,
+      "nama": "Ali ‘Imran"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Heraklius, kaisar Romawi, ingin tahu tentang Nabi ﷺ. Siapa yang ditanyainya?",
+    "pilihan": [
+     "Seorang sahabat Nabi",
+     "Abu Sufyan, musuh beliau saat itu",
+     "Seorang pendeta Najran"
+    ],
+    "benar": 1,
+    "jawab": "Abu Sufyan sedang berdagang di Syam, dan ia tidak berani berdusta di depan kawan-kawannya."
+   },
+   "bawa": "Dari kota kecil di padang pasir, sebuah ajakan untuk seluruh dunia.",
+   "pelajaran": {
+    "teks": "Islam untuk seluruh manusia, bukan untuk satu bangsa.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 244,
+      "page": 237
+     }
+    ]
+   }
+  },
+  {
+   "id": "raja-2",
+   "nama": "Heraklius bertanya",
+   "ar": "هرقل",
+   "judul": "Pengakuan seorang lawan",
+   "gambar": "istana",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Heraklius memanggil Abu Sufyan ke hadapan para pembesarnya. Kawan-kawan Abu Sufyan disuruh berdiri di belakangnya. “Kalau ia berdusta, bantahlah dia.”",
+     "hlm": 325,
+     "hadis": 7
+    },
+    {
+     "jenis": "s",
+     "teks": "“Pernahkah kalian menuduhnya berdusta sebelum ini?” “Tidak.” “Apakah ia ingkar janji?” “Tidak.” “Pengikutnya bertambah atau berkurang?” “Bertambah.”",
+     "hlm": 326,
+     "hadis": 7
+    },
+    {
+     "jenis": "s",
+     "teks": "“Apa yang ia perintahkan?” “Sembahlah Allah saja, jangan menyekutukan-Nya. Ia menyuruh kami shalat, jujur, menjaga kehormatan, dan menyambung kekerabatan.”",
+     "hlm": 326,
+     "hadis": 7
+    },
+    {
+     "jenis": "s",
+     "teks": "Heraklius berkata, “Orang yang tidak berdusta kepada manusia tidak mungkin berdusta atas nama Allah. Andai aku di dekatnya, aku akan membasuh kedua kakinya.”",
+     "hlm": 326,
+     "hadis": 7
+    },
+    {
+     "jenis": "s",
+     "teks": "Setelah surat dibaca, ruangan itu gaduh. Heraklius tetap memilih kerajaannya. Abu Sufyan keluar dengan yakin bahwa Nabi ﷺ akan menang, sampai akhirnya ia sendiri masuk Islam.",
+     "hlm": 326,
+     "sampai": 327,
+     "hadis": 7
+    }
+   ],
+   "tebak": {
+    "tanya": "Apa yang dilakukan Kisra, raja Persia, dengan surat Nabi ﷺ?",
+    "pilihan": [
+     "Merobeknya",
+     "Menyimpannya di kotak gading",
+     "Membacanya sambil menangis"
+    ],
+    "benar": 0,
+    "jawab": "Ia merobeknya, dan kerajaannya pun tercerai-berai."
+   },
+   "bawa": "Ia tahu itu benar, tetapi tahtanya terasa terlalu berat untuk dilepas.",
+   "pelajaran": {
+    "teks": "Kejujuran dan menepati janji membuat lawan pun mengakui kebenaran.",
+    "hadis": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "raja-3",
+   "nama": "Kisra merobek surat",
+   "ar": "كسرى",
+   "judul": "Raja yang sombong",
+   "gambar": "istana",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Abdullah bin Hudzafah membawa surat untuk Kisra lewat penguasa Bahrain. Setelah membacanya, Kisra merobeknya. Nabi ﷺ berdoa agar mereka dicerai-beraikan.",
+     "hlm": 324,
+     "hadis": 4424
+    },
+    {
+     "jenis": "k",
+     "teks": "Kisra menyuruh gubernurnya di Yaman, Badzan, menangkap Nabi ﷺ. Dua utusan datang ke Madinah. Beliau memberi tahu mereka bahwa Kisra sudah dibunuh oleh anaknya sendiri.",
+     "hlm": 324
+    },
+    {
+     "jenis": "k",
+     "teks": "Kabar itu ternyata benar. Badzan dan orang-orang Persia di Yaman pun masuk Islam.",
+     "hlm": 325
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ bersabda:",
+     "hlm": 325,
+     "hadis": 3120,
+     "sabda": "“Kalau Kisra binasa, tidak ada lagi Kisra setelahnya. Demi Allah, harta simpanan mereka akan kalian belanjakan di jalan Allah.”"
+    }
+   ],
+   "tebak": {
+    "tanya": "Bagaimana Al-Muqauqis, penguasa Mesir, menjawab surat Nabi ﷺ?",
+    "pilihan": [
+     "Membunuh utusannya",
+     "Sopan dan mengirim hadiah, tetapi tidak masuk Islam",
+     "Langsung masuk Islam"
+    ],
+    "benar": 1,
+    "jawab": "Ia memuliakan utusan dan suratnya, tetapi tidak mengikuti isinya."
+   },
+   "bawa": "Surat bisa dirobek. Janji Allah tidak.",
+   "pelajaran": {
+    "teks": "Kesombongan menutup hati dari kebenaran dan meruntuhkan yang besar.",
+    "hadis": [
+     4424
+    ]
+   }
+  },
+  {
+   "id": "raja-4",
+   "nama": "Mesir, Habasyah, Bahrain",
+   "ar": "المقوقس",
+   "judul": "Bermacam jawaban",
+   "gambar": "surat",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Al-Muqauqis, penguasa Mesir, menyimpan surat itu dalam kotak gading. Ia mengirim hadiah, di antaranya Mariyah, yang kelak menjadi ibu dari Ibrahim, putra Nabi ﷺ. Tetapi ia tidak masuk Islam.",
+     "hlm": 323,
+     "sampai": 324
+    },
+    {
+     "jenis": "s",
+     "teks": "Najasyi yang dulu melindungi kaum Muhajirin wafat sebagai Muslim. Nabi ﷺ mengabarkannya pada hari itu juga, lalu menshalatkannya dari jauh bersama para sahabat.",
+     "hlm": 322,
+     "hadis": 1245
+    },
+    {
+     "jenis": "k",
+     "teks": "Al-Mundzir bin Sawa, penguasa Bahrain, menerima ajakan itu. Penguasa Yamamah meminta bagian kekuasaan, dan permintaannya ditolak.",
+     "hlm": 327,
+     "sampai": 328
+    },
+    {
+     "jenis": "k",
+     "teks": "Di Oman, Amr bin Al-Ash menemui dua bersaudara yang memerintah di sana, Jaifar dan Abd. Setelah beberapa hari berpikir, keduanya masuk Islam.",
+     "hlm": 329,
+     "sampai": 330
+    }
+   ],
+   "tebak": {
+    "tanya": "Dua tokoh besar Quraisy masuk Islam setelah Hudaibiyah. Siapa?",
+    "pilihan": [
+     "Khalid bin Al-Walid dan Amr bin Al-Ash",
+     "Abu Jahal dan Utbah",
+     "Abu Sufyan dan Hakim"
+    ],
+    "benar": 0,
+    "jawab": "Dua ahli siasat yang dulu memimpin perang melawan beliau."
+   },
+   "bawa": "Ajakannya satu. Jawabannya tergantung hati masing-masing.",
+   "pelajaran": {
+    "teks": "Sapalah orang dengan hormat ketika mengajak mereka kepada kebaikan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 244,
+      "page": 237
+     }
+    ]
+   }
+  },
+  {
+   "id": "raja-5",
+   "nama": "Khalid dan Amr",
+   "ar": "خالد وعمرو",
+   "judul": "Lawan yang menjadi pembela",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Khalid bin Al-Walid, Amr bin Al-Ash, dan Utsman bin Thalhah berangkat ke Madinah. Melihat mereka, Nabi ﷺ berkata, “Makkah telah melemparkan buah hatinya kepada kita.”",
+     "hlm": 318
+    },
+    {
+     "jenis": "s",
+     "teks": "Amr hendak berbai’at, lalu menarik tangannya. “Ada apa, Amr?” “Aku ingin mengajukan syarat: dosaku diampuni.” Nabi ﷺ menjawab:",
+     "hlm": 318,
+     "muslim": "121",
+     "sabda": "“Tidakkah kamu tahu bahwa Islam menghapus apa yang sebelumnya?”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Dulu Amr ingin sekali membunuh beliau. Setelah itu tidak ada yang lebih ia cintai. “Aku tidak sanggup menatapnya lama-lama, karena aku begitu memuliakannya.”",
+     "hlm": 318,
+     "muslim": "121"
+    }
+   ],
+   "bawa": "Masa lalu seburuk apa pun bisa ditutup dengan satu keputusan.",
+   "pelajaran": {
+    "teks": "Islam menghapus dosa yang sebelumnya. Tidak ada yang terlambat untuk bertobat.",
+    "muslim": [
+     "121"
+    ]
+   }
+  }
+ ]
+}

@@ -16,6 +16,11 @@ import RAJI from '../../../data/sirah/raji.json' with { type: 'json' }
 import KHANDAQ from '../../../data/sirah/khandaq.json' with { type: 'json' }
 import HUDAIBIYAH from '../../../data/sirah/hudaibiyah.json' with { type: 'json' }
 import MUSTHALIQ from '../../../data/sirah/musthaliq.json' with { type: 'json' }
+import RAJA from '../../../data/sirah/raja.json' with { type: 'json' }
+import KHAIBAR from '../../../data/sirah/khaibar.json' with { type: 'json' }
+import UMRAH from '../../../data/sirah/umrah.json' with { type: 'json' }
+import MUTAH from '../../../data/sirah/mutah.json' with { type: 'json' }
+import FATH from '../../../data/sirah/fath.json' with { type: 'json' }
 import KITAB_LAIN from '../../../data/sirah/kitab.json' with { type: 'json' }
 import KERANGKA from '../../../data/sirah/perjalanan.json' with { type: 'json' }
 import TERANG from '../../../data/sirah/terang.json' with { type: 'json' }
@@ -23,7 +28,7 @@ import WAHYU from '../../../data/sirah/wahyu.json' with { type: 'json' }
 
 export const BUKU = KERANGKA.buku
 export const BAGIAN = terjemahkan(KERANGKA.bagian)
-const SURAT = { arab: ARAB, muda: MUDA, wahyu: WAHYU, diam: DIAM, terang: TERANG, boikot: BOIKOT, luar: LUAR, isra: ISRA, aqabah: AQABAH, hijrah: HIJRAH, masyarakat: MASYARAKAT, badar: BADAR, jeda: JEDA, uhud: UHUD, raji: RAJI, khandaq: KHANDAQ, hudaibiyah: HUDAIBIYAH, musthaliq: MUSTHALIQ }
+const SURAT = { arab: ARAB, muda: MUDA, wahyu: WAHYU, diam: DIAM, terang: TERANG, boikot: BOIKOT, luar: LUAR, isra: ISRA, aqabah: AQABAH, hijrah: HIJRAH, masyarakat: MASYARAKAT, badar: BADAR, jeda: JEDA, uhud: UHUD, raji: RAJI, khandaq: KHANDAQ, hudaibiyah: HUDAIBIYAH, musthaliq: MUSTHALIQ, raja: RAJA, khaibar: KHAIBAR, umrah: UMRAH, mutah: MUTAH, fath: FATH }
 
 /** Perjalanan yang sudah berisi, urut buku: { no, id, judul, isi, daftar }. Yang belum punya `id` tampil "Segera hadir". */
 export const PERJALANAN = BAGIAN.flatMap((b) => b.perjalanan).filter((p) => p.id).map((p) => ({ ...p, daftar: terjemahkan(SURAT[p.id].surat) }))
