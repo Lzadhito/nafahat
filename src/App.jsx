@@ -1,10 +1,12 @@
 import { For, Match, onSettled, Show, Switch } from 'solid-js'
 import { galatMasuk, mulaiSesi, saya, setGalatMasuk, siap } from './api.js'
-import { bagianJalur, jalur, lembar, pergi, perluMasuk, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
+import { bagianJalur, BERANDA, jalur, lembar, pergi, perluMasuk, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
 import { perluPindah } from './lib/pindah.js'
 import { t } from './bahasa/index.js'
+import PasangAplikasi from './komponen/PasangAplikasi.jsx'
 import { TombolIstiqamah } from './komponen/Istiqamah.jsx'
 import Akun from './layar/Akun.jsx'
+import Beranda from './layar/Beranda.jsx'
 import Masuk from './layar/Masuk.jsx'
 import Mufradat, { AturMufradat } from './layar/Mufradat.jsx'
 import MufradatKenal from './layar/MufradatKenal.jsx'
@@ -57,6 +59,7 @@ export default function App() {
   onSettled(() => { mulaiSesi() })
   const tanpaAkun = () => { setGalatMasuk(null); if (perluMasuk(jalur())) pergi('/kata') }
   return (
+    <Show when={jalur() !== BERANDA} fallback={<Beranda />}>
     <Show when={siap()} fallback={<div class="p-8 text-center"><span class="loading loading-dots" /></div>}>
       <Show when={saya() || !(galatMasuk() || perluMasuk(jalur()))} fallback={<Masuk galat={galatMasuk()} tanpaAkun={tanpaAkun} />}>
         {/* Masuk, keluar, atau berganti akun memasang ulang layar, supaya isinya dimuat untuk pemilik yang baru. */}
@@ -65,7 +68,7 @@ export default function App() {
           <Show when={lembar(jalur())} fallback={
             <div class="mx-auto flex min-h-dvh max-w-xl flex-col pt-[max(.75rem,env(safe-area-inset-top))]">
               <header class="di-biru mb-3 flex items-center justify-between gap-2 px-4">
-                <h1 class="flex shrink-0 items-center gap-2"><img src="/ikon.svg" alt="" class="size-9" /><img src="/nafahat.svg" alt="Nafahat" class="h-5 brightness-0 invert" /></h1>
+                <h1 class="flex shrink-0 items-center gap-2"><img src="/nafahat-arab.svg" alt="Nafahat" class="-my-[3px] h-[42px] brightness-0 invert" /></h1>
                 <TombolIstiqamah />
                 <Show when={saya()} fallback={<button class="btn btn-sm btn-ghost rounded-full border border-white/55" onClick={() => pergi('/masuk')}>{t('Masuk')}</button>}>
                   <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-white/55" onClick={() => pergi('/akun')} aria-label={t('Akun dan pengaturan')}><span class="truncate">{saya()?.nama}</span> ⚙︎</button>
@@ -106,7 +109,9 @@ export default function App() {
           )}</Show>
         </Show>
         )}</Show>
+        <PasangAplikasi tampil={!perluPindah() && !lembar(jalur())} />
       </Show>
+    </Show>
     </Show>
   )
 }

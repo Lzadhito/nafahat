@@ -1,0 +1,10 @@
+{
+  "_asal": "Contoh di halaman depan. Arti per kata: Quran Foundation. Terjemahan: Kementerian Agama RI dan Saheeh International. Terjemahan lewat QuranEnc.com, tanpa diubah.",
+  "kata": {
+    "surah": 1,
+    "a": 6,
+    "ar": ["ٱهْدِنَا", "ٱلصِّرَٰطَ", "ٱلْمُسْتَقِيمَ"],
+    "arti": { "id": ["tunjukkan kami", "jalan", "lurus"], "en": ["Guide us", "(to) the path", "the straight"] },
+    "terjemah": { "id": "Tunjukilah kami jalan yang lurus,", "en": "Guide us to the straight path -" }
+  }
+}

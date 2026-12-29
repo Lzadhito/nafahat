@@ -13,12 +13,12 @@ export default function Sirah() {
   return (
     <div class="space-y-5">
       <Show when={kini()} fallback={
-        <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7"><h2 class="text-2xl">{t('Masa Makkah selesai')}</h2><p>{t('Semua surat sudah kamu buka. Kamu bisa membacanya lagi kapan saja.')}</p></div></div>
+        <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7"><h2 class="text-2xl">{t('Masa Makkah selesai')}</h2><p>{t('Semua kisah sudah kamu buka. Kamu bisa membacanya lagi kapan saja.')}</p></div></div>
       }>{(p) => (
         <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7">
           <h2 class="text-2xl">{p().judul}</h2>
           <p>{p().isi}</p>
-          <div class="flex items-center gap-3" role="img" aria-label={t('{dibuka} dari {jumlah} surat selesai', { dibuka: terbuka(p().id), jumlah: p().daftar.length })} data-kemajuan-sirah>
+          <div class="flex items-center gap-3" role="img" aria-label={t('{dibuka} dari {jumlah} kisah selesai', { dibuka: terbuka(p().id), jumlah: p().daftar.length })} data-kemajuan-sirah>
             <progress class="progress progress-primary flex-1" value={terbuka(p().id)} max={p().daftar.length} /><b>{terbuka(p().id)}/{p().daftar.length}</b>
           </div>
           <button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${p().id}`)}>{terbuka(p().id) ? t('Lanjut: {nama}', { nama: p().daftar[terbuka(p().id)].nama }) : t('Mulai perjalanan')}</button>

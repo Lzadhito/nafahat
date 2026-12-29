@@ -57,7 +57,7 @@ export default function SirahSurat(props) {
     catatHari('sirah') // membaca ulang juga dihitung
     pergi(peta)
   }
-  const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Kembali ke peta') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel surat ini'))
+  const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Kembali ke peta') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel kisah ini'))
   return (
     <Show when={siap()} fallback={<span class="loading loading-dots" />}>
       <Show when={!lama()}>

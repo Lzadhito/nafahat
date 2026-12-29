@@ -39,6 +39,10 @@ Uji e2e menghapus database lokal lalu mengisinya dengan orang contoh. Butuh Play
 
 Tab Sirah: 30 perjalanan mengikuti urutan Ar-Rahiq Al-Makhtum (`data/sirah/perjalanan.json`), perjalanan 1–10 (sampai akhir masa Makkah) sudah berisi 62 surat di `data/sirah/<id>.json`; perjalanan tanpa `id` tampil "Segera hadir". Menambah perjalanan: beri `id` dan daftar nama `surat` di `perjalanan.json`, tulis `data/sirah/<id>.json`, lalu daftarkan di `src/lib/sirah/isi.js`. Setiap surat memilih `gambar` dari `TENGARA` di `gambar.js`; hanya peta Hijrah yang geografis. Setiap adegan wajib punya `jenis` dan halaman buku; `s` wajib punya nomor hadis (al-Bukhari atau Muslim) dan `q` wajib punya ayat (dijaga `test/unit/sirah.test.js`). Teksnya ditulis ulang, bukan salinan buku, dan belum diperiksa ustadz. Gambar (`src/lib/sirah/gambar.js`) hanya memuat tempat dan benda. Uji alurnya: `pnpm build && pnpm test:sirah`. Spesifikasi: `openspec/changes/sirah/`.
 
+## Halaman depan
+
+`src/layar/Beranda.jsx` tampil di `/` untuk yang baru pertama kali datang lewat browser, dan selalu di `/#/tentang`. Yang sudah pernah membuka aplikasinya, punya sesi, atau memasangnya di HP langsung ke layar awal (`pengunjungBaru` di `src/rute.js`). Contoh ayat dan artinya ada di `data/beranda.json`, disalin dari sumber terbitan tanpa diubah (dijaga `test/unit/beranda.test.js`). Gambar pratinjau tautan: `public/bagikan.png`.
+
 ## Tanpa akun
 
 Masuk tidak wajib. Tanpa akun, Mufradat, Sirah, dan Tilawah terbuka dan progresnya disimpan di localStorage (`nafahat-mufradat-tamu`, `nafahat-sirah-`, `nafahat-tilawah-`; bentuk dan aturannya di `src/lib/tamu.js`). Sesudah masuk, `src/layar/Pindah.jsx` mengirimnya ke `POST /api/pindah` (`worker/pindah.js`): akun kosong langsung diisi, akun yang sudah berisi dijawab 409 beserta pratinjaunya dan baru diganti bila orangnya memilih progres perangkat. `orang.progres_versi` menandai penggantian itu, supaya perangkat lain tidak mengirim balik surat lama. Uji alurnya: `pnpm build && pnpm test:tamu`. Spesifikasi: `openspec/changes/tanpa-akun/`.
