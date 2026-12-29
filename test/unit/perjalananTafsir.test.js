@@ -52,10 +52,11 @@ describe('Kemajuan perjalanan tafsir', () => {
   it('segel dihitung berurutan; surat biasa tidak ikut', () => {
     expect(jumlahSegel(1, ['2:1', 'j1-1', 'j1-2', 'j1-4'])).toBe(2)
     expect(juzBerikut([]).no).toBe(1)
-    expect(juzBerikut(juz(1).daftar.map((s) => s.id))).toBeNull()
-    expect([juz(2), juz('x'), juz(undefined)]).toEqual([null, null, null])
+    expect(juzBerikut(juz(1).daftar.map((s) => s.id)).no).toBe(2)
+    expect(juzBerikut(SINGGAHAN.map((s) => s.id))).toBeNull()
+    expect([juz(30), juz('x'), juz(undefined)]).toEqual([null, null, null])
     expect(['j1-1', 'j1-10'].every(idSah)).toBe(true)
-    expect(['j1-11', 'j2-1', 'j1-0', 'j1'].some(idSah)).toBe(false)
+    expect(['j1-11', 'j30-1', 'j1-0', 'j1'].some(idSah)).toBe(false)
   })
   it('pilihan teracak tetap menunjuk jawaban yang sama', () => {
     for (const s of SINGGAHAN) for (const benih of ['', 'a', 'b']) { const q = soalSinggahan(s, benih), p = q.pilihan.find((x) => x.jawab === q.benar); expect(p).toMatchObject(urai(s.soal.pilihan[s.soal.benar])) }

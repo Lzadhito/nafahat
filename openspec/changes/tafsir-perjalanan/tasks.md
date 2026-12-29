@@ -4,4 +4,5 @@
 - [x] 2. Jalan juz, peta singgahan, singgahan, dan pengulangan; verifikasi `pnpm test:tilawah`
 - [x] 3. Progres singgahan tersimpan di `tilawah_surat`; verifikasi `test/worker/tilawah.test.js`
 - [x] 4. Gambar bergerak untuk tiap singgahan; verifikasi `test/unit/perjalananTafsir.test.js` dan `pnpm test:tilawah`
-- [ ] 5. Juz 2 dan seterusnya
+- [x] 5. Juz 2: isi, gambar, dan alurnya; verifikasi `pnpm test:tilawah`
+- [ ] 6. Juz 3 dan seterusnya

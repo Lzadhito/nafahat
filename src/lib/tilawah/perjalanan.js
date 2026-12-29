@@ -2,9 +2,10 @@
 // Menambah juz: tulis data/tafsir/juz<n>.json, lalu daftarkan di ISI.
 import { getJuzMeta } from 'quran-meta/hafs'
 import JUZ1 from '../../../data/tafsir/juz1.json' with { type: 'json' }
+import JUZ2 from '../../../data/tafsir/juz2.json' with { type: 'json' }
 import { acakBerbenih, kocok } from '../mufradat/pelajaran.js'
 
-const ISI = { 1: JUZ1 }
+const ISI = { 1: JUZ1, 2: JUZ2 }
 export const MAKS_ULANG = 3 // soal lama sekali duduk [Asumsi]
 
 /** 30 juz: { no, dari: [surah, ayat], sampai: [surah, ayat], daftar }. `daftar` kosong bila isinya belum ditulis. */
