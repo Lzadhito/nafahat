@@ -81,14 +81,14 @@ export default function Beranda() {
       <div class="di-biru pb-7">
         <header class="beranda-lebar flex items-center gap-2 pt-[max(.75rem,env(safe-area-inset-top))]">
           <img src="/nafahat-arab.svg" alt="Nafahat" class="mr-auto h-[42px]" />
-          <button type="button" class="btn btn-ghost btn-sm min-h-11" lang={lain.k} onClick={() => gantiBahasa(lain.k)}>{lain.t}</button>
-          <Show when={!saya()}><a class="btn btn-sm btn-ghost min-h-11 rounded-full border border-primary/45" href="#/masuk">{t('Masuk')}</a></Show>
+          <button type="button" class="btn btn-sm min-h-11 rounded-full" lang={lain.k} onClick={() => gantiBahasa(lain.k)}>{lain.t}</button>
+          <Show when={!saya()}><a class="btn btn-sm min-h-11 rounded-full" href="#/masuk">{t('Masuk')}</a></Show>
         </header>
         <main class="beranda-lebar grid items-end gap-x-12 gap-y-10 pt-10 lg:grid-cols-[1fr_1.05fr] lg:pt-16">
           <div class="space-y-5 lg:self-center lg:pb-16">
             <h1 class="beranda-judul">{t('Belajar Islam secara perlahan')}</h1>
             <p class="max-w-[46ch] text-lg">{t("Ikuti perjalanan hidup Rasulullah ﷺ, satu kisah pendek setiap kali. Lalu pahami Al-Qur'an, satu kata setiap kali. Sedikit setiap hari, tanpa terburu-buru.")}</p>
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-3"><a class="btn btn-lg text-primary" href="#/sirah">{t('Mulai dari Sirah')}</a><a class="btn btn-ghost btn-lg border border-primary/45" href="#/kata">{t('Belajar bahasa Arab')}</a></div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-3"><a class="btn btn-primary btn-lg" href="#/sirah">{t('Mulai dari Sirah')}</a><a class="btn btn-lg" href="#/kata">{t('Belajar bahasa Arab')}</a></div>
             <p class="font-bold">{t('Gratis, tanpa perlu akun.')}</p>
           </div>
           <AmplopSirah />
@@ -100,13 +100,13 @@ export default function Beranda() {
             <Teks judul={t('Sirah, kisah demi kisah')}>{t('{perjalanan} perjalanan masa Makkah berisi {kisah} kisah pendek sudah bisa dibuka, dari Arab sebelum Islam sampai Hijrah. Setiap adegan mencantumkan sumbernya. Masa Madinah segera hadir.', { perjalanan: PERJALANAN.length, kisah: PERJALANAN.reduce((n, p) => n + p.daftar.length, 0) })}</Teks>
             <ul class="grid gap-4 sm:grid-cols-3">
               <For each={CONTOH}>{({ p, no }) => (
-                <li><a class="card h-full overflow-hidden bg-base-200" href={`#/sirah/${p.id}`}>
+                <li><a class="card h-full overflow-hidden bg-(--biru-muda)" href={`#/sirah/${p.id}`}>
                   <div class="sirah-warna" innerHTML={pemandangan(p.id, no, p.daftar[no - 1].gambar)} />
                   <span class="p-4"><b class="text-lg">{p.judul}</b><span class="mt-1 block">{p.isi}</span></span>
                 </a></li>
               )}</For>
             </ul>
-            <a class="btn" href="#/sirah">{t('Lihat semua perjalanan')}</a>
+            <a class="btn btn-secondary" href="#/sirah">{t('Lihat semua perjalanan')}</a>
         </section>
 
         <section class="bg-base-300"><div class="beranda-lebar beranda-bagian grid items-center gap-x-14 gap-y-8 lg:grid-cols-2">

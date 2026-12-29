@@ -103,8 +103,19 @@ try {
     await p.goto(`${ALAMAT}/`)
     await p.locator('[data-beranda]').waitFor()
     await foto('0-beranda')
+    // Setiap tombol berlatar warna yang jelas berbeda dari latar di belakangnya (jarak RGB), sebelum dan sesudah soal dijawab.
+    const samar = () => p.evaluate(() => {
+      const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+      const rgba = (el) => { c.clearRect(0, 0, 1, 1); c.fillStyle = getComputedStyle(el).backgroundColor; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data] }
+      const latar = (el) => { for (let x = el.parentElement; x; x = x.parentElement) { const w = rgba(x); if (w[3] > 250) return w } return [255, 255, 255, 255] }
+      return [...document.querySelectorAll('[data-beranda] :is(.btn, a.card)')].flatMap((el) => { const w = rgba(el), l = latar(el), j = Math.hypot(w[0] - l[0], w[1] - l[1], w[2] - l[2]); return w[3] > 250 && j >= 20 ? [] : [`${el.innerText.slice(0, 30)} (${w} di atas ${l})`] })
+    })
+    const samarAwal = await samar()
     await p.locator('[data-contoh-soal] .pilihan').nth(1).click()
     await p.getByText('Benar! Kamu baru saja').waitFor()
+    await tidur(400) // warna tombol berganti dengan transisi
+    const samarSemua = [...samarAwal, ...await samar()]
+    catat(!samarSemua.length, 'halaman depan: latar semua tombol berbeda dari latar halaman', samarSemua.join(', '))
     catat(await p.locator('footer').innerText().then((x) => x.includes('Lzadhito™')), 'pengunjung baru: halaman depan, contoh soal bisa dijawab, kaki halaman Lzadhito™')
     await p.setViewportSize({ width: 320, height: 640 })
     catat(await p.evaluate(() => Math.max(...[...document.querySelectorAll('[data-beranda] :is(a, button, p, h1, h2)')].map((e) => e.getBoundingClientRect().right)) <= 320), 'halaman depan muat di 320 px')
