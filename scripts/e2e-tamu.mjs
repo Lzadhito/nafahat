@@ -75,6 +75,10 @@ async function belajar({ p, tombol }) {
   for (const a of surat.adegan.slice(0, -1)) { await p.getByText(a.teks, { exact: true }).waitFor(); await tombol('Lanjut', { exact: true }).click() }
   if (surat.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(surat.tebak.pilihan[0]).click() }
   await tombol('Segel kisah ini').click()
+  await p.getByText(surat.pelajaran.teks, { exact: true }).waitFor()
+  await tombol('+ Apa yang ingin kamu amalkan?').click()
+  await p.getByRole('textbox').fill(`Catatan ${surat.id}`)
+  await tombol('Kembali ke peta').click()
   await tombol(/^Menuju|^Buka kisah/).first().waitFor()
   await p.goto(`${ALAMAT}/#/tilawah/1/1-7/1`)
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('nafahat-tilawah-') ?? '{}').buka?.length)
@@ -202,6 +206,7 @@ try {
     const [m, s, f] = [await kirim(sesi, '/api/mufradat/saya'), await kirim(sesi, '/api/sirah'), await kirim(sesi, '/api/tilawah')]
     catat(f.buka.join() === '1:1' && m.penempatan?.jumlah === 10 && m.profil && m.istiqamah === 1 && s.selesai.join() === 'hijrah-1', 'akun kosong: progres pindah ke database tanpa ditanya')
     catat((await d.simpanan()).length === 0, 'sesudah pindah: catatan tanpa akun dihapus dari perangkat')
+    catat(await p.evaluate(() => Object.keys(localStorage).some((k) => k.startsWith('nafahat-sirah-') && JSON.parse(localStorage.getItem(k)).catatan?.['hijrah-1'] === 'Catatan hijrah-1')), 'sesudah pindah: catatan amalan ikut ke akun')
     await p.goto(`${ALAMAT}/#/akun`)
     await tombol('Logout').click()
     await p.getByText('Seluruh sirah').waitFor()
