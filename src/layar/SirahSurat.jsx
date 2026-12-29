@@ -5,6 +5,7 @@ import { bunyikan } from '../lib/bunyi.js'
 import { pemandangan } from '../lib/sirah/gambar.js'
 import { JENIS, perjalanan, rujukan } from '../lib/sirah/isi.js'
 import { keadaan, muatSirah, segel, simpanTebakan, terbuka } from '../lib/sirah/toko.js'
+import { catatHari } from '../lib/belajar.js'
 
 function Adegan(props) {
   const a = props.a
@@ -53,6 +54,7 @@ export default function SirahSurat(props) {
   function lanjut() {
     if (hal() < jumlah() - 1) return pindah(hal() + 1)
     if (!lama()) { segel(id, no); bunyikan('selesai') }
+    catatHari('sirah') // membaca ulang juga dihitung
     pergi(peta)
   }
   const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Kembali ke peta') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel surat ini'))

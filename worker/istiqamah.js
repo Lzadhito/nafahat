@@ -1,7 +1,7 @@
-// Hari belajar untuk Istiqamah (aplikasi habit): tanggal ada pelajaran mufradat dan tanggal ada surat sirah yang selesai.
+// Hari belajar untuk Istiqamah (aplikasi habit): tanggal ada pelajaran mufradat dan tanggal ada surat sirah yang selesai (termasuk dibaca ulang).
 // Pemanggil masuk di Istiqamah, bukan di sini. Tokennya diperiksa ke Supabase Istiqamah, lalu email Google-nya dicocokkan dengan orang.email.
 import { tambahHari, tanggalLokal } from '../src/lib/waktu.js'
-import { galat, json } from './util.js'
+import { galat, json, sekarang } from './util.js'
 
 // Nilai publik: sama dengan yang ikut di aplikasi Istiqamah. Bisa diganti lewat env dengan nama yang sama.
 const URL_BAWAAN = 'https://mpisiqsvlxicfmwvffop.supabase.co'
@@ -26,14 +26,17 @@ const tanggalSah = (t) => /^\d{4}-\d{2}-\d{2}$/.test(t ?? '') && !Number.isNaN(D
 export async function hariBelajar(env, email, sejak) {
   const o = await env.UTAMA.prepare('SELECT id, zona FROM orang WHERE email = ? AND aktif = 1').bind(email).first()
   if (!o) return { arabic: [], sirah: [] }
+  // Istiqamah mengambil hari belajar orang ini: aplikasinya sudah tersambung.
+  await env.UTAMA.prepare('UPDATE orang SET istiqamah_sinkron = ? WHERE id = ?').bind(sekarang(), o.id).run()
   const mulai = tanggalSah(sejak) ? sejak : '0001-01-01'
-  const [kata, surat] = await env.UTAMA.batch([
+  const [kata, surat, ulang] = await env.UTAMA.batch([
     env.UTAMA.prepare("SELECT DISTINCT tanggal FROM mufradat_riwayat WHERE orang_id = ? AND tanggal >= ? AND jenis IN ('pelajaran', 'murajaah') ORDER BY tanggal").bind(o.id, mulai),
     // `waktu` instan UTC: ambil sehari lebih awal, lalu saring menurut tanggal lokal.
     env.UTAMA.prepare('SELECT waktu FROM sirah_surat WHERE orang_id = ? AND waktu >= ? ORDER BY waktu').bind(o.id, tambahHari(mulai, -1)),
+    env.UTAMA.prepare("SELECT tanggal FROM hari_belajar WHERE orang_id = ? AND jenis = 'sirah' AND tanggal >= ?").bind(o.id, mulai),
   ])
-  const sirah = new Set(surat.results.map((r) => tanggalLokal(r.waktu, o.zona)).filter((t) => t >= mulai))
-  return { arabic: kata.results.map((r) => r.tanggal), sirah: [...sirah] }
+  const sirah = new Set([...surat.results.map((r) => tanggalLokal(r.waktu, o.zona)), ...ulang.results.map((r) => r.tanggal)].filter((t) => t >= mulai))
+  return { arabic: kata.results.map((r) => r.tanggal), sirah: [...sirah].sort() }
 }
 
 /** GET /api/istiqamah?since=YYYY-MM-DD. Null bila bukan rute ini. */

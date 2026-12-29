@@ -14,7 +14,7 @@ function Pilihan(props) {
   const baris = () => [
     [t('Kata yang kukenal'), d().kata],
     [t('Pelajaran yang selesai'), d().pelajaran],
-    [t('Istiqamah'), t('{n} hari', { n: d().istiqamah })],
+    [t('Hari beruntun bahasa Arab'), t('{n} hari', { n: d().istiqamah })],
     [t('Surat sirah selesai'), d().sirah],
     [t('Surat tafsir dibuka'), d().tafsir],
   ]

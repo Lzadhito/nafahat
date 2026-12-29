@@ -1,4 +1,5 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
+import { KartuIstiqamah } from '../komponen/Istiqamah.jsx'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
 import { PENA, petaSirah } from '../lib/sirah/gambar.js'
@@ -107,6 +108,7 @@ export default function SirahPeta(props) {
             <For each={SURAT}>{(s) => <li class="flex items-center gap-3"><span class="sirah-segel shrink-0" lang="ar" aria-hidden="true">{s.ar}</span><span><b>{s.judul}.</b> {s.bawa}</span></li>}</For>
           </ol>
           <Show when={lanjutan} fallback={<p><b>{t('Masa Makkah selesai.')}</b> {t('Berikutnya di buku: Membangun masyarakat baru. Masa Madinah segera hadir.')}</p>}>{(l) => <button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${l().id}`)}>{t('Perjalanan berikutnya: {judul}', { judul: l().judul })}</button>}</Show>
+          <KartuIstiqamah judul={t('Lanjutkan besok, insya Allah')} isi={t('Istiqamah mencentang hari belajar sirahmu otomatis, bersama kebiasaan harianmu yang lain.')} sinkron />
         </section>
       </Show>
       <div class="sirah-peta" ref={(el) => { peta = el }}>

@@ -7,6 +7,7 @@ import { catatTamu, ringkasanTamu, TAMU_KOSONG } from '../tamu.js'
 import { istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk, ATURAN_MUFRADAT } from './jadwal.js'
 import { AL_FATIHAH } from './jalur.js'
 import { tanggalLokal } from '../waktu.js'
+import { catatHari } from '../belajar.js'
 
 // Naikkan EJAAN bila isi data surah dari server berubah: cache perangkat dan cache HTTP lama tidak dipakai lagi.
 const EJAAN = 3 // 3: kata disertai uraian imbuhan + kata inti
@@ -101,6 +102,7 @@ function terapkanLokal(r, x, zona) {
 /** Simpan hasil pelajaran/murajaah: antre di perangkat, terapkan lokal, lalu kirim. */
 export function catatSelesai(isi, zona) {
   const x = { kunci: crypto.randomUUID().replace(/-/g, ''), waktu: new Date().toISOString(), ...isi }
+  catatHari('arab')
   if (!saya()) { simpanTamu(catatTamu(mufradatTamu(), x)); return }
   tulis([...baca(), x])
   if (ringkasan()) pasang(terapkanLokal(ringkasan(), x, zona), pemilik())

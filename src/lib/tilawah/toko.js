@@ -2,6 +2,7 @@
 import { createSignal } from 'solid-js'
 import { api, saya } from '../../api.js'
 import { berikut, cocok, idSurat } from './isi.js'
+import { catatHari } from '../belajar.js'
 
 const kunci = () => `nafahat-tilawah-${saya()?.id ?? ''}`
 const KOSONG = { pilih: null, buka: [] }
@@ -63,6 +64,7 @@ export async function muatTilawah({ maju = false } = {}) {
 }
 
 export function bukaSurat(id) {
+  catatHari('tafsir') // membaca ulang juga dihitung
   const k = baca()
   if (k.buka.includes(id)) return
   simpan({ ...k, buka: [...k.buka, id], ...(!saya() && { waktu: { ...k.waktu, [id]: new Date().toISOString() } }) })
