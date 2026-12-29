@@ -5,7 +5,8 @@ import { t } from '../bahasa/index.js'
 import { PENA, petaSirah } from '../lib/sirah/gambar.js'
 import { siapkanKanvas } from '../lib/sirah/kanvas.js'
 import { PERJALANAN, perjalanan } from '../lib/sirah/isi.js'
-import { ambilBaru, keadaan, muatSirah, terbuka } from '../lib/sirah/toko.js'
+import { ambilBaru, cukup, keadaan, muatSirah, terbuka } from '../lib/sirah/toko.js'
+import { SirahCukup } from './SirahCukup.jsx'
 
 function Amplop(props) {
   return (
@@ -107,7 +108,11 @@ export default function SirahPeta(props) {
           <ol class="space-y-3">
             <For each={SURAT}>{(s) => <li class="flex items-center gap-3"><span class="sirah-segel shrink-0" lang="ar" aria-hidden="true">{s.ar}</span><span><b>{s.judul}.</b> {s.bawa}<Show when={keadaan().catatan[s.id]}>{(c) => <span class="mt-1 block text-sm break-words opacity-70">{t('Catatanmu: {catatan}', { catatan: c() })}</span>}</Show></span></li>}</For>
           </ol>
-          <Show when={lanjutan} fallback={<p><b>{t('Masa Makkah selesai.')}</b> {t('Berikutnya di buku: Membangun masyarakat baru. Masa Madinah segera hadir.')}</p>}>{(l) => <button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${l().id}`)}>{t('Perjalanan berikutnya: {judul}', { judul: l().judul })}</button>}</Show>
+          <Show when={lanjutan} fallback={<p><b>{t('Masa Makkah selesai.')}</b> {t('Berikutnya di buku: Membangun masyarakat baru. Masa Madinah segera hadir.')}</p>}>{(l) => (
+            <Show when={cukup() && terbuka(l().id) < l().daftar.length} fallback={<button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${l().id}`)}>{t('Perjalanan berikutnya: {judul}', { judul: l().judul })}</button>}>
+              <div class="card bg-secondary p-4"><SirahCukup perjalanan nama={l().judul} lanjut={() => pergi(`/sirah/${l().id}/${terbuka(l().id) + 1}`)} /></div>
+            </Show>
+          )}</Show>
           <KartuIstiqamah judul={t('Lanjutkan besok, insya Allah')} isi={t('Istiqamah mencentang hari belajar sirahmu otomatis, bersama kebiasaan harianmu yang lain.')} sinkron />
         </section>
       </Show>
@@ -120,16 +125,20 @@ export default function SirahPeta(props) {
         <Show when={gambar.hias}>{(h) => <div class="sirah-hias" innerHTML={h()} />}</Show>
         <div class="sirah-pena" innerHTML={PENA} ref={(el) => { pena = el }} />
         <For each={SURAT}>{(s, i) => (
-          <button class={`sirah-henti ${keadaanHenti(i())} ${capBaru() === i() ? 'cap' : ''}`} style={{ left: `${titik[i()].x / 4}%`, top: `${(titik[i()].y / tinggi) * 100}%` }} disabled={keadaanHenti(i()) === 'kunci'} aria-label={LABEL(s.nama, keadaanHenti(i()))} onClick={() => pergi(`/sirah/${id}/${i() + 1}`)}>
+          <button class={`sirah-henti ${keadaanHenti(i())} ${capBaru() === i() ? 'cap' : ''} ${cukup() ? 'tenang' : ''}`} style={{ left: `${titik[i()].x / 4}%`, top: `${(titik[i()].y / tinggi) * 100}%` }} disabled={keadaanHenti(i()) === 'kunci'} aria-label={LABEL(s.nama, keadaanHenti(i()))} onClick={() => pergi(`/sirah/${id}/${i() + 1}`)}>
             <span class="ik"><Show when={keadaanHenti(i()) === 'usai'} fallback={<Amplop siap={keadaanHenti(i()) === 'siap'} />}><span class="sirah-segel" lang="ar">{s.ar}</span></Show></span>
             <span class="nm">{s.nama}</span>
           </button>
         )}</For>
       </div>
       <div class="sirah-bawah">
-        <button class="btn w-full" disabled={menuju() != null} onClick={() => pergi(terbuka(id) === N ? '/sirah' : `/sirah/${id}/${terbuka(id) + 1}`)}>
-          {menuju() != null ? t('Menuju {nama} …', { nama: SURAT[menuju()].nama }) : terbuka(id) === N ? t('Lihat seluruh sirah') : t('Buka kisah: {nama}', { nama: SURAT[terbuka(id)].nama })}
-        </button>
+        <Show when={cukup() && menuju() == null && terbuka(id) < N} fallback={
+          <button class="btn w-full" disabled={menuju() != null} onClick={() => pergi(terbuka(id) === N ? '/sirah' : `/sirah/${id}/${terbuka(id) + 1}`)}>
+            {menuju() != null ? t('Menuju {nama} …', { nama: SURAT[menuju()].nama }) : terbuka(id) === N ? t('Lihat seluruh sirah') : t('Buka kisah: {nama}', { nama: SURAT[terbuka(id)].nama })}
+          </button>
+        }>
+          <SirahCukup nama={SURAT[terbuka(id)].nama} lanjut={() => pergi(`/sirah/${id}/${terbuka(id) + 1}`)} />
+        </Show>
       </div>
     </div>
   )

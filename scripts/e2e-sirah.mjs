@@ -60,9 +60,23 @@ try {
   await tombol('Buka kisah: Keluar Makkah').waitFor()
   catat(true, 'tautan ke surat yang belum terbuka kembali ke peta')
 
+  // Sesudah kisah baru hari ini, peta mengajak berhenti; melanjutkan lewat "Lanjut membaca".
+  const buka = (nama) => tombol(`Buka kisah: ${nama}`).or(tombol('Lanjut membaca')).click()
   for (const [i, s] of SURAT.entries()) {
-    if (i === 1) await p.emulateMedia({ reducedMotion: 'reduce' }) // surat pertama dengan gerakan, sisanya tanpa
-    await tombol(`Buka kisah: ${s.nama}`).click()
+    if (i === 1) {
+      await p.emulateMedia({ reducedMotion: 'reduce' }) // surat pertama dengan gerakan, sisanya tanpa
+      await p.getByText('Cukup untuk hari ini').waitFor()
+      await foto('4b-cukup')
+      await tombol('Kenapa?').click()
+      await p.getByRole('link', { name: 'Muslim 783' }).waitFor()
+      await foto('4c-kenapa')
+      await p.locator('dialog').getByRole('button', { name: 'Tutup' }).last().click()
+      await tombol('Selesai').click()
+      await p.getByText('Seluruh sirah').waitFor()
+      catat(await p.locator('[data-cukup]').count() === 1, 'sesudah satu kisah: cukup untuk hari ini, di peta dan di tab Sirah')
+      await tombol(/^Hijrah/).click()
+    }
+    await buka(s.nama)
     await p.locator('h2', { hasText: s.judul }).waitFor()
     if (i === 0) await p.locator('.sirah-amplop').waitFor({ state: 'hidden' })
     if (i > 0 && !(await p.locator('[data-hasil-tebakan]').isVisible())) catat(false, `hasil tebakan tidak tampil di surat ${i + 1}`)
@@ -91,7 +105,7 @@ try {
     }
     await tombol('Kembali ke peta').click()
     if (i === 0) { await tombol(/^Menuju Darun Nadwah/).waitFor(); await foto('4-jalan-digores') }
-    if (i === 5) { await tombol('Buka kisah: Jalur pesisir').waitFor(); await foto('5-peta-tengah') }
+    if (i === 5) { await p.getByText('Kisah berikutnya: Jalur pesisir').waitFor(); await foto('5-peta-tengah') }
   }
   await p.locator('[data-tamat-sirah]').waitFor()
   catat(true, '9 surat dibaca sampai tamat')
@@ -115,23 +129,50 @@ try {
   }
   await foto('7-sumber')
 
+  // Makna dan tafsir ayat di atas kisah, lalu ke Tafsir dan kembali ke adegan yang sama.
+  await p.setViewportSize({ width: 390, height: 844 })
+  const kartu = { surah: 9, a: 108, p: 4, ar: 'أَبَدٗا', arti: 'selama-lamanya', terjemah: null, kata: [], akar: null, lema: null, jumlah: 0, u: [], mirip: [], contoh: [], kurang: false }
+  await p.route('**/api/mufradat/kartu/**', (r) => r.fulfill({ json: kartu }))
+  await p.goto(`${ALAMAT}/#/sirah/hijrah/8`)
+  await p.getByText(SURAT[7].adegan[0].teks).waitFor()
+  for (let i = 1; i < SURAT[7].adegan.length; i++) await tombol(/^Lanjut$/).click()
+  await tombol('Makna dan tafsir').click()
+  await p.locator('[data-ayat-sirah="9:108"]').waitFor()
+  await foto('10-makna-dan-tafsir')
+  catat(await p.locator('.kata-ketuk').count() === 23 && await p.locator('.kata-ketuk.dikutip').count() === 7, 'ayat tampil utuh, bagian yang dikutip ditandai')
+  catat(await p.getByText('Nur Fajri Romadhon').count() === 1, 'kutipan Tafsīr Ijmāliyy ikut tampil')
+  await p.locator('[data-kata="9:108:4"]').click()
+  await p.getByText('selama-lamanya', { exact: true }).waitFor()
+  await foto('11-kartu-kata')
+  await tombol('Tutup kartu kata').click()
+  catat(await p.locator('[data-ayat-sirah]').isVisible(), 'menutup Kartu Kata kembali ke lembar ayat')
+  catat(!(await p.evaluate(() => Object.entries(localStorage).some(([k, v]) => k.startsWith('nafahat-tilawah') && v.includes('9:107')))), 'membuka lembar tidak menandai surat tafsir')
+  await p.setViewportSize({ width: 320, height: 640 })
+  catat(await p.evaluate(() => { const m = document.querySelector('.modal[open] .modal-box'); return m.scrollWidth <= m.clientWidth }), 'lembar ayat muat di 320 px')
+  await p.setViewportSize({ width: 390, height: 844 })
+  await tombol('Baca bersama ayat sekitarnya di Tafsir').click()
+  await p.locator('[data-ayat="9:108"]').waitFor()
+  await tombol('Kembali ke kisah').click()
+  await p.getByText(SURAT[7].adegan.at(-1).teks, { exact: true }).waitFor()
+  catat(true, 'dari Tafsir kembali ke adegan yang sama')
+
   // Perjalanan lain: baca satu sampai tamat lewat tombol, lalu buka semua peta dan surat di dua ukuran layar.
   await p.setViewportSize({ width: 390, height: 844 })
   const satu = PERJALANAN[3]
   await p.goto(`${ALAMAT}/#/sirah/${satu.id}`)
   for (const s of satu.daftar) {
-    await tombol(`Buka kisah: ${s.nama}`).click()
+    await buka(s.nama)
     for (const a of s.adegan) { await p.getByText(a.teks, { exact: true }).waitFor(); if (a !== s.adegan.at(-1)) await tombol(/^Lanjut$/).click() }
     if (s.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(s.tebak.pilihan[s.tebak.benar]).click() }
     await tombol('Segel kisah ini').click()
     await tombol('Kembali ke peta').click()
   }
-  await tombol(`Perjalanan berikutnya: ${PERJALANAN[4].judul}`).waitFor()
+  await p.getByText(`Perjalanan berikutnya: ${PERJALANAN[4].judul}`).waitFor()
   catat(true, `${satu.judul}: dibaca sampai tamat, lalu ditawari perjalanan berikutnya`)
   await foto('8-tamat-lain')
   await p.goto(`${ALAMAT}/#/sirah`)
-  await tombol(`Buka kisah: ${PERJALANAN[4].daftar[0].nama}`).or(tombol('Mulai perjalanan')).waitFor()
-  catat(await p.locator('.amplop h2').innerText() === PERJALANAN[4].judul, 'tab Sirah mengajak ke perjalanan sesudahnya')
+  await tombol('Lanjut membaca').waitFor()
+  catat(await p.locator('.amplop h2').first().innerText() === PERJALANAN[4].judul, 'tab Sirah mengajak ke perjalanan sesudahnya')
   await foto('9-sirah-berjalan')
 
   await p.evaluate((selesai) => fetch('/api/sirah', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${localStorage.getItem('nafahat-sesi')}` }, body: JSON.stringify({ selesai }) }), PERJALANAN.flatMap((x) => x.daftar.map((s) => s.id)))
@@ -160,6 +201,27 @@ try {
     }
   }
   catat(!melebar.length, 'semua peta, surat, dan adegan muat di 390 dan 320 px', melebar.join(', '))
+
+  // Nama yang bisa diketuk dan baris tahun.
+  await p.setViewportSize({ width: 390, height: 844 })
+  await p.goto(`${ALAMAT}/#/sirah/terang/5`)
+  await p.locator('[data-waktu]').waitFor()
+  catat((await p.locator('[data-waktu]').innerText()).includes('tahun ke-4 kenabian'), 'baris tahun tampil di bawah judul')
+  for (let i = 0; i < 8 && !(await tombol(/^Bilal$/).count()); i++) await tombol(/^Lanjut$/).click()
+  await foto('nama-1-adegan')
+  await tombol(/^Bilal$/).click()
+  const lembar = p.locator('[data-kartu-orang]')
+  await lembar.waitFor()
+  catat((await lembar.innerText()).includes('Bilal bin Rabah') && await lembar.locator('[data-kelak]').count() === 1, 'ketuk nama: kartunya terbuka, lengkap karena semua kisahnya sudah disegel')
+  await foto('nama-2-kartu')
+  await tombol('Lanjut membaca').click()
+  await lembar.waitFor({ state: 'detached' })
+  await tombol(/^Bilal$/).click()
+  await lembar.getByRole('link').first().click()
+  await p.waitForURL(/#\/sirah\/diam\/2$/)
+  await p.locator('h2', { hasText: PERJALANAN[3].daftar[1].judul }).waitFor()
+  await lembar.waitFor({ state: 'detached' })
+  catat(p.url().endsWith('#/sirah/diam/2'), 'tautan di kartu membuka kisah yang disebut', p.url())
   catat(!galat.length, 'tanpa galat halaman')
 } finally {
   await browser.close()

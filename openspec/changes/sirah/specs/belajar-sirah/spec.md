@@ -9,6 +9,17 @@ Setiap adegan SHALL menampilkan jenis sumbernya dan tautan ke halaman buku; adeg
 - **WHEN** murid membuka adegan berjenis hadis sahih
 - **THEN** label "Hadis sahih", nomor al-Bukhari atau Muslim, dan halaman buku tampil sebagai tautan
 
+### Requirement: Makna dan tafsir ayat
+Setiap adegan ayat SHALL punya tombol yang membuka ayat utuh, arti per kata, terjemahan, dan tafsir terbitan di atas kisahnya. Membuka lembar itu MUST NOT menandai surat tafsir sebagai sudah dibuka.
+
+#### Scenario: Sebagian ayat dikutip
+- **WHEN** murid membuka makna At-Taubah 108 dari adegan Quba
+- **THEN** seluruh ayat tampil, dan bagian yang dikutip adegan ditandai
+
+#### Scenario: Kembali dari Tafsir
+- **WHEN** murid membuka ayat sekitarnya di Tafsir lalu menutupnya
+- **THEN** adegan yang sama terbuka lagi
+
 ### Requirement: Perbedaan riwayat disebutkan
 Riwayat yang berbeda MUST NOT digabung diam-diam; perbedaannya SHALL disebut di adegan atau catatannya.
 
@@ -43,3 +54,14 @@ Peta dan gambar MUST hanya memuat tempat dan benda.
 #### Scenario: Unta dan kuda dalam cerita
 - **WHEN** adegan bercerita tentang unta atau kuda
 - **THEN** gambarnya hanya jejak, tempat, atau benda
+
+### Requirement: Satu kisah sehari terasa cukup
+Sesudah kisah baru disegel, peta dan tab Sirah SHALL mengajak berhenti untuk hari itu, dan MUST tetap membiarkan murid melanjutkan tanpa batas. Alasannya SHALL tersedia lewat ikon (?), dengan sumbernya.
+
+#### Scenario: Kisah baru disegel
+- **WHEN** murid menyegel kisah baru
+- **THEN** peta menampilkan "Cukup untuk hari ini" dengan tombol "Selesai" dan "Lanjut membaca"
+
+#### Scenario: Hari berikutnya
+- **WHEN** murid membuka Sirah keesokan harinya
+- **THEN** tombol kisah berikutnya tampil seperti biasa

@@ -203,7 +203,8 @@
       "surah": 38,
       "ayat": 5,
       "nama": "Shad"
-     }
+     },
+     "catatan": "Al-Albani menilai lemah sanad percakapan ini (At-Tirmidzi 3232). Riwayat bahwa surah Shad turun tentang pertemuan itu dinilai hasan dalam Al-Isti’ab fi Bayan Al-Asbab, 3/164."
     },
     {
      "jenis": "s",
@@ -262,8 +263,8 @@
   },
   {
    "id": "boikot-5",
-   "nama": "Tahun Duka",
-   "ar": "عام الحزن",
+   "nama": "Wafatnya Khadijah",
+   "ar": "خديجة",
    "judul": "Kehilangan Khadijah",
    "gambar": "malam",
    "adegan": [
@@ -292,7 +293,7 @@
     },
     {
      "jenis": "k",
-     "teks": "Tahun itu dikenal sebagai Tahun Duka. Pada bulan Syawal, beliau menikah dengan Saudah binti Zam’ah, janda yang pernah hijrah ke Habasyah.",
+     "teks": "Pada bulan Syawal, beliau menikah dengan Saudah binti Zam’ah, janda yang pernah hijrah ke Habasyah.",
      "hlm": 105
     }
    ],

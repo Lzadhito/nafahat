@@ -16,6 +16,7 @@ import MufradatPelajaran from './layar/MufradatPelajaran.jsx'
 import MufradatPilih from './layar/MufradatPilih.jsx'
 import MufradatSumber from './layar/MufradatSumber.jsx'
 import Pindah from './layar/Pindah.jsx'
+import { adeganAsal } from './lib/sirah/ayat.js'
 import Sirah from './layar/Sirah.jsx'
 import SirahPeta from './layar/SirahPeta.jsx'
 import SirahSumber from './layar/SirahSumber.jsx'
@@ -102,10 +103,10 @@ export default function App() {
                 <Match when={jalur() === '/kata/sumber'}><MufradatSumber /></Match>
                 <Match when={jalur() === '/sirah/sumber'}><SirahSumber /></Match>
                 <Match when={bagianJalur()[0] === 'sirah' && !bagianJalur()[2] && bagianJalur()[1]} keyed>{(id) => <SirahPeta id={id} />}</Match>
-                <Match when={bagianJalur()[0] === 'sirah' && bagianJalur()[2] && jalur()} keyed>{(j) => <SirahSurat id={j.split('/')[2]} no={Number(j.split('/')[3])} />}</Match>
+                <Match when={bagianJalur()[0] === 'sirah' && bagianJalur()[2] && jalur()} keyed>{(j) => <SirahSurat id={j.split('/')[2]} no={Number(j.split('/')[3])} hal={Number(j.split('/')[4]) || 0} />}</Match>
                 <Match when={jalur() === '/tilawah/sumber'}><TilawahSumber /></Match>
                 <Match when={bagianJalur()[0] === 'tilawah' && !bagianJalur()[3] && jalur()} keyed>{(j) => <TilawahPilihan p={pilihanJalur(j)} />}</Match>
-                <Match when={bagianJalur()[0] === 'tilawah' && jalur()} keyed>{(j) => <TilawahSurat p={pilihanJalur(j)} a={Number(j.split('/')[4])} />}</Match>
+                <Match when={bagianJalur()[0] === 'tilawah' && jalur()} keyed>{(j) => <TilawahSurat p={pilihanJalur(j)} a={Number(j.split('/')[4])} asal={adeganAsal(j)} />}</Match>
               </Switch>
             </Lembar>
           )}</Show>

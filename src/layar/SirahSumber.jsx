@@ -20,10 +20,20 @@ export default function SirahSumber() {
         <a class="link" href={BUKU.tautan} target="_blank" rel="noreferrer">{t('Baca teks Arabnya di Turath')}</a>
       </div></div>
       <p>{t('Ceritanya ditulis ulang dengan bantuan AI, bukan terjemahan kata demi kata. Ucapan dalam tanda petik adalah maknanya. Setiap adegan punya label dan tautan supaya bisa dicek langsung.')}</p>
+      <p>{t('Catatan tentang kuat atau lemahnya riwayat di balik ayat dirujuk ke Shahih As-Sirah An-Nabawiyyah karya Al-Albani, At-Ta’liq ‘ala Ar-Rahiq Al-Makhtum karya Mahmud Al-Mallah, dan Al-Isti’ab fi Bayan Al-Asbab karya Salim Al-Hilali dan Muhammad Musa Alu Nashr.')}</p>
       <p>{t('Pelajarannya diringkas dari kitab para ulama dan hadis, dengan tautan di bawah tiap pelajaran.')}</p>
       <dl class="space-y-3">
         <For each={Object.keys(JENIS)}>{(j) => <div><dt><span class={`sirah-cap sirah-${j}`}>{JENIS[j]}</span></dt><dd class="mt-1">{ARTI[j]}</dd></div>}</For>
       </dl>
+      <div class="space-y-2">
+        <h2 class="text-lg font-bold">{t('Tahun dan umur')}</h2>
+        <p>{t('Menghitung “tahun ke sekian kenabian” adalah cara ulama belakangan. Para sahabat menghitung sejak Nabi ﷺ tiba di Madinah (al-Bukhari 3934).')}</p>
+        <p>{t('Umur yang ditulis “sekitar” adalah hitungan: 39 ditambah tahun kenabian. Tahun dan bulan sebagian besar dari Ar-Rahiq.')}</p>
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-lg font-bold">{t('Kartu nama')}</h2>
+        <p>{t('Ketuk nama bergaris titik-titik untuk tahu siapa dia. Isinya dari Sahih al-Bukhari, Sahih Muslim, Siyar A’lam An-Nubala, Zad Al-Ma’ad, dan Ar-Rahiq, dengan tautan di setiap kartu.')}</p>
+      </div>
       <p>{t('Peta dan gambar hanya memuat tempat dan benda, sebagai ilustrasi dan bukan bentuk aslinya. Hanya peta Hijrah yang mengikuti letak sebenarnya, dengan Jalur pesisir sebagai perkiraan dan jarak di sekitar Makkah diperbesar. Jalan di perjalanan lain menunjukkan urutan peristiwa, bukan letaknya.')}</p>
     </div>
   )
