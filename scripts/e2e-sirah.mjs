@@ -9,7 +9,7 @@ import { PERJALANAN } from '../src/lib/sirah/isi.js'
 import { chromium } from './pw.mjs'
 
 const { values: o } = parseArgs({ options: { gambar: { type: 'string' } } })
-const SURAT = PERJALANAN.at(-1).daftar
+const SURAT = PERJALANAN.find((p) => p.id === 'hijrah').daftar
 const hasil = []
 const catat = (lolos, nama, rinci = '') => { hasil.push(lolos); console.log(`${lolos ? '✓' : '✗'} ${nama}${rinci ? ' · ' + rinci : ''}`) }
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -45,11 +45,11 @@ try {
   await tombol('Sirah').click()
   await p.getByText('Seluruh sirah').waitFor()
   catat(await p.locator('.sirah-jalan li').count() === 30, 'tab Sirah: 30 perjalanan')
-  catat(await p.locator('.sirah-jalan li button').count() === 10 && await p.getByText('Segera hadir').count() === 4, 'masa Makkah bisa dibuka, masa Madinah Segera hadir')
+  catat(await p.locator('.sirah-jalan li button').count() === PERJALANAN.length, `${PERJALANAN.length} perjalanan bisa dibuka`)
   await foto('1-sirah')
   await tombol('Mulai perjalanan').click()
   await tombol(`Buka kisah: ${PERJALANAN[0].daftar[0].nama}`).waitFor()
-  await p.goto(`${ALAMAT}/#/sirah/badar`)
+  await p.goto(`${ALAMAT}/#/sirah/tidak-ada`)
   await p.getByText('Seluruh sirah').waitFor()
   catat(true, 'perjalanan yang belum ada kembali ke tab Sirah')
   await tombol(/^Hijrah/).click()
@@ -127,7 +127,7 @@ try {
     await p.setViewportSize({ width: lebar, height: lebar === 390 ? 844 : 640 })
     await p.goto(`${ALAMAT}/#/sirah`)
     await p.reload()
-    await p.getByText('Masa Makkah selesai').waitFor()
+    await p.getByText('Semua kisah selesai').waitFor()
     const ukur = async (j) => { const l = await p.evaluate(() => document.documentElement.scrollWidth); if (l > lebar) melebar.push(`${j} ${l}`) }
     for (const x of PERJALANAN) {
       await p.goto(`${ALAMAT}/#/sirah/${x.id}`)

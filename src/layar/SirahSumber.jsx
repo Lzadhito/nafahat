@@ -1,10 +1,10 @@
 import { For } from 'solid-js'
 import { t } from '../bahasa/index.js'
-import { BUKU, JENIS } from '../lib/sirah/isi.js'
+import { BUKU, JENIS, KITAB } from '../lib/sirah/isi.js'
 
 const ARTI = {
   q: t('Ayat yang berkaitan dengan peristiwa itu. Teks dan terjemahan Kementerian Agama RI dari QuranEnc.com.'),
-  s: t('Diceritakan ulang dari Sahih al-Bukhari atau Sahih Muslim, dengan nomor hadisnya.'),
+  s: t('Diceritakan ulang dari Sahih al-Bukhari atau Sahih Muslim, atau dari kitab Sunan bila Al-Albani menilainya sahih atau hasan. Nomor hadisnya disebut.'),
   k: t('Dari Ar-Rahiq Al-Makhtum, dengan halamannya. Sanadnya belum diperiksa satu per satu.'),
   d: t('Kisah atau tanggal yang dinilai berbeda oleh para ulama. Perbedaannya disebutkan.'),
 }
@@ -18,6 +18,11 @@ export default function SirahSumber() {
         <h2 class="text-lg font-bold">{BUKU.judul}</h2>
         <p>{t('Karya {penulis}, cetakan Dar wa Maktabah Al-Hilal. Urutan perjalanan dan judul kisah mengikuti bab-bab buku ini. Nomor halamannya bisa berbeda dari cetakan lain.', { penulis: BUKU.penulis })}</p>
         <a class="link" href={BUKU.tautan} target="_blank" rel="noreferrer">{t('Baca teks Arabnya di Turath')}</a>
+      </div></div>
+      <div class="card bg-base-100"><div class="card-body gap-1 p-4">
+        <h2 class="text-lg font-bold">{t('Kitab pembanding masa Madinah')}</h2>
+        <p>{t('Dipakai untuk memeriksa riwayat yang terkenal. Riwayat yang ditolak para ulama hadis tidak diceritakan, dan yang diperselisihkan diberi label.')}</p>
+        <ul class="list-disc ps-5"><For each={Object.values(KITAB)}>{(k) => <li><a class="link" href={`https://turath.io/book/${k.no}`} target="_blank" rel="noreferrer">{k.judul}</a>, {k.penulis}</li>}</For></ul>
       </div></div>
       <p>{t('Ceritanya ditulis ulang dengan bantuan AI, bukan terjemahan kata demi kata. Ucapan dalam tanda petik adalah maknanya. Setiap adegan punya label dan tautan supaya bisa dicek langsung.')}</p>
       <dl class="space-y-3">
