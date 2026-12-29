@@ -1,0 +1,210 @@
+{
+ "perjalanan": 27,
+ "surat": [
+  {
+   "id": "haji-1",
+   "nama": "Berangkat haji",
+   "ar": "حجة الوداع",
+   "judul": "Lautan manusia di Dzul Hulaifah",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Tahun kesepuluh Hijriah, diumumkan bahwa Nabi ﷺ akan berhaji. Orang datang dari mana-mana ke Madinah, semuanya ingin mengikuti cara beliau.",
+     "hlm": 420,
+     "muslim": "1218"
+    },
+    {
+     "jenis": "s",
+     "teks": "Jabir melihat ke depan, ke kanan, ke kiri, dan ke belakang. Sejauh mata memandang, hanya manusia, ada yang berkendara dan ada yang berjalan kaki.",
+     "hlm": 420,
+     "muslim": "1218"
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau bertalbiyah dengan tauhid:",
+     "hlm": 420,
+     "muslim": "1218",
+     "sabda": "“Labbaik Allahumma labbaik, labbaika la syarika laka labbaik.” Aku penuhi panggilan-Mu, ya Allah. Tidak ada sekutu bagi-Mu."
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau tiba di Makkah pada 4 Dzulhijjah, thawaf, lalu sa’i antara Shafa dan Marwah. Di Shafa beliau berkata, “Aku mulai dengan yang Allah mulai,” lalu bertauhid dan berdoa.",
+     "hlm": 421,
+     "muslim": "1218"
+    }
+   ],
+   "tebak": {
+    "tanya": "Di Arafah, beliau berkhutbah di hadapan semua orang. Apa yang beliau hapus?",
+    "pilihan": [
+     "Puasa sunnah",
+     "Dendam darah dan riba jahiliyah",
+     "Perdagangan"
+    ],
+    "benar": 1,
+    "jawab": "Dan yang pertama beliau hapus adalah milik keluarganya sendiri."
+   },
+   "bawa": "Dulu ia keluar dari Makkah bersembunyi. Kini ia datang bersama lautan manusia.",
+   "pelajaran": {
+    "teks": "Haji dilakukan dengan mengikuti cara Nabi ﷺ.",
+    "muslim": [
+     "1297"
+    ]
+   }
+  },
+  {
+   "id": "haji-2",
+   "nama": "Khutbah Arafah",
+   "ar": "خطبة عرفة",
+   "judul": "“Ya Allah, saksikanlah”",
+   "gambar": "bukit",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Pada 9 Dzulhijjah, setelah matahari condong, beliau berkhutbah di atas untanya di lembah Arafah.",
+     "hlm": 421,
+     "muslim": "1218",
+     "sabda": "“Darah dan harta kalian suci bagi sesama kalian, sesuci hari ini, di bulan ini, di negeri ini.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "“Semua urusan jahiliyah kuletakkan di bawah kakiku. Dendam darah pertama yang kuhapus adalah milik keluarga kita, dan riba pertama yang kuhapus adalah riba Al-Abbas bin Abdul Muththalib.”",
+     "hlm": 421,
+     "muslim": "1218"
+    },
+    {
+     "jenis": "s",
+     "teks": "“Bertakwalah kepada Allah dalam memperlakukan perempuan. Aku tinggalkan bagi kalian sesuatu yang membuat kalian tidak akan tersesat selama berpegang padanya: Kitab Allah.”",
+     "hlm": 421,
+     "sampai": 422,
+     "muslim": "1218"
+    },
+    {
+     "jenis": "s",
+     "teks": "“Kalian akan ditanya tentang aku. Apa jawaban kalian?” “Kami bersaksi engkau telah menyampaikan, menunaikan, dan menasihati.” Beliau mengangkat telunjuk ke langit. “Ya Allah, saksikanlah.” Tiga kali.",
+     "hlm": 422,
+     "muslim": "1218"
+    },
+    {
+     "jenis": "q",
+     "teks": "Di Arafah, pada hari Jumat itu, turun ayat ini:",
+     "hlm": 422,
+     "hadis": 45,
+     "ayat": {
+      "ar": "ٱلۡيَوۡمَ أَكۡمَلۡتُ لَكُمۡ دِينَكُمۡ وَأَتۡمَمۡتُ عَلَيۡكُمۡ نِعۡمَتِي وَرَضِيتُ لَكُمُ ٱلۡإِسۡلَٰمَ دِينٗا",
+      "arti": "“Pada hari ini telah Aku sempurnakan agamamu untukmu, dan telah Aku cukupkan nikmat-Ku bagimu, dan telah Aku ridai Islam sebagai agamamu.”",
+      "surah": 5,
+      "ayat": 3,
+      "nama": "Al-Ma’idah",
+      "potongan": true
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Keesokan harinya di Mina, beliau bertanya, “Hari apa ini?” Kenapa orang diam?",
+    "pilihan": [
+     "Mereka lupa tanggalnya",
+     "Mereka mengira beliau akan memberinya nama lain",
+     "Mereka tidak mendengar"
+    ],
+    "benar": 1,
+    "jawab": "Mereka menjawab, “Allah dan Rasul-Nya lebih tahu.”"
+   },
+   "bawa": "Agama ini sudah sempurna. Tidak perlu ditambah.",
+   "pelajaran": {
+    "teks": "Darah, harta, dan kehormatan sesama Muslim tidak boleh dilanggar.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 292,
+      "page": 285
+     }
+    ]
+   }
+  },
+  {
+   "id": "haji-3",
+   "nama": "Hari Nahar di Mina",
+   "ar": "يوم النحر",
+   "judul": "“Kerjakan saja, tidak apa-apa”",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "“Hari apa ini? Bulan apa? Negeri apa?” Beliau diam lama setiap kali bertanya. Lalu:",
+     "hlm": 423,
+     "sampai": 424,
+     "hadis": 4406,
+     "sabda": "“Darah, harta, dan kehormatan kalian suci bagi sesama kalian. Hendaklah yang hadir menyampaikan kepada yang tidak hadir.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau melempar jumrah dari atas untanya. “Ambillah manasik kalian dariku. Aku tidak tahu, mungkin aku tidak berhaji lagi setelah haji ini.”",
+     "hlm": 423,
+     "muslim": "1297"
+    },
+    {
+     "jenis": "s",
+     "teks": "Orang datang bertanya. “Aku bercukur sebelum menyembelih.” “Sembelihlah, tidak apa-apa.” “Aku menyembelih sebelum melempar.” “Melemparlah, tidak apa-apa.”",
+     "hlm": 423,
+     "hadis": 83
+    },
+    {
+     "jenis": "k",
+     "teks": "Setelah hari-hari Mina, beliau bermalam sebentar, thawaf wada’, lalu pulang ke Madinah.",
+     "hlm": 424
+    }
+   ],
+   "tebak": {
+    "tanya": "Beberapa bulan kemudian beliau menyiapkan pasukan besar. Siapa pemimpinnya?",
+    "pilihan": [
+     "Usamah yang masih muda",
+     "Umar bin Al-Khaththab",
+     "Khalid bin Al-Walid"
+    ],
+    "benar": 0,
+    "jawab": "Sebagian orang meragukannya karena usianya."
+   },
+   "bawa": "Yang mengajar semua orang juga yang paling memudahkan mereka.",
+   "pelajaran": {
+    "teks": "Yang tahu menyampaikan kepada yang belum tahu.",
+    "hadis": [
+     4406
+    ]
+   }
+  },
+  {
+   "id": "haji-4",
+   "nama": "Pasukan Usamah",
+   "ar": "جيش أسامة",
+   "judul": "Pemimpin yang masih muda",
+   "gambar": "yatsrib",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Bulan Safar tahun 11 Hijriah, Nabi ﷺ menyiapkan pasukan ke perbatasan Romawi. Pemimpinnya Usamah, putra Zaid bin Haritsah yang gugur di Mu’tah.",
+     "hlm": 425
+    },
+    {
+     "jenis": "s",
+     "teks": "Orang-orang mempersoalkan usianya. Beliau berkata:",
+     "hlm": 425,
+     "hadis": 4469,
+     "sabda": "“Kalian juga dulu mempersoalkan ayahnya. Demi Allah, ayahnya memang pantas memimpin, dan ia termasuk orang yang paling kucintai. Dan anak ini termasuk yang paling kucintai setelahnya.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Pasukan sudah berkemah di Al-Jurf, di luar Madinah. Lalu datang kabar bahwa Nabi ﷺ sakit, dan mereka berhenti menunggu. Pasukan itu baru berangkat pada masa Abu Bakar.",
+     "hlm": 425
+    }
+   ],
+   "bawa": "Pantas tidaknya seseorang tidak diukur dari usianya.",
+   "pelajaran": {
+    "teks": "Percayai anak muda yang memang mampu.",
+    "hadis": [
+     4469
+    ]
+   }
+  }
+ ]
+}

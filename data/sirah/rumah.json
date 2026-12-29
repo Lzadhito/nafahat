@@ -1,0 +1,214 @@
+{
+ "perjalanan": 29,
+ "surat": [
+  {
+   "id": "rumah-1",
+   "nama": "Khadijah yang tidak terlupa",
+   "ar": "خديجة",
+   "judul": "Kambing untuk teman-temannya",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Selama Khadijah hidup, Nabi ﷺ tidak menikah dengan perempuan lain. Bertahun-tahun setelah ia wafat, beliau masih sering menyebut namanya.",
+     "hlm": 434,
+     "hadis": 3818,
+     "muslim": "2436"
+    },
+    {
+     "jenis": "s",
+     "teks": "Kalau menyembelih kambing, beliau memotong-motongnya dan mengirimkannya kepada teman-teman Khadijah.",
+     "hlm": 434,
+     "hadis": 3818
+    },
+    {
+     "jenis": "s",
+     "teks": "Aisyah pernah cemburu. “Seakan tidak ada perempuan lain di dunia selain Khadijah.” Beliau menjawab, “Ia begini dan begitu, dan darinya aku punya anak.”",
+     "hlm": 434,
+     "hadis": 3818
+    },
+    {
+     "jenis": "s",
+     "teks": "Dulu Jibril datang. “Itu Khadijah membawa makanan. Sampaikan salam dari Rabbnya dan dariku, dan kabarkan kepadanya sebuah rumah di surga, tanpa bising dan tanpa lelah.”",
+     "hlm": 434,
+     "hadis": 3820
+    }
+   ],
+   "tebak": {
+    "tanya": "Aisyah ditanya, “Apa yang dikerjakan Nabi ﷺ di rumah?” Apa jawabnya?",
+    "pilihan": [
+     "Membantu keluarganya",
+     "Menerima tamu negara",
+     "Beristirahat saja"
+    ],
+    "benar": 0,
+    "jawab": "Begitu tiba waktu shalat, beliau keluar untuk shalat."
+   },
+   "bawa": "Cinta yang setia tetap mengingat, bahkan kepada teman-temannya.",
+   "pelajaran": {
+    "teks": "Setia kepada pasangan berarti juga berbuat baik kepada teman-temannya.",
+    "hadis": [
+     3818
+    ]
+   }
+  },
+  {
+   "id": "rumah-2",
+   "nama": "Di rumah Nabi ﷺ",
+   "ar": "في بيته",
+   "judul": "Menambal sandal, membantu keluarga",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "“Beliau sibuk membantu keluarganya,” kata Aisyah. “Kalau tiba waktu shalat, beliau keluar untuk shalat.”",
+     "hlm": 446,
+     "hadis": 676
+    },
+    {
+     "jenis": "s",
+     "teks": "Dalam sebuah perjalanan beliau berlomba lari dengan Aisyah, dan Aisyah menang. Bertahun-tahun kemudian mereka berlomba lagi, dan beliau yang menang. “Ini balasan yang dulu.”",
+     "hlm": 438,
+     "sunan": {
+      "id": "abudawud",
+      "no": "2578",
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau berkata kepada para sahabat:",
+     "hlm": 438,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": "3895",
+      "nilai": "sahih"
+     },
+     "sabda": "“Yang terbaik di antara kalian adalah yang terbaik kepada keluarganya. Dan aku yang terbaik di antara kalian kepada keluargaku.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Beberapa istri beliau adalah janda yang suaminya gugur atau wafat, seperti Hafshah, Zainab binti Khuzaimah, Ummu Salamah, dan Saudah. Mereka mengajarkan kepada umat apa yang mereka lihat di rumah beliau.",
+     "hlm": 434,
+     "sampai": 437
+    }
+   ],
+   "tebak": {
+    "tanya": "Berapa lama dapur rumah beliau bisa tidak menyala?",
+    "pilihan": [
+     "Satu hari",
+     "Satu minggu",
+     "Sampai dua bulan"
+    ],
+    "benar": 2,
+    "jawab": "Tiga kali bulan sabit terlihat, dan tidak ada api yang dinyalakan."
+   },
+   "bawa": "Pemimpin umat ini menambal sandalnya sendiri.",
+   "pelajaran": {
+    "teks": "Membantu pekerjaan rumah adalah sunnah Nabi ﷺ.",
+    "hadis": [
+     676
+    ]
+   }
+  },
+  {
+   "id": "rumah-3",
+   "nama": "Rumah tanpa api",
+   "ar": "الأسودان",
+   "judul": "Kurma dan air",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Aisyah berkata, “Kami melihat bulan sabit tiga kali dalam dua bulan, dan tidak ada api yang dinyalakan di rumah-rumah Rasulullah ﷺ.” “Lalu kalian makan apa?” “Kurma dan air.”",
+     "hlm": 438,
+     "sampai": 439,
+     "hadis": 2567
+    },
+    {
+     "jenis": "s",
+     "teks": "Tetangga dari kaum Anshar kadang mengirim susu kambing mereka, dan beliau membaginya kepada keluarganya.",
+     "hlm": 439,
+     "hadis": 2567
+    },
+    {
+     "jenis": "q",
+     "teks": "Suatu kali para istri meminta nafkah lebih. Turunlah ayat yang menyuruh mereka memilih: dunia, atau Allah dan Rasul-Nya.",
+     "hlm": 439,
+     "ayat": {
+      "ar": "وَإِن كُنتُنَّ تُرِدۡنَ ٱللَّهَ وَرَسُولَهُۥ وَٱلدَّارَ ٱلۡأٓخِرَةَ فَإِنَّ ٱللَّهَ أَعَدَّ لِلۡمُحۡسِنَٰتِ مِنكُنَّ أَجۡرًا عَظِيمٗا",
+      "arti": "“Dan jika kamu menginginkan Allah dan Rasul-Nya dan negeri akhirat, maka sesungguhnya Allah menyediakan pahala yang besar bagi siapa yang berbuat baik diantara kamu.”",
+      "surah": 33,
+      "ayat": 29,
+      "nama": "Al-Ahzab"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau mulai dari Aisyah. “Jangan buru-buru menjawab. Tanyalah orang tuamu dulu.” “Untuk apa bertanya kepada mereka? Aku memilih Allah, Rasul-Nya, dan negeri akhirat.” Semua istri beliau memilih yang sama.",
+     "hlm": 439,
+     "hadis": 4786
+    }
+   ],
+   "tebak": {
+    "tanya": "Matahari gerhana pada hari putra beliau, Ibrahim, wafat. Orang mengira gerhana itu karena Ibrahim. Apa kata beliau?",
+    "pilihan": [
+     "Beliau membenarkannya",
+     "Beliau membantahnya",
+     "Beliau diam saja"
+    ],
+    "benar": 1,
+    "jawab": "“Matahari dan bulan tidak gerhana karena kematian atau kelahiran siapa pun.”"
+   },
+   "bawa": "Mereka bisa memilih harta, dan mereka memilih beliau.",
+   "pelajaran": {
+    "teks": "Akhirat lebih layak dipilih daripada kesenangan dunia.",
+    "hadis": [
+     4786
+    ]
+   }
+  },
+  {
+   "id": "rumah-4",
+   "nama": "Ibrahim kecil",
+   "ar": "إبراهيم",
+   "judul": "Mata menangis, hati bersedih",
+   "gambar": "kebun",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Suatu pagi beliau berkata, “Malam ini lahir anakku. Kunamai ia dengan nama bapakku, Ibrahim.” Ibunya Mariyah.",
+     "hlm": 435,
+     "muslim": "2315"
+    },
+    {
+     "jenis": "s",
+     "teks": "Ibrahim disusui di rumah seorang pandai besi. Beliau sering berjalan ke sana, masuk ke rumah yang penuh asap itu, menggendong dan mencium anaknya, lalu pulang.",
+     "hlm": 435,
+     "muslim": "2316"
+    },
+    {
+     "jenis": "s",
+     "teks": "Saat Ibrahim sakaratul maut, mata beliau berlinang. “Engkau juga, wahai Rasulullah?” “Ini kasih sayang.”",
+     "hlm": 435,
+     "hadis": 1303,
+     "sabda": "“Mata menangis dan hati bersedih, dan kami hanya mengucapkan yang diridai Rabb kami. Sungguh, Ibrahim, kami sedih berpisah denganmu.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Hari itu matahari gerhana, dan orang berkata itu karena Ibrahim. Dalam kesedihannya, beliau meluruskan mereka.",
+     "hlm": 435,
+     "hadis": 1043,
+     "sabda": "“Matahari dan bulan tidak gerhana karena mati atau hidupnya seseorang. Kalau kalian melihatnya, shalatlah dan berdoalah.”"
+    }
+   ],
+   "bawa": "Seorang pendusta akan memanfaatkan gerhana itu. Beliau meluruskannya.",
+   "pelajaran": {
+    "teks": "Menangis karena sedih itu boleh, asal ucapan tetap yang diridai Allah.",
+    "hadis": [
+     1303
+    ]
+   }
+  }
+ ]
+}

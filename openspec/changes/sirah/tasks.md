@@ -8,3 +8,4 @@
 - [ ] 5. Gerbang: ustadz memeriksa 62 surat, lalu tanda "belum diperiksa" dilepas
 - [ ] 6. Perjalanan berikutnya: Membangun masyarakat baru
 - [x] 7. "Ingat lagi": 46 pertanyaan bersumber, jadwal ulang, ikut akun; label Diperselisihkan untuk 10 kisah; verifikasi `test/unit/sirah-ulang.test.js` dan `pnpm test:sirah`
+- [x] 6. Masa Madinah (perjalanan 11–30) dengan rujukan hadis bernomor, label "Diperselisihkan", pelajaran, dan tahun
