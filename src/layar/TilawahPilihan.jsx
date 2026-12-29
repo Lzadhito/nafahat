@@ -38,7 +38,7 @@ export default function TilawahPilihan(props) {
               <span class="isi" /><span class="depan" /><span class="tutup" /><span class="segel" lang="ar" aria-hidden="true">ن</span>
               <span class="nama">{namaSurah(p.s)} {rentang(x().a, x().b)}</span>
             </button>
-            <Show when={tambahan(x(), p, namaSurah)}>{(gab) => <p class="rounded-box bg-secondary p-3 text-white" data-gabung>{tj('Digabung dengan {judul}, karena satu pembahasan.', { judul: <b>{gab()}</b> })}</p>}</Show>
+            <Show when={tambahan(x(), p, namaSurah)}>{(gab) => <p class="rounded-box bg-secondary p-3 text-secondary-content" data-gabung>{tj('Digabung dengan {judul}, karena satu pembahasan.', { judul: <b>{gab()}</b> })}</p>}</Show>
           </>
         )}</Show>
         <Show when={surat().length > 1 || !kini()}>

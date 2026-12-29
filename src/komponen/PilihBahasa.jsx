@@ -23,7 +23,7 @@ export default function PilihBahasa(props) {
   return (
     <div class={props.bendera ? 'flex justify-center gap-3' : 'grid grid-cols-2 gap-2'} role="group" aria-label="Bahasa / Language" data-uji="bahasa">
       <For each={PILIHAN_BAHASA}>{(b) => (props.bendera
-        ? <button type="button" lang={b.k} aria-label={b.t} title={b.t} class={`grid size-14 cursor-pointer place-items-center rounded-2xl border-2 ${b.k === bahasa ? 'border-white bg-white/20' : 'border-transparent opacity-60'}`} aria-pressed={b.k === bahasa} onClick={() => gantiBahasa(b.k)}>{BENDERA[b.k]()}</button>
+        ? <button type="button" lang={b.k} aria-label={b.t} title={b.t} class={`grid size-14 cursor-pointer place-items-center rounded-2xl border-2 ${b.k === bahasa ? 'border-primary bg-white/40' : 'border-transparent opacity-60'}`} aria-pressed={b.k === bahasa} onClick={() => gantiBahasa(b.k)}>{BENDERA[b.k]()}</button>
         : <button type="button" lang={b.k} class={`btn pilihan ${b.k === bahasa ? 'pilihan-aktif' : ''}`} aria-pressed={b.k === bahasa} onClick={() => gantiBahasa(b.k)}>{b.t}</button>
       )}</For>
     </div>
