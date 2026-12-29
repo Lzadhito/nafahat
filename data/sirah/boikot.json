@@ -60,23 +60,24 @@
    "gambar": "celah",
    "adegan": [
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Makanan yang masuk ke Makkah langsung diborong Quraisy. Di lembah, orang makan daun dan kulit. Tangis perempuan dan anak-anak yang lapar terdengar sampai ke luar.",
      "hlm": 97,
-     "sampai": 98
+     "sampai": 98,
+     "catatan": "Boikot itu benar terjadi, tetapi rinciannya belum terbukti lewat sanad yang sahih."
     },
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Mereka hanya bisa keluar berbelanja pada bulan haram. Itu pun Quraisy menaikkan harga supaya mereka tidak sanggup membeli.",
      "hlm": 98
     },
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Hakim bin Hizam diam-diam membawa gandum untuk bibinya, Khadijah. Abu Jahl memergoki dan menahannya. Abul Bakhtari, orang yang juga musyrik, membela Hakim sampai gandum itu lewat.",
      "hlm": 98
     },
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Setiap malam Abu Thalib menyuruh Nabi ﷺ berbaring di tempat tidurnya supaya terlihat. Setelah semua tidur, ia menukarnya dengan anak atau saudaranya, supaya pembunuh salah sasaran.",
      "hlm": 98
     },
@@ -116,30 +117,32 @@
    "gambar": "malam",
    "adegan": [
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Hisyam bin Amr sering mengirim makanan ke lembah pada malam hari. Ia mendatangi Zuhair: “Tegakah engkau makan dan minum, sedangkan paman-pamanmu dari pihak ibu begitu?” “Aku cuma satu orang.” “Sudah ada dua. Aku orangnya.”",
-     "hlm": 98
+     "hlm": 98,
+     "catatan": "Kisah lima orang yang membatalkan piagam ini belum terbukti lewat sanad yang sahih."
     },
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "“Carilah yang ketiga.” Hisyam menemui Al-Muth’im bin Adi. “Carilah yang keempat.” Lalu Abul Bakhtari. “Carilah yang kelima.” Lalu Zam’ah bin Al-Aswad. Mereka berjanji bertemu di Al-Hajun.",
      "hlm": 98,
      "sampai": 99
     },
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Paginya Zuhair tawaf, lalu berseru, “Pantaskah kita makan dan berpakaian, sedangkan Bani Hasyim binasa? Aku tidak akan duduk sampai piagam zalim ini dirobek!” Abu Jahl membantah, dan empat yang lain berdiri membela Zuhair.",
      "hlm": 99
     },
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Abu Thalib duduk di sudut masjid. Nabi ﷺ sudah memberitahunya bahwa rayap memakan isi piagam itu, kecuali nama Allah. “Kalau keponakanku salah, kami serahkan dia. Kalau benar, hentikan kezaliman ini.” “Itu adil,” kata mereka.",
      "hlm": 99
     },
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Al-Muth’im mengambil piagam untuk merobeknya. Isinya sudah habis dimakan rayap. Yang tersisa hanya “Dengan nama-Mu, ya Allah” dan tulisan nama Allah.",
-     "hlm": 100
+     "hlm": 100,
+     "catatan": "Riwayat lain menyebut sebaliknya: rayap memakan nama Allah dan menyisakan isi kezalimannya."
     },
     {
      "jenis": "q",

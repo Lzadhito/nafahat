@@ -55,6 +55,17 @@ Peta dan gambar MUST hanya memuat tempat dan benda.
 - **WHEN** adegan bercerita tentang unta atau kuda
 - **THEN** gambarnya hanya jejak, tempat, atau benda
 
+### Requirement: Ingat lagi
+Sebelum kisah baru pertama pada hari itu, aplikasi SHALL menanyakan satu pertanyaan dari kisah lama yang jatuh tempo (jarak 1, 3, 7, 30 hari), paling banyak tiga sehari. Setiap pertanyaan MUST punya sumber. Tidak ada skor.
+
+#### Scenario: Kisah disegel kemarin
+- **WHEN** murid membuka kisah baru pertama hari ini dan ada kisah yang jatuh tempo
+- **THEN** pertanyaannya tampil lebih dulu, lalu kisah barunya
+
+#### Scenario: Semua kisah sudah dibaca
+- **WHEN** masa Makkah selesai dan ada pertanyaan jatuh tempo
+- **THEN** pertanyaannya tampil di tab Sirah
+
 ### Requirement: Satu kisah sehari terasa cukup
 Sesudah kisah baru disegel, peta dan tab Sirah SHALL mengajak berhenti untuk hari itu, dan MUST tetap membiarkan murid melanjutkan tanpa batas. Alasannya SHALL tersedia lewat ikon (?), dengan sumbernya.
 

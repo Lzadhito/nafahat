@@ -19,10 +19,11 @@ describe('Pindahan progres tanpa akun', () => {
   it('akun kosong langsung terisi: ringkasannya sama dengan di perangkat, waktu surat sirah ikut', async () => {
     const m = belajar(pelajaran({ waktu: jamLalu(49) }), pelajaran({ bagian_tuntas: 's114a1-6', pahami: [{ id: '78-1', benar: true }] }))
     const waktu = jamLalu(72)
-    const r = await pindah(lain, { mufradat: m, sirah: { selesai: ['hijrah-1', 'asing-1'], waktu: { 'hijrah-1': waktu } } })
+    const r = await pindah(lain, { mufradat: m, sirah: { selesai: ['hijrah-1', 'asing-1'], waktu: { 'hijrah-1': waktu }, ulang: { 'hijrah-1': { t: 2, j: '2026-01-04', w: waktu }, 'asing-1': { t: 2, j: '2026-01-04', w: waktu } } } })
     expect(r.status).toBe(200)
     expect(await saya(lain)).toEqual(ringkasanTamu(m))
     expect((await sirah(lain)).selesai).toEqual(['hijrah-1'])
+    expect((await sirah(lain)).ulang).toEqual({ 'hijrah-1': { t: 2, j: '2026-01-04', w: waktu } })
     expect((await env.UTAMA.prepare("SELECT waktu FROM sirah_surat WHERE orang_id = 'lain'").first()).waktu).toBe(waktu)
     // Kiriman ulang (jawaban pertama tidak sampai) tidak bertanya dan tidak menggandakan.
     const versi = (await sirah(lain)).versi

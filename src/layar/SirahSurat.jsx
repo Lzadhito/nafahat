@@ -4,7 +4,8 @@ import { t } from '../bahasa/index.js'
 import KartuOrang from '../komponen/KartuOrang.jsx'
 import { bunyikan } from '../lib/bunyi.js'
 import { pemandangan } from '../lib/sirah/gambar.js'
-import { JENIS, perjalanan, rujukan, rujukanPelajaran } from '../lib/sirah/isi.js'
+import { perjalanan, rujukanPelajaran } from '../lib/sirah/isi.js'
+import Ingat, { soalWajib, Sumber } from './SirahIngat.jsx'
 import { tandai, waktu } from '../lib/sirah/orang.js'
 import { keadaan, muatSirah, PANJANG_CATATAN, segel, simpanCatatan, simpanTebakan, terbuka } from '../lib/sirah/toko.js'
 import LembarAyat from '../komponen/LembarAyat.jsx'
@@ -26,10 +27,7 @@ function Adegan(props) {
         </div>
       </Show>
       <Show when={a.catatan}><p class="border-s-4 border-base-300 ps-3 text-sm">{a.catatan}</p></Show>
-      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-        <span class={`sirah-cap sirah-${a.jenis}`}>{JENIS[a.jenis]}</span>
-        <For each={rujukan(a)}>{(r) => <a class="link inline-block py-1.5" href={r.u} target="_blank" rel="noreferrer">{r.t}</a>}</For>
-      </p>
+      <Sumber a={a} />
     </div>
   )
 }
@@ -74,9 +72,16 @@ export default function SirahSurat(props) {
   const [hal, setHal] = createSignal(surat?.adegan[props.hal - 1] ? props.hal - 1 : 0)
   const [lembar, setLembar] = createSignal(null) // ayat yang makna dan tafsirnya sedang dibuka
   const [tersegel, setTersegel] = createSignal(false)
+  const [ingat, setIngat] = createSignal(null) // kisah lama yang ditanyakan sebelum kisah baru ini
   onSettled(() => {
     const selesai = muatSirah()
-    const buka = () => { if (!surat || no > terbuka(id) + 1) return pergi(peta); setLama(no <= terbuka(id)); setSiap(true) }
+    const buka = () => {
+      if (!surat || no > terbuka(id) + 1) return pergi(peta)
+      const dibaca = no <= terbuka(id)
+      setLama(dibaca)
+      if (!dibaca && !props.hal) setIngat(soalWajib()) // kembali dari Tafsir: jangan ditanya di tengah kisah
+      setSiap(true)
+    }
     // Tautan langsung di perangkat baru: tunggu server sebelum menilai terkunci.
     queueMicrotask(() => (surat && no <= terbuka(id) + 1 ? buka() : selesai.then(() => queueMicrotask(buka))))
   })
@@ -100,6 +105,7 @@ export default function SirahSurat(props) {
   const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Lihat pelajaran') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel kisah ini'))
   return (
     <Show when={siap()} fallback={<span class="loading loading-dots" />}>
+      <Show when={!ingat()} fallback={<div class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} lanjut={() => setIngat(null)} /></div></div>}>
       <Show when={!lama() && !props.hal}>
         <div class="sirah-amplop" aria-hidden="true"><div class="sirah-amp"><div class="isi">{surat.ar}</div><div class="depan" /><div class="tutup" /><span class="sirah-segel">{surat.ar}</span></div></div>
       </Show>
@@ -134,6 +140,7 @@ export default function SirahSurat(props) {
       </article>
       <Show when={orang()} keyed>{(o) => <KartuOrang orang={o} kisah={surat.id} tutup={() => setOrang(null)} />}</Show>
       <Show when={lembar()} keyed>{(ayat) => <LembarAyat ayat={ayat} asal={{ id, no, hal: hal() + 1 }} tutup={() => setLembar(null)} />}</Show>
+      </Show>
     </Show>
   )
 }
