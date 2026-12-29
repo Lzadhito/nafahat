@@ -253,28 +253,65 @@
      "judul": "Antara Uhud dan Khandaq",
      "isi": "Raji’, Bi’r Ma’unah, Bani Nadhir",
      "hlm": 264,
-     "page": 259
+     "page": 259,
+     "id": "raji",
+     "surat": [
+      "Sepuluh orang di Raji’",
+      "Khubaib di Makkah",
+      "Bi’r Ma’unah",
+      "Bani Nadhir",
+      "Badar yang kedua"
+     ]
     },
     {
      "no": 16,
      "judul": "Khandaq dan Bani Quraizhah",
      "isi": "Perang Ahzab dan sesudahnya",
      "hlm": 275,
-     "page": 270
+     "page": 270,
+     "id": "khandaq",
+     "surat": [
+      "Menggali parit",
+      "Batu besar dan hidangan Jabir",
+      "Pengepungan",
+      "Pengkhianatan dari belakang",
+      "Malam yang dingin",
+      "Bani Quraizhah",
+      "Wafatnya Sa’d bin Mu’adz",
+      "Tsumamah dan ikan raksasa"
+     ]
     },
     {
      "no": 17,
      "judul": "Bani Musthaliq",
      "isi": "Kaum munafik dan berita bohong tentang Aisyah",
      "hlm": 298,
-     "page": 291
+     "page": 291,
+     "id": "musthaliq",
+     "surat": [
+      "Mata air Muraisi’",
+      "Ucapan Ibnu Ubay",
+      "Kalung yang hilang",
+      "Sebulan yang berat",
+      "Ayat dari langit"
+     ]
     },
     {
      "no": 18,
      "judul": "Hudaibiyah",
      "isi": "Baiat Ridwan dan perjanjian",
      "hlm": 308,
-     "page": 301
+     "page": 301,
+     "id": "hudaibiyah",
+     "surat": [
+      "Berangkat umrah",
+      "Para utusan",
+      "Bai’at di bawah pohon",
+      "Perjanjian",
+      "Abu Jandal",
+      "Kemenangan yang nyata",
+      "Abu Bashir di tepi laut"
+     ]
     }
    ]
   },

@@ -1,0 +1,322 @@
+{
+ "perjalanan": 17,
+ "surat": [
+  {
+   "id": "musthaliq-1",
+   "nama": "Mata air Muraisi’",
+   "ar": "المريسيع",
+   "judul": "Pernikahan yang membebaskan satu kabilah",
+   "gambar": "sumur",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Bani Musthaliq bersiap menyerang Madinah. Setelah kabar itu dipastikan, Nabi ﷺ berangkat. Sejumlah orang munafik ikut kali ini.",
+     "hlm": 298,
+     "sampai": 299
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau menyerbu saat mereka lengah, ketika ternak mereka sedang diberi minum. Mereka kalah dan banyak yang tertawan.",
+     "hlm": 299,
+     "hadis": 2541
+    },
+    {
+     "jenis": "s",
+     "teks": "Juwairiyah, putri pemimpin mereka, datang meminta bantuan untuk menebus dirinya. “Maukah engkau yang lebih baik dari itu? Aku menebusmu dan menikahimu.” Ia setuju.",
+     "hlm": 299,
+     "sunan": {
+      "id": "abudawud",
+      "no": "3931",
+      "nilai": "hasan"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Kaum Muslimin berkata, “Mereka kini kerabat Rasulullah ﷺ,” lalu melepaskan para tawanan. Seratus keluarga bebas karena pernikahan itu.",
+     "hlm": 299,
+     "sunan": {
+      "id": "abudawud",
+      "no": "3931",
+      "nilai": "hasan"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Seorang Muhajirin dan seorang Anshar berkelahi, lalu masing-masing memanggil kaumnya. Apa kata Nabi ﷺ?",
+    "pilihan": [
+     "“Bantulah kaum kalian”",
+     "“Tinggalkan seruan itu”",
+     "“Selesaikan dengan adu gulat”"
+    ],
+    "benar": 1,
+    "jawab": "“Tinggalkan. Seruan itu busuk.” Itu seruan masa jahiliyah."
+   },
+   "bawa": "Pernikahan yang paling banyak berkahnya bagi kaumnya, kata Aisyah.",
+   "pelajaran": {
+    "teks": "Pernikahan ini memuliakan satu kabilah, dan mereka pun masuk Islam.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 225,
+      "page": 220
+     }
+    ]
+   }
+  },
+  {
+   "id": "musthaliq-2",
+   "nama": "Ucapan Ibnu Ubay",
+   "ar": "ابن أبي",
+   "judul": "Seorang anak muda yang mendengar",
+   "gambar": "lembah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Seorang Muhajirin menendang seorang Anshar. “Wahai Anshar!” “Wahai Muhajirin!” Nabi ﷺ keluar. “Mengapa ada seruan jahiliyah? Tinggalkan. Seruan itu busuk.”",
+     "hlm": 302,
+     "hadis": 4905
+    },
+    {
+     "jenis": "s",
+     "teks": "Abdullah bin Ubay berkata, “Kalau kita pulang ke Madinah, yang mulia akan mengusir yang hina.” Zaid bin Arqam, yang masih muda, mendengarnya dan melaporkannya.",
+     "hlm": 302,
+     "hadis": 4900
+    },
+    {
+     "jenis": "s",
+     "teks": "Umar meminta izin menghukum mati Ibnu Ubay. Nabi ﷺ menjawab, “Biarkan dia. Jangan sampai orang berkata bahwa Muhammad membunuh sahabatnya.”",
+     "hlm": 302,
+     "hadis": 4905
+    },
+    {
+     "jenis": "q",
+     "teks": "Ibnu Ubay bersumpah tidak pernah mengatakannya, dan orang menyalahkan Zaid. Ia sangat sedih, sampai turun surah Al-Munafiqun. “Allah telah membenarkanmu, Zaid.”",
+     "hlm": 303,
+     "hadis": 4900,
+     "ayat": {
+      "ar": "يَقُولُونَ لَئِن رَّجَعۡنَآ إِلَى ٱلۡمَدِينَةِ لَيُخۡرِجَنَّ ٱلۡأَعَزُّ مِنۡهَا ٱلۡأَذَلَّۚ وَلِلَّهِ ٱلۡعِزَّةُ وَلِرَسُولِهِۦ وَلِلۡمُؤۡمِنِينَ وَلَٰكِنَّ ٱلۡمُنَٰفِقِينَ لَا يَعۡلَمُونَ",
+      "arti": "“Mereka berkata, \"Sungguh, jika kita kembali ke Madinah (kembali dari perang Bani Mustalik), pastilah orang yang kuat akan mengusir orang-orang yang lemah dari sana.\" Padahal kekuatan itu hanyalah bagi Allah, Rasul-Nya dan bagi orang-orang mukmin, tetapi orang-orang munafik itu tidak mengetahui.”",
+      "surah": 63,
+      "ayat": 8,
+      "nama": "Al-Munafiqun"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Anak Ibnu Ubay, seorang mukmin sejati, menghadang ayahnya. “Demi Allah, engkau tidak akan pulang sampai engkau mengaku bahwa engkaulah yang hina dan Rasulullah ﷺ yang mulia.”",
+     "hlm": 303,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": "3315",
+      "nilai": "sahih"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Dalam perjalanan pulang, Aisyah kembali ke perkemahan untuk mencari sesuatu. Apa yang hilang?",
+    "pilihan": [
+     "Kalungnya",
+     "Untanya",
+     "Sebuah surat"
+    ],
+    "benar": 0,
+    "jawab": "Saat ia mencari kalungnya, pasukan berangkat tanpa menyadari bahwa ia tertinggal."
+   },
+   "bawa": "Yang mendengar seorang anak muda. Yang membenarkannya wahyu.",
+   "pelajaran": {
+    "teks": "Ikatan iman didahulukan di atas ikatan suku dan keluarga.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 225,
+      "page": 220
+     }
+    ]
+   }
+  },
+  {
+   "id": "musthaliq-3",
+   "nama": "Kalung yang hilang",
+   "ar": "العقد",
+   "judul": "Tertinggal oleh rombongan",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Aisyah ikut dalam perjalanan ini, di dalam tandu tertutup di atas unta. Saat rombongan bersiap berangkat malam itu, ia pergi sebentar dan kalungnya putus.",
+     "hlm": 303,
+     "hadis": 4750
+    },
+    {
+     "jenis": "s",
+     "teks": "Ia mencarinya sampai lama. Para lelaki menaikkan tandunya ke unta tanpa sadar bahwa tandu itu kosong, karena tubuhnya ringan.",
+     "hlm": 303,
+     "hadis": 4750
+    },
+    {
+     "jenis": "s",
+     "teks": "Ketika ia kembali, tidak ada seorang pun. Ia menunggu di tempatnya sampai tertidur. Shafwan bin Al-Mu’aththal, yang berjalan di belakang pasukan, menemukannya pagi itu.",
+     "hlm": 304,
+     "hadis": 4750
+    },
+    {
+     "jenis": "s",
+     "teks": "“Inna lillahi wa inna ilaihi raji’un.” Hanya itu yang ia ucapkan. Ia menundukkan untanya, Aisyah naik, dan ia menuntunnya sampai menyusul rombongan di siang hari.",
+     "hlm": 304,
+     "hadis": 4750
+    }
+   ],
+   "tebak": {
+    "tanya": "Ibnu Ubay menyebarkan tuduhan keji tentang Aisyah. Berapa lama sampai wahyu turun?",
+    "pilihan": [
+     "Satu hari",
+     "Sekitar sebulan",
+     "Satu tahun"
+    ],
+    "benar": 1,
+    "jawab": "Sebulan penuh Nabi ﷺ menunggu, dan tidak mengarang jawaban sendiri."
+   },
+   "bawa": "Ia hanya mengucapkan satu kalimat, dan menjaga adabnya.",
+   "pelajaran": {
+    "teks": "Berbaik sangka dan menjaga lisan saat melihat sesuatu yang bisa disalahpahami.",
+    "hadis": [
+     4750
+    ]
+   }
+  },
+  {
+   "id": "musthaliq-4",
+   "nama": "Sebulan yang berat",
+   "ar": "حديث الإفك",
+   "judul": "Kabar yang tidak diketahui Aisyah",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Sampai di Madinah, Aisyah sakit selama sebulan. Orang-orang membicarakan tuduhan itu, dan ia tidak tahu apa-apa. Ia hanya merasa Nabi ﷺ tidak selembut biasanya saat ia sakit.",
+     "hlm": 304,
+     "hadis": 4750
+    },
+    {
+     "jenis": "s",
+     "teks": "Dari Ummu Misthah ia akhirnya mendengarnya. Ia minta izin pulang ke rumah orang tuanya, lalu menangis dua malam satu hari tanpa tidur.",
+     "hlm": 304,
+     "hadis": 4750
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ bertanya kepada orang-orang terdekat. Barirah berkata, “Aku tidak pernah melihat keburukan padanya. Ia hanya seorang gadis muda yang tertidur meninggalkan adonannya, lalu kambing memakannya.”",
+     "hlm": 304,
+     "hadis": 4750
+    },
+    {
+     "jenis": "s",
+     "teks": "Zainab, istri Nabi yang lain, ditanya juga. “Aku menjaga pendengaran dan penglihatanku. Aku hanya tahu kebaikan tentangnya.”",
+     "hlm": 304,
+     "hadis": 4750
+    }
+   ],
+   "tebak": {
+    "tanya": "Nabi ﷺ duduk di dekat Aisyah dan memintanya bicara. Apa jawabannya?",
+    "pilihan": [
+     "Ia marah dan pergi",
+     "Ia mengutip ucapan ayah Yusuf tentang sabar",
+     "Ia diam saja"
+    ],
+    "benar": 1,
+    "jawab": "“Sabar yang baik, itulah yang terbaik. Dan kepada Allah saja aku mohon pertolongan.”"
+   },
+   "bawa": "Menjaga telinga dan mulut adalah bagian dari iman.",
+   "pelajaran": {
+    "teks": "Pastikan dulu suatu kabar. Tidak ada masyarakat yang selamat dari bahaya rumor.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 226,
+      "page": 221
+     }
+    ]
+   }
+  },
+  {
+   "id": "musthaliq-5",
+   "nama": "Ayat dari langit",
+   "ar": "براءة عائشة",
+   "judul": "“Allah telah membebaskanmu”",
+   "gambar": "surat",
+   "adegan": [
+    {
+     "jenis": "q",
+     "teks": "“Allah tahu aku tidak bersalah. Aku tidak menemukan perumpamaan selain ucapan ayah Yusuf.” Aisyah pun berbaring. Ia yakin Allah akan membebaskannya, tetapi tidak menyangka akan turun ayat yang dibaca.",
+     "hlm": 304,
+     "sampai": 305,
+     "hadis": 4750,
+     "ayat": {
+      "ar": "فَصَبۡرٞ جَمِيلٞۖ وَٱللَّهُ ٱلۡمُسۡتَعَانُ عَلَىٰ مَا تَصِفُونَ",
+      "arti": "“maka hanya bersabar itulah yang terbaik (bagiku). Dan kepada Allah saja tempat memohon pertolongan-Nya terhadap apa yang kamu ceritakan.”",
+      "surah": 12,
+      "ayat": 18,
+      "nama": "Yusuf",
+      "potongan": true
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Belum ada yang beranjak ketika wahyu turun. Nabi ﷺ tersenyum. Ucapan pertama beliau:",
+     "hlm": 305,
+     "hadis": 4750,
+     "sabda": "“Wahai Aisyah, Allah telah menyatakan engkau tidak bersalah.”"
+    },
+    {
+     "jenis": "q",
+     "teks": "Sepuluh ayat turun, dimulai dari:",
+     "hlm": 305,
+     "hadis": 4750,
+     "ayat": {
+      "ar": "إِنَّ ٱلَّذِينَ جَآءُو بِٱلۡإِفۡكِ عُصۡبَةٞ مِّنكُمۡۚ لَا تَحۡسَبُوهُ شَرّٗا لَّكُمۖ بَلۡ هُوَ خَيۡرٞ لَّكُمۡۚ لِكُلِّ ٱمۡرِيٕٖ مِّنۡهُم مَّا ٱكۡتَسَبَ مِنَ ٱلۡإِثۡمِۚ وَٱلَّذِي تَوَلَّىٰ كِبۡرَهُۥ مِنۡهُمۡ لَهُۥ عَذَابٌ عَظِيمٞ",
+      "arti": "“Sesungguhnya orang-orang yang membawa berita bohong itu adalah dari golongan kamu (juga). Janganlah kamu mengira berita itu buruk bagi kamu, bahkan itu baik bagi kamu. Setiap orang dari mereka mendapat balasan dari dosa yang diperbuatnya. Dan barangsiapa di antara mereka yang mengambil bagian terbesar (dari dosa yang diperbuatnya), dia mendapat azab yang besar (pula).”",
+      "surah": 24,
+      "ayat": 11,
+      "nama": "An-Nur"
+     }
+    },
+    {
+     "jenis": "q",
+     "teks": "Allah juga mengajari orang beriman bagaimana seharusnya menanggapi kabar seperti itu:",
+     "hlm": 305,
+     "ayat": {
+      "ar": "لَّوۡلَآ إِذۡ سَمِعۡتُمُوهُ ظَنَّ ٱلۡمُؤۡمِنُونَ وَٱلۡمُؤۡمِنَٰتُ بِأَنفُسِهِمۡ خَيۡرٗا وَقَالُواْ هَٰذَآ إِفۡكٞ مُّبِينٞ",
+      "arti": "“Mengapa orang-orang mukmin dan mukminat tidak berbaik sangka terhadap diri mereka sendiri, ketika kamu mendengar berita bohong itu dan berkata, \"Ini adalah (suatu berita) bohong yang nyata.\"”",
+      "surah": 24,
+      "ayat": 12,
+      "nama": "An-Nur"
+     }
+    },
+    {
+     "jenis": "q",
+     "teks": "Abu Bakar bersumpah tidak akan lagi menafkahi Misthah, kerabatnya yang ikut menyebarkan tuduhan. Lalu turun ayat ini. Ia berkata, “Demi Allah, aku ingin Allah mengampuniku,” dan kembali menafkahinya.",
+     "hlm": 305,
+     "hadis": 4750,
+     "ayat": {
+      "ar": "وَلَا يَأۡتَلِ أُوْلُواْ ٱلۡفَضۡلِ مِنكُمۡ وَٱلسَّعَةِ أَن يُؤۡتُوٓاْ أُوْلِي ٱلۡقُرۡبَىٰ وَٱلۡمَسَٰكِينَ وَٱلۡمُهَٰجِرِينَ فِي سَبِيلِ ٱللَّهِۖ وَلۡيَعۡفُواْ وَلۡيَصۡفَحُوٓاْۗ أَلَا تُحِبُّونَ أَن يَغۡفِرَ ٱللَّهُ لَكُمۡۚ وَٱللَّهُ غَفُورٞ رَّحِيمٌ",
+      "arti": "“Dan janganlah orang-orang yang mempunyai kelebihan dan kelapangan di antara kamu bersumpah bahwa mereka (tidak) akan memberi (bantuan) kepada kerabat(nya), orang-orang miskin dan orang-orang yang berhijrah di jalan Allah, dan hendaklah mereka memaafkan dan berlapang dada. Apakah kamu tidak suka kalau Allah mengampunimu? Dan Allah Maha Pengampun, Maha Penyayang.”",
+      "surah": 24,
+      "ayat": 22,
+      "nama": "An-Nur"
+     }
+    }
+   ],
+   "bawa": "Yang menunggu dengan sabar dibela oleh Allah sendiri.",
+   "pelajaran": {
+    "teks": "Wahyu datang dari Allah, bukan dari Nabi ﷺ. Andai karangan beliau, tidak perlu menunggu sebulan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 226,
+      "page": 221
+     }
+    ]
+   }
+  }
+ ]
+}
