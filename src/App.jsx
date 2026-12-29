@@ -66,7 +66,7 @@ export default function App() {
           <Show when={lembar(jalur())} fallback={
             <div class="mx-auto flex min-h-dvh max-w-xl flex-col pt-[max(.75rem,env(safe-area-inset-top))]">
               <header class="di-biru mb-3 flex items-center justify-between gap-2 px-4">
-                <h1 class="flex shrink-0 items-center gap-2"><img src="/ikon.svg" alt="" class="size-9" /><img src="/nafahat.svg" alt="Nafahat" class="h-5 brightness-0 invert" /></h1>
+                <h1 class="flex shrink-0 items-center gap-2"><img src="/nafahat-arab.svg" alt="Nafahat" class="-my-[3px] h-[42px] brightness-0 invert" /></h1>
                 <TombolIstiqamah />
                 <Show when={saya()} fallback={<button class="btn btn-sm btn-ghost rounded-full border border-white/55" onClick={() => pergi('/masuk')}>{t('Masuk')}</button>}>
                   <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-white/55" onClick={() => pergi('/akun')} aria-label={t('Akun dan pengaturan')}><span class="truncate">{saya()?.nama}</span> ⚙︎</button>
