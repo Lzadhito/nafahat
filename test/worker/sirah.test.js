@@ -8,7 +8,7 @@ describe('Kemajuan Sirah', () => {
   it('perlu masuk; mulai kosong; surat tak dikenal ditolak', async () => {
     expect((await tanpa('/api/sirah')).status).toBe(401)
     expect(await selesai(dito)).toEqual([])
-    for (const isi of [{}, { selesai: [] }, { selesai: ['hijrah-99'] }, { selesai: ['terang-11'] }, { selesai: ['badar-1'] }, { selesai: ['hijrah-1', 7] }]) expect((await kirimJson(dito, '/api/sirah', 'POST', isi)).status).toBe(400)
+    for (const isi of [{}, { selesai: [] }, { selesai: ['hijrah-99'] }, { selesai: ['terang-11'] }, { selesai: ['belumada-1'] }, { selesai: ['hijrah-1', 7] }]) expect((await kirimJson(dito, '/api/sirah', 'POST', isi)).status).toBe(400)
     expect(await selesai(dito)).toEqual([])
   })
   it('menyimpan surat, aman diulang, dan hanya milik orang itu', async () => {

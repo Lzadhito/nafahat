@@ -9,6 +9,9 @@ import ISRA from '../../../data/sirah/isra.json' with { type: 'json' }
 import LUAR from '../../../data/sirah/luar.json' with { type: 'json' }
 import MASYARAKAT from '../../../data/sirah/masyarakat.json' with { type: 'json' }
 import MUDA from '../../../data/sirah/muda.json' with { type: 'json' }
+import BADAR from '../../../data/sirah/badar.json' with { type: 'json' }
+import JEDA from '../../../data/sirah/jeda.json' with { type: 'json' }
+import UHUD from '../../../data/sirah/uhud.json' with { type: 'json' }
 import KITAB_LAIN from '../../../data/sirah/kitab.json' with { type: 'json' }
 import KERANGKA from '../../../data/sirah/perjalanan.json' with { type: 'json' }
 import TERANG from '../../../data/sirah/terang.json' with { type: 'json' }
@@ -16,7 +19,7 @@ import WAHYU from '../../../data/sirah/wahyu.json' with { type: 'json' }
 
 export const BUKU = KERANGKA.buku
 export const BAGIAN = terjemahkan(KERANGKA.bagian)
-const SURAT = { arab: ARAB, muda: MUDA, wahyu: WAHYU, diam: DIAM, terang: TERANG, boikot: BOIKOT, luar: LUAR, isra: ISRA, aqabah: AQABAH, hijrah: HIJRAH, masyarakat: MASYARAKAT }
+const SURAT = { arab: ARAB, muda: MUDA, wahyu: WAHYU, diam: DIAM, terang: TERANG, boikot: BOIKOT, luar: LUAR, isra: ISRA, aqabah: AQABAH, hijrah: HIJRAH, masyarakat: MASYARAKAT, badar: BADAR, jeda: JEDA, uhud: UHUD }
 
 /** Perjalanan yang sudah berisi, urut buku: { no, id, judul, isi, daftar }. Yang belum punya `id` tampil "Segera hadir". */
 export const PERJALANAN = BAGIAN.flatMap((b) => b.perjalanan).filter((p) => p.id).map((p) => ({ ...p, daftar: terjemahkan(SURAT[p.id].surat) }))
