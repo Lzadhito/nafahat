@@ -33,7 +33,7 @@ describe('Router: sedikit layar untuk HP', () => {
     expect(rute.lembar('/tilawah/2/6-10')).toEqual({ judul: 'Al-Baqarah 6–10', induk: '/tilawah/pilih' })
     expect(rute.lembar('/tilawah/2/6-10/8').induk).toBe('/tilawah/2/6-10')
     for (const salah of ['/tilawah/115/1-2', '/tilawah/1/1-8', '/tilawah/2/9-3', '/tilawah/2']) expect(rute.arahkan(salah)).toBe('/tilawah/pilih')
-    for (const salah of ['/tilawah/juz', '/tilawah/juz/2', '/tilawah/juz/1/11', '/tilawah/juz/31/1']) expect(rute.arahkan(salah)).toBe('/tilawah')
+    for (const salah of ['/tilawah/juz', '/tilawah/juz/30', '/tilawah/juz/1/11', '/tilawah/juz/31/1']) expect(rute.arahkan(salah)).toBe('/tilawah')
     expect(rute.lembar('/tilawah/juz/1')).toEqual({ judul: 'Juz 1', induk: '/tilawah' })
     expect(rute.lembar('/tilawah/juz/1/3')).toEqual({ judul: 'Singgahan 3 dari 10', induk: '/tilawah/juz/1' })
     for (const tetap of ['/tilawah', '/tilawah/sumber', '/tilawah/pilih', '/tilawah/ulang', '/tilawah/juz/1', '/tilawah/juz/1/10', '/tilawah/2/6-10/8']) expect(rute.arahkan(tetap)).toBe(tetap)

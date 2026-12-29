@@ -49,39 +49,49 @@ try {
   await tombol('Mulai perjalanan').click()
   await p.locator('[data-singgahan]').first().waitFor()
   await foto('0-peta')
+  const JUZ2 = JSON.parse(readFileSync('data/tafsir/juz2.json', 'utf8')).singgahan
   const JUZ1 = JSON.parse(readFileSync('data/tafsir/juz1.json', 'utf8')).singgahan
   catat(await p.locator('[data-singgahan] button:disabled').count() === JUZ1.length - 1, 'hanya singgahan pertama yang terbuka')
   await p.goto(`${ALAMAT}/#/tilawah/juz/1/5`)
   await p.waitForURL('**/#/tilawah/juz/1')
   catat(true, 'singgahan yang belum terbuka kembali ke peta')
-  for (const [i, x] of JUZ1.entries()) {
+  const jelajahi = async (daftar, no) => { for (const [i, x] of daftar.entries()) {
     await p.locator('.tafsir-navi button').click()
     const benar = i !== 1 // singgahan kedua sengaja salah tebak
     await p.locator(`[data-jawab="${benar ? x.soal.benar : (x.soal.benar + 1) % 3}"]`).click()
-    if (i === 2) await foto('0-tebak')
+    if (i === 2) await foto(`0-tebak-${no}`)
     await tombol('Buka bacaannya').click()
     const tampil = []
     for (let h = 0; h < x.bacaan.length; h++) {
       await p.waitForFunction((n) => document.querySelectorAll('.sirah-garis .ya').length === n, h + 2)
       tampil.push(...await p.locator('[data-bacaan] [data-ayat]').evaluateAll((e) => e.map((y) => y.dataset.ayat)))
       if (await p.locator('[data-gambar]').getAttribute('data-t') !== String(h + 1)) catat(false, `gambar singgahan ${i + 1} mengikuti halaman ${h + 1}`)
-      if (i === 2 && h === 0) await foto('0-baca')
-      if (i === 9 && h === 1) await foto('0-api')
-      if (i === 7 && h === 0) catat(await p.getByText('Nama Nebukadnezar dari buku ini.').count() === 1, 'nama yang tidak ada di ayat diberi keterangan')
+      if (i === 2 && h === 0) await foto(`0-baca-${no}`)
+      if (no === 1 && i === 9 && h === 1) await foto('0-api')
+      if (no === 1 && i === 7 && h === 0) catat(await p.getByText('Nama Nebukadnezar dari buku ini.').count() === 1, 'nama yang tidak ada di ayat diberi keterangan')
       await p.locator('.tafsir-navi .btn-primary').click()
     }
     await p.locator('[data-tersegel]').waitFor()
-    if (i === 2) await tidur(600)
-    if (i === 2) await foto('0-segel')
+    if (i === 2) { await tidur(600); await foto(`0-segel-${no}`) }
     const teks = await p.locator('[data-hasil-tebakan]').innerText()
     const lengkap = tampil.join() === x.bacaan.flat().filter((y) => typeof y === 'string').join()
-    if (!lengkap || teks.includes('Tebakanmu tepat') !== benar) catat(false, `singgahan ${i + 1}`, `${tampil} ${teks}`)
+    if (!lengkap || teks.includes('Tebakanmu tepat') !== benar) catat(false, `juz ${no} singgahan ${i + 1}`, `${tampil} ${teks}`)
     await p.locator('.tafsir-navi button').click()
     await p.locator('[data-singgahan]').first().waitFor()
-  }
+  } }
+  await jelajahi(JUZ1, 1)
   catat(await p.locator('[data-tamat-juz]').count() === 1 && await p.locator('.tafsir-jalan .usai').count() === JUZ1.length, 'Juz 1 selesai: semua singgahan tersegel')
   catat(await p.locator('.tafsir-jalan [data-gambar] svg').count() === JUZ1.length, 'peta juz bergambar di setiap singgahan')
   await foto('0-juz-selesai', true)
+  await p.goto(`${ALAMAT}/#/tilawah`)
+  await p.getByText('Juz 2 · singgahan 1 dari 10').waitFor()
+  await foto('0-tab-2')
+  await tombol('Mulai perjalanan').click()
+  await p.waitForURL('**/#/tilawah/juz/2')
+  await jelajahi(JUZ2, 2)
+  catat(await p.locator('[data-tamat-juz]').count() === 1 && await p.locator('.tafsir-jalan .usai').count() === JUZ2.length, 'Juz 2 selesai: semua singgahan tersegel')
+  await tidur(1500)
+  await foto('0-juz-selesai-2', true)
   await p.goto(`${ALAMAT}/#/tilawah`)
   await p.getByText('Semua juz yang tersedia selesai').waitFor()
   catat(await p.locator('[data-ulang]').count() === 0, 'soal belum diulang di hari yang sama')
@@ -189,7 +199,7 @@ try {
       await ukur(`${s}:${x.a}`)
     }
   }
-  for (const j of ['/tilawah', '/tilawah/2/1-20', '/tilawah/sumber', '/tilawah/pilih', '/tilawah/juz/1', ...Array.from({ length: 10 }, (_, i) => `/tilawah/juz/1/${i + 1}`)]) { await p.goto(`${ALAMAT}/#${j}`); await tidur(300); await ukur(j) }
+  for (const j of ['/tilawah', '/tilawah/2/1-20', '/tilawah/sumber', '/tilawah/pilih', ...[1, 2].flatMap((n) => [`/tilawah/juz/${n}`, ...Array.from({ length: 10 }, (_, i) => `/tilawah/juz/${n}/${i + 1}`)])]) { await p.goto(`${ALAMAT}/#${j}`); await tidur(300); await ukur(j) }
   catat(!melebar.length, 'semua surah muat di 320 px', melebar.join(', '))
   await p.goto(`${ALAMAT}/#/tilawah/pilih`); await foto('5-320px')
   catat(!galat.length, 'tanpa galat halaman')
