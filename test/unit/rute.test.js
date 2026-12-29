@@ -28,7 +28,7 @@ describe('Router: sedikit layar untuk HP', () => {
     expect(rute.lembar('/kata/pilih').induk).toBe('/kata')
     expect(rute.lembar('/sirah/hijrah')).toEqual({ judul: 'Hijrah', induk: '/sirah' })
     expect(rute.lembar('/sirah/hijrah/3').induk).toBe('/sirah/hijrah')
-    expect(rute.arahkan('/sirah/badar')).toBe('/sirah')
+    expect(rute.arahkan('/sirah/belumada')).toBe('/sirah')
     expect(rute.arahkan('/sirah/sumber')).toBe('/sirah/sumber')
     expect(rute.lembar('/tilawah/2/6-10')).toEqual({ judul: 'Al-Baqarah 6–10', induk: '/tilawah' })
     expect(rute.lembar('/tilawah/2/6-10/8').induk).toBe('/tilawah/2/6-10')

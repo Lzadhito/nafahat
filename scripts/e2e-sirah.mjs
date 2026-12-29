@@ -192,6 +192,8 @@ try {
       await q.goto(`${ALAMAT}/#/sirah/${x.id}`)
       await q.locator('[data-tamat-sirah]').waitFor()
       await ukur(x.id)
+      const terpotong = await q.locator('.sirah-henti .nm').evaluateAll((s) => s.filter((e) => { const r = e.getBoundingClientRect(), p = e.closest('.sirah-peta').getBoundingClientRect(); return r.left < p.left || r.right > p.right }).map((e) => e.textContent))
+      if (terpotong.length) melebar.push(`${lebar} nama terpotong: ${terpotong.join(', ')}`)
       if (o.gambar && lebar === 390) { await tidur(300); await q.locator('.sirah-peta').screenshot({ path: `${o.gambar}/peta-${x.id}.jpg`, type: 'jpeg', quality: 80 }) }
       for (const [i, s] of x.daftar.entries()) {
         await q.goto(`${ALAMAT}/#/sirah/${x.id}/${i + 1}`)

@@ -1,0 +1,417 @@
+{
+ "perjalanan": 23,
+ "surat": [
+  {
+   "id": "fath-1",
+   "nama": "Perjanjian yang dilanggar",
+   "ar": "نقض الصلح",
+   "judul": "Serangan di malam hari",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Dalam perjanjian Hudaibiyah, kabilah Khuza’ah memihak Nabi ﷺ dan Bani Bakr memihak Quraisy. Pada suatu malam Bani Bakr menyerang Khuza’ah, dan sebagian orang Quraisy diam-diam membantu.",
+     "hlm": 362
+    },
+    {
+     "jenis": "k",
+     "teks": "Amr bin Salim dari Khuza’ah datang ke masjid di Madinah dan mengadu dengan syair. Nabi ﷺ menjawab, “Kamu akan ditolong, Amr bin Salim.”",
+     "hlm": 363
+    },
+    {
+     "jenis": "d",
+     "teks": "Menurut kitab sirah, Abu Sufyan datang ke Madinah untuk memperbarui perjanjian, dan tidak ada yang mau menolongnya.",
+     "hlm": 363,
+     "sampai": 364,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 188,
+       "page": 187
+      }
+     ],
+     "catatan": "Kisah kedatangan ini dinilai lemah oleh Al-Albani, menurut Al-Ausyan. Yang sahih: Abu Sufyan keluar mencari kabar ketika pasukan sudah dekat Makkah."
+    },
+    {
+     "jenis": "k",
+     "teks": "Nabi ﷺ menyuruh orang bersiap dan merahasiakan tujuannya. “Ya Allah, tahanlah kabar ini dari Quraisy, sampai kami tiba-tiba datang ke negeri mereka.”",
+     "hlm": 365
+    }
+   ],
+   "tebak": {
+    "tanya": "Rahasia itu hampir bocor. Di mana surat untuk Quraisy disembunyikan?",
+    "pilihan": [
+     "Di dalam karung gandum",
+     "Di dalam sepatu",
+     "Di kepangan rambut seorang perempuan"
+    ],
+    "benar": 2,
+    "jawab": "Allah memberi tahu Nabi ﷺ tentang surat itu."
+   },
+   "bawa": "Perjanjian yang dilanggar membuka pintu yang dulu tertutup.",
+   "pelajaran": {
+    "teks": "Membunuh orang yang terikat perjanjian damai adalah dosa besar.",
+    "hadis": [
+     3166
+    ]
+   }
+  },
+  {
+   "id": "fath-2",
+   "nama": "Surat Hathib",
+   "ar": "حاطب",
+   "judul": "Kesalahan seorang ahli Badar",
+   "gambar": "surat",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ mengutus Ali, Az-Zubair, dan Al-Miqdad. “Pergilah ke Raudhah Khakh. Di sana ada perempuan yang membawa surat.” Mereka memacu kuda dan menemukannya persis di sana.",
+     "hlm": 365,
+     "sampai": 366,
+     "hadis": 4274
+    },
+    {
+     "jenis": "s",
+     "teks": "Mula-mula ia mengelak, lalu mengeluarkan surat dari kepangan rambutnya. Surat itu dari Hathib bin Abi Balta’ah, memberi tahu Quraisy tentang rencana Nabi ﷺ.",
+     "hlm": 366,
+     "hadis": 4274
+    },
+    {
+     "jenis": "s",
+     "teks": "“Apa ini, Hathib?” “Jangan tergesa menghukumku. Keluargaku di Makkah tidak punya pelindung. Aku tidak melakukannya karena murtad.” Nabi ﷺ berkata, “Ia berkata jujur kepada kalian.”",
+     "hlm": 366,
+     "hadis": 4274
+    },
+    {
+     "jenis": "q",
+     "teks": "Umar ingin menghukumnya. Nabi ﷺ mengingatkan bahwa Hathib ikut Badar, dan Allah telah mengampuni orang-orang Badar. Lalu turun ayat:",
+     "hlm": 366,
+     "hadis": 4274,
+     "ayat": {
+      "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَا تَتَّخِذُواْ عَدُوِّي وَعَدُوَّكُمۡ أَوۡلِيَآءَ تُلۡقُونَ إِلَيۡهِم بِٱلۡمَوَدَّةِ وَقَدۡ كَفَرُواْ بِمَا جَآءَكُم مِّنَ ٱلۡحَقِّ يُخۡرِجُونَ ٱلرَّسُولَ وَإِيَّاكُمۡ أَن تُؤۡمِنُواْ بِٱللَّهِ رَبِّكُمۡ إِن كُنتُمۡ خَرَجۡتُمۡ جِهَٰدٗا فِي سَبِيلِي وَٱبۡتِغَآءَ مَرۡضَاتِيۚ تُسِرُّونَ إِلَيۡهِم بِٱلۡمَوَدَّةِ وَأَنَا۠ أَعۡلَمُ بِمَآ أَخۡفَيۡتُمۡ وَمَآ أَعۡلَنتُمۡۚ وَمَن يَفۡعَلۡهُ مِنكُمۡ فَقَدۡ ضَلَّ سَوَآءَ ٱلسَّبِيلِ",
+      "arti": "“Wahai orang-orang yang beriman! Janganlah kamu menjadikan musuh-Ku dan musuhmu sebagai teman-teman setia sehingga kamu sampaikan kepada mereka (berita-berita Muhammad), karena rasa kasih sayang; padahal mereka telah ingkar kepada kebenaran yang disampaikan kepadamu. Mereka mengusir Rasul dan kamu sendiri karena kamu beriman kepada Allah, Tuhanmu. Jika kamu benar-benar keluar untuk berjihad di jalan-Ku dan mencari keridaan-Ku (janganlah kamu berbuat demikian). Kamu memberitahukan secara rahasia (berita-berita Muhammad) kepada mereka, karena rasa kasih sayang, dan Aku lebih mengetahui apa yang kamu sembunyikan dan apa yang kamu nyatakan. Dan barangsiapa di antara kamu yang melakukannya, maka sungguh dia telah tersesat dari jalan yang lurus.”",
+      "surah": 60,
+      "ayat": 1,
+      "nama": "Al-Mumtahanah"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Sepuluh ribu orang berkemah di dekat Makkah. Apa yang membuat Abu Sufyan terkejut malam itu?",
+    "pilihan": [
+     "Suara takbir",
+     "Api unggun yang tak terhitung",
+     "Suara kuda"
+    ],
+    "benar": 1,
+    "jawab": "Api di mana-mana, seperti malam Arafah."
+   },
+   "bawa": "Satu kesalahan tidak menghapus seluruh kebaikan seseorang.",
+   "pelajaran": {
+    "teks": "Dengarkan alasan seseorang sebelum menghukumnya, dan ingat kebaikannya.",
+    "hadis": [
+     4274
+    ]
+   }
+  },
+  {
+   "id": "fath-3",
+   "nama": "Api di Marr Azh-Zhahran",
+   "ar": "مر الظهران",
+   "judul": "Abu Sufyan masuk Islam",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Sepuluh ribu orang berangkat pada bulan Ramadhan. Mereka berpuasa, lalu di Kadid Nabi ﷺ berbuka karena perjalanan, dan orang-orang ikut berbuka.",
+     "hlm": 366,
+     "sampai": 367,
+     "hadis": 4275
+    },
+    {
+     "jenis": "s",
+     "teks": "Abu Sufyan dan dua kawannya keluar mencari kabar. Mereka melihat api begitu banyak, seperti api malam Arafah. Penjaga menangkap mereka dan membawa mereka kepada Nabi ﷺ. Abu Sufyan masuk Islam.",
+     "hlm": 367,
+     "sampai": 368,
+     "hadis": 4280
+    },
+    {
+     "jenis": "s",
+     "teks": "Al-Abbas berkata, “Abu Sufyan suka dihormati. Berilah ia sesuatu.” Nabi ﷺ menjawab:",
+     "hlm": 368,
+     "sunan": {
+      "id": "abudawud",
+      "no": "3021",
+      "nilai": "hasan"
+     },
+     "sabda": "“Siapa yang masuk rumah Abu Sufyan, ia aman. Siapa yang menutup pintunya, ia aman.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Dari sebuah celah ia menonton kabilah demi kabilah lewat. Sa’d bin Ubadah berseru bahwa hari itu hari pembantaian. Nabi ﷺ membantahnya:",
+     "hlm": 369,
+     "hadis": 4280,
+     "sabda": "“Hari ini Allah memuliakan Ka’bah.”"
+    }
+   ],
+   "tebak": {
+    "tanya": "Bagaimana Nabi ﷺ memasuki kota yang dulu mengusirnya?",
+    "pilihan": [
+     "Dengan pawai kemenangan",
+     "Diam-diam pada malam hari",
+     "Di atas unta, sambil membaca surah Al-Fath"
+    ],
+    "benar": 2,
+    "jawab": "Beliau membacanya dengan suara yang indah dan mengalun."
+   },
+   "bawa": "Lawan selama dua puluh tahun, dan rumahnya dijadikan tempat aman.",
+   "pelajaran": {
+    "teks": "Beri jalan bagi lawan untuk kembali dengan terhormat.",
+    "hadis": [
+     4280
+    ]
+   }
+  },
+  {
+   "id": "fath-4",
+   "nama": "Memasuki Makkah",
+   "ar": "فتح مكة",
+   "judul": "Kebenaran telah datang",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ masuk dari dataran tinggi Makkah di atas untanya, sambil membaca surah Al-Fath dengan suara mengalun. Hampir tidak ada perlawanan.",
+     "hlm": 370,
+     "sampai": 371,
+     "hadis": 4281
+    },
+    {
+     "jenis": "q",
+     "teks": "Di sekeliling Ka’bah ada 360 berhala. Beliau menusuknya dengan tongkat sambil berkata, “Kebenaran telah datang dan kebatilan telah lenyap.”",
+     "hlm": 371,
+     "hadis": 4287,
+     "ayat": {
+      "ar": "وَقُلۡ جَآءَ ٱلۡحَقُّ وَزَهَقَ ٱلۡبَٰطِلُۚ إِنَّ ٱلۡبَٰطِلَ كَانَ زَهُوقٗا",
+      "arti": "“Dan katakanlah, \"Kebenaran telah datang dan yang batil telah lenyap.\" Sungguh, yang batil itu pasti lenyap.”",
+      "surah": 17,
+      "ayat": 81,
+      "nama": "Al-Isra’"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau tidak mau masuk Ka’bah selama masih ada berhala di dalamnya. Gambar Ibrahim dan Ismail yang memegang anak panah undian pun dikeluarkan. “Mereka tahu keduanya tidak pernah mengundi dengan itu.”",
+     "hlm": 371,
+     "hadis": 4288
+    },
+    {
+     "jenis": "s",
+     "teks": "Lalu beliau masuk bersama Usamah, Bilal, dan Utsman bin Thalhah, pemegang kunci. Di dalamnya beliau shalat dan bertakbir.",
+     "hlm": 371,
+     "sampai": 372,
+     "hadis": 4289
+    }
+   ],
+   "tebak": {
+    "tanya": "Quraisy menunggu keputusan atas diri mereka. Apa yang terjadi?",
+    "pilihan": [
+     "Mereka mendapat keamanan",
+     "Mereka diusir",
+     "Mereka dijadikan budak"
+    ],
+    "benar": 0,
+    "jawab": "Kota yang mengusir beliau justru dimaafkan."
+   },
+   "bawa": "Delapan tahun sebelumnya beliau pergi bersembunyi. Kini beliau pulang membaca ayat kemenangan.",
+   "pelajaran": {
+    "teks": "Kemenangan disambut dengan rendah hati dan zikir, bukan kesombongan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 257,
+      "page": 250
+     }
+    ]
+   }
+  },
+  {
+   "id": "fath-5",
+   "nama": "Hari pemaafan",
+   "ar": "العفو",
+   "judul": "Semua anak Adam",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Dari pintu Ka’bah beliau berkata, “Tidak ada yang berhak disembah selain Allah. Dia menepati janji-Nya, menolong hamba-Nya, dan mengalahkan pasukan gabungan sendirian.”",
+     "hlm": 372,
+     "sunan": {
+      "id": "abudawud",
+      "no": "4547",
+      "nilai": "hasan"
+     }
+    },
+    {
+     "jenis": "q",
+     "teks": "Beliau menghapus kebanggaan keturunan. “Manusia adalah anak Adam, dan Adam diciptakan dari tanah.” Lalu beliau membaca:",
+     "hlm": 372,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": "3270",
+      "nilai": "sahih"
+     },
+     "ayat": {
+      "ar": "يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ",
+      "arti": "“Wahai manusia! Sungguh, Kami telah menciptakan kamu dari seorang laki-laki dan seorang perempuan, kemudian Kami jadikan kamu berbangsa-bangsa dan bersuku-suku agar kamu saling mengenal. Sungguh, yang paling mulia di antara kamu di sisi Allah ialah orang yang paling bertakwa. Sungguh, Allah Maha Mengetahui, Mahateliti.”",
+      "surah": 49,
+      "ayat": 13,
+      "nama": "Al-Hujurat"
+     }
+    },
+    {
+     "jenis": "d",
+     "teks": "Menurut kisah yang sangat terkenal, beliau bertanya apa yang mereka sangka akan beliau lakukan, lalu berkata, “Pergilah, kalian bebas.”",
+     "hlm": 372,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 190,
+       "page": 189
+      }
+     ],
+     "catatan": "Kalimat ini dinilai lemah oleh Al-Albani, menurut Al-Ausyan. Tetapi pemaafannya sahih: penduduk Makkah diberi keamanan (Abu Dawud 3021, 3024)."
+    },
+    {
+     "jenis": "s",
+     "teks": "Ikrimah bin Abi Jahl lari lewat laut. Dalam badai ia berjanji, kalau selamat, ia akan mendatangi Nabi ﷺ. “Aku pasti mendapatinya pemaaf dan mulia.” Ia pun datang dan masuk Islam.",
+     "hlm": 373,
+     "sunan": {
+      "id": "nasai",
+      "no": "4067",
+      "nilai": "sahih"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Seorang perempuan bangsawan mencuri. Usamah diminta memintakan keringanan. Apa jawab Nabi ﷺ?",
+    "pilihan": [
+     "“Kali ini dimaafkan”",
+     "“Andai Fathimah mencuri, hukumnya sama”",
+     "“Tanyakan kepada kaumnya”"
+    ],
+    "benar": 1,
+    "jawab": "Hukum Allah berlaku sama untuk bangsawan dan orang lemah."
+   },
+   "bawa": "Kemenangan terbesar beliau adalah saat beliau memilih memaafkan.",
+   "pelajaran": {
+    "teks": "Membanggakan warna kulit dan keturunan adalah ciri jahiliyah.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 257,
+      "page": 250
+     }
+    ]
+   }
+  },
+  {
+   "id": "fath-6",
+   "nama": "Hukum yang sama untuk semua",
+   "ar": "العدل",
+   "judul": "Rumah Ummu Hani’ dan kota yang suci",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Pada hari itu Nabi ﷺ mandi di rumah Ummu Hani’ dan shalat delapan rakaat. Ummu Hani’ sudah melindungi seseorang yang hendak dibunuh Ali. “Kami melindungi siapa yang kamu lindungi, Ummu Hani’.”",
+     "hlm": 373,
+     "hadis": 357
+    },
+    {
+     "jenis": "s",
+     "teks": "Seorang perempuan dari keluarga terpandang mencuri. Usamah diminta memohon keringanan. Wajah Nabi ﷺ berubah.",
+     "hlm": 375,
+     "hadis": 4304,
+     "sabda": "“Umat sebelum kalian binasa karena membiarkan pencuri yang bangsawan dan menghukum yang lemah. Demi Allah, andai Fathimah putri Muhammad mencuri, aku pasti memotong tangannya.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Keesokan harinya beliau berkhutbah: Makkah disucikan oleh Allah, bukan oleh manusia. Tidak boleh ada darah tertumpah di dalamnya, dan pohonnya tidak boleh ditebang.",
+     "hlm": 374,
+     "sampai": 375,
+     "hadis": 104
+    }
+   ],
+   "tebak": {
+    "tanya": "Kaum Anshar khawatir setelah Makkah terbuka. Apa yang mereka takutkan?",
+    "pilihan": [
+     "Nabi ﷺ akan tinggal di Makkah",
+     "Perang baru",
+     "Tidak mendapat bagian harta"
+    ],
+    "benar": 0,
+    "jawab": "Makkah kampung halaman beliau. Mereka takut kehilangan beliau."
+   },
+   "bawa": "Kasih sayang beliau luas, tetapi keadilannya tidak bisa ditawar.",
+   "pelajaran": {
+    "teks": "Hukum berlaku sama untuk yang kuat dan yang lemah.",
+    "hadis": [
+     4304
+    ]
+   }
+  },
+  {
+   "id": "fath-7",
+   "nama": "“Hidupku bersama kalian”",
+   "ar": "الأنصار",
+   "judul": "Berbondong-bondong masuk Islam",
+   "gambar": "bukit",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Kaum Anshar berbisik, “Beliau kini rindu kampung dan kerabatnya.” Wahyu turun, dan Nabi ﷺ memanggil mereka.",
+     "hlm": 375,
+     "muslim": "1780",
+     "sabda": "“Sekali-kali tidak. Aku hamba Allah dan Rasul-Nya. Aku berhijrah kepada Allah dan kepada kalian. Hidupku bersama kalian, dan matiku bersama kalian.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka mendekat sambil menangis. “Demi Allah, kami berkata begitu hanya karena tidak ingin kehilangan Allah dan Rasul-Nya.” Beliau menerima alasan mereka.",
+     "hlm": 375,
+     "muslim": "1780"
+    },
+    {
+     "jenis": "s",
+     "teks": "Hindun binti Utbah, yang dulu begitu membencinya, datang. “Dulu tidak ada keluarga yang paling ingin kulihat hina selain keluargamu. Hari ini tidak ada yang paling ingin kulihat mulia selain keluargamu.”",
+     "hlm": 375,
+     "sampai": 376,
+     "hadis": 3825
+    },
+    {
+     "jenis": "s",
+     "teks": "Kabilah-kabilah Arab selama itu menunggu, “Kalau ia menang atas kaumnya, ia nabi yang benar.” Setelah Makkah terbuka, tiap kabilah bergegas masuk Islam.",
+     "hlm": 378,
+     "hadis": 4302
+    },
+    {
+     "jenis": "k",
+     "teks": "Nabi ﷺ tinggal sembilan belas hari di Makkah. Utusan-utusan beliau merobohkan berhala besar di sekitarnya: Al-’Uzza, Suwa’, dan Manat.",
+     "hlm": 376,
+     "sampai": 377
+    }
+   ],
+   "bawa": "Beliau punya kampung halaman lagi, dan tetap memilih mereka yang dulu menampungnya.",
+   "pelajaran": {
+    "teks": "Robohnya berhala menghilangkan rasa takut, dan orang masuk Islam berbondong-bondong.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 257,
+      "page": 250
+     }
+    ]
+   }
+  }
+ ]
+}

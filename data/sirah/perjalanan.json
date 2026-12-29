@@ -202,49 +202,116 @@
      "judul": "Badar",
      "isi": "Izin berperang dan perang besar pertama",
      "hlm": 175,
-     "page": 172
+     "page": 172,
+     "id": "badar",
+     "surat": [
+      "Izin berperang",
+      "Kafilah Abu Sufyan",
+      "Quraisy berangkat",
+      "Musyawarah",
+      "Malam di Badar",
+      "Duel dan doa",
+      "Pertolongan",
+      "Akhir Abu Jahl",
+      "Para tawanan"
+     ]
     },
     {
      "no": 13,
      "judul": "Antara Badar dan Uhud",
      "isi": "Bani Qainuqa dan ekspedisi lain",
      "hlm": 211,
-     "page": 207
+     "page": 207,
+     "id": "jeda",
+     "surat": [
+      "Hari raya pertama",
+      "Umair dan Shafwan",
+      "Bani Qainuqa",
+      "Ka’b bin Al-Asyraf"
+     ]
     },
     {
      "no": 14,
      "judul": "Uhud",
      "isi": "Pasukan pemanah dan keadaan terjepit",
      "hlm": 224,
-     "page": 220
+     "page": 220,
+     "id": "uhud",
+     "surat": [
+      "Quraisy membalas",
+      "Keluar dari Madinah",
+      "Bukit pemanah",
+      "Terjepit",
+      "Kabar palsu",
+      "Hamzah dan Mush’ab",
+      "Sesudah pertempuran",
+      "Hamra Al-Asad"
+     ]
     },
     {
      "no": 15,
      "judul": "Antara Uhud dan Khandaq",
      "isi": "Raji’, Bi’r Ma’unah, Bani Nadhir",
      "hlm": 264,
-     "page": 259
+     "page": 259,
+     "id": "raji",
+     "surat": [
+      "Sepuluh orang di Raji’",
+      "Khubaib di Makkah",
+      "Bi’r Ma’unah",
+      "Bani Nadhir",
+      "Badar yang kedua"
+     ]
     },
     {
      "no": 16,
      "judul": "Khandaq dan Bani Quraizhah",
      "isi": "Perang Ahzab dan sesudahnya",
      "hlm": 275,
-     "page": 270
+     "page": 270,
+     "id": "khandaq",
+     "surat": [
+      "Menggali parit",
+      "Batu besar dan hidangan Jabir",
+      "Pengepungan",
+      "Pengkhianatan dari belakang",
+      "Malam yang dingin",
+      "Bani Quraizhah",
+      "Wafatnya Sa’d bin Mu’adz",
+      "Tsumamah dan ikan raksasa"
+     ]
     },
     {
      "no": 17,
      "judul": "Bani Musthaliq",
      "isi": "Kaum munafik dan berita bohong tentang Aisyah",
      "hlm": 298,
-     "page": 291
+     "page": 291,
+     "id": "musthaliq",
+     "surat": [
+      "Mata air Muraisi’",
+      "Ucapan Ibnu Ubay",
+      "Kalung yang hilang",
+      "Sebulan yang berat",
+      "Ayat dari langit"
+     ]
     },
     {
      "no": 18,
      "judul": "Hudaibiyah",
      "isi": "Baiat Ridwan dan perjanjian",
      "hlm": 308,
-     "page": 301
+     "page": 301,
+     "id": "hudaibiyah",
+     "surat": [
+      "Berangkat umrah",
+      "Para utusan",
+      "Bai’at di bawah pohon",
+      "Perjanjian",
+      "Abu Jandal",
+      "Kemenangan yang nyata",
+      "Abu Bashir di tepi laut"
+     ]
     }
    ]
   },
@@ -256,35 +323,76 @@
      "judul": "Surat kepada para raja",
      "isi": "Najasyi, Kisra, Kaisar, dan lainnya",
      "hlm": 319,
-     "page": 312
+     "page": 312,
+     "id": "raja",
+     "surat": [
+      "Cincin perak",
+      "Heraklius bertanya",
+      "Kisra merobek surat",
+      "Mesir, Habasyah, Bahrain",
+      "Khalid dan Amr"
+     ]
     },
     {
      "no": 20,
      "judul": "Khaibar",
      "isi": "Benteng-benteng Khaibar",
      "hlm": 331,
-     "page": 324
+     "page": 324,
+     "id": "khaibar",
+     "surat": [
+      "Salamah mengejar perampok",
+      "Menuju Khaibar",
+      "Bendera untuk Ali",
+      "Kebun kurma Khaibar",
+      "Shafiyyah",
+      "Kapal dari Habasyah",
+      "Daging beracun"
+     ]
     },
     {
      "no": 21,
      "judul": "Umrah qadha",
      "isi": "Kembali ke Makkah untuk umrah",
      "hlm": 348,
-     "page": 341
+     "page": 341,
+     "id": "umrah",
+     "surat": [
+      "Kaki yang dibalut kain",
+      "Umrah yang dijanjikan",
+      "Putri Hamzah"
+     ]
     },
     {
      "no": 22,
      "judul": "Mu’tah",
      "isi": "Tiga panglima dan Khalid bin Walid",
      "hlm": 355,
-     "page": 348
+     "page": 348,
+     "id": "mutah",
+     "surat": [
+      "Tiga pemimpin",
+      "Pertempuran di Mu’tah",
+      "Pedang Allah",
+      "Dzatus Salasil"
+     ]
     },
     {
      "no": 23,
      "judul": "Makkah dibuka",
      "isi": "Ka’bah dibersihkan dari berhala",
      "hlm": 362,
-     "page": 355
+     "page": 355,
+     "id": "fath",
+     "surat": [
+      "Perjanjian yang dilanggar",
+      "Surat Hathib",
+      "Api di Marr Azh-Zhahran",
+      "Memasuki Makkah",
+      "Hari pemaafan",
+      "Hukum yang sama untuk semua",
+      "“Hidupku bersama kalian”"
+     ]
     }
    ]
   },
@@ -296,35 +404,77 @@
      "judul": "Hunain dan Thaif",
      "isi": "Perang, pengepungan, dan pembagian ghanimah",
      "hlm": 379,
-     "page": 372
+     "page": 372,
+     "id": "hunain",
+     "surat": [
+      "Lembah Hunain",
+      "“Akulah Nabi, tidak dusta”",
+      "Pengepungan Thaif",
+      "Unta dan kambing",
+      "Kaum Anshar menangis",
+      "Adi bin Hatim"
+     ]
     },
     {
      "no": 25,
      "judul": "Tabuk",
      "isi": "Perjalanan jauh dan yang tidak ikut",
      "hlm": 394,
-     "page": 387
+     "page": 387,
+     "id": "tabuk",
+     "surat": [
+      "Pasukan masa sulit",
+      "Jalan ke Tabuk",
+      "Pulang dari Tabuk",
+      "Ka’b bin Malik",
+      "Lima puluh malam",
+      "Hari terbaik Ka’b",
+      "Haji Abu Bakar"
+     ]
     },
     {
      "no": 26,
      "judul": "Delegasi berdatangan",
      "isi": "Kabilah-kabilah masuk Islam",
      "hlm": 408,
-     "page": 401
+     "page": 401,
+     "id": "delegasi",
+     "surat": [
+      "Tahun para utusan",
+      "Utusan Abdul Qais",
+      "Nasrani dari Najran",
+      "Sepotong pelepah kurma",
+      "Mu’adz ke Yaman"
+     ]
     },
     {
      "no": 27,
      "judul": "Haji Wada’",
      "isi": "Haji perpisahan",
      "hlm": 420,
-     "page": 413
+     "page": 413,
+     "id": "haji",
+     "surat": [
+      "Berangkat haji",
+      "Khutbah Arafah",
+      "Hari Nahar di Mina",
+      "Pasukan Usamah"
+     ]
     },
     {
      "no": 28,
      "judul": "Wafatnya Nabi ﷺ",
      "isi": "Pekan terakhir beliau",
      "hlm": 426,
-     "page": 419
+     "page": 419,
+     "id": "wafat",
+     "surat": [
+      "Tanda perpisahan",
+      "Sakit di rumah Aisyah",
+      "Abu Bakar menjadi imam",
+      "Hari Senin",
+      "Setelah beliau wafat"
+     ]
     }
    ]
   },
@@ -336,14 +486,29 @@
      "judul": "Rumah tangga Nabi ﷺ",
      "isi": "Para istri dan keluarga beliau",
      "hlm": 434,
-     "page": 427
+     "page": 427,
+     "id": "rumah",
+     "surat": [
+      "Khadijah yang tidak terlupa",
+      "Di rumah Nabi ﷺ",
+      "Rumah tanpa api",
+      "Ibrahim kecil"
+     ]
     },
     {
      "no": 30,
      "judul": "Sifat dan akhlak beliau",
      "isi": "Rupa dan akhlak mulia",
      "hlm": 440,
-     "page": 433
+     "page": 433,
+     "id": "akhlak",
+     "surat": [
+      "Wajah yang berseri",
+      "Sepuluh tahun bersama Anas",
+      "Orang badui",
+      "Paling berani, paling dermawan",
+      "Hamba Allah dan Rasul-Nya"
+     ]
     }
    ]
   }
