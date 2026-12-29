@@ -23,7 +23,7 @@ export default function Masuk(props) {
 
   async function terima({ credential }) {
     setSibuk(true); setGalat(null)
-    try { await masukGoogle(credential); if (jalur() === '/masuk') pergi('/kata') } catch (e) { setGalat(e.message) } finally { setSibuk(false) }
+    try { await masukGoogle(credential); if (jalur() === '/masuk') pergi('/sirah') } catch (e) { setGalat(e.message) } finally { setSibuk(false) }
   }
 
   onSettled(() => {

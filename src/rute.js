@@ -1,5 +1,5 @@
 // Router hash sederhana: #/jalur/bagian. Tautan masuk (#t=…) ditangani di api.js sebelum router jalan.
-// Aplikasi hanya untuk HP. Tiga tab untuk semua orang, satu per fitur utama: Bahasa Arab (layar awal), Sirah, dan Tafsir.
+// Aplikasi hanya untuk HP. Tiga tab untuk semua orang, satu per fitur utama: Sirah (layar awal), Bahasa Arab, dan Tafsir.
 // Sisanya lembar layar penuh (tanpa tab) untuk kerja fokus.
 import { createSignal } from 'solid-js'
 import { t } from './bahasa/index.js'
@@ -13,7 +13,7 @@ export const tautanKelas = (j) => (/^\/(setor|cek|latihan|buku|koreksi|kelas|ust
 
 /** Jalur lama diarahkan ke jalur baru. */
 const ALIAS = [
-  [/^\/$/, '/kata'],
+  [/^\/$/, '/sirah'],
   [/^\/pengaturan$/, '/akun'],
   [/^\/uji$/, '/akun'],
   [/^\/kata\/belajar\/murajaah$/, '/kata/belajar/lanjut'],
@@ -31,7 +31,7 @@ export const arahkan = (j) => {
 
 const baca = () => {
   const mentah = location.hash.replace(/^#/, '').split('?')[0] || '/'
-  const baru = tautanKelas(mentah) ? '/kata' : arahkan(mentah)
+  const baru = tautanKelas(mentah) ? '/sirah' : arahkan(mentah)
   const kelas = tautanKelas(mentah)
   if (kelas) location.replace(kelas)
   else if (baru !== mentah) history.replaceState(null, '', location.pathname + location.search + '#' + baru)
@@ -45,7 +45,7 @@ export const bagianJalur = () => jalur().split('/').filter(Boolean)
 /** Lembar layar penuh: judul dan jalur induk (tujuan tombol ✕). Null bila jalur adalah tab. */
 export function lembar(j) {
   const b = j.split('/').filter(Boolean)
-  if (j === '/akun') return { judul: t('Akun'), induk: '/kata' }
+  if (j === '/akun') return { judul: t('Akun'), induk: '/sirah' }
   if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? t('Belajar') : b[2] === 'penempatan' ? t('Tes penempatan') : t('Pelajaran'), induk: '/kata' }
   if (j === '/kata/pilih') return { judul: t('Pilih surah atau juz'), induk: '/kata' }
   if (j === '/kata/kenal') return { judul: t('Kata yang kukenal'), induk: '/kata' }
@@ -65,8 +65,8 @@ export const perluMasuk = (j) => j === '/masuk' || j === '/akun'
 
 /** Tab bawah: satu per fitur utama, sama untuk semua orang. */
 export const tabUntuk = () => [
-  { j: '/kata', t: t('Bahasa Arab') },
   { j: '/sirah', t: t('Sirah') },
+  { j: '/kata', t: t('Bahasa Arab') },
   { j: '/tilawah', t: t('Tafsir'), beta: true },
 ]
 export const tabAktif = (j, tab) => j === tab || j.startsWith(tab + '/')
