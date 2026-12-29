@@ -187,6 +187,27 @@ try {
     }
   }
   catat(!melebar.length, 'semua peta, surat, dan adegan muat di 390 dan 320 px', melebar.join(', '))
+
+  // Nama yang bisa diketuk dan baris tahun.
+  await p.setViewportSize({ width: 390, height: 844 })
+  await p.goto(`${ALAMAT}/#/sirah/terang/5`)
+  await p.locator('[data-waktu]').waitFor()
+  catat((await p.locator('[data-waktu]').innerText()).includes('tahun ke-4 kenabian'), 'baris tahun tampil di bawah judul')
+  for (let i = 0; i < 8 && !(await tombol(/^Bilal$/).count()); i++) await tombol(/^Lanjut$/).click()
+  await foto('nama-1-adegan')
+  await tombol(/^Bilal$/).click()
+  const lembar = p.locator('[data-kartu-orang]')
+  await lembar.waitFor()
+  catat((await lembar.innerText()).includes('Bilal bin Rabah') && await lembar.locator('[data-kelak]').count() === 1, 'ketuk nama: kartunya terbuka, lengkap karena semua kisahnya sudah disegel')
+  await foto('nama-2-kartu')
+  await tombol('Lanjut membaca').click()
+  await lembar.waitFor({ state: 'detached' })
+  await tombol(/^Bilal$/).click()
+  await lembar.getByRole('link').first().click()
+  await p.waitForURL(/#\/sirah\/diam\/2$/)
+  await p.locator('h2', { hasText: PERJALANAN[3].daftar[1].judul }).waitFor()
+  await lembar.waitFor({ state: 'detached' })
+  catat(p.url().endsWith('#/sirah/diam/2'), 'tautan di kartu membuka kisah yang disebut', p.url())
   catat(!galat.length, 'tanpa galat halaman')
 } finally {
   await browser.close()

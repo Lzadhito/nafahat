@@ -1,9 +1,11 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
+import KartuOrang from '../komponen/KartuOrang.jsx'
 import { bunyikan } from '../lib/bunyi.js'
 import { pemandangan } from '../lib/sirah/gambar.js'
 import { JENIS, perjalanan, rujukan, rujukanPelajaran } from '../lib/sirah/isi.js'
+import { tandai, waktu } from '../lib/sirah/orang.js'
 import { keadaan, muatSirah, PANJANG_CATATAN, segel, simpanCatatan, simpanTebakan, terbuka } from '../lib/sirah/toko.js'
 import LembarAyat from '../komponen/LembarAyat.jsx'
 import { catatHari } from '../lib/belajar.js'
@@ -12,7 +14,9 @@ function Adegan(props) {
   const a = props.a
   return (
     <div class="sirah-adegan space-y-4">
-      <p class="text-lg leading-relaxed">{a.teks}</p>
+      <p class="text-lg leading-relaxed">
+        {tandai(a.teks, props.kisah, props.no).map((x) => (typeof x === 'string' ? x : <button type="button" class="sirah-nama" aria-haspopup="dialog" onClick={() => props.buka(x.orang)}>{x.teks}</button>))}
+      </p>
       <Show when={a.sabda}><p class="px-2 text-center text-xl font-extrabold text-primary">{a.sabda}</p></Show>
       <Show when={a.ayat}>
         <div class="card bg-base-100 p-4 text-center">
@@ -82,6 +86,8 @@ export default function SirahSurat(props) {
   const jumlah = () => surat.adegan.length + (surat.tebak && !lama() ? 1 : 0)
   const diTebak = () => hal() >= surat.adegan.length
   const pilihan = () => keadaan().tebak[surat.id]
+  const [orang, setOrang] = createSignal(null) // kartu nama yang sedang terbuka
+  const keterangan = () => waktu(surat.id, Math.min(hal(), surat.adegan.length - 1) + 1)
   let atas
   const pindah = (n) => { setHal(n); atas?.scrollIntoView({ block: 'nearest' }) }
   function lanjut() {
@@ -105,13 +111,13 @@ export default function SirahSurat(props) {
             <div class="sirah-navi"><button class="btn btn-primary flex-1" onClick={() => pergi(peta)}>{t('Kembali ke peta')}</button></div>
           </>
         }>
-          <div><p class="font-bold opacity-70">{surat.nama}</p><h2 class="text-3xl text-primary">{surat.judul}</h2></div>
+          <div><p class="font-bold opacity-70">{surat.nama}</p><h2 class="text-3xl text-primary">{surat.judul}</h2><Show when={keterangan()}><p class="mt-1 text-sm opacity-80" data-waktu>{keterangan().teks}</p></Show></div>
           <div class="sirah-garis" role="img" aria-label={t('Halaman {hal} dari {jumlah}', { hal: hal() + 1, jumlah: jumlah() })}><For each={Array.from({ length: jumlah() }, (_, i) => i)}>{(i) => <i class={i <= hal() ? 'ya' : ''} />}</For></div>
           <div class="min-h-56 space-y-4" aria-live="polite">
             <Show when={hal() === 0 && tebakLalu() != null}>
               <div class={`rounded-box p-3 ${tepat() ? 'bg-success text-white' : 'bg-secondary text-secondary-content'}`} data-hasil-tebakan><b class="block">{tepat() ? t('Tebakanmu tepat.') : t('Ternyata bukan itu.')}</b>{sebelum.tebak.jawab}</div>
             </Show>
-            <Show when={diTebak()} fallback={<Show when={surat.adegan[hal()]} keyed>{(a) => <Adegan a={a} bukaAyat={setLembar} />}</Show>}>
+            <Show when={diTebak()} fallback={<Show when={surat.adegan[hal()]} keyed>{(a) => <Adegan a={a} kisah={surat.id} no={hal() + 1} buka={setOrang} bukaAyat={setLembar} />}</Show>}>
               <div class="grid gap-2">
                 <h2 class="text-xl">{surat.tebak.tanya}</h2>
                 <For each={surat.tebak.pilihan}>{(o, i) => (
@@ -126,6 +132,7 @@ export default function SirahSurat(props) {
           </div>
         </Show>
       </article>
+      <Show when={orang()} keyed>{(o) => <KartuOrang orang={o} kisah={surat.id} tutup={() => setOrang(null)} />}</Show>
       <Show when={lembar()} keyed>{(ayat) => <LembarAyat ayat={ayat} asal={{ id, no, hal: hal() + 1 }} tutup={() => setLembar(null)} />}</Show>
     </Show>
   )

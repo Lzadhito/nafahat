@@ -380,5 +380,14 @@
  "Lihat pelajaran": "See the lesson",
  "Catatanmu: {catatan}": "Your note: {catatan}",
  "{buku}, hlm. {hlm}": "{buku}, p. {hlm}",
- "Pelajarannya diringkas dari kitab para ulama dan hadis, dengan tautan di bawah tiap pelajaran.": "The lessons are summarised from scholars’ books and hadith, with a link under each lesson."
+ "Pelajarannya diringkas dari kitab para ulama dan hadis, dengan tautan di bawah tiap pelajaran.": "The lessons are summarised from scholars’ books and hadith, with a link under each lesson.",
+ "Kamu bertemu dengannya di": "You met them in",
+ "(sedang dibaca)": "(reading now)",
+ "Masih ada {n} kisah lagi tentangnya.": "{n} more {n|story|stories} about them to come.",
+ "Lanjut membaca": "Keep reading",
+ "Tahun dan umur": "Years and ages",
+ "Menghitung “tahun ke sekian kenabian” adalah cara ulama belakangan. Para sahabat menghitung sejak Nabi ﷺ tiba di Madinah (al-Bukhari 3934).": "Counting by “year of prophethood” is a later scholars’ way. The companions counted from the Prophet’s ﷺ arrival in Madinah (al-Bukhari 3934).",
+ "Umur yang ditulis “sekitar” adalah hitungan: 39 ditambah tahun kenabian. Tahun dan bulan sebagian besar dari Ar-Rahiq.": "Ages marked “about” are calculated: 39 plus the year of prophethood. Most years and months come from Ar-Rahiq.",
+ "Kartu nama": "Name cards",
+ "Ketuk nama bergaris titik-titik untuk tahu siapa dia. Isinya dari Sahih al-Bukhari, Sahih Muslim, Siyar A’lam An-Nubala, Zad Al-Ma’ad, dan Ar-Rahiq, dengan tautan di setiap kartu.": "Tap a name with a dotted line to see who they are. The cards draw on Sahih al-Bukhari, Sahih Muslim, Siyar A’lam an-Nubala, Zad al-Ma’ad and Ar-Rahiq, with links on each card."
 }
