@@ -56,7 +56,7 @@ export default function Tilawah() {
         <h2 class="pt-2 text-xl">{t('Sudah kamu buka di {surah}', { surah: namaSurah(pilihan().s) })}</h2>
         <ol class="space-y-2"><For each={lama()}>{(x) => <BarisSurat s={data().s} x={x} p={{ s: data().s, a: x.a, b: x.b }} />}</For></ol>
       </Show>
-      <div class="text-center"><p class="text-sm opacity-70">{t('Pengelompokan ayat belum diperiksa ustadz.')}</p><button type="button" class="btn btn-ghost btn-sm" onClick={() => pergi('/tilawah/sumber')}>{t('Sumber tafsir')}</button></div>
+      <div class="text-center"><p class="text-sm opacity-70">{t('Pengelompokan ayat belum diperiksa ahli ilmu.')}</p><button type="button" class="btn btn-ghost btn-sm" onClick={() => pergi('/tilawah/sumber')}>{t('Sumber tafsir')}</button></div>
     </form>
   )
 }

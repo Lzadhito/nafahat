@@ -2,12 +2,11 @@
 import { akunDariTokenGoogle } from './google.js'
 import { bacaJson, galat, idAcak, json, kodeAcak, sekarang, sha256, tokenAcak } from './util.js'
 
-export const PERAN = ['peserta', 'ustadz', 'admin']
 const BATAS_GAGAL = 10
 const JENDELA_MS = 10 * 60 * 1000
 const KODE_BERLAKU_MS = 10 * 60 * 1000
 
-export const bentukOrang = (r) => ({ id: r.id, nama: r.nama, peran: r.peran.split(','), zona: r.zona, jam_ingat: r.jam_ingat, ingat_aktif: !!r.ingat_aktif, wa: r.wa ?? null, email: r.email ?? null })
+export const bentukOrang = (r) => ({ id: r.id, nama: r.nama, zona: r.zona, email: r.email ?? null })
 
 /** Siapa pemanggil, dari header Authorization: Bearer <sesi>. Null bila tidak sah. */
 export async function siapa(request, env) {
@@ -38,15 +37,14 @@ async function bukaSesi(env, orangId) {
 }
 
 /**
- * Akun Google yang sudah diverifikasi -> sesi. Email baru otomatis terdaftar sebagai murid
- * (peran 'peserta' saja); peran lain hanya diberikan admin (atau admin awal saat pemasangan).
+ * Akun Google yang sudah diverifikasi -> sesi. Email baru otomatis terdaftar.
  */
 export async function masukAkunGoogle(env, { email, nama }) {
   let o = await env.UTAMA.prepare('SELECT id, aktif FROM orang WHERE email = ?').bind(email).first()
   if (!o) {
     const namaAwal = (nama || email.split('@')[0]).slice(0, 80)
     // OR IGNORE: dua ketukan bersamaan dengan email sama tetap menghasilkan satu orang (indeks unik email).
-    await env.UTAMA.prepare("INSERT OR IGNORE INTO orang (id, nama, peran, zona, email) VALUES (?, ?, 'peserta', 'Asia/Jakarta', ?)").bind(idAcak('o'), namaAwal, email).run()
+    await env.UTAMA.prepare("INSERT OR IGNORE INTO orang (id, nama, zona, email) VALUES (?, ?, 'Asia/Jakarta', ?)").bind(idAcak('o'), namaAwal, email).run()
     o = await env.UTAMA.prepare('SELECT id, aktif FROM orang WHERE email = ?').bind(email).first()
   }
   if (!o.aktif) return galat(403, 'Akun ini dinonaktifkan admin.')
@@ -85,18 +83,10 @@ export async function rutePublik(request, env, p) {
   return bukaSesi(env, r.orang_id)
 }
 
-/** Rute yang butuh sesi: saya, kode, keluar, pengaturan. */
+/** Rute yang butuh sesi: saya, kode, keluar. */
 export async function ruteSaya(request, env, p, orang) {
   const m = request.method
   if (p[0] === 'saya' && p.length === 1 && m === 'GET') return json(orang)
-  if (p[0] === 'saya' && p[1] === 'pengaturan' && m === 'PATCH') {
-    const b = await bacaJson(request)
-    const jam = b?.jam_ingat, aktif = b?.ingat_aktif
-    if (jam !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(jam)) return galat(400, 'Jam harus berbentuk HH:MM')
-    if (jam !== undefined) await env.UTAMA.prepare('UPDATE orang SET jam_ingat = ? WHERE id = ?').bind(jam, orang.id).run()
-    if (aktif !== undefined) await env.UTAMA.prepare('UPDATE orang SET ingat_aktif = ? WHERE id = ?').bind(aktif ? 1 : 0, orang.id).run()
-    return json(bentukOrang(await env.UTAMA.prepare('SELECT * FROM orang WHERE id = ?').bind(orang.id).first()))
-  }
   if (p[0] === 'kode' && m === 'POST') {
     const kode = kodeAcak()
     await env.UTAMA.prepare('DELETE FROM kode_masuk WHERE orang_id = ?').bind(orang.id).run()

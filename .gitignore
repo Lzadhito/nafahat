@@ -3,9 +3,6 @@ dist/
 .wrangler/
 .dev.vars
 .env*
-# Teks turath dan laporan turunannya tidak di-commit
-data/matn/cache/
-laporan/
 # Audio tidak pernah di-commit
 *.mp3
 *.m4a
@@ -15,5 +12,3 @@ laporan/
 *.wav
 *.aac
 test-results/
-# Tautan pribadi data contoh (rahasia, lokal)
-demo-tautan.txt

@@ -13,7 +13,7 @@ const ARTI = {
 export default function SirahSumber() {
   return (
     <div class="space-y-4">
-      <div role="note" class="alert alert-warning text-sm">{t('Isi Sirah belum diperiksa ustadz.')}</div>
+      <div role="note" class="alert alert-warning text-sm">{t('Isi Sirah belum diperiksa ahli ilmu.')}</div>
       <div class="card bg-base-100"><div class="card-body gap-1 p-4">
         <h2 class="text-lg font-bold">{BUKU.judul}</h2>
         <p>{t('Karya {penulis}, cetakan Dar wa Maktabah Al-Hilal. Urutan perjalanan dan judul surat mengikuti bab-bab buku ini. Nomor halamannya bisa berbeda dari cetakan lain.', { penulis: BUKU.penulis })}</p>

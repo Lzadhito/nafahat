@@ -17,8 +17,8 @@ const wr = (...args) => execFileSync('pnpm', ['wrangler', ...args], { stdio: 'pi
 
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
-const orang = [['dito', 'Dito', 'peserta,admin'], ['ustadz', 'Ustadz', 'ustadz'], ['murid', 'Murid', 'peserta']]
-wr('d1', 'execute', 'nafahat-utama', '--local', '--command', orang.map(([id, nama, peran]) => `INSERT INTO orang (id, nama, peran) VALUES ('${id}', '${nama}', '${peran}'); INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}')`).join('; '))
+const orang = [['dito', 'Dito']]
+wr('d1', 'execute', 'nafahat-utama', '--local', '--command', orang.map(([id, nama]) => `INSERT INTO orang (id, nama) VALUES ('${id}', '${nama}'); INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}')`).join('; '))
 const ALAMAT = 'http://localhost:8787'
 const server = spawn('pnpm', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: 'ignore', env, detached: true })
 const browser = await chromium.launch()
@@ -35,18 +35,12 @@ try {
     await p.locator('.dock').waitFor()
     return p
   }
-  const murid = await masuk('murid')
-  catat(await murid.locator('.dock button').count() === 4, 'murid melihat tab Tilawah')
-  const ustadz = await masuk('ustadz')
-  catat(await ustadz.locator('.dock button').count() === 4, 'ustadz melihat tab Tilawah')
-
   let p = await masuk('dito')
   const foto = async (nama, penuh = false) => { if (!o.gambar) return; mkdirSync(o.gambar, { recursive: true }); await tidur(400); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 85, fullPage: penuh }) }
   const tombol = (n) => p.getByRole('button', { name: n })
   const isian = async () => [Number(await p.locator('select').inputValue()), ...(await p.locator('input[type=number]').evaluateAll((e) => e.map((x) => Number(x.value))))].join()
-  await tombol('Murid').click()
-  catat(await p.locator('.dock button').count() === 4, 'admin melihat Tilawah di tampilan Murid')
-  await tombol('Tilawah').click()
+  catat(await p.locator('.dock button').count() === 3, 'tab Tafsir tampil')
+  await tombol('Tafsir').click()
   await p.getByText('Kamu mau memahami yang mana?').waitFor()
   await foto('1-pilih')
 
@@ -105,7 +99,7 @@ try {
 
   // Perangkat baru: lanjut dari surat yang terakhir dibuka.
   p = await masuk('dito')
-  await tombol('Tilawah').click()
+  await tombol('Tafsir').click()
   await p.waitForFunction(() => document.querySelector('input[type=number]')?.value === '1' && document.querySelector('select').value === '1')
   await p.locator('select').selectOption('55')
   await p.locator('ol li').first().waitFor()

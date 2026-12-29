@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { kirimJson, sebagai } from './bantu.js'
 
-const dito = sebagai('dito'), ustadz = sebagai('ustadz'), tanpa = sebagai(null)
+const dito = sebagai('dito'), budi = sebagai('budi'), tanpa = sebagai(null)
 const selesai = async (f) => (await (await f('/api/sirah')).json()).selesai
 
 describe('Kemajuan Sirah', () => {
@@ -15,6 +15,6 @@ describe('Kemajuan Sirah', () => {
     await kirimJson(dito, '/api/sirah', 'POST', { selesai: ['hijrah-1'] })
     const r = await (await kirimJson(dito, '/api/sirah', 'POST', { selesai: ['hijrah-1', 'terang-10'] })).json()
     expect(r.selesai).toEqual(['hijrah-1', 'terang-10'])
-    expect(await selesai(ustadz)).toEqual([])
+    expect(await selesai(budi)).toEqual([])
   })
 })
