@@ -8,7 +8,7 @@ describe('Kemajuan Tilawah', () => {
   it('perlu masuk; mulai kosong; surat tak dikenal ditolak', async () => {
     expect((await tanpa('/api/tilawah')).status).toBe(401)
     expect(await dibuka(dito)).toEqual([])
-    for (const isi of [{}, { buka: [] }, { buka: ['1:8'] }, { buka: ['115:1'] }, { buka: ['1:1', 7] }, { buka: ['j30-1'] }]) expect((await kirimJson(dito, '/api/tilawah', 'POST', isi)).status).toBe(400)
+    for (const isi of [{}, { buka: [] }, { buka: ['1:8'] }, { buka: ['115:1'] }, { buka: ['1:1', 7] }, { buka: ['j31-1'] }]) expect((await kirimJson(dito, '/api/tilawah', 'POST', isi)).status).toBe(400)
     expect(await dibuka(dito)).toEqual([])
   })
   it('menyimpan surat, aman diulang, dan hanya milik orang itu', async () => {

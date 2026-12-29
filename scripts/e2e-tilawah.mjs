@@ -3,7 +3,7 @@
 // Pemakaian: pnpm build && node scripts/e2e-tilawah.mjs [--gambar folder]
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { chromium } from './pw.mjs'
 
@@ -93,7 +93,7 @@ try {
   await tidur(1500)
   await foto('0-juz-selesai-2', true)
   await p.goto(`${ALAMAT}/#/tilawah`)
-  await p.getByText('Semua juz yang tersedia selesai').waitFor()
+  await p.getByText('Juz 3 · singgahan 1 dari 10').waitFor()
   catat(await p.locator('[data-ulang]').count() === 0, 'soal belum diulang di hari yang sama')
   await p.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.startsWith('nafahat-tilawah-')), v = JSON.parse(localStorage[k]); v.ulang['j1-3'].j = v.ulang['j1-4'].j = '2020-01-01'; localStorage[k] = JSON.stringify(v) })
   await p.reload()
@@ -169,7 +169,7 @@ try {
   // Perangkat baru: lanjut dari surat yang terakhir dibuka.
   p = await masuk('dito')
   await tombol('Tafsir').click()
-  await p.getByText('Semua juz yang tersedia selesai').waitFor()
+  await p.getByText('Juz 3 · singgahan 1 dari 10').waitFor()
   catat(true, 'perangkat baru: singgahan yang tersegel kembali dari server')
   await tombol('Baru selesai tilawah?').click()
   await p.waitForFunction(() => document.querySelector('input[type=number]')?.value === '1' && document.querySelector('select').value === '1')
@@ -199,7 +199,7 @@ try {
       await ukur(`${s}:${x.a}`)
     }
   }
-  for (const j of ['/tilawah', '/tilawah/2/1-20', '/tilawah/sumber', '/tilawah/pilih', ...[1, 2].flatMap((n) => [`/tilawah/juz/${n}`, ...Array.from({ length: 10 }, (_, i) => `/tilawah/juz/${n}/${i + 1}`)])]) { await p.goto(`${ALAMAT}/#${j}`); await tidur(300); await ukur(j) }
+  for (const j of ['/tilawah', '/tilawah/2/1-20', '/tilawah/sumber', '/tilawah/pilih', ...[1, 2].flatMap((n) => Array.from({ length: 10 }, (_, i) => `/tilawah/juz/${n}/${i + 1}`)), ...readdirSync('data/tafsir').map((f) => `/tilawah/juz/${f.match(/\d+/)[0]}`)]) { await p.goto(`${ALAMAT}/#${j}`); await tidur(300); await ukur(j) }
   catat(!melebar.length, 'semua surah muat di 320 px', melebar.join(', '))
   await p.goto(`${ALAMAT}/#/tilawah/pilih`); await foto('5-320px')
   catat(!galat.length, 'tanpa galat halaman')

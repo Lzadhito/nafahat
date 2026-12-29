@@ -41,7 +41,7 @@ describe('Isi perjalanan tafsir', () => {
       const tahap = [...svg.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].match(/\b[mh]\d\b/g) ?? []).map((x) => Number(x[1]))
       expect(Math.max(...tahap, 1), s.id).toBeLessThanOrEqual(s.bacaan.length)
     }
-    expect(gambarTafsir('j30-1')).toBeNull()
+    expect(gambarTafsir('j31-1')).toBeNull()
   })
   it('hanya singgahan terakhir tanpa kalimat penyambung', () => {
     for (const j of JUZ) expect(j.daftar.map((s) => !s.sambung)).toEqual(j.daftar.map((_, i) => i === j.daftar.length - 1))
@@ -54,9 +54,9 @@ describe('Kemajuan perjalanan tafsir', () => {
     expect(juzBerikut([]).no).toBe(1)
     expect(juzBerikut(juz(1).daftar.map((s) => s.id)).no).toBe(2)
     expect(juzBerikut(SINGGAHAN.map((s) => s.id))).toBeNull()
-    expect([juz(30), juz('x'), juz(undefined)]).toEqual([null, null, null])
+    expect([juz(31), juz('x'), juz(undefined)]).toEqual([null, null, null])
     expect(['j1-1', 'j1-10'].every(idSah)).toBe(true)
-    expect(['j1-11', 'j30-1', 'j1-0', 'j1'].some(idSah)).toBe(false)
+    expect(['j1-11', 'j31-1', 'j1-0', 'j1'].some(idSah)).toBe(false)
   })
   it('pilihan teracak tetap menunjuk jawaban yang sama', () => {
     for (const s of SINGGAHAN) for (const benih of ['', 'a', 'b']) { const q = soalSinggahan(s, benih), p = q.pilihan.find((x) => x.jawab === q.benar); expect(p).toMatchObject(urai(s.soal.pilihan[s.soal.benar])) }
