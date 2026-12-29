@@ -107,7 +107,7 @@ h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock"
 .buka-amplop > .tutup-amplop::after { animation: amplop-tali .25s ease-in forwards; }
 @keyframes amplop-tali { to { opacity: 0; scale: 1.35; } }
 @keyframes amplop-angkat { to { transform: rotateX(96deg); } }
-@keyframes amplop-turun { to { transform: translateY(100%); box-shadow: 0 -6px 18px rgb(47 76 105 / .35); } }
+@keyframes amplop-turun { to { transform: translateY(100%); box-shadow: 0 -6px 18px rgb(86 56 40 / .25); } }
 @media (prefers-reduced-motion: reduce) { .buka-amplop { display: none; } }
 
 /*
