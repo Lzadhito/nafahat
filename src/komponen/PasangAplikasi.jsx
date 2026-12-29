@@ -29,7 +29,7 @@ export default function PasangAplikasi() {
   return (
     <Show when={!tutup() && (acara() || ios())}>
       <div class="toast toast-center toast-bottom z-40 w-full max-w-xl px-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))]" data-pasang>
-        <div role="alert" class="alert alert-secondary di-biru w-full items-start gap-3 shadow-lg">
+        <div role="alert" class="alert di-biru w-full border-0 bg-secondary items-start gap-3 shadow-lg">
           <img src="/ikon.svg" alt="" class="size-10 shrink-0" />
           <div class="min-w-0 flex-1 text-sm">
             <p class="font-bold">{t('Pasang Nafahat')}</p>
