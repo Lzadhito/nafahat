@@ -26,7 +26,7 @@ const surah1 = { surah: 1, sumber: { kata: 'uji' }, ayat: tanzil.slice(0, 7).map
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
 const sql = [`INSERT INTO mufradat_surah (surah, data) VALUES (1, '${JSON.stringify(surah1).replace(/'/g, "''")}')`]
-for (const id of ['baru', 'lama']) sql.push(`INSERT INTO orang (id, nama, email) VALUES ('${id}', 'Orang ${id}', '${id}@contoh.id')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}')`)
+for (const id of ['baru', 'lama', 'daftar']) sql.push(`INSERT INTO orang (id, nama, email) VALUES ('${id}', 'Orang ${id}', '${id}@contoh.id')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}')`)
 const berkasSql = join(mkdtempSync(join(tmpdir(), 'nafahat-')), 'isi.sql')
 writeFileSync(berkasSql, sql.join(';\n') + ';')
 wr('d1', 'execute', 'nafahat-utama', '--local', '--file', berkasSql)
@@ -39,8 +39,9 @@ const bukaSesi = (id) => fetch(`${ALAMAT}/api/masuk`, { method: 'POST', body: JS
 const galat = []
 let foto
 
-/** Perangkat baru dengan tombol Google tiruan; `siapa` = akun yang dipilih di Google. */
-async function perangkat(siapa, pembuka = false) {
+/** Perangkat baru dengan tombol Google tiruan; `siapa` = akun yang dipilih di Google, `daftar` = akunnya baru dibuat saat pertama masuk. */
+async function perangkat(siapa, { pembuka = false, daftar = false } = {}) {
+  let baru = daftar
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1, reducedMotion: 'reduce' })
   if (!pembuka) await ctx.addInitScript(() => { try { sessionStorage.setItem('nafahat-lewati-pembuka', '1') } catch {} })
   await ctx.addInitScript(() => localStorage.getItem('nafahat-bahasa') ?? localStorage.setItem('nafahat-bahasa', 'id'))
@@ -50,7 +51,7 @@ async function perangkat(siapa, pembuka = false) {
   await p.route('**/api/konfig', (r) => r.fulfill({ json: { google_client_id: 'klien-uji' } }))
   await p.route('https://accounts.google.com/gsi/client', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.google = { accounts: { id: { initialize(o) { window.__g = o }, prompt() {},
     renderButton(el) { const b = document.createElement('button'); b.innerHTML = '<svg viewBox="0 0 48 48" width="20"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.8 7.2l7.7 6C44.400 38 47 31.800 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600A14.500 14.500 0 0 1 9.800 24c0-1.600.300-3.100.800-4.600l-8-6.200A24 24 0 0 0 0 24c0 3.900.900 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg> Masuk dengan Google'; b.className = 'btn w-full'; b.onclick = () => window.__g.callback({ credential: 'x' }); el.append(b) } } } }` }))
-  await p.route('**/api/masuk-google', async (r) => r.fulfill({ json: await bukaSesi(siapa) }))
+  await p.route('**/api/masuk-google', async (r) => { const json = { ...await bukaSesi(siapa), ...(baru && { baru }) }; baru = false; return r.fulfill({ json }) })
   foto = async (nama) => { if (!o.gambar) return; mkdirSync(o.gambar, { recursive: true }); await tidur(500); await p.screenshot({ path: `${o.gambar}/${nama}.png` }) }
   const tombol = (n, x = {}) => p.getByRole('button', { name: n, ...x })
   const masuk = async () => { await p.goto(`${ALAMAT}/#/masuk`); await tombol('Masuk dengan Google').click() }
@@ -59,8 +60,9 @@ async function perangkat(siapa, pembuka = false) {
 /** Belajar tanpa akun lewat layar: pilih target, ikut tes penempatan, segel surat pertama Hijrah, lalu buka surat tafsir Al-Fatihah. */
 async function belajar({ p, tombol }) {
   await p.goto(`${ALAMAT}/#/kata`)
-  await tombol('Mulai belajar').click()
-  await tombol('Ikut tes penempatan').click()
+  await tombol('Lewati').click()
+  await tombol('Lanjut', { exact: true }).click()
+  await tombol(/Aku sudah paham arti Al-Fatihah/).click()
   for (let i = 0; i < 10; i++) {
     await p.getByRole('radio').first().click()
     await tombol('Periksa').click()
@@ -89,7 +91,7 @@ try {
 
   // Layar pembuka: hadisnya tampil, ketukan menutupnya, tampil lagi saat dimuat ulang, dan dilewati sesudah bahasa diganti.
   {
-    const { ctx, p } = await perangkat('baru', true), layar = p.locator('#pembuka')
+    const { ctx, p } = await perangkat('baru', { pembuka: true }), layar = p.locator('#pembuka')
     await p.goto(`${ALAMAT}/#/kata`)
     await layar.getByText('Rasulullah ﷺ bersabda:').waitFor()
     await layar.click()
@@ -104,9 +106,40 @@ try {
     await ctx.close()
   }
 
+  // Mendaftar: perkenalan Sirah tampil sekali, bertahan saat dimuat ulang, lalu membuka perjalanan pertama.
+  {
+    const d = await perangkat('daftar', { daftar: true }), { p, tombol } = d, kenalan = p.locator('[data-kenalan=sirah]')
+    await d.masuk()
+    await p.getByRole('heading', { name: 'Kenali Nabi ﷺ, satu kisah setiap kali' }).waitFor()
+    await foto('6-kenalan-1')
+    await p.reload()
+    await kenalan.waitFor()
+    await p.setViewportSize({ width: 320, height: 640 })
+    let muat = true
+    const cekMuat = async () => { muat &&= await p.evaluate(() => document.documentElement.scrollWidth <= 320) }
+    await cekMuat()
+    await tombol('Lanjut', { exact: true }).click(); await cekMuat()
+    await tombol('Lanjut', { exact: true }).click(); await cekMuat()
+    await p.setViewportSize({ width: 390, height: 844 })
+    await foto('6-kenalan-3')
+    await tombol('Kembali').click()
+    await foto('6-kenalan-2')
+    await tombol('Lanjut', { exact: true }).click()
+    await tombol(/^Mulai dari awal/).click()
+    await p.waitForURL(/#\/sirah\/arab$/)
+    await p.goto(`${ALAMAT}/#/sirah`)
+    await p.getByText('Seluruh sirah').waitFor()
+    await p.goto(`${ALAMAT}/#/akun`)
+    await tombol('Logout').click()
+    await d.masuk()
+    await p.getByText('Seluruh sirah').waitFor()
+    catat(muat && await kenalan.count() === 0, 'mendaftar: perkenalan Sirah tampil sekali, muat di 320 px, tidak tampil saat masuk lagi')
+    await d.ctx.close()
+  }
+
   // 1. Tanpa akun, lalu masuk ke akun kosong.
   {
-    const d = await perangkat('baru'), { p, tombol } = d
+    const d = await perangkat('baru', { daftar: true }), { p, tombol } = d
     const ditolak = []
     p.on('response', (r) => { if (r.url().includes('/api/') && r.status() >= 400) ditolak.push(`${r.status()} ${new URL(r.url()).pathname}`) })
     await p.goto(`${ALAMAT}/`)
@@ -168,6 +201,7 @@ try {
     await p.unroute('**/api/pindah')
     await tombol('Coba lagi').click()
     await p.locator('.dock').waitFor()
+    catat(await p.getByText('Seluruh sirah').isVisible() && await p.locator('[data-kenalan]').count() === 0, 'mendaftar sesudah membaca sirah tanpa akun: perkenalan dilewati')
     const { sesi } = await bukaSesi('baru')
     const [m, s, f] = [await kirim(sesi, '/api/mufradat/saya'), await kirim(sesi, '/api/sirah'), await kirim(sesi, '/api/tilawah')]
     catat(f.buka.join() === '1:1' && m.penempatan?.jumlah === 10 && m.profil && m.istiqamah === 1 && s.selesai.join() === 'hijrah-1', 'akun kosong: progres pindah ke database tanpa ditanya')

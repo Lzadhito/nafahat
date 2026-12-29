@@ -2,7 +2,7 @@ import { For } from 'solid-js'
 import { t } from '../bahasa/index.js'
 import { BUKU, JENIS, KITAB } from '../lib/sirah/isi.js'
 
-const ARTI = {
+export const ARTI = {
   q: t('Ayat yang berkaitan dengan peristiwa itu. Teks dan terjemahan Kementerian Agama RI dari QuranEnc.com.'),
   s: t('Diceritakan ulang dari Sahih al-Bukhari atau Sahih Muslim, atau dari kitab Sunan bila Al-Albani menilainya sahih atau hasan. Nomor hadisnya disebut.'),
   k: t('Dari Ar-Rahiq Al-Makhtum, dengan halamannya. Sanadnya belum diperiksa satu per satu.'),

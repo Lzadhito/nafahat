@@ -2,6 +2,7 @@
 // (fragmen tidak dikirim ke server dan tidak masuk log) dan hanya ditukar menjadi sesi.
 import { createSignal } from 'solid-js'
 import { t, teksGalat } from './bahasa/index.js'
+import { mintaKenalan } from './lib/kenalan.js'
 
 const KUNCI = 'nafahat-sesi'
 
@@ -32,6 +33,7 @@ async function tukar(path, isi) {
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(teksGalat(data, res.status))
   simpan(data.sesi)
+  if (data.baru) mintaKenalan(data.orang.id) // sebelum setSaya, supaya perkenalannya langsung tampil
   setSaya(data.orang)
 }
 /** Setelah keluar, jangan langsung masuk otomatis lagi sampai tombol Google diketuk. */

@@ -2,11 +2,19 @@ import { For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
 import { BAGIAN, berikutnya, BUKU, perjalanan } from '../lib/sirah/isi.js'
+import { saya } from '../api.js'
+import { perluKenalan } from '../lib/kenalan.js'
+import KenalanSirah from './KenalanSirah.jsx'
 import { cukup, keadaan, muatSirah, terbuka } from '../lib/sirah/toko.js'
 import { SirahCukup } from './SirahCukup.jsx'
 
-/** Tab Sirah: ajakan melanjutkan, lalu seluruh sirah sebagai satu jalan berisi 30 perjalanan. */
+/** Tab Sirah. Sesudah mendaftar, perkenalannya tampil lebih dulu. */
 export default function Sirah() {
+  return <Show when={!perluKenalan(saya()?.id)} fallback={<KenalanSirah />}><DaftarSirah /></Show>
+}
+
+/** Ajakan melanjutkan, lalu seluruh sirah sebagai satu jalan berisi 30 perjalanan. */
+function DaftarSirah() {
   onSettled(() => { muatSirah() })
   const kini = () => berikutnya(keadaan().selesai)
   const jumlah = (id) => perjalanan(id).daftar.length

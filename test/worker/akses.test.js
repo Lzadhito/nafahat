@@ -66,11 +66,13 @@ describe('Masuk dengan Google', () => {
   it('akun Google baru otomatis terdaftar dan masuk; masuk ulang memakai akun yang sama', async () => {
     const r = await masukAkunGoogle(env, { email: 'baru@contoh.id', nama: 'Fulan Baru' })
     expect(r.status).toBe(200)
-    const { sesi, orang } = await r.json()
+    const { sesi, orang, baru } = await r.json()
+    expect(baru).toBe(true)
     expect(orang).toMatchObject({ nama: 'Fulan Baru', email: 'baru@contoh.id', zona: 'Asia/Jakarta' })
     expect((await dengan(sesi)('/api/saya')).status).toBe(200)
     const lagi = await (await masukAkunGoogle(env, { email: 'baru@contoh.id', nama: 'Nama Lain' })).json()
     expect(lagi.orang).toMatchObject({ id: orang.id, nama: 'Fulan Baru' })
+    expect(lagi.baru).toBeUndefined()
     expect((await env.UTAMA.prepare("SELECT COUNT(*) AS n FROM orang WHERE email = 'baru@contoh.id'").first()).n).toBe(1)
   })
   it('akun Google tanpa nama memakai awal email; akun yang dinonaktifkan tidak bisa masuk atau mendaftar ulang', async () => {
