@@ -5,7 +5,7 @@ import { t } from '../bahasa/index.js'
 import { PENA, petaSirah } from '../lib/sirah/gambar.js'
 import { siapkanKanvas } from '../lib/sirah/kanvas.js'
 import { PERJALANAN, perjalanan } from '../lib/sirah/isi.js'
-import { ambilBaru, muatSirah, terbuka } from '../lib/sirah/toko.js'
+import { ambilBaru, keadaan, muatSirah, terbuka } from '../lib/sirah/toko.js'
 
 function Amplop(props) {
   return (
@@ -105,7 +105,7 @@ export default function SirahPeta(props) {
           <h2 class="text-3xl text-primary">{id === 'hijrah' ? t('Kamu sampai di Madinah') : t('Perjalanan ini selesai')}</h2>
           <p>{t('Begini satu peristiwa membawa ke peristiwa berikutnya:')}</p>
           <ol class="space-y-3">
-            <For each={SURAT}>{(s) => <li class="flex items-center gap-3"><span class="sirah-segel shrink-0" lang="ar" aria-hidden="true">{s.ar}</span><span><b>{s.judul}.</b> {s.bawa}</span></li>}</For>
+            <For each={SURAT}>{(s) => <li class="flex items-center gap-3"><span class="sirah-segel shrink-0" lang="ar" aria-hidden="true">{s.ar}</span><span><b>{s.judul}.</b> {s.bawa}<Show when={keadaan().catatan[s.id]}>{(c) => <span class="mt-1 block text-sm break-words opacity-70">{t('Catatanmu: {catatan}', { catatan: c() })}</span>}</Show></span></li>}</For>
           </ol>
           <Show when={lanjutan} fallback={<p><b>{t('Masa Makkah selesai.')}</b> {t('Berikutnya di buku: Membangun masyarakat baru. Masa Madinah segera hadir.')}</p>}>{(l) => <button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${l().id}`)}>{t('Perjalanan berikutnya: {judul}', { judul: l().judul })}</button>}</Show>
           <KartuIstiqamah judul={t('Lanjutkan besok, insya Allah')} isi={t('Istiqamah mencentang hari belajar sirahmu otomatis, bersama kebiasaan harianmu yang lain.')} sinkron />
