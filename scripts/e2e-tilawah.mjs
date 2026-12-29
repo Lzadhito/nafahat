@@ -36,16 +36,15 @@ try {
     return p
   }
   const murid = await masuk('murid')
-  catat(await murid.locator('.dock button').count() === 4, 'murid melihat tab Tafsir')
+  catat(await murid.locator('.dock button').count() === 3, 'murid melihat tab Tafsir')
   const ustadz = await masuk('ustadz')
-  catat(await ustadz.locator('.dock button').count() === 4, 'ustadz melihat tab Tafsir')
+  catat(await ustadz.locator('.dock button').count() === 3, 'ustadz melihat tab Tafsir')
 
   let p = await masuk('dito')
   const foto = async (nama, penuh = false) => { if (!o.gambar) return; mkdirSync(o.gambar, { recursive: true }); await tidur(400); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 85, fullPage: penuh }) }
   const tombol = (n) => p.getByRole('button', { name: n })
   const isian = async () => [Number(await p.locator('select').inputValue()), ...(await p.locator('input[type=number]').evaluateAll((e) => e.map((x) => Number(x.value))))].join()
-  await tombol('Murid').click()
-  catat(await p.locator('.dock button').count() === 4, 'admin tetap melihat Tafsir di tampilan Murid')
+  catat(await p.locator('.dock button').count() === 3, 'admin melihat tab Tafsir')
   await tombol('Tafsir').click()
   await p.getByText('Kamu mau memahami yang mana?').waitFor()
   await foto('1-pilih')

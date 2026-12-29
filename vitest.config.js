@@ -11,10 +11,9 @@ export default defineConfig({
             main: './worker/index.js',
             miniflare: {
               compatibilityDate: '2026-12-01',
-              d1Databases: ['UTAMA', 'AUDIO'],
+              d1Databases: ['UTAMA'],
               bindings: {
                 MIGRASI_UTAMA: await readD1Migrations('worker/migrasi-utama'),
-                MIGRASI_AUDIO: await readD1Migrations('worker/migrasi-audio'),
               },
             },
           })),

@@ -4,9 +4,7 @@ import './styles.css'
 
 // Kamus harus siap sebelum modul aplikasi dijalankan, karena sebagian teksnya disusun saat modul dimuat.
 await muatBahasa()
-const [{ default: App }, { pasangUkuranArab }] = await Promise.all([import('./App.jsx'), import('./komponen/Arab.jsx')])
-
-pasangUkuranArab()
+const { default: App } = await import('./App.jsx')
 
 render(() => <App />, document.getElementById('app'))
 

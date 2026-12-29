@@ -1,7 +1,6 @@
 import { applyD1Migrations, env } from 'cloudflare:test'
 import { sha256 } from '../../worker/util.js'
 await applyD1Migrations(env.UTAMA, env.MIGRASI_UTAMA)
-await applyD1Migrations(env.AUDIO, env.MIGRASI_AUDIO)
 
 // Orang contoh. Sesi: "sesi-<id>", tautan: "tautan-<id>".
 export const ORANG = [

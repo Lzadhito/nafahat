@@ -11,11 +11,6 @@
     "preview": "pnpm build && wrangler dev",
     "deploy": "pnpm build && wrangler deploy",
     "test": "vitest run",
-    "test:e2e": "node scripts/e2e.mjs",
-    "test:alur": "node scripts/e2e-alur.mjs",
-    "cocokkan": "node scripts/cocokkan.mjs",
-    "isi-matn": "node scripts/isi-matn.mjs",
-    "isi-demo": "node scripts/isi-demo.mjs",
     "test:mufradat": "node scripts/e2e-mufradat.mjs",
     "test:sirah": "node scripts/e2e-sirah.mjs",
     "test:tilawah": "node scripts/e2e-tilawah.mjs"
@@ -29,7 +24,6 @@
   },
   "devDependencies": {
     "@babel/core": "8.1.8",
-    "@breezystack/lamejs": "1.2.7",
     "@cloudflare/vitest-plugin": "1.12.1",
     "@cloudflare/workers-types": "5.20261216.1",
     "@solidjs/vite-plugin": "3.0.1",
