@@ -58,7 +58,17 @@
     "benar": 1,
     "jawab": "Mereka berkumpul di Darun Nadwah."
    },
-   "bawa": "Hijrah dibayar mahal: keluarga, harta, dan kebebasan."
+   "bawa": "Hijrah dibayar mahal: keluarga, harta, dan kebebasan.",
+   "pelajaran": {
+    "teks": "Bagi seorang Muslim, agama lebih berharga daripada segalanya.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 218,
+      "page": 227
+     }
+    ]
+   }
   },
   {
    "id": "hijrah-2",
@@ -119,7 +129,17 @@
     "benar": 1,
     "jawab": "Jibril datang membawa kabar dari Allah."
    },
-   "bawa": "Quraisy sepakat membunuh Nabi ﷺ, tetapi Allah membalas tipu daya mereka."
+   "bawa": "Quraisy sepakat membunuh Nabi ﷺ, tetapi Allah membalas tipu daya mereka.",
+   "pelajaran": {
+    "teks": "Ketika tidak sanggup membalas hujah dengan hujah, mereka memakai kekuatan dan persekongkolan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 162,
+      "page": 158
+     }
+    ]
+   }
   },
   {
    "id": "hijrah-3",
@@ -168,7 +188,17 @@
     "benar": 2,
     "jawab": "Beliau berjalan melewati mereka, dan tidak ada yang melihat."
    },
-   "bawa": "Izin Allah datang pada hari yang sama dengan rencana Quraisy."
+   "bawa": "Izin Allah datang pada hari yang sama dengan rencana Quraisy.",
+   "pelajaran": {
+    "teks": "Allah menjaga Rasul-Nya: rencana mereka diberitahukan kepada beliau sebelum dijalankan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 162,
+      "page": 158
+     }
+    ]
+   }
   },
   {
    "id": "hijrah-4",
@@ -223,7 +253,22 @@
     "benar": 1,
     "jawab": "Mereka ke selatan, menjauhi Madinah."
    },
-   "bawa": "Penjagaan ketat tidak berarti apa-apa ketika Allah melindungi."
+   "bawa": "Penjagaan ketat tidak berarti apa-apa ketika Allah melindungi.",
+   "pelajaran": {
+    "teks": "Ali tidur di tempat beliau demi keselamatan beliau, tanpa memedulikan bahaya bagi dirinya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 162,
+      "page": 158
+     },
+     {
+      "buku": 10816,
+      "hlm": 163,
+      "page": 159
+     }
+    ]
+   }
   },
   {
    "id": "hijrah-5",
@@ -264,7 +309,17 @@
     "benar": 1,
     "jawab": "Abu Bakar masuk lebih dulu untuk memastikan gua itu aman."
    },
-   "bawa": "Bertawakal tetap memakai rencana: waktu, pintu, dan arah dipilih dengan cermat."
+   "bawa": "Bertawakal tetap memakai rencana: waktu, pintu, dan arah dipilih dengan cermat.",
+   "pelajaran": {
+    "teks": "Beliau merencanakan hijrah dengan cermat. Mengambil sebab yang dibenarkan tidak bertentangan dengan tawakal.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 162,
+      "page": 158
+     }
+    ]
+   }
   },
   {
    "id": "hijrah-6",
@@ -334,7 +389,22 @@
     "benar": 2,
     "jawab": "Beliau mau, asalkan dibayar."
    },
-   "bawa": "Usaha sudah lengkap, dan hati tetap bersandar kepada Allah."
+   "bawa": "Usaha sudah lengkap, dan hati tetap bersandar kepada Allah.",
+   "pelajaran": {
+    "teks": "Ketenangan seorang mukmin ada di dalam hatinya, bahkan di gua yang gelap.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 163,
+      "page": 159
+     },
+     {
+      "buku": 10816,
+      "hlm": 164,
+      "page": 160
+     }
+    ]
+   }
   },
   {
    "id": "hijrah-7",
@@ -417,7 +487,17 @@
     "benar": 0,
     "jawab": "Seorang Yahudi, dari atas bentengnya."
    },
-   "bawa": "Yang datang mengejar, pulang sebagai penjaga."
+   "bawa": "Yang datang mengejar, pulang sebagai penjaga.",
+   "pelajaran": {
+    "teks": "Quraisy mengejar di mana-mana dan para sahabat jauh di Madinah, tetapi Allah menolong Rasul-Nya.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 229,
+      "page": 238
+     }
+    ]
+   }
   },
   {
    "id": "hijrah-8",
@@ -482,7 +562,17 @@
     "benar": 2,
     "jawab": "Tempatnya ditentukan oleh unta beliau."
    },
-   "bawa": "Beliau tiba dengan selamat, dan Masjid Quba berdiri."
+   "bawa": "Beliau tiba dengan selamat, dan Masjid Quba berdiri.",
+   "pelajaran": {
+    "teks": "Para sahabat mencintai Rasulullah ﷺ. Setiap hari mereka keluar menunggu beliau sampai panas menyengat.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 172,
+      "page": 168
+     }
+    ]
+   }
   },
   {
    "id": "hijrah-9",
@@ -537,7 +627,17 @@
      "sabda": "“Ya Allah, jadikanlah kami mencintai Madinah seperti kami mencintai Makkah, atau lebih.”"
     }
    ],
-   "bawa": "Masa Makkah selesai, dan masa Madinah dimulai."
+   "bawa": "Masa Makkah selesai, dan masa Madinah dimulai.",
+   "pelajaran": {
+    "teks": "Unta itu diperintah Allah. Beliau tidak memilih sendiri, dan semua pihak rela.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 173,
+      "page": 169
+     }
+    ]
+   }
   }
  ]
 }

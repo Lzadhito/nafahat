@@ -31,6 +31,16 @@
     }
    ],
    "bawa": "Satu keluarga besar dikucilkan karena tidak mau menyerahkan satu orang.",
+   "pelajaran": {
+    "teks": "Rezeki ada di tangan Allah, bukan di tangan orang yang memboikot.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 175,
+      "page": 184
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Bagaimana Abu Thalib menjaga Nabi ﷺ pada malam hari di lembah itu?",
     "pilihan": [
@@ -77,6 +87,16 @@
     }
    ],
    "bawa": "Tiga tahun lapar tidak membuat mereka menyerahkan beliau.",
+   "pelajaran": {
+    "teks": "Beliau dan para sahabat sabar dan teguh di atas agama sampai boikot berakhir, walaupun lama.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 130,
+      "page": 127
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Siapa yang akhirnya mengakhiri boikot itu?",
     "pilihan": [
@@ -135,6 +155,16 @@
     }
    ],
    "bawa": "Keberanian lima orang cukup untuk menghentikan kezaliman sebuah kota.",
+   "pelajaran": {
+    "teks": "Mereka keluar dari ujian itu lebih kuat daripada sebelumnya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 130,
+      "page": 127
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Beberapa bulan kemudian Abu Thalib sakit. Apa yang diminta Nabi ﷺ kepada Quraisy di dekat pamannya?",
     "pilihan": [
@@ -202,6 +232,24 @@
     }
    ],
    "bawa": "Hidayah milik Allah, bahkan untuk orang yang paling beliau sayangi.",
+   "pelajaran": {
+    "teks": "Hidayah milik Allah. Teman yang buruk bisa membahayakan sampai saat terakhir.",
+    "rujukan": [
+     {
+      "buku": 4426,
+      "hlm": 227,
+      "page": 226
+     },
+     {
+      "buku": 97933,
+      "hlm": 177,
+      "page": 186
+     }
+    ],
+    "hadis": [
+     3884
+    ]
+   },
    "tebak": {
     "tanya": "Tidak lama setelah itu, beliau kehilangan satu orang lagi. Siapa?",
     "pilihan": [
@@ -250,6 +298,16 @@
     }
    ],
    "bawa": "Dua pelindung pergi, dan beliau tetap berdakwah.",
+   "pelajaran": {
+    "teks": "Beliau kehilangan dua penolong, tetapi tetap berdakwah, bahkan meluaskannya ke luar Makkah.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 130,
+      "page": 127
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Mengapa para sahabat sanggup bertahan sekian lama? Apa sebab utama menurut buku ini?",
     "pilihan": [
@@ -314,7 +372,17 @@
      "hlm": 111
     }
    ],
-   "bawa": "Mereka bertahan karena tahu untuk siapa mereka bertahan."
+   "bawa": "Mereka bertahan karena tahu untuk siapa mereka bertahan.",
+   "pelajaran": {
+    "teks": "Sebab utama keteguhan mereka adalah iman kepada Allah dan mengenal-Nya dengan benar.",
+    "rujukan": [
+     {
+      "buku": 9820,
+      "hlm": 106,
+      "page": 104
+     }
+    ]
+   }
   }
  ]
 }

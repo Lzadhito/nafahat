@@ -33,6 +33,16 @@
     }
    ],
    "bawa": "Dua kabilah yang bermusuhan berjanji pada satu hal yang sama.",
+   "pelajaran": {
+    "teks": "Tauhid dan akhlak didahulukan. Kalau iman sudah kokoh, perintah yang lain mudah diterima.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 152,
+      "page": 149
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Beliau mengirim seorang guru bersama mereka. Siapa yang dipilih?",
     "pilihan": [
@@ -73,6 +83,16 @@
     }
    ],
    "bawa": "Seorang guru muda sendirian di kota yang baru.",
+   "pelajaran": {
+    "teks": "Rahasia keberhasilan dakwah adalah ikhlas. Mush’ab contohnya.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 209,
+      "page": 218
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Usaid datang membawa tombak dan memaki. Apa yang dikatakan Mush’ab?",
     "pilihan": [
@@ -124,6 +144,16 @@
     }
    ],
    "bawa": "Satu ajakan untuk duduk mengubah satu kabilah.",
+   "pelajaran": {
+    "teks": "Kelembutan, hikmah, dan sabar bisa mengubah orang yang datang dengan marah.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 210,
+      "page": 219
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Tahun berikutnya mereka datang lagi untuk bertemu Nabi ﷺ. Berapa orang?",
     "pilihan": [
@@ -169,6 +199,16 @@
     }
    ],
    "bawa": "Mereka tahu bahayanya, dan tetap datang.",
+   "pelajaran": {
+    "teks": "Mencari perlindungan termasuk mengambil sebab yang diperintahkan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 152,
+      "page": 149
+     }
+    ]
+   },
    "tebak": {
     "tanya": "“Kalau kami menepatinya, apa balasan untuk kami?” Apa jawaban beliau?",
     "pilihan": [
@@ -218,6 +258,16 @@
     }
    ],
    "bawa": "Balasan yang dijanjikan hanya surga, dan itu cukup.",
+   "pelajaran": {
+    "teks": "Kaum Ansar tahu beratnya janji itu. Yang mereka minta hanya surga.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 152,
+      "page": 149
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Rahasia malam itu hampir terbongkar. Siapa yang mengejar rombongan Yatsrib?",
     "pilihan": [
@@ -264,7 +314,17 @@
      "hlm": 139
     }
    ],
-   "bawa": "Pintu Madinah terbuka. Perjalanan berikutnya: Hijrah."
+   "bawa": "Pintu Madinah terbuka. Perjalanan berikutnya: Hijrah.",
+   "pelajaran": {
+    "teks": "Semangat perlu dikendalikan. Mereka ingin menyerang, tetapi beliau belum diperintahkan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 152,
+      "page": 149
+     }
+    ]
+   }
   }
  ]
 }
