@@ -47,21 +47,21 @@ try {
   catat(await p.locator('.sirah-jalan li button').count() === 10 && await p.getByText('Segera hadir').count() === 4, 'masa Makkah bisa dibuka, masa Madinah Segera hadir')
   await foto('1-sirah')
   await tombol('Mulai perjalanan').click()
-  await tombol(`Buka surat: ${PERJALANAN[0].daftar[0].nama}`).waitFor()
+  await tombol(`Buka kisah: ${PERJALANAN[0].daftar[0].nama}`).waitFor()
   await p.goto(`${ALAMAT}/#/sirah/badar`)
   await p.getByText('Seluruh sirah').waitFor()
   catat(true, 'perjalanan yang belum ada kembali ke tab Sirah')
   await tombol(/^Hijrah/).click()
-  await tombol('Buka surat: Keluar Makkah').waitFor()
+  await tombol('Buka kisah: Keluar Makkah').waitFor()
   catat(await p.locator('.sirah-henti:disabled').count() === 8, 'peta: hanya surat pertama yang terbuka')
   await foto('2-peta-awal')
   await p.goto(`${ALAMAT}/#/sirah/hijrah/5`)
-  await tombol('Buka surat: Keluar Makkah').waitFor()
+  await tombol('Buka kisah: Keluar Makkah').waitFor()
   catat(true, 'tautan ke surat yang belum terbuka kembali ke peta')
 
   for (const [i, s] of SURAT.entries()) {
     if (i === 1) await p.emulateMedia({ reducedMotion: 'reduce' }) // surat pertama dengan gerakan, sisanya tanpa
-    await tombol(`Buka surat: ${s.nama}`).click()
+    await tombol(`Buka kisah: ${s.nama}`).click()
     await p.locator('h2', { hasText: s.judul }).waitFor()
     if (i === 0) await p.locator('.sirah-amplop').waitFor({ state: 'hidden' })
     if (i > 0 && !(await p.locator('[data-hasil-tebakan]').isVisible())) catat(false, `hasil tebakan tidak tampil di surat ${i + 1}`)
@@ -80,9 +80,9 @@ try {
       if (i === 0) await foto('3-tebakan')
       await tombol(s.tebak.pilihan[s.tebak.benar]).click()
     }
-    await tombol('Segel surat ini').click()
+    await tombol('Segel kisah ini').click()
     if (i === 0) { await tombol(/^Menuju Darun Nadwah/).waitFor(); await foto('4-jalan-digores') }
-    if (i === 5) { await tombol('Buka surat: Jalur pesisir').waitFor(); await foto('5-peta-tengah') }
+    if (i === 5) { await tombol('Buka kisah: Jalur pesisir').waitFor(); await foto('5-peta-tengah') }
   }
   await p.locator('[data-tamat-sirah]').waitFor()
   catat(true, '9 surat dibaca sampai tamat')
@@ -107,16 +107,16 @@ try {
   const satu = PERJALANAN[3]
   await p.goto(`${ALAMAT}/#/sirah/${satu.id}`)
   for (const s of satu.daftar) {
-    await tombol(`Buka surat: ${s.nama}`).click()
+    await tombol(`Buka kisah: ${s.nama}`).click()
     for (const a of s.adegan) { await p.getByText(a.teks, { exact: true }).waitFor(); if (a !== s.adegan.at(-1)) await tombol(/^Lanjut$/).click() }
     if (s.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(s.tebak.pilihan[s.tebak.benar]).click() }
-    await tombol('Segel surat ini').click()
+    await tombol('Segel kisah ini').click()
   }
   await tombol(`Perjalanan berikutnya: ${PERJALANAN[4].judul}`).waitFor()
   catat(true, `${satu.judul}: dibaca sampai tamat, lalu ditawari perjalanan berikutnya`)
   await foto('8-tamat-lain')
   await p.goto(`${ALAMAT}/#/sirah`)
-  await tombol(`Buka surat: ${PERJALANAN[4].daftar[0].nama}`).or(tombol('Mulai perjalanan')).waitFor()
+  await tombol(`Buka kisah: ${PERJALANAN[4].daftar[0].nama}`).or(tombol('Mulai perjalanan')).waitFor()
   catat(await p.locator('.amplop h2').innerText() === PERJALANAN[4].judul, 'tab Sirah mengajak ke perjalanan sesudahnya')
   await foto('9-sirah-berjalan')
 

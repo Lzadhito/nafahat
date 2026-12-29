@@ -65,7 +65,7 @@ export function lembar(j) {
   if (j === '/kata/sumber') return { judul: t('Sumber dan atribusi'), induk: '/kata' }
   if (j === '/sirah/sumber') return { judul: t('Sumber sirah'), induk: '/sirah' }
   const sirah = b[0] === 'sirah' && b[1] && perjalanan(b[1])
-  if (sirah) return b[2] ? { judul: t('Surat {nomor}', { nomor: b[2] }), induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
+  if (sirah) return b[2] ? { judul: t('Kisah {nomor}', { nomor: b[2] }), induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
   if (j === '/tilawah/sumber') return { judul: t('Sumber tafsir'), induk: '/tilawah' }
   const ayat = pilihanJalur(j)
   if (ayat) return { judul: `${namaSurah(ayat.s)} ${rentang(ayat.a, ayat.b)}`, induk: b[3] ? jalurPilihan(ayat) : '/tilawah' }

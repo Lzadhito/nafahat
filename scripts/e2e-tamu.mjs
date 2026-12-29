@@ -71,8 +71,8 @@ async function belajar({ p, tombol }) {
   await p.goto(`${ALAMAT}/#/sirah/hijrah/1`)
   for (const a of surat.adegan.slice(0, -1)) { await p.getByText(a.teks, { exact: true }).waitFor(); await tombol('Lanjut', { exact: true }).click() }
   if (surat.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(surat.tebak.pilihan[0]).click() }
-  await tombol('Segel surat ini').click()
-  await tombol(/^Menuju|^Buka surat/).first().waitFor()
+  await tombol('Segel kisah ini').click()
+  await tombol(/^Menuju|^Buka kisah/).first().waitFor()
   await p.goto(`${ALAMAT}/#/tilawah/1/1-7/1`)
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('nafahat-tilawah-') ?? '{}').buka?.length)
   await p.goto(`${ALAMAT}/#/sirah`)
@@ -114,7 +114,7 @@ try {
     await p.evaluate(() => history.replaceState(null, '', '/'))
     await p.reload()
     await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
-    catat(await p.locator('.dock button').allInnerTexts().then((x) => x.join() === 'Bahasa Arab,Sirah,Tafsir'), 'pernah membuka aplikasi: alamat polos langsung ke aplikasi, dengan tab Bahasa Arab, Sirah, dan Tafsir')
+    catat(await p.locator('.dock-label').allInnerTexts().then((x) => x.join() === 'Bahasa Arab,Sirah,Tafsir'), 'pernah membuka aplikasi: alamat polos langsung ke aplikasi, dengan tab Bahasa Arab, Sirah, dan Tafsir')
     await foto('1-tanpa-akun')
     await belajar(d)
     await p.reload()
@@ -180,7 +180,7 @@ try {
     await foto('4-pilih-progres')
     const teks = async (k) => (await p.locator(`[data-pilihan=${k}]`).innerText()).replace(/\s+/g, ' ')
     const [akun, sini] = [await teks('akun'), await teks('perangkat')]
-    catat(/yang kukenal 24 .*Surat sirah selesai 3 .*Al-Fatihah/.test(akun) && /Surat sirah selesai 1 Surat tafsir dibuka 1/.test(sini), 'akun berisi: dua pratinjau tampil', `${akun} | ${sini}`)
+    catat(/yang kukenal 24 .*Kisah sirah selesai 3 .*Al-Fatihah/.test(akun) && /Kisah sirah selesai 1 Surat tafsir dibuka 1/.test(sini), 'akun berisi: dua pratinjau tampil', `${akun} | ${sini}`)
     catat(await tombol('Pilih salah satu').isDisabled(), 'tidak ada pilihan bawaan')
     await p.reload()
     await p.locator('[data-pilihan=akun]').click()
