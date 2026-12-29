@@ -15,7 +15,7 @@ export default function MufradatSumber() {
   ].filter(Boolean)
   return (
     <div class="space-y-3">
-      <p class="text-sm">{t('Arti kata utuh dan terjemahan ayat diambil dari sumber terbitan berikut, tidak dibuat oleh AI. Yang disusun dengan bantuan AI hanya arti kata inti (kata sesudah imbuhannya dilepas) dan arti imbuhan (وَ, بِ, ـهِمْ, dan seterusnya). Keduanya belum diperiksa ustadz.')}</p>
+      <p class="text-sm">{t('Arti kata utuh dan terjemahan ayat diambil dari sumber terbitan berikut, tidak dibuat oleh AI. Yang disusun dengan bantuan AI hanya arti kata inti (kata sesudah imbuhannya dilepas) dan arti imbuhan (وَ, بِ, ـهِمْ, dan seterusnya). Keduanya belum diperiksa ahli ilmu.')}</p>
       {SUMBER.map((s) => <div class="card bg-base-100"><div class="card-body gap-1 p-3"><h2 class="font-bold">{s.n}</h2><p class="text-sm">{s.t}</p>{s.u && <a class="link text-sm" href={s.u} target="_blank" rel="noreferrer">{s.u.replace('https://', '')}</a>}</div></div>)}
       <p class="text-xs opacity-70">{t('Tidak ada latihan berbicara; mikrofon tidak dipakai di fitur ini.')}</p>
     </div>

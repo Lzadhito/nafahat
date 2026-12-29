@@ -1,6 +1,6 @@
 import { For, Match, onSettled, Show, Switch } from 'solid-js'
 import { galatMasuk, mulaiSesi, saya, siap } from './api.js'
-import { bagianJalur, bolehTilawah, jalur, lembar, pergi, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
+import { bagianJalur, jalur, lembar, pergi, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
 import { bisaTampilMurid, setTampilMurid, tampilMurid } from './lib/tampilan.js'
 import { t } from './bahasa/index.js'
 import Akun from './layar/Akun.jsx'
@@ -82,11 +82,11 @@ export default function App() {
                 <Switch fallback={<HariIni />}>
                   <Match when={jalur() === '/kata'}><Mufradat /></Match>
                   <Match when={jalur() === '/sirah'}><Sirah /></Match>
-                  <Match when={jalur() === '/tilawah' && bolehTilawah(orang().peran)}><Tilawah /></Match>
+                  <Match when={jalur() === '/tilawah'}><Tilawah /></Match>
                 </Switch>
               </main>
               <nav class="dock pb-[env(safe-area-inset-bottom)]">
-                <For each={tabUntuk(orang().peran)}>{(m) => (
+                <For each={tabUntuk()}>{(m) => (
                   <button class={tabAktif(jalur(), m.j) ? 'dock-active' : ''} onClick={() => pergi(m.j)}>{IKON[m.j]()}<span class="dock-label">{m.t}</span></button>
                 )}</For>
               </nav>

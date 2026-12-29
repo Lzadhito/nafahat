@@ -36,7 +36,7 @@ try {
     return p
   }
   const murid = await masuk('murid')
-  catat(await murid.locator('.dock button').count() === 3, 'murid belum melihat tab Tafsir')
+  catat(await murid.locator('.dock button').count() === 4, 'murid melihat tab Tafsir')
   const ustadz = await masuk('ustadz')
   catat(await ustadz.locator('.dock button').count() === 4, 'ustadz melihat tab Tafsir')
 
