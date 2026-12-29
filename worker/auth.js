@@ -29,26 +29,28 @@ async function catatGagal(env, kunci) {
   else await env.UTAMA.prepare('UPDATE percobaan_gagal SET n = n + 1 WHERE kunci = ?').bind(kunci).run()
 }
 
-async function bukaSesi(env, orangId) {
+async function bukaSesi(env, orangId, baru = false) {
   const token = tokenAcak()
   await env.UTAMA.prepare('INSERT INTO sesi (sha256, orang_id) VALUES (?, ?)').bind(await sha256(token), orangId).run()
   const o = await env.UTAMA.prepare('SELECT * FROM orang WHERE id = ?').bind(orangId).first()
-  return json({ sesi: token, orang: bentukOrang(o) })
+  return json({ sesi: token, orang: bentukOrang(o), ...(baru && { baru }) })
 }
 
 /**
- * Akun Google yang sudah diverifikasi -> sesi. Email baru otomatis terdaftar.
+ * Akun Google yang sudah diverifikasi -> sesi. Email baru otomatis terdaftar; jawabannya bertanda `baru`.
  */
 export async function masukAkunGoogle(env, { email, nama }) {
+  let baru = false
   let o = await env.UTAMA.prepare('SELECT id, aktif FROM orang WHERE email = ?').bind(email).first()
   if (!o) {
     const namaAwal = (nama || email.split('@')[0]).slice(0, 80)
     // OR IGNORE: dua ketukan bersamaan dengan email sama tetap menghasilkan satu orang (indeks unik email).
-    await env.UTAMA.prepare("INSERT OR IGNORE INTO orang (id, nama, zona, email) VALUES (?, ?, 'Asia/Jakarta', ?)").bind(idAcak('o'), namaAwal, email).run()
+    const { meta } = await env.UTAMA.prepare("INSERT OR IGNORE INTO orang (id, nama, zona, email) VALUES (?, ?, 'Asia/Jakarta', ?)").bind(idAcak('o'), namaAwal, email).run()
+    baru = meta.changes > 0
     o = await env.UTAMA.prepare('SELECT id, aktif FROM orang WHERE email = ?').bind(email).first()
   }
   if (!o.aktif) return galat(403, 'Akun ini dinonaktifkan admin.')
-  return bukaSesi(env, o.id)
+  return bukaSesi(env, o.id, baru)
 }
 
 /** Rute /api/masuk, /api/masuk-kode (tanpa sesi). Mengembalikan null bila bukan rute ini. */

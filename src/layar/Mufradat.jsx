@@ -2,6 +2,7 @@ import { createEffect, createMemo, createSignal, For, onSettled, Show } from 'so
 import { pergi } from '../rute.js'
 import KartuKata from '../komponen/KartuKata.jsx'
 import { t } from '../bahasa/index.js'
+import KenalanArab from './KenalanArab.jsx'
 import { bunyikan, bunyiNyala, setBunyi } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
@@ -17,9 +18,9 @@ const PILIHAN_TARGET = [
   { k: 'intens', t: t('Intens'), m: t('sekitar 25 menit') },
 ]
 
-/** Pengaturan belajar: dipakai saat pertama kali dan dari lembar pengaturan. */
+/** Pengaturan belajar. Di perkenalan, `awal` mengisi pilihannya dan `kirim` menggantikan penyimpanannya. */
 export function AturMufradat(props) {
-  const p = ringkasan()?.profil
+  const p = props.awal ?? ringkasan()?.profil
   const [target, setTarget] = createSignal(p?.target ?? 'rutin')
   const [dengar, setDengar] = createSignal(p?.dengar ?? false)
   const [bunyi, pilihBunyi] = createSignal(bunyiNyala())
@@ -27,7 +28,7 @@ export function AturMufradat(props) {
   const [simpan, setSimpan] = createSignal(false)
   async function kirimAtur() {
     setSimpan(true); setGalat(null)
-    try { await simpanProfil({ target: target(), dengar: dengar(), pilihan: ringkasan()?.profil?.pilihan ?? null }); props.selesai?.() } catch (e) { setGalat(e.message) } finally { setSimpan(false) }
+    try { await (props.kirim ?? simpanProfil)({ target: target(), dengar: dengar(), pilihan: ringkasan()?.profil?.pilihan ?? null }); props.selesai?.() } catch (e) { setGalat(e.message) } finally { setSimpan(false) }
   }
   return (
     <div class="mufradat space-y-4">
@@ -36,7 +37,7 @@ export function AturMufradat(props) {
         <p class="text-sm opacity-70">{t('Bisa diubah kapan saja.')}</p>
         <div class="grid gap-2">
           <For each={PILIHAN_TARGET}>{(o) => (
-            <button type="button" class={`btn pilihan h-auto min-h-14 w-full justify-between ${target() === o.k ? 'pilihan-aktif' : ''}`} aria-pressed={target() === o.k} onClick={() => setTarget(o.k)}>
+            <button type="button" class={`btn pilihan h-auto min-h-14 w-full justify-between ${target() === o.k ? 'pilihan-aktif' : ''}`} aria-pressed={target() === o.k ? 'true' : 'false'} onClick={() => setTarget(o.k)}>
               <span><b>{o.t}</b> · <span class="font-semibold">{o.m}</span></span>
             </button>
           )}</For>
@@ -136,15 +137,7 @@ export default function Mufradat() {
     <div class="mufradat space-y-4">
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={ringkasan()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}>{(r) => (
-        <Show when={r().profil} fallback={
-          <div class="space-y-4">
-            <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7">
-              <h2 class="text-xl font-extrabold">{t("Pahami bacaan Al-Qur'an, kata demi kata.")}</h2>
-              <p class="text-sm">{t('Mulai dari Al-Fatihah yang kamu baca setiap hari, lalu Juz 30, 29, dan seterusnya. Kamu juga bisa memilih surah sendiri.')}</p>
-            </div></div>
-            <AturMufradat tombol={t('Mulai belajar')} selesai={() => muatBagian(ringkasan())} />
-          </div>
-        }>
+        <Show when={r().profil} fallback={<KenalanArab />}>
           <Show when={bagianAktif(r().tuntas, r().profil.pilihan)} fallback={
             <p class="font-bold">{t('Masya Allah, semua bagian sudah tuntas.')}</p>
           }>{(b) => (
