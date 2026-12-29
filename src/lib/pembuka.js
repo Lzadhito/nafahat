@@ -1,10 +1,15 @@
 // Layar pembuka (markup di index.html): hadis tentang nafahat, lalu kata نفحات terbang dan menjadi ikon aplikasi.
 // Aplikasi dimuat di belakangnya. Ketukan atau tombol apa pun langsung menutupnya.
-const BACA = 3500 // lama hadis tampil sejak halaman dibuka
+const BACA = 10000 // lama hadis tampil sejak benar-benar terlihat: cukup untuk membaca Arab dan artinya
 const MAKS = 8000 // jaringan lambat: sesudah ini aplikasi tampil dengan tanda memuatnya sendiri
 /** Letak tulisan نفحات di dalam public/ikon.svg: titik tengah dan lebarnya, sebagai bagian dari sisi ikon. */
 const TULISAN = { x: 0.5, y: 0.5, lebar: 0.859 }
 
+/** Selesai begitu hadisnya tergambar dengan font Arabnya. Di HP atau jaringan lambat ini bisa beberapa detik sesudah halaman dibuka. */
+const terlihat = async () => {
+  await Promise.race([document.fonts.ready, tidur(3000)])
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+}
 const tidur = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
 
 /** Mulai layar pembuka. Mengembalikan fungsi yang dipanggil saat aplikasi siap ditampilkan. */
@@ -51,7 +56,7 @@ export function bukaLayar() {
   }
 
   ;(async () => {
-    await Promise.all([tidur(BACA - performance.now()), Promise.race([aplikasiSiap, tidur(MAKS)])])
+    await Promise.all([terlihat().then(() => tidur(BACA)), Promise.race([aplikasiSiap, tidur(MAKS)])])
     if (!layar.isConnected) return
     await jadiIkon()
     await tidur(450)
