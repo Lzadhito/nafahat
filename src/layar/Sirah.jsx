@@ -1,12 +1,15 @@
-import { For, onSettled, Show } from 'solid-js'
+import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
 import { BAGIAN, berikutnya, BUKU, perjalanan } from '../lib/sirah/isi.js'
 import { keadaan, muatSirah, terbuka } from '../lib/sirah/toko.js'
+import { catatHari } from '../lib/belajar.js'
+import Ingat, { soalWajib } from './SirahIngat.jsx'
 
 /** Tab Sirah: ajakan melanjutkan, lalu seluruh sirah sebagai satu jalan berisi 30 perjalanan. */
 export default function Sirah() {
-  onSettled(() => { muatSirah() })
+  const [ingat, setIngat] = createSignal(null) // sesudah semua kisah dibaca, "Ingat lagi" ada di sini
+  onSettled(() => { muatSirah().then(() => { if (!berikutnya(keadaan().selesai)) setIngat(soalWajib()) }) })
   const kini = () => berikutnya(keadaan().selesai)
   const jumlah = (id) => perjalanan(id).daftar.length
   const rupa = (id) => (!id ? '' : terbuka(id) === jumlah(id) ? 'usai' : id === kini()?.id ? 'kini' : 'buka')
@@ -24,6 +27,9 @@ export default function Sirah() {
           <button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${p().id}`)}>{terbuka(p().id) ? t('Lanjut: {nama}', { nama: p().daftar[terbuka(p().id)].nama }) : t('Mulai perjalanan')}</button>
         </div></div>
       )}</Show>
+      <Show when={ingat()}>
+        <div class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} dijawab={() => catatHari('sirah')} lanjut={() => setIngat(null)} /></div></div>
+      </Show>
       <div>
         <h2 class="text-xl">{t('Seluruh sirah')}</h2>
         <p class="text-sm opacity-70">{t('30 perjalanan, urut mengikuti {buku}. Boleh mulai dari mana saja.', { buku: BUKU.judul })}</p>

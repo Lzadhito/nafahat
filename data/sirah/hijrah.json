@@ -185,9 +185,10 @@
      "sabda": "“Tidurlah di tempat tidurku, dan berselimutlah dengan kain hijauku ini. Tidak ada hal buruk dari mereka yang akan menimpamu.”"
     },
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Beliau keluar melewati barisan mereka sambil menaburkan tanah ke atas kepala mereka. Allah menutup penglihatan mereka, sehingga tidak seorang pun melihat.",
-     "hlm": 148
+     "hlm": 148,
+     "catatan": "Riwayat tentang beliau lewat sambil menaburkan tanah sanadnya terputus, sehingga dinilai lemah."
     },
     {
      "jenis": "q",
@@ -202,12 +203,12 @@
      }
     },
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Seseorang lewat dan bertanya, “Kalian menunggu siapa?” “Muhammad.” “Ia sudah melewati kalian, dan menaburkan tanah di kepala kalian!” Mereka mengibaskan tanah itu.",
      "hlm": 148
     },
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Mereka mengintip dan melihat seseorang berselimut kain beliau, jadi mereka tetap menunggu sampai pagi. Yang bangun ternyata Ali. “Aku tidak tahu di mana beliau,” katanya.",
      "hlm": 148
     }
@@ -274,10 +275,10 @@
    "y": 1262,
    "adegan": [
     {
-     "jenis": "k",
+     "jenis": "d",
      "teks": "Abu Bakar masuk lebih dulu, membersihkan gua, dan menutup lubang-lubangnya dengan sobekan kain. Dua lubang ditutupnya dengan kaki. Ia tersengat, tetapi tidak bergerak supaya Nabi ﷺ tidak terbangun.",
      "hlm": 149,
-     "catatan": "Buku mengambil kisah ini dari riwayat Razin di Misykat Al-Mashabih. Penilaian sanadnya belum diperiksa."
+     "catatan": "Buku mengambil kisah ini dari riwayat Razin di Misykat Al-Mashabih. Sanadnya belum terbukti sahih."
     },
     {
      "jenis": "s",
@@ -345,7 +346,7 @@
    "adegan": [
     {
      "jenis": "s",
-     "teks": "Setelah tiga malam, Abdullah bin Uraiqith datang membawa dua unta. Penunjuk jalan ini masih mengikuti agama Quraisy, tetapi mereka memercayainya. “Ambillah satu,” kata Abu Bakar. “Dengan dibayar,” jawab beliau.",
+     "teks": "Setelah tiga malam, Abdullah bin Uraiqith datang membawa dua unta. Penunjuk jalan ini masih mengikuti agama Quraisy, tetapi mereka memercayainya. Salah satunya sudah ditawarkan Abu Bakar di rumahnya sebelum mereka berangkat: “Ambillah satu.” “Dengan dibayar,” jawab Nabi ﷺ waktu itu.",
      "hlm": 150,
      "hadis": 3905,
      "sampai": 151

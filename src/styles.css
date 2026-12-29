@@ -312,6 +312,7 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .sirah-cap { display: inline-block; border-radius: 99px; padding: .1rem .7rem; font-size: .85rem; font-weight: 800; color: #fff; }
 .sirah-q { background: var(--color-primary); }
 .sirah-s { background: var(--color-success); }
+.sirah-h { background: var(--color-accent); color: var(--color-accent-content); }
 .sirah-k { background: var(--color-secondary); color: var(--color-secondary-content); }
 .sirah-d { background: var(--color-warning); }
 /* Amplop yang terbuka sekali saat surat baru dibuka. */

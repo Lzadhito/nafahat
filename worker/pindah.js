@@ -8,7 +8,7 @@ import { pratinjau } from '../src/lib/tamu.js'
 import { idSah } from '../src/lib/tilawah/isi.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
 import { KUNCI_SAH, LOKASI_SAH, PELAJARAN_SAH, ringkasanMufradat } from './mufradat.js'
-import { SURAT } from './sirah.js'
+import { SURAT, ulangSah } from './sirah.js'
 import { bacaJson, galat, json, sekarang } from './util.js'
 
 const POTONG = 2000 // baris per pernyataan: satu nilai D1 dibatasi 2 MB, dan paket gratis 50 pernyataan per permintaan
@@ -33,6 +33,7 @@ function bersihkan(b, zona) {
     tuntas: Object.entries(objek(m.tuntas)).filter(([id]) => cariBagian(id)).map(([k, w]) => ({ k, w: iso(w) })),
     pahami: Object.entries(objek(m.pahami)).filter(([id, v]) => soalPahamiAda(id) && jadwalSah(v)).map(([k, v]) => ({ k, t: v.t, j: v.j, w: iso(v.w) })),
     sirah: surat(b.sirah?.selesai, b.sirah?.waktu, (s) => SURAT.has(s)),
+    ulang: Object.entries(objek(b.sirah?.ulang)).map(([surat, v]) => ({ ...objek(v), surat })).filter(ulangSah).map((x) => ({ k: x.surat, t: x.t, j: x.j, w: iso(x.w) })),
     tilawah: surat(b.tilawah?.buka, b.tilawah?.waktu, idSah),
   }
 }
@@ -43,9 +44,10 @@ const SISIP = {
   tuntas: "INSERT OR IGNORE INTO mufradat_bagian (orang_id, bagian, tuntas) SELECT ?, value->>'k', value->>'w' FROM json_each(?)",
   pahami: "INSERT OR REPLACE INTO mufradat_pahami (orang_id, soal, tingkat, jatuh_tempo, terakhir) SELECT ?, value->>'k', value->>'t', value->>'j', value->>'w' FROM json_each(?)",
   sirah: "INSERT OR IGNORE INTO sirah_surat (orang_id, surat, waktu) SELECT ?, value->>'k', value->>'w' FROM json_each(?) ORDER BY key",
+  ulang: "INSERT OR REPLACE INTO sirah_ulang (orang_id, surat, tingkat, jatuh_tempo, terakhir) SELECT ?, value->>'k', value->>'t', value->>'j', value->>'w' FROM json_each(?)",
   tilawah: "INSERT OR IGNORE INTO tilawah_surat (orang_id, surat, waktu) SELECT ?, value->>'k', value->>'w' FROM json_each(?) ORDER BY key",
 }
-const TABEL = ['mufradat_kata', 'mufradat_riwayat', 'mufradat_bagian', 'mufradat_pahami', 'sirah_surat', 'tilawah_surat', 'hari_belajar']
+const TABEL = ['mufradat_kata', 'mufradat_riwayat', 'mufradat_bagian', 'mufradat_pahami', 'sirah_surat', 'sirah_ulang', 'tilawah_surat', 'hari_belajar']
 
 /** Progres akun yang akan dibandingkan dengan progres perangkat. */
 async function progresAkun(env, orang) {
