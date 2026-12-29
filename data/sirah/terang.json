@@ -223,7 +223,7 @@
      "Beribadah di tempat berbeda"
     ],
     "benar": 0,
-    "jawab": "Bergantian: mereka menyembah Allah, lalu beliau menyembah berhala mereka."
+    "jawab": "Setahun mereka menyembah Allah, setahun beliau menyembah berhala mereka."
    }
   },
   {
@@ -250,10 +250,9 @@
      "hlm": 73
     },
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "Cara ketiga: menawar. “Kami menyembah Tuhanmu, dan engkau menyembah tuhan kami,” kata mereka ketika beliau tawaf.",
-     "hlm": 74,
-     "catatan": "Sanad tawaran ini dinilai berbeda oleh para ulama. Penjelasannya ada di adegan berikutnya."
+     "hlm": 74
     },
     {
      "jenis": "q",
@@ -582,13 +581,12 @@
    "gambar": "rumah",
    "adegan": [
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "Abu Jahl memaki Nabi ﷺ di dekat Shafa dan melukai kepala beliau dengan batu. Beliau diam. Seorang perempuan melihatnya dari rumah, lalu menceritakannya kepada Hamzah yang baru pulang berburu.",
-     "hlm": 89,
-     "catatan": "Hamzah masuk Islam, tetapi rincian kisahnya belum terbukti lewat sanad yang sahih."
+     "hlm": 89
     },
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "Hamzah langsung mendatangi Abu Jahl di masjid dan memukulnya dengan busur. “Engkau memakinya, padahal aku mengikuti agamanya?” Awalnya ia berkata begitu karena marah. Lalu Allah melapangkan dadanya untuk Islam.",
      "hlm": 89
     },
@@ -598,13 +596,12 @@
      "hlm": 90
     },
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "Umar keluar membawa pedang untuk membunuh Nabi ﷺ. Di jalan seseorang berkata, “Urus dulu keluargamu. Adikmu dan suaminya sudah masuk Islam.” Umar berbelok ke rumah adiknya.",
-     "hlm": 91,
-     "catatan": "Umar masuk Islam, tetapi rincian kisah di rumah adiknya belum terbukti lewat sanad yang sahih."
+     "hlm": 91
     },
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "Ia mendengar suara bacaan. Ia memukul iparnya, dan wajah adiknya, Fathimah, berdarah. Fathimah tidak mundur: “Aku bersaksi tidak ada tuhan selain Allah!” Melihat darah itu, Umar malu, lalu meminta lembaran yang mereka baca.",
      "hlm": 91
     },
@@ -621,7 +618,7 @@
      }
     },
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "Di rumah Al-Arqam orang-orang tegang melihat ia membawa pedang. “Buka pintunya,” kata Hamzah. Umar bersyahadat, dan takbir mereka terdengar sampai ke masjid.",
      "hlm": 92,
      "catatan": "Ada beberapa riwayat tentang masuk Islamnya Umar. Penulis buku menggabungkannya."
@@ -634,7 +631,7 @@
      "sabda": "“Kami selalu kuat sejak Umar masuk Islam.”"
     },
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "“Bukankah kita di atas kebenaran?” tanya Umar. “Kalau begitu, mengapa bersembunyi?” Mereka keluar dalam dua barisan, Hamzah di satu barisan dan Umar di barisan lain, menuju Ka’bah.",
      "hlm": 93
     }
@@ -674,18 +671,17 @@
    "gambar": "kabah",
    "adegan": [
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "Utbah bin Rabi’ah duduk di samping Nabi ﷺ. “Kalau engkau ingin harta, kami kumpulkan sampai engkau yang terkaya. Kalau ingin kedudukan, kami angkat engkau jadi pemimpin. Kalau ingin kerajaan, kami jadikan engkau raja.”",
-     "hlm": 94,
-     "catatan": "Menurut Akram Al-Umari, tawaran Utbah belum terbukti lewat sanad yang sahih. Al-Albani tetap memuatnya."
+     "hlm": 94
     },
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "Beliau mendengarkan sampai habis, lalu bertanya, “Sudah selesai, wahai Abul Walid?” “Sudah.” “Sekarang dengarkan aku.” Beliau membaca awal surah Fushshilat.",
      "hlm": 95
     },
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "Utbah bersandar pada kedua tangannya dan diam mendengarkan, sampai beliau tiba di ayat sajdah lalu sujud.",
      "hlm": 95
     },
@@ -702,7 +698,7 @@
      }
     },
     {
-     "jenis": "d",
+     "jenis": "k",
      "teks": "Utbah kembali dengan wajah yang berbeda. “Itu bukan syair, bukan sihir, bukan ucapan dukun. Biarkan dia. Kalau ia menang, kemuliaannya kemuliaan kalian.” “Ia sudah menyihirmu,” jawab mereka.",
      "hlm": 95
     },

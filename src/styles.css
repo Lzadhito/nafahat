@@ -317,7 +317,6 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .sirah-cap { display: inline-block; border-radius: 99px; padding: .1rem .7rem; font-size: .85rem; font-weight: 800; color: #fff; }
 .sirah-q { background: var(--color-primary); }
 .sirah-s { background: var(--color-success); }
-.sirah-h { background: var(--color-accent); color: var(--color-accent-content); }
 .sirah-k { background: var(--color-secondary); color: var(--color-secondary-content); }
 .sirah-d { background: var(--color-warning); }
 /* Amplop yang terbuka sekali saat surat baru dibuka. */
@@ -357,6 +356,11 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .tilawah-tafsir > summary { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; cursor: pointer; font-weight: 800; color: var(--color-primary); }
 .tilawah-tafsir > summary::after { content: "+"; font-size: 1.4rem; }
 .tilawah-tafsir[open] > summary::after { content: "−"; }
+/* Perjalanan tafsir: segel sebesar titik jalannya, dan tombol yang menempel di dasar lembar. */
+.tafsir-jalan > li > span { position: relative; z-index: 1; }
+.tafsir-jalan .sirah-segel { width: 2.4rem; height: 2.4rem; }
+.tafsir-jalan .card:disabled { opacity: .6; }
+.tafsir-navi { margin-bottom: -.75rem; z-index: 4; }
 @media (prefers-reduced-motion: reduce) { .tilawah-amplop > * { transition: none !important; } }
 
 /* Halaman depan: amplop terbuka di atas biru, lalu lembar kertas. Satu-satunya layar yang melebar di komputer. */

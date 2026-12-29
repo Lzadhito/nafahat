@@ -17,12 +17,4 @@ describe('Kemajuan Sirah', () => {
     expect(r.selesai).toEqual(['hijrah-1', 'terang-10'])
     expect(await selesai(budi)).toEqual([])
   })
-  it('jadwal "Ingat lagi" tersimpan; jawaban yang lebih lama tidak menimpa; isian rusak ditolak', async () => {
-    const kirim = (c) => kirimJson(budi, '/api/sirah', 'POST', { ulang: [{ surat: 'arab-2', t: 2, j: '2026-01-04', w: '2026-01-01T00:00:00.000Z', ...c }] })
-    for (const c of [{ surat: 'x-1' }, { t: 9 }, { j: 'besok' }, { w: 'kemarin' }]) expect((await kirim(c)).status).toBe(400)
-    await kirim({ t: 3, w: '2026-01-05T00:00:00.000Z' })
-    await kirim({})
-    const r = await (await budi('/api/sirah')).json()
-    expect(r.ulang).toEqual({ 'arab-2': { t: 3, j: '2026-01-04', w: '2026-01-05T00:00:00.000Z' } })
-  })
 })

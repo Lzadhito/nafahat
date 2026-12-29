@@ -1,5 +1,5 @@
 // Isi Sirah: kerangka 30 perjalanan dan surat-surat perjalanannya, dengan rujukannya.
-import { isikan, t, terjemahkan } from '../../bahasa/index.js'
+import { t, terjemahkan } from '../../bahasa/index.js'
 import AQABAH from '../../../data/sirah/aqabah.json' with { type: 'json' }
 import ARAB from '../../../data/sirah/arab.json' with { type: 'json' }
 import BOIKOT from '../../../data/sirah/boikot.json' with { type: 'json' }
@@ -41,10 +41,7 @@ const SURAT = { arab: ARAB, muda: MUDA, wahyu: WAHYU, diam: DIAM, terang: TERANG
 export const PERJALANAN = BAGIAN.flatMap((b) => b.perjalanan).filter((p) => p.id).map((p) => ({ ...p, daftar: terjemahkan(SURAT[p.id].surat) }))
 export const perjalanan = (id) => PERJALANAN.find((p) => p.id === id)
 
-export const JENIS = { q: t('Al-Quran'), s: t('Hadis sahih'), h: t('Riwayat hasan'), k: t('Kitab sirah'), d: t('Diperselisihkan') }
-
-// Kitab penilai sanad di Turath, untuk pertanyaan "Ingat lagi". `pg` = nomor halaman di tautan Turath.
-const KITAB_SANAD = { 592: t('Sahih As-Sirah (Al-Albani) hlm. {hlm}'), 122396: t('As-Sirah As-Sahihah (Al-Umari) hlm. {hlm}') }
+export const JENIS = { q: t('Al-Quran'), s: t('Hadis sahih'), k: t('Kitab sirah'), d: t('Diperselisihkan') }
 
 /** Nomor halaman di Turath untuk satu halaman cetak Ar-Rahiq. Selisihnya bertambah setiap kali buku itu punya halaman kosong. */
 const SELISIH = [[282, 7], [277, 6], [249, 5], [195, 4], [160, 3], [0, 2]]
@@ -73,13 +70,12 @@ export function rujukanPelajaran(p) {
 export function rujukan(a) {
   const r = []
   if (a.ayat) r.push({ t: t(a.ayat.potongan ? 'Potongan {surah} ayat {a}' : '{surah} ayat {a}', { surah: a.ayat.nama, a: String(a.ayat.ayat).replace('-', '–') }), u: `https://quran.com/${a.ayat.surah}/${a.ayat.ayat}` })
-  for (const n of [a.hadis ?? []].flat()) r.push({ t: `al-Bukhari ${n}`, u: `https://sunnah.com/bukhari:${n}` })
+  if (a.hadis) r.push({ t: `al-Bukhari ${a.hadis}`, u: `https://sunnah.com/bukhari:${a.hadis}` })
   if (a.muslim) r.push({ t: `Muslim ${parseInt(a.muslim)}`, u: `https://sunnah.com/muslim:${a.muslim}` })
   if (a.sunan) r.push({ t: t('{kitab} {no} ({nilai} menurut Al-Albani)', { kitab: SUNAN[a.sunan.id], no: a.sunan.no, nilai: a.sunan.nilai }), u: `https://sunnah.com/${a.sunan.id}:${a.sunan.no}` })
   if (a.hlm) r.push({ t: t(a.sampai ? 'Ar-Rahiq hlm. {hlm}–{sampai}' : 'Ar-Rahiq hlm. {hlm}', { hlm: a.hlm, sampai: a.sampai }), u: `${BUKU.tautan}?page=${halamanTurath(a.hlm)}` })
   for (const k of a.kitab ?? []) r.push({ t: t(k.bagian ? '{kitab} {bagian}/{hlm}' : '{kitab} hlm. {hlm}', { kitab: KITAB[k.id].singkat, bagian: k.bagian, hlm: k.hlm }), u: `https://turath.io/book/${KITAB[k.id].no}?page=${k.page}` })
   for (const l of a.lain ?? []) r.push({ t: l.t, u: l.tautan })
-  for (const k of a.sanad ?? []) r.push({ t: isikan(KITAB_SANAD[k.buku], { hlm: k.sampai ? `${k.hlm}–${k.sampai}` : k.hlm }), u: `https://turath.io/book/${k.buku}?page=${k.pg}` })
   return r
 }
 

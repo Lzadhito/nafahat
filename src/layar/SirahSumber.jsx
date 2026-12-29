@@ -5,9 +5,8 @@ import { BUKU, JENIS, KITAB } from '../lib/sirah/isi.js'
 export const ARTI = {
   q: t('Ayat yang berkaitan dengan peristiwa itu. Teks dan terjemahan Kementerian Agama RI dari QuranEnc.com.'),
   s: t('Diceritakan ulang dari Sahih al-Bukhari atau Sahih Muslim, atau dari kitab Sunan bila Al-Albani menilainya sahih atau hasan. Nomor hadisnya disebut.'),
-  h: t('Riwayat yang dinilai hasan oleh Al-Albani atau Akram Al-Umari, dengan halaman kitabnya.'),
   k: t('Dari Ar-Rahiq Al-Makhtum, dengan halamannya. Sanadnya belum diperiksa satu per satu.'),
-  d: t('Kisah atau tanggal yang dinilai berbeda oleh para ulama, atau sanadnya belum terbukti sahih. Catatannya menjelaskan.'),
+  d: t('Kisah atau tanggal yang dinilai berbeda oleh para ulama. Perbedaannya disebutkan.'),
 }
 
 /** Sumber sirah dan arti label pada setiap adegan. */

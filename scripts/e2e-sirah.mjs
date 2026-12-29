@@ -6,7 +6,6 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, rmSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { PERJALANAN } from '../src/lib/sirah/isi.js'
-import { SOAL } from '../src/lib/sirah/ulang.js'
 import { chromium } from './pw.mjs'
 
 const { values: o } = parseArgs({ options: { gambar: { type: 'string' } } })
@@ -176,42 +175,7 @@ try {
   catat(await p.locator('.amplop h2').first().innerText() === PERJALANAN[4].judul, 'tab Sirah mengajak ke perjalanan sesudahnya')
   await foto('9-sirah-berjalan')
 
-  // "Ingat lagi": mundurkan waktu segel, lalu buka kisah baru.
-  const mundur = () => wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE sirah_surat SET waktu = '2026-01-01T03:00:00.000Z'; DELETE FROM sirah_ulang")
-  const bersihkan = () => p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('nafahat-sirah')).forEach((k) => localStorage.removeItem(k)))
-  mundur(); await bersihkan()
-  await p.reload()
-  await p.getByText('Seluruh sirah').waitFor()
-  await tidur(800) // waktu segel dan jadwal diambil dari server
-  const baruBuka = `${ALAMAT}/#/sirah/${PERJALANAN[4].id}/1`
-  await p.goto(baruBuka)
-  const ingat = p.locator('[data-ingat]')
-  await ingat.waitFor()
-  const id = await ingat.getAttribute('data-ingat')
-  catat(Boolean(SOAL[id]), 'kisah baru didahului pertanyaan dari kisah lama', id)
-  await foto('ingat-1')
-  await tombol(SOAL[id].pilihan[SOAL[id].benar]).click()
-  await p.getByText('Kamu masih ingat.').waitFor()
-  catat(await tombol('Satu lagi').isVisible(), 'jawaban benar tampil bersama sumber dan tawaran satu lagi')
-  await foto('ingat-2')
-  await tombol(/^Lanjut$/).click()
-  await p.getByText(PERJALANAN[4].daftar[0].adegan[0].teks, { exact: true }).waitFor()
-  await p.reload()
-  await p.getByText(PERJALANAN[4].daftar[0].adegan[0].teks, { exact: true }).waitFor()
-  catat(!await ingat.count(), 'hanya satu pertanyaan wajib sehari')
-
   await p.evaluate((selesai) => fetch('/api/sirah', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${localStorage.getItem('nafahat-sesi')}` }, body: JSON.stringify({ selesai }) }), PERJALANAN.flatMap((x) => x.daftar.map((s) => s.id)))
-  mundur(); await bersihkan()
-  await p.goto(`${ALAMAT}/#/sirah`)
-  await p.reload()
-  await ingat.waitFor()
-  await tombol('Aku lupa').click()
-  await p.getByText('Ini jawabannya.').waitFor()
-  catat(await tombol('Baca lagi kisahnya').isVisible(), 'sesudah semua kisah, pertanyaan ada di tab Sirah; lupa ditawari membaca lagi')
-  await p.setViewportSize({ width: 320, height: 640 })
-  catat(await p.evaluate(() => document.documentElement.scrollWidth) <= 320, '320 px tanpa geser samping: Ingat lagi')
-  await foto('ingat-3')
-
   // Dibagi ke beberapa halaman sekaligus: dua ukuran layar, masing-masing beberapa pekerja.
   const melebar = [], BAGI = 3
   const urut = [...PERJALANAN].sort((a, b) => b.daftar.length - a.daftar.length)

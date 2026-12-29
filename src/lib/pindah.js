@@ -21,7 +21,7 @@ export const nantiSaja = () => setDitunda(saya().id)
 export async function pindahkan(ganti = false) {
   await kirimTertunda() // pelajaran akun ini yang belum terkirim ikut dihitung dalam pratinjaunya
   const m = mufradatTamu(), s = sirahTamu(), f = tilawahTamu()
-  const r = await kirim('/api/pindah', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mufradat: m, sirah: { selesai: s.selesai, waktu: s.waktu, ulang: s.ulang }, tilawah: { buka: f.buka, waktu: f.waktu }, ganti }) })
+  const r = await kirim('/api/pindah', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mufradat: m, sirah: { selesai: s.selesai, waktu: s.waktu }, tilawah: { buka: f.buka, waktu: f.waktu }, ganti }) })
   const d = await r.json().catch(() => null)
   if (r.status === 409 && d?.akun) {
     const terakhir = [...m.riwayat.map((x) => x.waktu), ...Object.values(s.waktu ?? {}), ...Object.values(f.waktu ?? {})].sort().at(-1)

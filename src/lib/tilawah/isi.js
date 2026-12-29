@@ -2,13 +2,15 @@
 // (public/tilawah/<surah>.json), jadi tidak ada ayat yang terlewat.
 import KUANTITAS from '../../../data/quran/jumlah-ayat.json' with { type: 'json' }
 import { t } from '../../bahasa/index.js'
+import { singgahan } from './perjalanan.js'
 
 export const jumlahAyat = (s) => KUANTITAS.jumlahAyat[s - 1]
 export const rentang = (a, b) => (a === b ? `${a}` : `${a}–${b}`)
 export const idSurat = (s, surat) => `${s}:${surat.a}`
 
-/** Id surat: "surah:ayat pertama". */
+/** Id bacaan tafsir: surat "surah:ayat pertama", atau singgahan juz "j<juz>-<nomor>". Keduanya disimpan di daftar yang sama. */
 export const idSah = (id) => {
+  if (singgahan(id)) return true
   const m = typeof id === 'string' && id.match(/^([1-9]\d{0,2}):([1-9]\d{0,2})$/)
   return Boolean(m) && Number(m[2]) <= (jumlahAyat(Number(m[1])) ?? 0)
 }

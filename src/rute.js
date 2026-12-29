@@ -7,6 +7,7 @@ import { namaSurah } from './lib/mufradat/jalur.js'
 import { perjalanan } from './lib/sirah/isi.js'
 import { adeganAsal } from './lib/sirah/ayat.js'
 import { bacaPilihan, jalurPilihan, rentang } from './lib/tilawah/isi.js'
+import { singgahan, juz } from './lib/tilawah/perjalanan.js'
 
 /** Kelas matn pindah ke aplikasi Belajar Islam Perlahan. Tautan lamanya (mis. di pesan WhatsApp) diteruskan dengan jalur yang sama. */
 const BIP = 'https://bip.lzadhito.com'
@@ -21,10 +22,14 @@ const ALIAS = [
 ]
 /** Pilihan ayat pada jalur /tilawah/<surah>/<dari>-<sampai>[/<ayat pertama surat>]. */
 export const pilihanJalur = (j) => { const [, tab, s, ayat] = j.split('/'); return tab === 'tilawah' ? bacaPilihan(s, ayat) : null }
+/** Peta satu juz: /tilawah/juz/<juz>. Satu singgahan: /tilawah/juz/<juz>/<nomor>. Null bila tidak ada. */
+export const juzJalur = (j) => juz(j.match(/^\/tilawah\/juz\/(\d+)$/)?.[1])
+export const singgahanJalur = (j) => { const m = j.match(/^\/tilawah\/juz\/(\d+)\/(\d+)$/); return m && singgahan(`j${m[1]}-${m[2]}`) }
 export const arahkan = (j) => {
   for (const [re, ke] of ALIAS) if (re.test(j)) return j.replace(re, ke)
   // Ayat yang tidak ada di mushaf kembali ke pemilihnya.
-  if (/^\/tilawah\/./.test(j) && j !== '/tilawah/sumber' && !pilihanJalur(j)) return '/tilawah'
+  if (/^\/tilawah\/juz(\/|$)/.test(j)) return singgahanJalur(j) || juzJalur(j) ? j : '/tilawah'
+  if (/^\/tilawah\/./.test(j) && !['/tilawah/sumber', '/tilawah/pilih', '/tilawah/ulang'].includes(j) && !pilihanJalur(j)) return '/tilawah/pilih'
   // Perjalanan sirah yang belum berisi atau tidak dikenal kembali ke daftarnya.
   const sirah = j.match(/^\/sirah\/([^/]+)/)?.[1]
   return sirah && sirah !== 'sumber' && !perjalanan(sirah) ? '/sirah' : j
@@ -68,8 +73,13 @@ export function lembar(j) {
   const sirah = b[0] === 'sirah' && b[1] && perjalanan(b[1])
   if (sirah) return b[2] ? { judul: t('Kisah {nomor}', { nomor: b[2] }), induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
   if (j === '/tilawah/sumber') return { judul: t('Sumber tafsir'), induk: '/tilawah' }
+  if (j === '/tilawah/pilih') return { judul: t('Pilih ayat'), induk: '/tilawah' }
+  if (j === '/tilawah/ulang') return { judul: t('Ingat lagi'), induk: '/tilawah' }
+  const henti = singgahanJalur(j)
+  if (henti) return { judul: t('Singgahan {no} dari {jumlah}', { no: henti.no, jumlah: juz(henti.juz).daftar.length }), induk: `/tilawah/juz/${henti.juz}` }
+  if (juzJalur(j)) return { judul: t('Juz {no}', { no: juzJalur(j).no }), induk: '/tilawah' }
   const ayat = pilihanJalur(j)
-  if (ayat) return { judul: `${namaSurah(ayat.s)} ${rentang(ayat.a, ayat.b)}`, induk: b[4] ? adeganAsal(j) ?? jalurPilihan(ayat) : b[3] ? jalurPilihan(ayat) : '/tilawah' }
+  if (ayat) return { judul: `${namaSurah(ayat.s)} ${rentang(ayat.a, ayat.b)}`, induk: b[4] ? adeganAsal(j) ?? jalurPilihan(ayat) : b[3] ? jalurPilihan(ayat) : '/tilawah/pilih' }
   return null
 }
 
