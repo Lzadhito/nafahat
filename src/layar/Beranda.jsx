@@ -80,7 +80,7 @@ export default function Beranda() {
     <div class="overflow-x-clip" data-beranda>
       <div class="di-biru pb-7">
         <header class="beranda-lebar flex items-center gap-2 pt-[max(.75rem,env(safe-area-inset-top))]">
-          <img src="/ikon.svg" alt="" class="size-9 max-[359px]:hidden" /><img src="/nafahat.svg" alt="Nafahat" class="mr-auto h-5 brightness-0 invert" />
+          <img src="/nafahat-arab.svg" alt="Nafahat" class="mr-auto h-[42px] brightness-0 invert" />
           <button type="button" class="btn btn-ghost btn-sm min-h-11" lang={lain.k} onClick={() => gantiBahasa(lain.k)}>{lain.t}</button>
           <Show when={!saya()}><a class="btn btn-sm btn-ghost min-h-11 rounded-full border border-white/55" href="#/masuk">{t('Masuk')}</a></Show>
         </header>
@@ -133,7 +133,7 @@ export default function Beranda() {
 
       <footer class="beranda-kaki">
         <div class="beranda-lebar flex flex-wrap items-center gap-x-8 gap-y-3 py-7 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
-          <p class="mr-auto">© {new Date().getFullYear()} <b>Lzadhito™</b></p>
+          <p class="mr-auto"><b>Nafahat</b> © {new Date().getFullYear()} <b>Lzadhito™</b></p>
           <a class="link py-2" href="#/kata/sumber">{t('Sumber dan atribusi')}</a>
           <a class="link py-2" href={ALAMAT_ISTIQAMAH} target="_blank" rel="noopener">{t('Istiqamah, pencatat kebiasaan')}</a>
         </div>
