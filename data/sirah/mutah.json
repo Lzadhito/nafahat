@@ -1,0 +1,241 @@
+{
+ "perjalanan": 22,
+ "surat": [
+  {
+   "id": "mutah-1",
+   "nama": "Tiga pemimpin",
+   "ar": "أمراء مؤتة",
+   "judul": "Pesan sebelum berangkat",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "d",
+     "teks": "Nabi ﷺ menyiapkan 3.000 orang menuju Mu’tah di Syam. Sebab yang masyhur: utusan beliau kepada penguasa Bushra dibunuh.",
+     "hlm": 355,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 183,
+       "page": 182
+      }
+     ],
+     "catatan": "Perang Mu’tah sahih. Sebab ini, menurut Al-Ausyan, hanya diriwayatkan Al-Waqidi, yang riwayatnya ditinggalkan para ahli hadis."
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau menunjuk Zaid bin Haritsah. “Kalau Zaid gugur, Ja’far. Kalau Ja’far gugur, Abdullah bin Rawahah.”",
+     "hlm": 355,
+     "hadis": 4261
+    },
+    {
+     "jenis": "s",
+     "teks": "Kepada pasukan yang berangkat beliau biasa berpesan: jangan berkhianat, jangan merusak jenazah, jangan membunuh anak-anak.",
+     "hlm": 355,
+     "sampai": 356,
+     "muslim": "1731"
+    },
+    {
+     "jenis": "q",
+     "teks": "Ibnu Rawahah menangis saat perpisahan. Bukan karena cinta dunia, katanya, tetapi karena teringat ayat bahwa setiap orang akan mendatangi neraka. “Aku tidak tahu bagaimana aku akan keluar darinya.”",
+     "hlm": 356,
+     "ayat": {
+      "ar": "وَإِن مِّنكُمۡ إِلَّا وَارِدُهَاۚ كَانَ عَلَىٰ رَبِّكَ حَتۡمٗا مَّقۡضِيّٗا",
+      "arti": "“Dan tidak ada seorang pun di antara kamu yang tidak mendatanginya (neraka). Hal itu bagi Tuhanmu adalah ketentuan yang sudah ditetapkan.”",
+      "surah": 19,
+      "ayat": 71,
+      "nama": "Maryam"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Tiga ribu orang itu mendengar kabar bahwa musuh jauh lebih banyak. Apa yang mereka putuskan?",
+    "pilihan": [
+     "Pulang ke Madinah",
+     "Menunggu bantuan",
+     "Terus maju"
+    ],
+    "benar": 2,
+    "jawab": "Ibnu Rawahah menyemangati mereka untuk maju."
+   },
+   "bawa": "Seorang bekas budak memimpin para bangsawan, karena yang dilihat takwanya.",
+   "pelajaran": {
+    "teks": "Yang membedakan manusia adalah takwa. Zaid, bekas budak, didahulukan atas bangsawan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 247,
+      "page": 240
+     }
+    ]
+   }
+  },
+  {
+   "id": "mutah-2",
+   "nama": "Pertempuran di Mu’tah",
+   "ar": "معركة مؤتة",
+   "judul": "Bendera yang tidak jatuh",
+   "gambar": "medan",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Kitab sirah menyebut jumlah musuh sampai 200.000 orang. Pasukan berhenti dua malam untuk berunding. Ibnu Rawahah berkata, “Kita tidak berperang dengan jumlah, tetapi dengan agama ini.”",
+     "hlm": 356,
+     "sampai": 357
+    },
+    {
+     "jenis": "s",
+     "teks": "Zaid memegang bendera sampai gugur. Ja’far mengambilnya sampai gugur. Ibnu Umar menemukan lebih dari sembilan puluh luka di tubuh Ja’far.",
+     "hlm": 357,
+     "sampai": 358,
+     "hadis": 4261
+    },
+    {
+     "jenis": "s",
+     "teks": "Tidak satu pun luka yang ia lihat ada di punggungnya.",
+     "hlm": 358,
+     "hadis": 4260
+    },
+    {
+     "jenis": "d",
+     "teks": "Lalu Ibnu Rawahah. Diriwayatkan bahwa ia sempat ragu sejenak, menegur dirinya dengan syair, lalu maju dan gugur.",
+     "hlm": 358,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 185,
+       "page": 184
+      }
+     ],
+     "catatan": "Gugurnya Ibnu Rawahah sahih. Cerita bahwa ia sempat ragu dinilai lemah oleh Al-Albani, menurut Al-Ausyan."
+    }
+   ],
+   "tebak": {
+    "tanya": "Di Madinah, siapa yang menceritakan pertempuran itu sebelum ada kabar datang?",
+    "pilihan": [
+     "Seorang pedagang",
+     "Nabi ﷺ, sambil menangis",
+     "Tidak ada"
+    ],
+    "benar": 1,
+    "jawab": "Beliau menyebut satu per satu yang gugur, dan air matanya mengalir."
+   },
+   "bawa": "Semua lukanya di depan.",
+   "pelajaran": {
+    "teks": "Kemenangan bukan karena jumlah, tetapi karena teguh, sabar, dan bertakwa.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 247,
+      "page": 240
+     }
+    ]
+   }
+  },
+  {
+   "id": "mutah-3",
+   "nama": "Pedang Allah",
+   "ar": "سيف الله",
+   "judul": "Khalid mengambil bendera",
+   "gambar": "medan",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Di Madinah Nabi ﷺ berkata, “Zaid mengambil bendera lalu gugur. Lalu Ja’far, dan ia gugur. Lalu Ibnu Rawahah, dan ia gugur.” Air mata beliau mengalir.",
+     "hlm": 358,
+     "sampai": 359,
+     "hadis": 4262,
+     "sabda": "“Lalu bendera itu diambil oleh salah satu pedang Allah, sampai Allah memberi mereka kemenangan.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Pedang itu Khalid bin Al-Walid. Ia bercerita, “Pada hari itu sembilan pedang patah di tanganku. Yang tersisa hanya sebilah pedang lebar dari Yaman.”",
+     "hlm": 358,
+     "hadis": 4265
+    },
+    {
+     "jenis": "k",
+     "teks": "Khalid berhasil membawa pasukan pulang dengan selamat menghadapi lawan yang jauh lebih besar. Kitab sirah mencatat dua belas orang Muslim gugur.",
+     "hlm": 359,
+     "sampai": 360
+    },
+    {
+     "jenis": "s",
+     "teks": "Untuk keluarga Ja’far Nabi ﷺ berpesan, “Buatkan makanan untuk keluarga Ja’far. Mereka sedang ditimpa sesuatu yang menyibukkan mereka.”",
+     "hlm": 359,
+     "sunan": {
+      "id": "abudawud",
+      "no": "3132",
+      "nilai": "hasan"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Sejak itu, setiap kali bertemu anak Ja’far, Ibnu Umar menyapa, “Salam atasmu, wahai putra pemilik dua sayap.”",
+     "hlm": 359,
+     "hadis": 4264
+    }
+   ],
+   "tebak": {
+    "tanya": "Dalam perjalanan berikutnya, pemimpinnya junub di malam yang sangat dingin. Apa yang ia lakukan?",
+    "pilihan": [
+     "Bertayammum, lalu mengimami shalat",
+     "Tidak shalat",
+     "Menunda sampai siang"
+    ],
+    "benar": 0,
+    "jawab": "Amr bin Al-Ash takut celaka bila mandi. Nabi ﷺ tertawa dan tidak menegurnya."
+   },
+   "bawa": "Beliau menangis, lalu mengirim makanan untuk yang ditinggalkan.",
+   "pelajaran": {
+    "teks": "Hiburlah keluarga yang berduka dengan makanan. Itu meringankan sedih mereka.",
+    "hadis": [
+     5417
+    ]
+   }
+  },
+  {
+   "id": "mutah-4",
+   "nama": "Dzatus Salasil",
+   "ar": "ذات السلاسل",
+   "judul": "“Siapa yang paling engkau cintai?”",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Sebulan setelah Mu’tah, Amr bin Al-Ash yang baru beberapa bulan masuk Islam ditunjuk memimpin 300 orang ke utara. Bantuan datang di bawah Abu Ubaidah, bersama Abu Bakar dan Umar.",
+     "hlm": 360,
+     "sampai": 361
+    },
+    {
+     "jenis": "s",
+     "teks": "Pada malam yang sangat dingin Amr junub. Ia takut mati bila mandi, maka ia bertayammum dan mengimami shalat Subuh. Ia berdalil dengan ayat, “Janganlah kamu membunuh dirimu.” Nabi ﷺ tertawa.",
+     "hlm": 361,
+     "sunan": {
+      "id": "abudawud",
+      "no": "334",
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Sepulang dari sana Amr bertanya, “Siapa yang paling engkau cintai?” “Aisyah.” “Dari kaum lelaki?” “Ayahnya.” “Lalu siapa?” “Umar.” Nabi ﷺ menyebut beberapa nama lagi.",
+     "hlm": 361,
+     "hadis": 4358
+    },
+    {
+     "jenis": "s",
+     "teks": "Amr berhenti bertanya, “karena aku takut beliau menyebutku paling akhir.”",
+     "hlm": 361,
+     "hadis": 4358
+    }
+   ],
+   "bawa": "Beliau membuat setiap orang merasa dekat, sampai Amr mengira dirinya yang teratas.",
+   "pelajaran": {
+    "teks": "Agama ini memberi kemudahan. Jangan mencelakakan diri dalam beribadah.",
+    "hadis": [
+     39
+    ]
+   }
+  }
+ ]
+}

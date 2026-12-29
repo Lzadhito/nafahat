@@ -1,0 +1,155 @@
+{
+ "perjalanan": 21,
+ "surat": [
+  {
+   "id": "umrah-1",
+   "nama": "Kaki yang dibalut kain",
+   "ar": "ذات الرقاع",
+   "judul": "“Siapa yang melindungimu dariku?”",
+   "gambar": "gunung",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Dalam sebuah perjalanan ke Najd, enam orang bergantian menaiki satu unta. Kaki mereka pecah-pecah, kuku Abu Musa lepas, dan mereka membalutnya dengan kain. Karena itu namanya Dzatur Riqa’, perjalanan kain.",
+     "hlm": 348,
+     "sampai": 349,
+     "hadis": 4128
+    },
+    {
+     "jenis": "s",
+     "teks": "Saat Nabi ﷺ tidur di bawah pohon, seorang badui mengambil pedang beliau. “Siapa yang melindungimu dariku?” “Allah.” Orang itu akhirnya duduk, dan beliau tidak menghukumnya.",
+     "hlm": 349,
+     "hadis": 4135
+    },
+    {
+     "jenis": "s",
+     "teks": "Di sana beliau mengajarkan shalat khauf: sebagian shalat, sebagian berjaga, lalu bergantian. Dalam bahaya pun shalat tidak ditinggalkan.",
+     "hlm": 349,
+     "hadis": 4129
+    },
+    {
+     "jenis": "s",
+     "teks": "Pada malam hari seorang Anshar berjaga sambil shalat. Ia terkena tiga anak panah dan tidak memutus shalatnya. “Aku sedang membaca satu surah, dan aku tidak ingin menghentikannya.”",
+     "hlm": 349,
+     "sampai": 350,
+     "sunan": {
+      "id": "abudawud",
+      "no": "198",
+      "nilai": "hasan"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Tahun yang dijanjikan tiba, dan kaum Muslimin umrah. Quraisy berkata mereka lemah karena demam Madinah. Apa yang Nabi ﷺ perintahkan?",
+    "pilihan": [
+     "Berjalan cepat saat thawaf",
+     "Membalas ejekan itu",
+     "Menunda umrah"
+    ],
+    "benar": 0,
+    "jawab": "Berlari kecil pada tiga putaran pertama. Sunnah itu masih dilakukan sampai sekarang."
+   },
+   "bawa": "Satu kata, “Allah,” dan tangan yang memegang pedang itu kalah.",
+   "pelajaran": {
+    "teks": "Allah menjaga hamba yang bersandar kepada-Nya, dan memaafkan itu kemuliaan.",
+    "hadis": [
+     4135
+    ]
+   }
+  },
+  {
+   "id": "umrah-2",
+   "nama": "Umrah yang dijanjikan",
+   "ar": "عمرة القضاء",
+   "judul": "Masuk Makkah setelah tujuh tahun",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Tepat setahun setelah Hudaibiyah, 2.000 orang berangkat. Senjata ditinggalkan di luar tanah haram, kecuali pedang dalam sarungnya.",
+     "hlm": 352
+    },
+    {
+     "jenis": "s",
+     "teks": "Abdullah bin Rawahah berjalan di depan Nabi ﷺ sambil bersyair. Umar menegurnya. Nabi ﷺ berkata, “Biarkan, Umar. Itu lebih cepat mengenai mereka daripada hujan panah.”",
+     "hlm": 352,
+     "sampai": 353,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": "2847",
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Orang Quraisy menonton dari bukit. “Akan datang orang-orang yang dilemahkan demam Yatsrib.” Nabi ﷺ menyuruh para sahabat berlari kecil pada tiga putaran pertama.",
+     "hlm": 352,
+     "hadis": 4256
+    },
+    {
+     "jenis": "k",
+     "teks": "Orang-orang yang menonton itu berkata, “Inikah yang kalian bilang lemah karena demam? Mereka lebih kuat dari yang kita sangka.”",
+     "hlm": 353
+    }
+   ],
+   "tebak": {
+    "tanya": "Saat Nabi ﷺ meninggalkan Makkah, seorang anak perempuan mengejar rombongan. Siapa dia?",
+    "pilihan": [
+     "Putri Abu Sufyan",
+     "Putri Hamzah",
+     "Putri Suhail"
+    ],
+    "benar": 1,
+    "jawab": "“Paman, paman!” Ayahnya, Hamzah, gugur di Uhud."
+   },
+   "bawa": "Janji setahun yang lalu ditepati, dan mereka thawaf dengan aman.",
+   "pelajaran": {
+    "teks": "Tunjukkan kekuatan dan semangat dalam beribadah, bukan kelemahan.",
+    "hadis": [
+     4256
+    ]
+   }
+  },
+  {
+   "id": "umrah-3",
+   "nama": "Putri Hamzah",
+   "ar": "ابنة حمزة",
+   "judul": "Tiga orang yang ingin mengasuhnya",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Setelah tiga hari Quraisy meminta beliau pergi, sesuai perjanjian. Beliau pun pergi. Putri Hamzah mengejar sambil memanggil, “Paman, paman!” Ali menggandengnya.",
+     "hlm": 353,
+     "hadis": 4251
+    },
+    {
+     "jenis": "s",
+     "teks": "Ali, Ja’far, dan Zaid sama-sama ingin mengasuhnya. Nabi ﷺ memberikannya kepada Ja’far, karena istri Ja’far adalah bibinya.",
+     "hlm": 353,
+     "hadis": 4251,
+     "sabda": "“Bibi dari pihak ibu kedudukannya seperti ibu.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau tidak membiarkan siapa pun pulang kecewa. Kepada Ali, “Kamu bagian dariku.” Kepada Ja’far, “Kamu mirip denganku, rupa dan akhlakmu.” Kepada Zaid, “Kamu saudara kami.”",
+     "hlm": 353,
+     "hadis": 4251
+    },
+    {
+     "jenis": "s",
+     "teks": "Dalam perjalanan ini Nabi ﷺ menikah dengan Maimunah binti Al-Harits, di Sarif, dekat Makkah.",
+     "hlm": 353,
+     "muslim": "1411"
+    }
+   ],
+   "bawa": "Seorang yatim, dan tiga keluarga yang berebut menyayanginya.",
+   "pelajaran": {
+    "teks": "Saat memutuskan perkara, jagalah juga perasaan pihak yang tidak mendapatkannya.",
+    "hadis": [
+     4251
+    ]
+   }
+  }
+ ]
+}
