@@ -1,0 +1,392 @@
+{
+ "perjalanan": 18,
+ "surat": [
+  {
+   "id": "hudaibiyah-1",
+   "nama": "Berangkat umrah",
+   "ar": "عمرة الحديبية",
+   "judul": "Mimpi memasuki Masjidil Haram",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "q",
+     "teks": "Di Madinah, Nabi ﷺ bermimpi memasuki Masjidil Haram bersama para sahabat dengan aman. Mereka sangat gembira. Sudah enam tahun mereka tidak melihat Ka’bah.",
+     "hlm": 308,
+     "ayat": {
+      "ar": "لَّقَدۡ صَدَقَ ٱللَّهُ رَسُولَهُ ٱلرُّءۡيَا بِٱلۡحَقِّۖ لَتَدۡخُلُنَّ ٱلۡمَسۡجِدَ ٱلۡحَرَامَ إِن شَآءَ ٱللَّهُ ءَامِنِينَ مُحَلِّقِينَ رُءُوسَكُمۡ وَمُقَصِّرِينَ لَا تَخَافُونَۖ فَعَلِمَ مَا لَمۡ تَعۡلَمُواْ فَجَعَلَ مِن دُونِ ذَٰلِكَ فَتۡحٗا قَرِيبًا",
+      "arti": "“Sungguh, Allah akan membuktikan kepada Rasul-Nya tentang kebenaran mimpinya bahwa kamu pasti akan memasuki Masjidilharam, jika Allah menghendaki dalam keadaan aman, dengan menggundul rambut kepala dan memendekkannya, sedang kamu tidak merasa takut. Maka Allah mengetahui apa yang tidak kamu ketahui, dan selain itu Dia telah memberikan kemenangan yang dekat.”",
+      "surah": 48,
+      "ayat": 27,
+      "nama": "Al-Fath"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Sekitar 1.400 orang berangkat. Di Dzul Hulaifah beliau menandai hewan kurban dan berihram, agar semua tahu bahwa mereka datang untuk beribadah, bukan berperang.",
+     "hlm": 308,
+     "hadis": 4158
+    },
+    {
+     "jenis": "s",
+     "teks": "Khalid bin Al-Walid menghadang dengan pasukan berkuda. Nabi ﷺ memilih jalan lain. Tiba-tiba unta beliau, Al-Qashwa’, duduk dan tidak mau bangkit.",
+     "hlm": 309,
+     "hadis": 2731,
+     "sabda": "“Ia tidak mogok. Ia ditahan oleh Yang dahulu menahan pasukan gajah.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka berhenti di Hudaibiyah dan kehausan. Nabi ﷺ memasukkan tangan ke dalam bejana, dan air memancar dari sela jari-jarinya seperti mata air. Semua minum dan berwudhu.",
+     "hlm": 309,
+     "hadis": 4152
+    }
+   ],
+   "tebak": {
+    "tanya": "Quraisy mengirim Urwah untuk berunding. Apa yang paling membuatnya kagum?",
+    "pilihan": [
+     "Jumlah pasukan",
+     "Cara para sahabat memuliakan Nabi ﷺ",
+     "Hewan kurban yang gemuk"
+    ],
+    "benar": 1,
+    "jawab": "Ia pernah menemui kaisar dan raja, dan belum pernah melihat yang seperti itu."
+   },
+   "bawa": "Mereka datang dengan pakaian ihram, bukan baju perang.",
+   "pelajaran": {
+    "teks": "Tujuan mereka ibadah dan damai, dan itu ditunjukkan dengan perbuatan.",
+    "hadis": [
+     2731
+    ]
+   }
+  },
+  {
+   "id": "hudaibiyah-2",
+   "nama": "Para utusan",
+   "ar": "الرسل",
+   "judul": "“Kami tidak datang untuk berperang”",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Kepada Budail, Nabi ﷺ berkata, “Kami tidak datang untuk memerangi siapa pun. Kami datang untuk umrah. Kalau Quraisy mau, aku beri mereka masa damai.”",
+     "hlm": 310,
+     "hadis": 2731
+    },
+    {
+     "jenis": "s",
+     "teks": "Urwah bin Mas’ud datang dan berkali-kali memegang janggut Nabi ﷺ. Keponakannya, Al-Mughirah, menepis tangannya dengan gagang pedang.",
+     "hlm": 311,
+     "hadis": 2731
+    },
+    {
+     "jenis": "s",
+     "teks": "Urwah pulang dan berkata, “Aku pernah menemui Kaisar, Kisra, dan Najasyi. Belum pernah kulihat raja yang dimuliakan seperti sahabat Muhammad memuliakan Muhammad.”",
+     "hlm": 311,
+     "hadis": 2731
+    },
+    {
+     "jenis": "s",
+     "teks": "Seorang dari Bani Kinanah datang. Ia melihat hewan kurban dan mendengar talbiyah, lalu berkata, “Subhanallah, tidak pantas orang-orang ini dihalangi dari Ka’bah.”",
+     "hlm": 310,
+     "hadis": 2731
+    }
+   ],
+   "tebak": {
+    "tanya": "Siapa yang diutus Nabi ﷺ ke Makkah untuk menjelaskan maksud mereka?",
+    "pilihan": [
+     "Utsman bin Affan",
+     "Ali bin Abi Thalib",
+     "Bilal"
+    ],
+    "benar": 0,
+    "jawab": "Utsman dihormati di Makkah, dan punya keluarga yang bisa melindunginya."
+   },
+   "bawa": "Orang yang jujur mengakui kebenaran, sekalipun dari pihak lawan.",
+   "pelajaran": {
+    "teks": "Memuliakan dan mencintai Nabi ﷺ adalah bagian dari iman.",
+    "hadis": [
+     15
+    ]
+   }
+  },
+  {
+   "id": "hudaibiyah-3",
+   "nama": "Bai’at di bawah pohon",
+   "ar": "بيعة الرضوان",
+   "judul": "Allah ridha kepada mereka",
+   "gambar": "kebun",
+   "adegan": [
+    {
+     "jenis": "d",
+     "teks": "Utsman masuk ke Makkah dan lama tidak kembali. Menurut kisah yang terkenal, tersebar kabar bahwa ia dibunuh, dan itulah sebab Nabi ﷺ meminta bai’at.",
+     "hlm": 312,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 177,
+       "page": 176
+      }
+     ],
+     "catatan": "Bai’at ini sahih dan disebut dalam Al-Quran. Yang dinilai lemah oleh Al-Albani adalah riwayat tentang sebabnya, menurut Al-Ausyan."
+    },
+    {
+     "jenis": "s",
+     "teks": "Di bawah sebuah pohon, para sahabat berjanji satu per satu. Salamah ditanya, “Untuk apa kalian berbai’at?” Ia menjawab, “Untuk siap mati.”",
+     "hlm": 312,
+     "hadis": 4169
+    },
+    {
+     "jenis": "s",
+     "teks": "Untuk Utsman yang tidak hadir, Nabi ﷺ mengangkat tangan kanannya dan berkata, “Ini tangan Utsman,” lalu menepukkannya ke tangan beliau yang lain.",
+     "hlm": 312,
+     "hadis": 3698
+    },
+    {
+     "jenis": "q",
+     "teks": "Allah menyatakan ridha-Nya:",
+     "hlm": 312,
+     "ayat": {
+      "ar": "لَّقَدۡ رَضِيَ ٱللَّهُ عَنِ ٱلۡمُؤۡمِنِينَ إِذۡ يُبَايِعُونَكَ تَحۡتَ ٱلشَّجَرَةِ فَعَلِمَ مَا فِي قُلُوبِهِمۡ فَأَنزَلَ ٱلسَّكِينَةَ عَلَيۡهِمۡ وَأَثَٰبَهُمۡ فَتۡحٗا قَرِيبٗا",
+      "arti": "“Sungguh, Allah telah meridai orang-orang mukmin ketika mereka berjanji setia kepadamu (Muhammad) di bawah pohon, Dia mengetahui apa yang ada dalam hati mereka, lalu Dia memberikan ketenangan atas mereka dan memberi balasan dengan kemenangan yang dekat,”",
+      "surah": 48,
+      "ayat": 18,
+      "nama": "Al-Fath"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ berkata kepada mereka:",
+     "hlm": 312,
+     "hadis": 4154,
+     "sabda": "“Kalian adalah sebaik-baik penduduk bumi.”"
+    }
+   ],
+   "tebak": {
+    "tanya": "Suhail menolak kata “Rasulullah” ditulis dalam perjanjian. Apa yang Nabi ﷺ lakukan?",
+    "pilihan": [
+     "Membatalkan perundingan",
+     "Menerima “Muhammad bin Abdullah”",
+     "Meminta orang lain menulis"
+    ],
+    "benar": 1,
+    "jawab": "“Aku Rasulullah, sekalipun kalian mendustakanku. Tulislah: Muhammad bin Abdullah.”"
+   },
+   "bawa": "Utsman tidak hadir, tetapi tangan yang mewakilinya lebih baik dari tangannya sendiri.",
+   "pelajaran": {
+    "teks": "Para sahabat yang berbai’at di bawah pohon itu tidak masuk neraka, insya Allah.",
+    "muslim": [
+     "2496"
+    ]
+   }
+  },
+  {
+   "id": "hudaibiyah-4",
+   "nama": "Perjanjian",
+   "ar": "الصلح",
+   "judul": "Syarat yang terasa berat",
+   "gambar": "surat",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Suhail bin Amr datang. Nabi ﷺ mendiktekan, “Bismillahir rahmanir rahim.” Suhail menolak. “Tulis: dengan nama-Mu, ya Allah.” Beliau setuju.",
+     "hlm": 313,
+     "hadis": 2731
+    },
+    {
+     "jenis": "s",
+     "teks": "Suhail juga menolak kata “Rasulullah”. Ali tidak sanggup menghapusnya, maka Nabi ﷺ menghapusnya dengan tangannya sendiri.",
+     "hlm": 313,
+     "hadis": 2699
+    },
+    {
+     "jenis": "k",
+     "teks": "Isinya: damai sepuluh tahun. Kabilah lain bebas memilih pihak. Kaum Muslimin pulang tahun ini, dan boleh umrah tahun depan selama tiga hari.",
+     "hlm": 312,
+     "sampai": 313
+    },
+    {
+     "jenis": "s",
+     "teks": "Syarat terberat: siapa pun dari Quraisy yang datang kepada Nabi ﷺ harus dikembalikan, sekalipun sudah Muslim. Para sahabat berkata, “Subhanallah, bagaimana mungkin?”",
+     "hlm": 313,
+     "hadis": 2731
+    }
+   ],
+   "tebak": {
+    "tanya": "Tepat saat perjanjian ditulis, seorang Muslim datang tertatih dengan rantai di kakinya. Siapa dia?",
+    "pilihan": [
+     "Utsman bin Affan",
+     "Seorang budak dari Thaif",
+     "Abu Jandal, putra Suhail sendiri"
+    ],
+    "benar": 2,
+    "jawab": "Ayahnya sendiri yang menuntut ia dikembalikan."
+   },
+   "bawa": "Nama boleh dihapus dari kertas. Kebenarannya tetap.",
+   "pelajaran": {
+    "teks": "Dengan damai ini, Quraisy untuk pertama kali mengakui kaum Muslimin sebagai pihak yang setara.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 236,
+      "page": 231
+     }
+    ]
+   }
+  },
+  {
+   "id": "hudaibiyah-5",
+   "nama": "Abu Jandal",
+   "ar": "أبو جندل",
+   "judul": "Ujian terberat hari itu",
+   "gambar": "lembah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Abu Jandal bin Suhail datang tertatih dengan rantai dan menjatuhkan diri di tengah kaum Muslimin. Suhail berkata, “Ini orang pertama yang harus kaukembalikan.”",
+     "hlm": 313,
+     "hadis": 2731
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ meminta agar ia dibiarkan tinggal. Suhail menolak. “Wahai kaum Muslimin, apakah aku dikembalikan, padahal aku datang sebagai Muslim? Tidakkah kalian lihat apa yang kualami?”",
+     "hlm": 313,
+     "hadis": 2731
+    },
+    {
+     "jenis": "s",
+     "teks": "Umar bertanya, “Bukankah kita di atas kebenaran? Mengapa kita menerima syarat serendah ini?” Nabi ﷺ menjawab:",
+     "hlm": 316,
+     "sampai": 317,
+     "hadis": 2731,
+     "sabda": "“Aku utusan Allah, dan aku tidak mendurhakai-Nya. Dialah penolongku.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Umar mendatangi Abu Bakar dengan pertanyaan yang sama. Tanpa tahu jawaban Nabi ﷺ, Abu Bakar menjawab dengan kalimat yang sama. “Berpeganglah kepadanya. Demi Allah, beliau di atas kebenaran.”",
+     "hlm": 317,
+     "hadis": 2731
+    }
+   ],
+   "tebak": {
+    "tanya": "Nabi ﷺ menyuruh para sahabat menyembelih dan mencukur rambut. Tiga kali beliau meminta, dan tidak ada yang bangkit. Siapa yang memberi jalan keluar?",
+    "pilihan": [
+     "Umar",
+     "Ummu Salamah",
+     "Suhail bin Amr"
+    ],
+    "benar": 1,
+    "jawab": "Istri beliau, Ummu Salamah, menyarankan agar beliau memulainya sendiri."
+   },
+   "bawa": "Abu Bakar tidak menunggu alasan untuk percaya.",
+   "pelajaran": {
+    "teks": "Dahulukan dalil daripada pendapat sendiri, sekalipun kita belum mengerti hikmahnya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 236,
+      "page": 231
+     }
+    ]
+   }
+  },
+  {
+   "id": "hudaibiyah-6",
+   "nama": "Kemenangan yang nyata",
+   "ar": "الفتح المبين",
+   "judul": "Nasihat Ummu Salamah",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "“Keluarlah, dan jangan berbicara dengan siapa pun sampai engkau menyembelih hewanmu dan memanggil pencukurmu,” kata Ummu Salamah.",
+     "hlm": 314,
+     "hadis": 2731
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau melakukannya. Melihat itu, semua bangkit, menyembelih, dan saling mencukur, begitu berdesakan sampai hampir saling melukai.",
+     "hlm": 314,
+     "hadis": 2731
+    },
+    {
+     "jenis": "q",
+     "teks": "Dalam perjalanan pulang turunlah surah Al-Fath. Nabi ﷺ berkata bahwa surah itu lebih beliau cintai daripada seluruh dunia.",
+     "hlm": 317,
+     "hadis": 4833,
+     "ayat": {
+      "ar": "إِنَّا فَتَحۡنَا لَكَ فَتۡحٗا مُّبِينٗا",
+      "arti": "“Sungguh, Kami telah memberikan kepadamu kemenangan yang nyata.”",
+      "surah": 48,
+      "ayat": 1,
+      "nama": "Al-Fath"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Umar bertanya, “Wahai Rasulullah, apakah ini kemenangan?” Beliau menjawab, “Ya.” Hatinya pun tenang.",
+     "hlm": 317,
+     "hadis": 3182
+    },
+    {
+     "jenis": "k",
+     "teks": "Damai itu membuka jalan. Di Hudaibiyah pasukan Muslim tidak lebih dari 3.000 orang. Dua tahun kemudian, mereka memasuki Makkah dengan 10.000 orang.",
+     "hlm": 315
+    }
+   ],
+   "tebak": {
+    "tanya": "Abu Bashir lari ke Madinah, lalu harus dikembalikan. Di mana ia akhirnya tinggal?",
+    "pilihan": [
+     "Di tepi laut, di jalur kafilah Quraisy",
+     "Di Habasyah",
+     "Di penjara Makkah"
+    ],
+    "benar": 0,
+    "jawab": "Orang-orang Muslim yang lari dari Makkah berkumpul bersamanya di sana."
+   },
+   "bawa": "Yang tampak seperti kekalahan disebut Allah kemenangan yang nyata.",
+   "pelajaran": {
+    "teks": "Hudaibiyah adalah awal kemenangan. Rasa aman membuat orang berani masuk Islam.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 236,
+      "page": 231
+     }
+    ]
+   }
+  },
+  {
+   "id": "hudaibiyah-7",
+   "nama": "Abu Bashir di tepi laut",
+   "ar": "أبو بصير",
+   "judul": "Syarat yang berbalik",
+   "gambar": "laut",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Abu Bashir lari ke Madinah. Quraisy mengirim dua orang untuk menjemputnya, dan Nabi ﷺ menepati perjanjian. Di jalan, Abu Bashir merebut pedang salah satunya dan membunuhnya.",
+     "hlm": 317,
+     "hadis": 2731
+    },
+    {
+     "jenis": "s",
+     "teks": "Ia kembali kepada Nabi ﷺ, tetapi ia tahu akan dikembalikan lagi. Maka ia pergi ke tepi laut. Abu Jandal menyusulnya, lalu Muslim lain yang lari dari Makkah.",
+     "hlm": 318,
+     "hadis": 2731
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka mencegat kafilah-kafilah Quraisy. Akhirnya Quraisy sendiri yang memohon kepada Nabi ﷺ agar memanggil mereka ke Madinah. Syarat yang paling berat itu gugur atas permintaan yang membuatnya.",
+     "hlm": 318,
+     "hadis": 2731
+    }
+   ],
+   "bawa": "Bersabar dengan janji, dan Allah membukakan jalan keluar.",
+   "pelajaran": {
+    "teks": "Tepati perjanjian, sekalipun terasa berat.",
+    "hadis": [
+     2731
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,352 @@
+{
+ "perjalanan": 20,
+ "surat": [
+  {
+   "id": "khaibar-1",
+   "nama": "Salamah mengejar perampok",
+   "ar": "ذو قرد",
+   "judul": "Seorang diri dengan busur",
+   "gambar": "celah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Beberapa hari sebelum Khaibar, sekelompok perampok membawa lari unta-unta Nabi ﷺ. Salamah bin Al-Akwa’ melihatnya. Ia naik ke bukit dan berteriak ke arah Madinah tiga kali.",
+     "hlm": 331,
+     "muslim": "1807"
+    },
+    {
+     "jenis": "s",
+     "teks": "Lalu ia mengejar mereka seorang diri dengan berlari, memanah sambil berseru, “Aku putra Al-Akwa’!” Di celah gunung ia melempari mereka dengan batu dari atas.",
+     "hlm": 331,
+     "muslim": "1807"
+    },
+    {
+     "jenis": "s",
+     "teks": "Semua unta ia rebut kembali. Untuk meringankan beban, perampok itu bahkan membuang tiga puluh lebih jubah dan tombak.",
+     "hlm": 331,
+     "muslim": "1807"
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ memujinya sebagai pejalan kaki terbaik hari itu, lalu memboncengnya pulang di atas untanya, Al-Adhba’.",
+     "hlm": 332,
+     "muslim": "1807"
+    }
+   ],
+   "tebak": {
+    "tanya": "Dalam perjalanan ke Khaibar para sahabat bertakbir keras-keras. Apa kata Nabi ﷺ?",
+    "pilihan": [
+     "“Lebih keras lagi”",
+     "“Diam semuanya”",
+     "“Kalian tidak menyeru yang tuli”"
+    ],
+    "benar": 2,
+    "jawab": "“Kalian menyeru Yang Maha Mendengar, Yang dekat, dan Dia bersama kalian.”"
+   },
+   "bawa": "Satu orang yang tidak menunggu siapa pun.",
+   "pelajaran": {
+    "teks": "Lakukan yang bisa dilakukan sekarang, walau sendirian.",
+    "muslim": [
+     "1807"
+    ]
+   }
+  },
+  {
+   "id": "khaibar-2",
+   "nama": "Menuju Khaibar",
+   "ar": "إلى خيبر",
+   "judul": "Syair di malam hari",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Khaibar adalah kota kebun dan benteng di utara Madinah. Dari sanalah pasukan gabungan dulu dihasut. Seribu empat ratus orang yang ikut Hudaibiyah berangkat ke sana.",
+     "hlm": 333,
+     "sampai": 334
+    },
+    {
+     "jenis": "s",
+     "teks": "Di jalan pada malam hari, Amir bin Al-Akwa’ melantunkan syair untuk unta-unta. “Siapa itu?” tanya Nabi ﷺ. “Semoga Allah merahmatinya.” Para sahabat paham bahwa ia akan syahid.",
+     "hlm": 335,
+     "sampai": 336,
+     "hadis": 4196
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka bertakbir dengan suara keras. Nabi ﷺ berkata:",
+     "hlm": 336,
+     "hadis": 4205,
+     "sabda": "“Pelankan suara kalian. Kalian tidak menyeru yang tuli dan tidak pula yang jauh. Kalian menyeru Yang Maha Mendengar lagi dekat, dan Dia bersama kalian.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka tiba malam hari dan menunggu sampai pagi. Penduduk keluar membawa cangkul, lalu terkejut. “Muhammad datang dengan pasukannya!”",
+     "hlm": 336,
+     "hadis": 371
+    }
+   ],
+   "tebak": {
+    "tanya": "“Besok bendera ini kuberikan kepada orang yang mencintai Allah dan Rasul-Nya.” Siapa yang mendapatkannya?",
+    "pilihan": [
+     "Umar bin Al-Khaththab",
+     "Ali bin Abi Thalib",
+     "Az-Zubair bin Al-Awwam"
+    ],
+    "benar": 1,
+    "jawab": "Ali, yang saat itu sedang sakit mata."
+   },
+   "bawa": "Allah dekat. Doa pelan pun Dia dengar.",
+   "pelajaran": {
+    "teks": "Berdoalah dengan suara yang tenang. Allah Maha Mendengar dan dekat.",
+    "hadis": [
+     4205
+    ]
+   }
+  },
+  {
+   "id": "khaibar-3",
+   "nama": "Bendera untuk Ali",
+   "ar": "راية علي",
+   "judul": "Mata yang sembuh seketika",
+   "gambar": "hisn",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Malam itu semua bertanya-tanya siapa yang akan menerima bendera. Pagi harinya Nabi ﷺ bertanya, “Di mana Ali?” “Ia sakit mata, wahai Rasulullah.”",
+     "hlm": 337,
+     "hadis": 4210
+    },
+    {
+     "jenis": "s",
+     "teks": "Ali dibawa datang. Nabi ﷺ meludahi matanya dan berdoa, dan ia sembuh seakan tidak pernah sakit. Pesan beliau: ajaklah mereka kepada Islam dulu.",
+     "hlm": 337,
+     "hadis": 4210,
+     "sabda": "“Demi Allah, satu orang yang Allah beri petunjuk lewat dirimu lebih baik bagimu daripada unta-unta merah.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Marhab, jagoan Khaibar, menantang duel sambil bersyair. Amir melawannya dan gugur karena pedangnya sendiri. Lalu Ali maju dan mengalahkan Marhab.",
+     "hlm": 338,
+     "sampai": 339,
+     "muslim": "1807"
+    },
+    {
+     "jenis": "s",
+     "teks": "Orang berkata amal Amir sia-sia karena ia mati oleh pedangnya sendiri. Nabi ﷺ bersabda, “Salah orang yang berkata begitu. Ia mendapat dua pahala.”",
+     "hlm": 338,
+     "hadis": 4196
+    }
+   ],
+   "tebak": {
+    "tanya": "Setelah Khaibar jatuh, apa yang dilakukan dengan tanah dan kebunnya?",
+    "pilihan": [
+     "Dibakar",
+     "Dibiarkan kosong",
+     "Tetap digarap penduduknya, hasilnya dibagi dua"
+    ],
+    "benar": 2,
+    "jawab": "Penduduknya lebih tahu cara mengurus kebun itu, dan setengah hasilnya untuk mereka."
+   },
+   "bawa": "Pesan pertama kepada pemegang bendera adalah mengajak, bukan menyerang.",
+   "pelajaran": {
+    "teks": "Bersemangatlah agar orang mendapat petunjuk, juga orang yang memusuhi.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 239,
+      "page": 234
+     }
+    ]
+   }
+  },
+  {
+   "id": "khaibar-4",
+   "nama": "Kebun kurma Khaibar",
+   "ar": "نخل خيبر",
+   "judul": "Setengah untuk penggarapnya",
+   "gambar": "kebun",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Benteng demi benteng jatuh, dan akhirnya penduduk Khaibar meminta damai.",
+     "hlm": 339,
+     "sampai": 342
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka tetap tinggal dan menggarap kebun, dengan setengah hasilnya untuk mereka. Ibnu Umar berkata, “Kami tidak pernah kenyang sampai Khaibar ditaklukkan.”",
+     "hlm": 343,
+     "hadis": 4243
+    },
+    {
+     "jenis": "s",
+     "teks": "Saat lapar, pasukan sudah memasak daging keledai jinak. Penyeru Nabi ﷺ datang, “Jangan dimakan. Tumpahkan isi periuk.” Mereka langsung menumpahkannya.",
+     "hlm": 340,
+     "hadis": 4220
+    },
+    {
+     "jenis": "s",
+     "teks": "Seorang pelayan Nabi ﷺ terkena panah. Orang berkata, “Selamat, ia syahid.” Beliau menjawab, “Tidak. Selimut yang ia ambil dari ghanimah sebelum dibagi kini menyala membakarnya.”",
+     "hlm": 346,
+     "hadis": 4234
+    }
+   ],
+   "tebak": {
+    "tanya": "Shafiyyah, putri pemimpin Bani Nadhir, menjadi tawanan. Apa yang Nabi ﷺ lakukan?",
+    "pilihan": [
+     "Memerdekakannya, lalu menikahinya",
+     "Mengirimnya ke Syam",
+     "Meminta tebusan"
+    ],
+    "benar": 0,
+    "jawab": "Kemerdekaannya menjadi maharnya, dan ia menjadi Ummul Mukminin."
+   },
+   "bawa": "Mengambil sehelai selimut bukan perkara kecil kalau bukan haknya.",
+   "pelajaran": {
+    "teks": "Jangan mengambil harta bersama, sekecil apa pun.",
+    "hadis": [
+     4234
+    ]
+   }
+  },
+  {
+   "id": "khaibar-5",
+   "nama": "Shafiyyah",
+   "ar": "صفية",
+   "judul": "Lutut Nabi ﷺ sebagai pijakan",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Shafiyyah binti Huyay adalah putri pemimpin Bani Nadhir. Suaminya terbunuh di Khaibar. Nabi ﷺ memerdekakannya dan menikahinya, dan kemerdekaan itu maharnya.",
+     "hlm": 344,
+     "hadis": 371
+    },
+    {
+     "jenis": "k",
+     "teks": "Di wajahnya ada bekas memar. Ia pernah bercerita kepada suaminya yang dulu bahwa ia bermimpi bulan jatuh ke pangkuannya, dan suaminya menamparnya karena mimpi itu.",
+     "hlm": 344
+    },
+    {
+     "jenis": "s",
+     "teks": "Pesta pernikahannya sederhana: orang membawa kurma, samin, dan gandum, lalu dicampur di atas selembar kulit.",
+     "hlm": 344,
+     "hadis": 371
+    },
+    {
+     "jenis": "s",
+     "teks": "Dalam perjalanan, Nabi ﷺ duduk di samping untanya dan menekuk lututnya. Shafiyyah menginjak lutut beliau untuk naik.",
+     "hlm": 344,
+     "hadis": 4211
+    }
+   ],
+   "tebak": {
+    "tanya": "Siapa yang datang dengan kapal saat Khaibar ditaklukkan?",
+    "pilihan": [
+     "Utusan Najasyi yang baru",
+     "Ja’far dan Muhajirin Habasyah",
+     "Pedagang dari Mesir"
+    ],
+    "benar": 1,
+    "jawab": "Sudah lebih dari sepuluh tahun mereka tinggal di negeri orang."
+   },
+   "bawa": "Seorang pemimpin yang menekuk lutut agar istrinya mudah naik.",
+   "pelajaran": {
+    "teks": "Bersikap lembut dan melayani pasangan adalah teladan Nabi ﷺ.",
+    "hadis": [
+     4211
+    ]
+   }
+  },
+  {
+   "id": "khaibar-6",
+   "nama": "Kapal dari Habasyah",
+   "ar": "أصحاب السفينة",
+   "judul": "Dua hijrah",
+   "gambar": "laut",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Abu Musa dan lima puluh lebih orang Yaman berlayar menuju Nabi ﷺ, tetapi kapal membawa mereka ke Habasyah. Di sana mereka bertemu Ja’far, lalu bersama-sama tiba saat Khaibar ditaklukkan.",
+     "hlm": 343,
+     "hadis": 4230
+    },
+    {
+     "jenis": "k",
+     "teks": "Nabi ﷺ menyambut Ja’far. “Aku tidak tahu mana yang lebih menggembirakanku, takluknya Khaibar atau datangnya Ja’far.”",
+     "hlm": 344
+    },
+    {
+     "jenis": "s",
+     "teks": "Umar berkata kepada Asma’ binti Umais, “Kami lebih dulu berhijrah daripada kalian.” Asma’ marah. “Kalian bersama Rasulullah ﷺ, sedangkan kami di negeri yang jauh dan dibenci.”",
+     "hlm": 343,
+     "hadis": 4230
+    },
+    {
+     "jenis": "s",
+     "teks": "Ia mengadu kepada Nabi ﷺ. Jawaban beliau membuat orang-orang kapal itu berdatangan ingin mendengarnya langsung:",
+     "hlm": 343,
+     "hadis": 4231,
+     "sabda": "“Ia dan kawan-kawannya mendapat satu hijrah. Kalian, para penumpang kapal, mendapat dua hijrah.”"
+    }
+   ],
+   "tebak": {
+    "tanya": "Seorang perempuan Khaibar menghadiahkan daging kambing panggang. Apa isinya?",
+    "pilihan": [
+     "Racun",
+     "Emas",
+     "Sepucuk surat"
+    ],
+    "benar": 0,
+    "jawab": "Ia menaruh racun untuk menguji apakah beliau benar nabi."
+   },
+   "bawa": "Tahun-tahun yang jauh dan sepi itu tidak hilang di sisi Allah.",
+   "pelajaran": {
+    "teks": "Bersabar jauh dari kampung karena agama ada pahalanya sendiri.",
+    "hadis": [
+     4231
+    ]
+   }
+  },
+  {
+   "id": "khaibar-7",
+   "nama": "Daging beracun",
+   "ar": "الشاة المسمومة",
+   "judul": "Beliau memaafkan",
+   "gambar": "rumah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Seorang perempuan Yahudi membawa daging kambing beracun, dan Nabi ﷺ memakan sedikit darinya. Orang bertanya, “Apakah kami bunuh dia?” “Tidak.”",
+     "hlm": 344,
+     "sampai": 345,
+     "hadis": 2617
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka mengaku, “Kami ingin tahu. Kalau engkau pendusta, kami bebas darimu. Kalau engkau nabi, racun itu tidak akan membahayakanmu.”",
+     "hlm": 345,
+     "hadis": 3169
+    },
+    {
+     "jenis": "k",
+     "teks": "Bisyr bin Al-Bara’, yang makan bersama beliau, meninggal karenanya. Riwayat berbeda tentang nasib perempuan itu setelahnya. Ada yang menyebut ia lalu dihukum karena kematian Bisyr.",
+     "hlm": 345
+    },
+    {
+     "jenis": "s",
+     "teks": "Bertahun-tahun kemudian, saat sakit menjelang wafat, beliau masih merasakan sakit dari makanan itu.",
+     "hlm": 345,
+     "hadis": 4428
+    }
+   ],
+   "bawa": "Kekuatan ada di tangan beliau, dan beliau memilih memaafkan urusan dirinya.",
+   "pelajaran": {
+    "teks": "Nabi ﷺ tidak membalas untuk dirinya sendiri.",
+    "hadis": [
+     3560
+    ]
+   }
+  }
+ ]
+}

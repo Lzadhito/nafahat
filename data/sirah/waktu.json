@@ -1,0 +1,753 @@
+{
+ "waktu": {
+  "arab-1": {
+   "teks": "Sebelum kelahiran Nabi ﷺ"
+  },
+  "arab-2": {
+   "teks": "Zaman Nabi Ibrahim dan Ismail"
+  },
+  "arab-3": {
+   "teks": "Sebelum kelahiran Nabi ﷺ"
+  },
+  "arab-4": {
+   "teks": "Sebelum kenabian"
+  },
+  "arab-5": {
+   "teks": "Sebelum kenabian"
+  },
+  "muda-1": {
+   "teks": "Sebelum kelahiran Nabi ﷺ"
+  },
+  "muda-2": {
+   "teks": "Tahun Gajah, sebelum Nabi ﷺ lahir",
+   "hlm": 42
+  },
+  "muda-3": {
+   "teks": "Tahun Gajah · kelahiran Nabi ﷺ, hari Senin",
+   "muslim": "1162",
+   "lain": [
+    {
+     "t": "Al-Albani, Sahih As-Sirah hlm. 13",
+     "tautan": "https://turath.io/book/592?page=11"
+    }
+   ]
+  },
+  "muda-4": {
+   "teks": "Masa kecil Nabi ﷺ di Bani Sa’d"
+  },
+  "muda-5": {
+   "teks": "Nabi ﷺ berumur 6 tahun",
+   "hlm": 48,
+   "adegan": {
+    "3": {
+     "teks": "Nabi ﷺ berumur 6 sampai 8 tahun",
+     "hlm": 48
+    },
+    "4": {
+     "teks": "Nabi ﷺ berumur 6 sampai 8 tahun",
+     "hlm": 48
+    },
+    "5": {
+     "teks": "Nabi ﷺ berumur 8 tahun",
+     "hlm": 48
+    },
+    "6": {
+     "teks": "Nabi ﷺ berumur 12 tahun",
+     "hlm": 49
+    }
+   }
+  },
+  "muda-6": {
+   "teks": "Masa muda Nabi ﷺ",
+   "adegan": {
+    "4": {
+     "teks": "Nabi ﷺ berumur 25 tahun",
+     "hlm": 51
+    },
+    "5": {
+     "teks": "Nabi ﷺ berumur 25 tahun",
+     "hlm": 51
+    },
+    "6": {
+     "teks": "Nabi ﷺ berumur 25 tahun",
+     "hlm": 51
+    }
+   }
+  },
+  "muda-7": {
+   "teks": "5 tahun sebelum kenabian · Nabi ﷺ berumur 35 tahun",
+   "hlm": 52
+  },
+  "wahyu-1": {
+   "teks": "Menjelang kenabian · Nabi ﷺ menjelang 40 tahun",
+   "hadis": 3851
+  },
+  "wahyu-2": {
+   "teks": "Tahun ke-1 kenabian · Nabi ﷺ berumur 40 tahun",
+   "hadis": 3851
+  },
+  "wahyu-3": {
+   "teks": "Tahun ke-1 kenabian · Nabi ﷺ berumur 40 tahun",
+   "hadis": 3851
+  },
+  "wahyu-4": {
+   "teks": "Tahun ke-1 kenabian · Nabi ﷺ berumur 40 tahun",
+   "hadis": 3851
+  },
+  "wahyu-5": {
+   "teks": "Tahun ke-1 kenabian · Nabi ﷺ berumur 40 tahun",
+   "hadis": 3851
+  },
+  "diam-1": {
+   "teks": "Tahun ke-1 sampai ke-3 kenabian · Nabi ﷺ berumur sekitar 40 sampai 42 tahun",
+   "hlm": 67,
+   "lain": [
+    {
+     "t": "Zad Al-Ma’ad 1/84",
+     "tautan": "https://turath.io/book/21713?page=50"
+    }
+   ]
+  },
+  "diam-2": {
+   "teks": "Tahun ke-1 sampai ke-3 kenabian · Nabi ﷺ berumur sekitar 40 sampai 42 tahun",
+   "hlm": 67,
+   "lain": [
+    {
+     "t": "Zad Al-Ma’ad 1/84",
+     "tautan": "https://turath.io/book/21713?page=50"
+    }
+   ]
+  },
+  "diam-3": {
+   "teks": "Tahun ke-1 sampai ke-3 kenabian · Nabi ﷺ berumur sekitar 40 sampai 42 tahun",
+   "hlm": 67,
+   "lain": [
+    {
+     "t": "Zad Al-Ma’ad 1/84",
+     "tautan": "https://turath.io/book/21713?page=50"
+    }
+   ]
+  },
+  "terang-1": {
+   "teks": "Sekitar tahun ke-4 kenabian · Nabi ﷺ berumur sekitar 43 tahun",
+   "hlm": 74
+  },
+  "terang-2": {
+   "teks": "Sekitar tahun ke-4 kenabian · Nabi ﷺ berumur sekitar 43 tahun",
+   "hlm": 74
+  },
+  "terang-3": {
+   "teks": "Sekitar tahun ke-4 kenabian · Nabi ﷺ berumur sekitar 43 tahun",
+   "hlm": 74
+  },
+  "terang-4": {
+   "teks": "Sekitar tahun ke-4 kenabian · Nabi ﷺ berumur sekitar 43 tahun",
+   "hlm": 74
+  },
+  "terang-5": {
+   "teks": "Mulai tahun ke-4 kenabian · Nabi ﷺ berumur sekitar 43 tahun",
+   "hlm": 81
+  },
+  "terang-6": {
+   "teks": "Rajab tahun ke-5 kenabian · Nabi ﷺ berumur sekitar 44 tahun",
+   "hlm": 81
+  },
+  "terang-7": {
+   "teks": "Sesudah hijrah ke Habasyah"
+  },
+  "terang-8": {
+   "teks": "Sekitar tahun ke-6 kenabian · Nabi ﷺ berumur sekitar 45 tahun",
+   "hlm": 86
+  },
+  "terang-9": {
+   "teks": "Akhir tahun ke-6 kenabian · Nabi ﷺ berumur sekitar 45 tahun",
+   "hlm": 89
+  },
+  "terang-10": {
+   "teks": "Sesudah Hamzah dan Umar masuk Islam"
+  },
+  "boikot-1": {
+   "teks": "Muharram tahun ke-7 kenabian · Nabi ﷺ berumur sekitar 45 tahun",
+   "hlm": 97
+  },
+  "boikot-2": {
+   "teks": "Tahun ke-7 sampai ke-10 kenabian · Nabi ﷺ berumur sekitar 46 sampai 49 tahun",
+   "hlm": 97
+  },
+  "boikot-3": {
+   "teks": "Muharram tahun ke-10 kenabian · Nabi ﷺ berumur 49 tahun, ada yang menyebut 48",
+   "hlm": 98,
+   "lain": [
+    {
+     "t": "Zad Al-Ma’ad 1/95",
+     "tautan": "https://turath.io/book/21713?page=61"
+    }
+   ]
+  },
+  "boikot-4": {
+   "teks": "Rajab tahun ke-10 kenabian · Nabi ﷺ berumur sekitar 49 tahun",
+   "hlm": 103
+  },
+  "boikot-5": {
+   "teks": "Ramadan tahun ke-10 kenabian · Nabi ﷺ pada umur ke-50",
+   "hlm": 104,
+   "hadis": 3896
+  },
+  "boikot-6": {
+   "teks": "Masa Makkah"
+  },
+  "luar-1": {
+   "teks": "Syawal tahun ke-10 kenabian · Nabi ﷺ berumur sekitar 49 tahun",
+   "hlm": 113
+  },
+  "luar-2": {
+   "teks": "Syawal tahun ke-10 kenabian · Nabi ﷺ berumur sekitar 49 tahun",
+   "hlm": 113
+  },
+  "luar-3": {
+   "teks": "Syawal tahun ke-10 kenabian · Nabi ﷺ berumur sekitar 49 tahun",
+   "hlm": 113
+  },
+  "luar-4": {
+   "teks": "Dzulqa’dah tahun ke-10 kenabian · Nabi ﷺ berumur sekitar 49 tahun",
+   "hlm": 117
+  },
+  "luar-5": {
+   "teks": "Musim-musim haji sebelum Hijrah",
+   "hlm": 117
+  },
+  "luar-6": {
+   "teks": "Sebelum Hijrah"
+  },
+  "luar-7": {
+   "teks": "Musim haji tahun ke-11 kenabian · Nabi ﷺ berumur sekitar 50 tahun",
+   "hlm": 121
+  },
+  "isra-1": {
+   "teks": "Sebelum Hijrah · tahunnya diperselisihkan",
+   "hlm": 124
+  },
+  "isra-2": {
+   "teks": "Sebelum Hijrah · tahunnya diperselisihkan",
+   "hlm": 124
+  },
+  "isra-3": {
+   "teks": "Sebelum Hijrah · tahunnya diperselisihkan",
+   "hlm": 124
+  },
+  "isra-4": {
+   "teks": "Sebelum Hijrah · tahunnya diperselisihkan",
+   "hlm": 124
+  },
+  "aqabah-1": {
+   "teks": "Sekitar tahun ke-12 kenabian · Nabi ﷺ berumur sekitar 51 tahun",
+   "hlm": 129
+  },
+  "aqabah-2": {
+   "teks": "Sekitar tahun ke-12 kenabian · Nabi ﷺ berumur sekitar 51 tahun",
+   "hlm": 129
+  },
+  "aqabah-3": {
+   "teks": "Sekitar tahun ke-12 kenabian · Nabi ﷺ berumur sekitar 51 tahun",
+   "hlm": 129
+  },
+  "aqabah-4": {
+   "teks": "Musim haji tahun ke-13 kenabian · Nabi ﷺ berumur sekitar 52 tahun",
+   "hlm": 133
+  },
+  "aqabah-5": {
+   "teks": "Musim haji tahun ke-13 kenabian · Nabi ﷺ berumur sekitar 52 tahun",
+   "hlm": 133
+  },
+  "aqabah-6": {
+   "teks": "Musim haji tahun ke-13 kenabian · Nabi ﷺ berumur sekitar 52 tahun",
+   "hlm": 133
+  },
+  "hijrah-1": {
+   "teks": "Tahun ke-13 sampai ke-14 kenabian · Nabi ﷺ berumur sekitar 52 tahun",
+   "hlm": 141
+  },
+  "hijrah-2": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 143
+  },
+  "hijrah-3": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 143
+  },
+  "hijrah-4": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 148
+  },
+  "hijrah-5": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 148
+  },
+  "hijrah-6": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 148
+  },
+  "hijrah-7": {
+   "teks": "Akhir Safar tahun ke-14 kenabian · Nabi ﷺ berumur sekitar 52 sampai 53 tahun",
+   "hlm": 148
+  },
+  "hijrah-8": {
+   "teks": "Rabiul Awal tahun 1 Hijriah · Nabi ﷺ berumur 53 tahun",
+   "hlm": 154
+  },
+  "hijrah-9": {
+   "teks": "Rabiul Awal tahun 1 Hijriah · Nabi ﷺ berumur 53 tahun",
+   "hlm": 154
+  },
+  "badar-1": {
+   "teks": "Tahun 1 sampai 2 Hijriah",
+   "hlm": 178
+  },
+  "badar-2": {
+   "teks": "Ramadhan tahun 2 Hijriah",
+   "hlm": 184
+  },
+  "badar-3": {
+   "teks": "Ramadhan tahun 2 Hijriah",
+   "hlm": 184
+  },
+  "badar-4": {
+   "teks": "Ramadhan tahun 2 Hijriah",
+   "hlm": 184
+  },
+  "badar-5": {
+   "teks": "Ramadhan tahun 2 Hijriah",
+   "hlm": 184
+  },
+  "badar-6": {
+   "teks": "17 Ramadhan tahun 2 Hijriah",
+   "hlm": 192
+  },
+  "badar-7": {
+   "teks": "17 Ramadhan tahun 2 Hijriah",
+   "hlm": 192
+  },
+  "badar-8": {
+   "teks": "17 sampai 20 Ramadhan tahun 2 Hijriah",
+   "hlm": 204
+  },
+  "badar-9": {
+   "teks": "Sesudah Badar, tahun 2 Hijriah",
+   "hlm": 208
+  },
+  "jeda-1": {
+   "teks": "Syawal tahun 2 Hijriah",
+   "hlm": 210
+  },
+  "jeda-2": {
+   "teks": "Sesudah Badar, tahun 2 Hijriah",
+   "hlm": 212
+  },
+  "jeda-3": {
+   "teks": "Syawal tahun 2 Hijriah",
+   "hlm": 217
+  },
+  "jeda-4": {
+   "teks": "Rabiul Awal tahun 3 Hijriah",
+   "hlm": 220
+  },
+  "uhud-1": {
+   "teks": "Syawal tahun 3 Hijriah",
+   "hlm": 226
+  },
+  "uhud-2": {
+   "teks": "Syawal tahun 3 Hijriah",
+   "hlm": 226
+  },
+  "uhud-3": {
+   "teks": "7 Syawal tahun 3 Hijriah",
+   "hlm": 232
+  },
+  "uhud-4": {
+   "teks": "7 Syawal tahun 3 Hijriah",
+   "hlm": 232
+  },
+  "uhud-5": {
+   "teks": "7 Syawal tahun 3 Hijriah",
+   "hlm": 232
+  },
+  "uhud-6": {
+   "teks": "7 Syawal tahun 3 Hijriah",
+   "hlm": 232
+  },
+  "uhud-7": {
+   "teks": "7 Syawal tahun 3 Hijriah",
+   "hlm": 232
+  },
+  "uhud-8": {
+   "teks": "8 Syawal tahun 3 Hijriah",
+   "hlm": 258
+  },
+  "raji-1": {
+   "teks": "Safar tahun 4 Hijriah",
+   "hlm": 265
+  },
+  "raji-2": {
+   "teks": "Safar tahun 4 Hijriah",
+   "hlm": 265
+  },
+  "raji-3": {
+   "teks": "Safar tahun 4 Hijriah",
+   "hlm": 267
+  },
+  "raji-4": {
+   "teks": "Rabiul Awal tahun 4 Hijriah",
+   "hlm": 270
+  },
+  "raji-5": {
+   "teks": "Sya’ban tahun 4 Hijriah",
+   "hlm": 272,
+   "adegan": {
+    "4": {
+     "teks": "Rabiul Awal tahun 5 Hijriah",
+     "hlm": 273
+    }
+   }
+  },
+  "khandaq-1": {
+   "teks": "Syawal tahun 5 Hijriah",
+   "hlm": 275
+  },
+  "khandaq-2": {
+   "teks": "Syawal tahun 5 Hijriah",
+   "hlm": 275
+  },
+  "khandaq-3": {
+   "teks": "Syawal tahun 5 Hijriah",
+   "hlm": 275
+  },
+  "khandaq-4": {
+   "teks": "Syawal tahun 5 Hijriah",
+   "hlm": 275
+  },
+  "khandaq-5": {
+   "teks": "Syawal tahun 5 Hijriah",
+   "hlm": 275
+  },
+  "khandaq-6": {
+   "teks": "Dzulqa’dah tahun 5 Hijriah",
+   "hlm": 287
+  },
+  "khandaq-7": {
+   "teks": "Dzulqa’dah tahun 5 Hijriah",
+   "hlm": 287
+  },
+  "khandaq-8": {
+   "teks": "Muharram tahun 6 Hijriah",
+   "hlm": 295,
+   "adegan": {
+    "3": {
+     "teks": "Sebelum Hudaibiyah",
+     "hlm": 297
+    }
+   }
+  },
+  "hudaibiyah-1": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-2": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-3": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-4": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-5": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-6": {
+   "teks": "Dzulqa’dah tahun 6 Hijriah",
+   "hlm": 308
+  },
+  "hudaibiyah-7": {
+   "teks": "Setelah kembali ke Madinah",
+   "hlm": 317
+  },
+  "musthaliq-1": {
+   "teks": "Sya’ban tahun 6 Hijriah",
+   "hlm": 298
+  },
+  "musthaliq-2": {
+   "teks": "Sya’ban tahun 6 Hijriah",
+   "hlm": 298
+  },
+  "musthaliq-3": {
+   "teks": "Sya’ban tahun 6 Hijriah",
+   "hlm": 298
+  },
+  "musthaliq-4": {
+   "teks": "Sebulan setelahnya",
+   "hlm": 304
+  },
+  "musthaliq-5": {
+   "teks": "Sebulan setelahnya",
+   "hlm": 305
+  },
+  "raja-1": {
+   "teks": "Awal tahun 7 Hijriah",
+   "hlm": 320
+  },
+  "raja-2": {
+   "teks": "Awal tahun 7 Hijriah",
+   "hlm": 320
+  },
+  "raja-3": {
+   "teks": "Awal tahun 7 Hijriah",
+   "hlm": 320
+  },
+  "raja-4": {
+   "teks": "Awal tahun 7 Hijriah",
+   "hlm": 320
+  },
+  "raja-5": {
+   "teks": "Awal tahun 7 Hijriah",
+   "hlm": 318
+  },
+  "khaibar-1": {
+   "teks": "Muharram tahun 7 Hijriah",
+   "hlm": 331
+  },
+  "khaibar-2": {
+   "teks": "Muharram tahun 7 Hijriah",
+   "hlm": 333
+  },
+  "khaibar-3": {
+   "teks": "Muharram tahun 7 Hijriah",
+   "hlm": 333
+  },
+  "khaibar-4": {
+   "teks": "Muharram tahun 7 Hijriah",
+   "hlm": 333
+  },
+  "khaibar-5": {
+   "teks": "Muharram tahun 7 Hijriah",
+   "hlm": 333
+  },
+  "khaibar-6": {
+   "teks": "Muharram tahun 7 Hijriah",
+   "hlm": 333
+  },
+  "khaibar-7": {
+   "teks": "Muharram tahun 7 Hijriah",
+   "hlm": 333
+  },
+  "umrah-1": {
+   "teks": "Tahun 7 Hijriah, setelah Khaibar",
+   "hlm": 348
+  },
+  "umrah-2": {
+   "teks": "Dzulqa’dah tahun 7 Hijriah",
+   "hlm": 352
+  },
+  "umrah-3": {
+   "teks": "Dzulqa’dah tahun 7 Hijriah",
+   "hlm": 352
+  },
+  "mutah-1": {
+   "teks": "Jumadil Ula tahun 8 Hijriah",
+   "hlm": 355
+  },
+  "mutah-2": {
+   "teks": "Jumadil Ula tahun 8 Hijriah",
+   "hlm": 355
+  },
+  "mutah-3": {
+   "teks": "Jumadil Ula tahun 8 Hijriah",
+   "hlm": 355
+  },
+  "mutah-4": {
+   "teks": "Jumadil Akhirah tahun 8 Hijriah",
+   "hlm": 360
+  },
+  "fath-1": {
+   "teks": "Sya’ban tahun 8 Hijriah",
+   "hlm": 362
+  },
+  "fath-2": {
+   "teks": "Ramadhan tahun 8 Hijriah",
+   "hlm": 366
+  },
+  "fath-3": {
+   "teks": "Ramadhan tahun 8 Hijriah",
+   "hlm": 366
+  },
+  "fath-4": {
+   "teks": "17 Ramadhan tahun 8 Hijriah",
+   "hlm": 369
+  },
+  "fath-5": {
+   "teks": "Ramadhan tahun 8 Hijriah",
+   "hlm": 372
+  },
+  "fath-6": {
+   "teks": "Ramadhan tahun 8 Hijriah",
+   "hlm": 374
+  },
+  "fath-7": {
+   "teks": "Ramadhan tahun 8 Hijriah",
+   "hlm": 376
+  },
+  "hunain-1": {
+   "teks": "10 Syawal tahun 8 Hijriah",
+   "hlm": 382
+  },
+  "hunain-2": {
+   "teks": "10 Syawal tahun 8 Hijriah",
+   "hlm": 382
+  },
+  "hunain-3": {
+   "teks": "Syawal tahun 8 Hijriah",
+   "hlm": 384
+  },
+  "hunain-4": {
+   "teks": "Dzulqa’dah tahun 8 Hijriah",
+   "hlm": 386
+  },
+  "hunain-5": {
+   "teks": "Dzulqa’dah tahun 8 Hijriah",
+   "hlm": 386
+  },
+  "hunain-6": {
+   "teks": "Tahun 9 Hijriah",
+   "hlm": 392
+  },
+  "tabuk-1": {
+   "teks": "Rajab tahun 9 Hijriah",
+   "hlm": 394
+  },
+  "tabuk-2": {
+   "teks": "Rajab tahun 9 Hijriah",
+   "hlm": 394
+  },
+  "tabuk-3": {
+   "teks": "Ramadhan tahun 9 Hijriah",
+   "hlm": 401
+  },
+  "tabuk-4": {
+   "teks": "Rajab tahun 9 Hijriah",
+   "hlm": 394
+  },
+  "tabuk-5": {
+   "teks": "Ramadhan tahun 9 Hijriah",
+   "hlm": 401
+  },
+  "tabuk-6": {
+   "teks": "Ramadhan tahun 9 Hijriah",
+   "hlm": 401
+  },
+  "tabuk-7": {
+   "teks": "Dzulhijjah tahun 9 Hijriah",
+   "hlm": 404
+  },
+  "delegasi-1": {
+   "teks": "Tahun 9 Hijriah",
+   "hlm": 408
+  },
+  "delegasi-2": {
+   "teks": "Sekitar tahun 5 Hijriah",
+   "hlm": 409,
+   "adegan": {
+    "4": {
+     "teks": "Tahun 8 atau 9 Hijriah",
+     "hlm": 410
+    }
+   }
+  },
+  "delegasi-3": {
+   "teks": "Tahun 9 Hijriah",
+   "hlm": 413
+  },
+  "delegasi-4": {
+   "teks": "Tahun 9 Hijriah",
+   "hlm": 408
+  },
+  "delegasi-5": {
+   "teks": "Tahun 10 Hijriah",
+   "hlm": 420
+  },
+  "haji-1": {
+   "teks": "Dzulqa’dah tahun 10 Hijriah",
+   "hlm": 420
+  },
+  "haji-2": {
+   "teks": "9 Dzulhijjah tahun 10 Hijriah",
+   "hlm": 421
+  },
+  "haji-3": {
+   "teks": "10 Dzulhijjah tahun 10 Hijriah",
+   "hlm": 423
+  },
+  "haji-4": {
+   "teks": "Safar tahun 11 Hijriah",
+   "hlm": 425
+  },
+  "wafat-1": {
+   "teks": "Awal tahun 11 Hijriah",
+   "hlm": 426
+  },
+  "wafat-2": {
+   "teks": "Rabi’ul Awal tahun 11 Hijriah",
+   "hlm": 427
+  },
+  "wafat-3": {
+   "teks": "Rabi’ul Awal tahun 11 Hijriah",
+   "hlm": 429
+  },
+  "wafat-4": {
+   "teks": "12 Rabi’ul Awal tahun 11 Hijriah",
+   "hlm": 431
+  },
+  "wafat-5": {
+   "teks": "12 Rabi’ul Awal tahun 11 Hijriah",
+   "hlm": 431
+  },
+  "rumah-1": {
+   "teks": "Masa Madinah",
+   "hlm": 434
+  },
+  "rumah-2": {
+   "teks": "Masa Madinah",
+   "hlm": 437
+  },
+  "rumah-3": {
+   "teks": "Masa Madinah",
+   "hlm": 439
+  },
+  "rumah-4": {
+   "teks": "Sekitar tahun 8 sampai 10 Hijriah",
+   "hlm": 435
+  },
+  "akhlak-1": {
+   "teks": "Masa Madinah",
+   "hlm": 442
+  },
+  "akhlak-2": {
+   "teks": "Masa Madinah",
+   "hlm": 446
+  },
+  "akhlak-3": {
+   "teks": "Masa Madinah",
+   "hlm": 444
+  },
+  "akhlak-4": {
+   "teks": "Masa Madinah",
+   "hlm": 445
+  },
+  "akhlak-5": {
+   "teks": "Masa Madinah",
+   "hlm": 446
+  }
+ }
+}

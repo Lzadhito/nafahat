@@ -1,0 +1,526 @@
+{
+ "perjalanan": 14,
+ "surat": [
+  {
+   "id": "uhud-1",
+   "nama": "Quraisy membalas",
+   "ar": "الثأر",
+   "judul": "Tiga ribu orang",
+   "gambar": "medan",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Kafilah Abu Sufyan yang selamat dari Badar tidak dibagikan kepada pemiliknya. Seribu unta dan lima puluh ribu dinar itu dipakai untuk perang berikutnya.",
+     "hlm": 224
+    },
+    {
+     "jenis": "q",
+     "teks": "Tentang harta yang dikeluarkan itu, Al-Quran berkata:",
+     "hlm": 224,
+     "ayat": {
+      "ar": "إِنَّ ٱلَّذِينَ كَفَرُواْ يُنفِقُونَ أَمۡوَٰلَهُمۡ لِيَصُدُّواْ عَن سَبِيلِ ٱللَّهِۚ فَسَيُنفِقُونَهَا ثُمَّ تَكُونُ عَلَيۡهِمۡ حَسۡرَةٗ ثُمَّ يُغۡلَبُونَۗ وَٱلَّذِينَ كَفَرُوٓاْ إِلَىٰ جَهَنَّمَ يُحۡشَرُونَ",
+      "arti": "“Sesungguhnya orang-orang kafir itu, menginfakkan harta mereka untuk menghalang-halangi (orang) dari jalan Allah. Mereka akan (terus) menginfakkan harta itu, kemudian mereka akan menyesal sendiri, dan akhirnya mereka akan dikalahkan. Ke dalam neraka Jahanamlah orang-orang kafir itu akan dikumpulkan,”",
+      "surah": 8,
+      "ayat": 36,
+      "nama": "Al-Anfal"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Setahun kemudian Quraisy berangkat dengan 3.000 orang, 3.000 unta, dan 200 kuda. Khalid bin Al-Walid memimpin pasukan berkuda.",
+     "hlm": 225
+    },
+    {
+     "jenis": "k",
+     "teks": "Al-Abbas mengirim surat dari Makkah. Utusannya menempuh sekitar 500 km dalam tiga hari, dan menemui Nabi ﷺ di Masjid Quba.",
+     "hlm": 225
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ bermimpi mengayunkan pedang lalu ujungnya patah, dan melihat sapi-sapi. Beliau menafsirkannya sebagai kaum Mukminin yang gugur di Uhud.",
+     "hlm": 226,
+     "hadis": 4081
+    }
+   ],
+   "tebak": {
+    "tanya": "Bertahan di dalam kota atau keluar menyambut musuh? Apa yang diputuskan?",
+    "pilihan": [
+     "Bertahan di dalam kota",
+     "Keluar, mengikuti pendapat kebanyakan",
+     "Mengirim utusan damai"
+    ],
+    "benar": 1,
+    "jawab": "Nabi ﷺ cenderung bertahan, tetapi beliau mengikuti pendapat kebanyakan untuk keluar."
+   },
+   "bawa": "Harta yang banyak dikeluarkan untuk melawan kebenaran, dan akhirnya menjadi penyesalan.",
+   "pelajaran": {
+    "teks": "Sebelum perang dimulai, Allah sudah memberi tahu Nabi-Nya lewat mimpi bahwa sebagian sahabat akan gugur.",
+    "hadis": [
+     4081
+    ]
+   }
+  },
+  {
+   "id": "uhud-2",
+   "nama": "Keluar dari Madinah",
+   "ar": "الخروج",
+   "judul": "Seribu, lalu tujuh ratus",
+   "gambar": "yatsrib",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Nabi ﷺ berpendapat sebaiknya bertahan di Madinah. Sahabat yang tidak ikut Badar sangat ingin keluar. Beliau menerima pendapat mereka.",
+     "hlm": 227
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka lalu menyesal karena seperti memaksa beliau. Beliau sudah memakai baju besi. “Tidak pantas bagi seorang nabi yang sudah memakai baju perangnya untuk melepasnya sebelum Allah memberi keputusan.”",
+     "hlm": 227,
+     "sampai": 228
+    },
+    {
+     "jenis": "k",
+     "teks": "Anak-anak yang masih kecil disuruh pulang. Rafi’ diizinkan karena pandai memanah. Samurah berkata, “Aku bisa mengalahkannya.” Keduanya bergulat, Samurah menang, dan ia pun boleh ikut.",
+     "hlm": 229
+    },
+    {
+     "jenis": "s",
+     "teks": "Dari seribu orang, Ibnu Ubay membawa pulang tiga ratus di tengah jalan. Para sahabat berselisih tentang mereka, lalu turun ayat yang menegur.",
+     "hlm": 229,
+     "hadis": 4050
+    },
+    {
+     "jenis": "q",
+     "teks": "Dua kabilah hampir ikut mundur, tetapi Allah meneguhkan mereka:",
+     "hlm": 230,
+     "ayat": {
+      "ar": "إِذۡ هَمَّت طَّآئِفَتَانِ مِنكُمۡ أَن تَفۡشَلَا وَٱللَّهُ وَلِيُّهُمَاۗ وَعَلَى ٱللَّهِ فَلۡيَتَوَكَّلِ ٱلۡمُؤۡمِنُونَ",
+      "arti": "“ketika dua golongan dari pihak kamu ingin (mundur) karena takut, padahal Allah adalah penolong mereka. Karena itu, hendaklah kepada Allah saja orang-orang mukmin bertawakal.”",
+      "surah": 3,
+      "ayat": 122,
+      "nama": "Ali ‘Imran"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Nabi ﷺ menempatkan 50 pemanah di sebuah bukit. Apa pesan beliau?",
+    "pilihan": [
+     "Jangan turun, menang ataupun kalah",
+     "Turunlah kalau musuh sudah lari",
+     "Seranglah lebih dulu"
+    ],
+    "benar": 0,
+    "jawab": "Mereka tidak boleh meninggalkan bukit sebelum dipanggil, apa pun yang terjadi."
+   },
+   "bawa": "Tiga ratus orang pulang. Yang tinggal, tinggal karena iman.",
+   "pelajaran": {
+    "teks": "Kesulitan membersihkan barisan: yang munafik tampak, dan yang beriman bertahan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 210,
+      "page": 205
+     }
+    ]
+   }
+  },
+  {
+   "id": "uhud-3",
+   "nama": "Bukit pemanah",
+   "ar": "الرماة",
+   "judul": "“Jangan tinggalkan tempat kalian”",
+   "gambar": "bukit",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Lima puluh pemanah dipimpin Abdullah bin Jubair. “Jangan tinggalkan tempat kalian, sekalipun kalian melihat burung menyambar kami, sampai aku memanggil kalian.”",
+     "hlm": 230,
+     "sampai": 231,
+     "hadis": 3039
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau mengangkat pedang, “Siapa yang mau mengambilnya dan memenuhi haknya?” Orang-orang menahan diri. Abu Dujanah berkata, “Aku.” Ia maju menembus barisan musuh.",
+     "hlm": 232,
+     "muslim": "2470"
+    },
+    {
+     "jenis": "s",
+     "teks": "Pasukan Quraisy pecah dan lari. Kemenangan sudah di depan mata.",
+     "hlm": 238,
+     "sampai": 239,
+     "hadis": 3039
+    },
+    {
+     "jenis": "s",
+     "teks": "“Ghanimah! Kawan-kawan kalian sudah menang, tunggu apa lagi?” Abdullah bin Jubair mengingatkan, “Kalian lupa pesan Rasulullah?” Kebanyakan mereka tetap turun.",
+     "hlm": 239,
+     "hadis": 3039
+    },
+    {
+     "jenis": "k",
+     "teks": "Hanya sekitar sepuluh orang yang bertahan. Khalid bin Al-Walid, yang waktu itu masih musyrik, melihat bukit itu kosong. Ia memutar pasukan berkudanya.",
+     "hlm": 239
+    }
+   ],
+   "tebak": {
+    "tanya": "Apa yang terjadi berikutnya?",
+    "pilihan": [
+     "Kaum Muslimin diserang dari depan dan belakang",
+     "Quraisy langsung pulang",
+     "Pemanah kembali tepat waktu"
+    ],
+    "benar": 0,
+    "jawab": "Pasukan berkuda datang dari belakang, dan musuh yang lari pun berbalik."
+   },
+   "bawa": "Kemenangan berubah karena satu perintah ditinggalkan.",
+   "pelajaran": {
+    "teks": "Hati-hati dengan cinta dunia. Karena ghanimah, sebagian pemanah lupa pesan Rasulullah ﷺ.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 210,
+      "page": 205
+     }
+    ]
+   }
+  },
+  {
+   "id": "uhud-4",
+   "nama": "Terjepit",
+   "ar": "الشدة",
+   "judul": "Tujuh orang Anshar",
+   "gambar": "gunung",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Dalam kekacauan, barisan Muslim saling menyerang. Hudzaifah berteriak, “Itu ayahku!” Ayahnya terbunuh oleh kawan sendiri. Hudzaifah hanya berkata, “Semoga Allah mengampuni kalian.”",
+     "hlm": 240,
+     "hadis": 4065
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ tinggal bersama tujuh orang Anshar dan dua orang Quraisy. “Siapa yang menghalau mereka, ia bersamaku di surga.” Satu per satu ketujuh orang Anshar itu maju, sampai semuanya gugur.",
+     "hlm": 242,
+     "muslim": "1789"
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau mengeluarkan anak panah untuk Sa’d bin Abi Waqqash, “Panahlah! Ayah dan ibuku menjadi tebusanmu.”",
+     "hlm": 243,
+     "hadis": 4055
+    },
+    {
+     "jenis": "s",
+     "teks": "Abu Thalhah melindungi beliau dengan perisainya. “Jangan tengok, nanti terkena panah. Biar leherku di depan lehermu.”",
+     "hlm": 246,
+     "hadis": 4064
+    },
+    {
+     "jenis": "s",
+     "teks": "Gigi beliau patah dan kepalanya terluka. Sambil mengusap darah, beliau berkata, “Bagaimana akan beruntung kaum yang melukai nabinya, padahal ia mengajak mereka kepada Allah?”",
+     "hlm": 243,
+     "muslim": "1791"
+    },
+    {
+     "jenis": "q",
+     "teks": "Lalu turun ayat:",
+     "hlm": 243,
+     "ayat": {
+      "ar": "لَيۡسَ لَكَ مِنَ ٱلۡأَمۡرِ شَيۡءٌ أَوۡ يَتُوبَ عَلَيۡهِمۡ أَوۡ يُعَذِّبَهُمۡ فَإِنَّهُمۡ ظَٰلِمُونَ",
+      "arti": "“Itu bukan menjadi urusanmu (Muhammad) apakah Allah menerima tobat mereka, atau mengazabnya, karena sesungguhnya mereka orang-orang zalim.”",
+      "surah": 3,
+      "ayat": 128,
+      "nama": "Ali ‘Imran"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Sebuah teriakan membuat banyak orang putus asa. Apa isinya?",
+    "pilihan": [
+     "“Madinah sudah jatuh”",
+     "“Muhammad sudah terbunuh”",
+     "“Quraisy mendapat bantuan”"
+    ],
+    "benar": 1,
+    "jawab": "Tersebar kabar bahwa Nabi ﷺ sudah terbunuh. Kabar itu bohong."
+   },
+   "bawa": "Mereka menjadikan tubuh sendiri sebagai perisai bagi beliau.",
+   "pelajaran": {
+    "teks": "Musibah di Uhud datang karena perintah Rasul ditinggalkan dan karena berselisih.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 211,
+      "page": 206
+     }
+    ]
+   }
+  },
+  {
+   "id": "uhud-5",
+   "nama": "Kabar palsu",
+   "ar": "الشائعة",
+   "judul": "“Aku mencium bau surga”",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Kabar bahwa beliau terbunuh membuat sebagian orang duduk dan meletakkan senjata.",
+     "hlm": 241
+    },
+    {
+     "jenis": "s",
+     "teks": "Anas bin An-Nadhr tidak ikut Badar, dan pernah berjanji menebusnya. Melihat orang mundur, ia maju. “Wahai Sa’d, aku mencium bau surga di dekat Uhud.”",
+     "hlm": 241,
+     "hadis": 4048
+    },
+    {
+     "jenis": "s",
+     "teks": "Ia gugur dengan lebih dari delapan puluh luka. Hanya saudarinya yang bisa mengenalinya, dari ujung jarinya.",
+     "hlm": 241,
+     "hadis": 4048
+    },
+    {
+     "jenis": "q",
+     "teks": "Untuk semua yang goyah oleh kabar itu, turun:",
+     "hlm": 241,
+     "ayat": {
+      "ar": "وَمَا مُحَمَّدٌ إِلَّا رَسُولٞ قَدۡ خَلَتۡ مِن قَبۡلِهِ ٱلرُّسُلُۚ أَفَإِيْن مَّاتَ أَوۡ قُتِلَ ٱنقَلَبۡتُمۡ عَلَىٰٓ أَعۡقَٰبِكُمۡۚ وَمَن يَنقَلِبۡ عَلَىٰ عَقِبَيۡهِ فَلَن يَضُرَّ ٱللَّهَ شَيۡـٔٗاۚ وَسَيَجۡزِي ٱللَّهُ ٱلشَّٰكِرِينَ",
+      "arti": "“Dan Muhammad hanyalah seorang Rasul; sebelumnya telah berlalu beberapa Rasul. Apakah jika dia wafat atau dibunuh, kamu berbalik ke belakang (murtad)? Barang siapa berbalik ke belakang, maka ia tidak akan merugikan Allah sedikit pun. Allah akan memberi balasan kepada orang yang bersyukur.”",
+      "surah": 3,
+      "ayat": 144,
+      "nama": "Ali ‘Imran"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Ka’b bin Malik yang pertama mengenali beliau. “Gembiralah, ini Rasulullah!” Beliau memberi isyarat agar ia diam. Kaum Muslimin berkumpul dan naik ke celah gunung.",
+     "hlm": 249
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau tidak sanggup menaiki sebuah batu besar karena luka dan dua lapis baju besi. Thalhah berjongkok menjadi pijakannya. “Thalhah pasti mendapatkannya,” kata beliau, maksudnya surga.",
+     "hlm": 250,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": 1692,
+      "nilai": "hasan"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Seorang budak Habasyah datang ke Uhud hanya untuk satu orang. Siapa?",
+    "pilihan": [
+     "Umar",
+     "Abu Bakar",
+     "Hamzah"
+    ],
+    "benar": 2,
+    "jawab": "Wahsyi dijanjikan merdeka kalau ia membunuh Hamzah."
+   },
+   "bawa": "Agama ini tidak bergantung pada umur seseorang, sekalipun ia seorang nabi.",
+   "pelajaran": {
+    "teks": "Agama Allah tidak bergantung pada seseorang. Periksalah kabar sebelum percaya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 211,
+      "page": 206
+     }
+    ]
+   }
+  },
+  {
+   "id": "uhud-6",
+   "nama": "Hamzah dan Mush’ab",
+   "ar": "حمزة",
+   "judul": "Dua orang yang gugur",
+   "gambar": "lembah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Wahsyi bercerita: tuannya, Jubair, berkata, “Kalau engkau membunuh Hamzah untuk pamanku, engkau merdeka.” Ia bersembunyi di balik batu dengan tombaknya.",
+     "hlm": 237,
+     "hadis": 4072
+    },
+    {
+     "jenis": "s",
+     "teks": "Ketika Hamzah mendekat, ia melemparkannya. Hamzah gugur. Bertahun-tahun kemudian Wahsyi masuk Islam. Nabi ﷺ menerimanya, dan berkata, “Bisakah engkau tidak menampakkan wajahmu kepadaku?”",
+     "hlm": 237,
+     "hadis": 4072
+    },
+    {
+     "jenis": "d",
+     "teks": "Sebagian perempuan Quraisy merusak jasad kaum Muslimin. Yang terkenal, Hindun mengunyah hati Hamzah.",
+     "hlm": 251,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 147,
+       "page": 146
+      }
+     ],
+     "catatan": "Kisah tentang hati Hamzah sanadnya terputus. Hindun kemudian masuk Islam."
+    },
+    {
+     "jenis": "s",
+     "teks": "Mush’ab, pemuda yang dulu hidup mewah di Makkah, hanya meninggalkan selembar kain. Kalau kepalanya ditutup, kakinya terbuka. Kakinya pun ditutup dengan rumput.",
+     "hlm": 256,
+     "hadis": 4047
+    }
+   ],
+   "tebak": {
+    "tanya": "Dari kaki gunung, Abu Sufyan memanggil tiga nama. Nama siapa saja?",
+    "pilihan": [
+     "Muhammad, Abu Bakar, dan Umar",
+     "Hamzah, Ali, dan Ubaidah",
+     "Sa’d, Thalhah, dan Az-Zubair"
+    ],
+    "benar": 0,
+    "jawab": "Ia menanyakan Nabi ﷺ, Abu Bakar, dan Umar."
+   },
+   "bawa": "Yang satu paman beliau, yang satu guru pertama Madinah. Keduanya hampir tidak punya kain kafan.",
+   "pelajaran": {
+    "teks": "Hijrah mereka karena Allah, dan pahalanya di sisi Allah, sekalipun tidak menikmati apa-apa di dunia.",
+    "hadis": [
+     4047
+    ]
+   }
+  },
+  {
+   "id": "uhud-7",
+   "nama": "Sesudah pertempuran",
+   "ar": "الشهداء",
+   "judul": "“Allah lebih tinggi dan lebih mulia”",
+   "gambar": "gunung",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Abu Sufyan berteriak, “Tinggilah Hubal!” Nabi ﷺ berkata, “Jawablah.” “Apa yang kami katakan?” “Katakan: Allah lebih tinggi dan lebih mulia.”",
+     "hlm": 253,
+     "hadis": 3039
+    },
+    {
+     "jenis": "s",
+     "teks": "Fathimah mencuci luka ayahnya, dan Ali menuangkan air. Darahnya tidak berhenti, jadi Fathimah membakar sepotong tikar dan menempelkan abunya.",
+     "hlm": 252,
+     "hadis": 4075
+    },
+    {
+     "jenis": "s",
+     "teks": "Dua syuhada dikafani dalam satu kain. Beliau bertanya, “Siapa yang lebih banyak hafal Al-Quran?” Dialah yang didahulukan ke liang kubur.",
+     "hlm": 255,
+     "hadis": 4079
+    },
+    {
+     "jenis": "s",
+     "teks": "Jabir bersedih karena ayahnya gugur, meninggalkan keluarga dan utang. Nabi ﷺ menghiburnya: Allah berbicara langsung kepada ayahnya, dan ayahnya meminta dihidupkan lagi untuk gugur sekali lagi.",
+     "hlm": 255,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": 3010,
+      "nilai": "hasan"
+     }
+    },
+    {
+     "jenis": "q",
+     "teks": "Tentang mereka turun ayat:",
+     "hlm": 255,
+     "ayat": {
+      "ar": "وَلَا تَحۡسَبَنَّ ٱلَّذِينَ قُتِلُواْ فِي سَبِيلِ ٱللَّهِ أَمۡوَٰتَۢاۚ بَلۡ أَحۡيَآءٌ عِندَ رَبِّهِمۡ يُرۡزَقُونَ",
+      "arti": "“Dan jangan sekali-kali kamu mengira bahwa orang-orang yang gugur di jalan Allah itu mati; sebenarnya mereka itu hidup, di sisi Tuhannya mendapat rezeki,”",
+      "surah": 3,
+      "ayat": 169,
+      "nama": "Ali ‘Imran"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Keesokan paginya mereka penuh luka. Apa perintah Nabi ﷺ?",
+    "pilihan": [
+     "Beristirahat sebulan",
+     "Mengejar pasukan Quraisy",
+     "Menggali parit"
+    ],
+    "benar": 1,
+    "jawab": "Yang ikut Uhud diminta berangkat lagi, mengejar Quraisy."
+   },
+   "bawa": "Nama Allah dibela dulu, sebelum nama siapa pun.",
+   "pelajaran": {
+    "teks": "Orang yang lebih banyak hafal Al-Quran didahulukan, bahkan di liang kubur.",
+    "hadis": [
+     4079
+    ]
+   }
+  },
+  {
+   "id": "uhud-8",
+   "nama": "Hamra Al-Asad",
+   "ar": "حمراء الأسد",
+   "judul": "Berangkat lagi dengan luka",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Beliau khawatir Quraisy berbalik menyerang Madinah. “Siapa yang mau menyusul mereka?” Tujuh puluh orang langsung maju, di antaranya Abu Bakar dan Az-Zubair.",
+     "hlm": 258,
+     "hadis": 4077
+    },
+    {
+     "jenis": "k",
+     "teks": "Ibnu Ubay ingin ikut, tetapi hanya yang hadir di Uhud yang boleh. Mereka berkemah di Hamra Al-Asad, delapan mil dari Madinah.",
+     "hlm": 258
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka ditakut-takuti bahwa musuh sudah berkumpul. Mereka menjawab, “Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung.” Kalimat itu juga diucapkan Ibrahim ketika dilempar ke api.",
+     "hlm": 260,
+     "hadis": 4563
+    },
+    {
+     "jenis": "q",
+     "teks": "Allah memuji mereka:",
+     "hlm": 260,
+     "ayat": {
+      "ar": "ٱلَّذِينَ ٱسۡتَجَابُواْ لِلَّهِ وَٱلرَّسُولِ مِنۢ بَعۡدِ مَآ أَصَابَهُمُ ٱلۡقَرۡحُۚ لِلَّذِينَ أَحۡسَنُواْ مِنۡهُمۡ وَٱتَّقَوۡاْ أَجۡرٌ عَظِيمٌ",
+      "arti": "“(yaitu) orang-orang yang menaati (perintah) Allah dan Rasul setelah mereka mendapat luka (dalam Perang Uhud). Orang-orang yang berbuat kebajikan dan bertakwa di antara mereka mendapat pahala yang besar.”",
+      "surah": 3,
+      "ayat": 172,
+      "nama": "Ali ‘Imran"
+     }
+    },
+    {
+     "jenis": "q",
+     "teks": "Yang bersalah di Uhud ditegur, lalu dimaafkan:",
+     "hlm": 262,
+     "ayat": {
+      "ar": "إِنَّ ٱلَّذِينَ تَوَلَّوۡاْ مِنكُمۡ يَوۡمَ ٱلۡتَقَى ٱلۡجَمۡعَانِ إِنَّمَا ٱسۡتَزَلَّهُمُ ٱلشَّيۡطَٰنُ بِبَعۡضِ مَا كَسَبُواْۖ وَلَقَدۡ عَفَا ٱللَّهُ عَنۡهُمۡۗ إِنَّ ٱللَّهَ غَفُورٌ حَلِيمٞ",
+      "arti": "“Sesungguhnya orang-orang yang berpaling di antara kamu ketika terjadi pertemuan (pertempuran) antara dua pasukan itu, sesungguhnya mereka digelincirkan oleh setan, disebabkan sebagian kesalahan (dosa) yang telah mereka perbuat (pada masa lampau), tetapi Allah benar-benar telah memaafkan mereka. Sungguh, Allah Maha Pengampun, Maha Penyantun.”",
+      "surah": 3,
+      "ayat": 155,
+      "nama": "Ali ‘Imran"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Tujuh puluh orang gugur di sana. Tentang gunung itu Nabi ﷺ berkata, “Ini gunung yang mencintai kita, dan kita mencintainya.”",
+     "hlm": 257,
+     "sampai": 258,
+     "hadis": 4083
+    }
+   ],
+   "bawa": "Mereka kalah satu hari, tetapi tidak menyerah satu malam pun.",
+   "pelajaran": {
+    "teks": "Jangan menyerah dalam hati. Itu lebih merusak daripada kalah di medan perang.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 211,
+      "page": 206
+     }
+    ]
+   }
+  }
+ ]
+}

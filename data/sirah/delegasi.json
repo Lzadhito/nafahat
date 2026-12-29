@@ -1,0 +1,277 @@
+{
+ "perjalanan": 26,
+ "surat": [
+  {
+   "id": "delegasi-1",
+   "nama": "Tahun para utusan",
+   "ar": "عام الوفود",
+   "judul": "Thaif datang sendiri",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Setelah Makkah terbuka, utusan kabilah berdatangan ke Madinah, lebih dari tujuh puluh rombongan menurut kitab sirah.",
+     "hlm": 408
+    },
+    {
+     "jenis": "k",
+     "teks": "Urwah bin Mas’ud dari Thaif masuk Islam lebih dulu dan mengajak kaumnya. Mereka memanahnya dari segala arah sampai ia wafat. Beberapa bulan kemudian mereka sadar tidak sanggup terus melawan.",
+     "hlm": 411,
+     "sampai": 412
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka mengirim utusan. Nabi ﷺ mendirikan tenda di dekat masjid supaya mereka mendengar Al-Quran dan melihat orang shalat.",
+     "hlm": 412
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka meminta boleh berzina, minum khamar, memakan riba, membiarkan berhala Al-Lat, dan tidak shalat. Beliau menolak semuanya. Mereka masuk Islam, dan Al-Lat dirobohkan.",
+     "hlm": 412,
+     "sampai": 413
+    }
+   ],
+   "tebak": {
+    "tanya": "Seorang utusan Abdul Qais dipuji karena dua sifat yang dicintai Allah. Apa itu?",
+    "pilihan": [
+     "Berani dan kuat",
+     "Kaya dan dermawan",
+     "Santun dan tidak tergesa-gesa"
+    ],
+    "benar": 2,
+    "jawab": "Namanya dikenal sebagai Al-Asyajj."
+   },
+   "bawa": "Doa beliau di depan benteng Thaif dijawab: mereka datang sendiri.",
+   "pelajaran": {
+    "teks": "Mudahnya ajaran Islam dan amannya kaum Muslimin membuat kabilah berdatangan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 279,
+      "page": 272
+     }
+    ]
+   }
+  },
+  {
+   "id": "delegasi-2",
+   "nama": "Utusan Abdul Qais",
+   "ar": "وفد عبد القيس",
+   "judul": "“Selamat datang, tanpa malu dan tanpa sesal”",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Beberapa tahun sebelumnya, rombongan Abdul Qais datang dari jauh, dari timur Jazirah Arab. “Selamat datang, tanpa malu dan tanpa sesal.”",
+     "hlm": 409,
+     "hadis": 53
+    },
+    {
+     "jenis": "s",
+     "teks": "“Kami hanya bisa datang di bulan haram. Beri kami perintah yang jelas, supaya kami masuk surga dan bisa kami sampaikan kepada orang di rumah.” Beliau mengajarkan iman, shalat, zakat, puasa, dan seperlima rampasan perang.",
+     "hlm": 409,
+     "hadis": 53
+    },
+    {
+     "jenis": "s",
+     "teks": "Kepada Al-Asyajj, salah seorang dari mereka, beliau berkata:",
+     "hlm": 409,
+     "muslim": "17",
+     "sabda": "“Dalam dirimu ada dua sifat yang dicintai Allah: santun dan tidak tergesa-gesa.”"
+    },
+    {
+     "jenis": "d",
+     "teks": "Menurut kitab sirah, penyair Ka’b bin Zuhair, yang dulu mencela Islam, datang meminta aman dan membacakan syair pujiannya. Beliau memberinya selendang.",
+     "hlm": 410,
+     "sampai": 411,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 209,
+       "page": 208
+      }
+     ],
+     "catatan": "Syair ini sangat terkenal, tetapi sanad kisah selendangnya diperselisihkan para ulama, menurut Al-Ausyan."
+    }
+   ],
+   "tebak": {
+    "tanya": "Utusan Nasrani Najran diajak saling berdoa agar laknat Allah turun atas yang berdusta. Apa jawab mereka?",
+    "pilihan": [
+     "Mereka tidak berani",
+     "Mereka langsung setuju",
+     "Mereka pergi berperang"
+    ],
+    "benar": 0,
+    "jawab": "“Kalau ia benar seorang nabi, kita tidak akan selamat.”"
+   },
+   "bawa": "Dua sifat itu tidak ramai dibicarakan, tetapi dicintai Allah.",
+   "pelajaran": {
+    "teks": "Santun dan tidak tergesa-gesa dicintai Allah. Kebalikannya tercela.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 287,
+      "page": 280
+     }
+    ]
+   }
+  },
+  {
+   "id": "delegasi-3",
+   "nama": "Nasrani dari Najran",
+   "ar": "وفد نجران",
+   "judul": "Pertanyaan tentang Isa",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Enam puluh orang datang dari Najran di selatan, dipimpin para pembesar dan uskup mereka. Mereka bertanya, “Apa katamu tentang Isa?”",
+     "hlm": 413,
+     "sampai": 414
+    },
+    {
+     "jenis": "q",
+     "teks": "Turunlah jawabannya:",
+     "hlm": 414,
+     "ayat": {
+      "ar": "إِنَّ مَثَلَ عِيسَىٰ عِندَ ٱللَّهِ كَمَثَلِ ءَادَمَۖ خَلَقَهُۥ مِن تُرَابٖ ثُمَّ قَالَ لَهُۥ كُن فَيَكُونُ",
+      "arti": "“Sesungguhnya perumpamaan (penciptaan) Isa bagi Allah, seperti (penciptaan) Adam. Dia menciptakannya dari tanah, kemudian Dia berkata kepadanya, \"Jadilah!\" Maka jadilah ia.”",
+      "surah": 3,
+      "ayat": 59,
+      "nama": "Ali ‘Imran"
+     }
+    },
+    {
+     "jenis": "q",
+     "teks": "Mereka tetap menolak, lalu diajak bermubahalah:",
+     "hlm": 414,
+     "ayat": {
+      "ar": "فَمَنۡ حَآجَّكَ فِيهِ مِنۢ بَعۡدِ مَا جَآءَكَ مِنَ ٱلۡعِلۡمِ فَقُلۡ تَعَالَوۡاْ نَدۡعُ أَبۡنَآءَنَا وَأَبۡنَآءَكُمۡ وَنِسَآءَنَا وَنِسَآءَكُمۡ وَأَنفُسَنَا وَأَنفُسَكُمۡ ثُمَّ نَبۡتَهِلۡ فَنَجۡعَل لَّعۡنَتَ ٱللَّهِ عَلَى ٱلۡكَٰذِبِينَ",
+      "arti": "“Siapa yang membantahmu dalam hal ini setelah engkau memperoleh ilmu, katakanlah (Muhammad), \"Marilah kita panggil anak-anak kami dan anak-anak kamu, istri-istri kami dan istri-istrimu, kami sendiri dan diri kamu, kemudian marilah kita ber-mubahalah agar laknat Allah ditimpakan kepada orang-orang yang dusta (di antara kita).\"”",
+      "surah": 3,
+      "ayat": 61,
+      "nama": "Ali ‘Imran"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Seorang dari mereka berkata kepada temannya, “Jangan. Demi Allah, kalau ia nabi, kita dan keturunan kita tidak akan beruntung.” Mereka memilih damai dan meminta seorang yang tepercaya.",
+     "hlm": 414,
+     "hadis": 4380
+    },
+    {
+     "jenis": "s",
+     "teks": "Para sahabat berharap terpilih. “Berdirilah, Abu Ubaidah bin Al-Jarrah.” Saat ia berdiri, beliau berkata:",
+     "hlm": 414,
+     "hadis": 4380,
+     "sabda": "“Inilah orang kepercayaan umat ini.”"
+    }
+   ],
+   "tebak": {
+    "tanya": "Musailamah mau mengikuti Nabi ﷺ dengan satu syarat. Apa syaratnya?",
+    "pilihan": [
+     "Diberi seribu unta",
+     "Dijadikan penerus kekuasaan",
+     "Dibolehkan tidak shalat"
+    ],
+    "benar": 1,
+    "jawab": "“Kalau Muhammad memberiku kekuasaan setelahnya, aku akan mengikutinya.”"
+   },
+   "bawa": "Mereka tahu siapa beliau, tetapi tahu saja tidak cukup.",
+   "pelajaran": {
+    "teks": "Mengakui Nabi ﷺ benar belum cukup tanpa mau menaati beliau.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 287,
+      "page": 280
+     }
+    ]
+   }
+  },
+  {
+   "id": "delegasi-4",
+   "nama": "Sepotong pelepah kurma",
+   "ar": "مسيلمة",
+   "judul": "Orang yang meminta kekuasaan",
+   "gambar": "kebun",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Musailamah datang bersama banyak orang kaumnya. “Kalau Muhammad memberiku kekuasaan setelahnya, aku akan mengikutinya.”",
+     "hlm": 414,
+     "sampai": 415,
+     "hadis": 4373
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ mendatanginya dengan sepotong pelepah kurma di tangan. “Andai kamu meminta potongan ini saja, tidak akan kuberikan.”",
+     "hlm": 415,
+     "hadis": 4373
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau pernah bermimpi memakai dua gelang emas, dan itu terasa berat. Lalu beliau disuruh meniupnya, dan keduanya hilang. “Kutafsirkan sebagai dua pendusta.”",
+     "hlm": 415,
+     "hadis": 4375
+    },
+    {
+     "jenis": "k",
+     "teks": "Musailamah pulang dan mengaku nabi. Di Yaman, Al-Aswad Al-Ansi juga mengaku nabi. Al-Aswad terbunuh sebelum Nabi ﷺ wafat, dan Musailamah terbunuh pada masa Abu Bakar.",
+     "hlm": 416
+    }
+   ],
+   "tebak": {
+    "tanya": "Mu’adz diutus ke Yaman. Apa yang pertama harus ia ajarkan?",
+    "pilihan": [
+     "Shalat",
+     "Zakat",
+     "Tauhid"
+    ],
+    "benar": 2,
+    "jawab": "Baru setelah itu shalat, lalu zakat."
+   },
+   "bawa": "Yang mencari kekuasaan tidak mendapat bahkan sepotong pelepah.",
+   "pelajaran": {
+    "teks": "Agama tidak boleh dijadikan jalan untuk meraih kekuasaan.",
+    "hadis": [
+     4373
+    ]
+   }
+  },
+  {
+   "id": "delegasi-5",
+   "nama": "Mu’adz ke Yaman",
+   "ar": "معاذ إلى اليمن",
+   "judul": "Pesan untuk seorang guru",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ mengutus Mu’adz bin Jabal ke Yaman. “Kamu akan mendatangi Ahli Kitab. Yang pertama, ajak mereka mentauhidkan Allah.”",
+     "hlm": 420,
+     "hadis": 7372
+    },
+    {
+     "jenis": "s",
+     "teks": "“Kalau mereka menerima, ajarkan shalat lima waktu. Lalu zakat, yang diambil dari orang kaya mereka dan diberikan kepada orang miskin mereka. Jangan ambil harta terbaik mereka.”",
+     "hlm": 420,
+     "hadis": 4347,
+     "sabda": "“Takutlah kepada doa orang yang dizalimi. Tidak ada penghalang antara doa itu dan Allah.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Saat melepasnya, beliau berkata, “Mu’adz, mungkin kamu tidak akan bertemu lagi denganku setelah tahun ini. Mungkin kamu akan melewati masjidku dan kuburku.” Mu’adz menangis.",
+     "hlm": 420
+    }
+   ],
+   "bawa": "Ajarkan yang paling dasar dulu, lalu bertahap.",
+   "pelajaran": {
+    "teks": "Dakwah dimulai dari tauhid, lalu bertahap ke amal yang lain.",
+    "hadis": [
+     7372
+    ]
+   }
+  }
+ ]
+}

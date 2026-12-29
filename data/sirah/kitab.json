@@ -1,0 +1,28 @@
+{
+ "sunan": {
+  "abudawud": "Abu Dawud",
+  "tirmidhi": "at-Tirmidzi",
+  "ibnmajah": "Ibnu Majah",
+  "nasai": "an-Nasa’i"
+ },
+ "kitab": {
+  "zad": {
+   "singkat": "Zadul Ma’ad",
+   "judul": "Zadul Ma’ad",
+   "penulis": "Ibnul Qayyim",
+   "no": 197
+  },
+  "umari": {
+   "singkat": "Al-Umari",
+   "judul": "As-Sirah An-Nabawiyyah Ash-Shahihah",
+   "penulis": "Akram Dhiya Al-Umari",
+   "no": 122396
+  },
+  "ausyan": {
+   "singkat": "Al-Ausyan",
+   "judul": "Ma Sya’a wa Lam Yatsbut fis Sirah",
+   "penulis": "Muhammad Al-Ausyan",
+   "no": 97932
+  }
+ }
+}

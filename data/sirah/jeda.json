@@ -1,0 +1,240 @@
+{
+ "perjalanan": 13,
+ "surat": [
+  {
+   "id": "jeda-1",
+   "nama": "Hari raya pertama",
+   "ar": "العيد",
+   "judul": "Setelah Ramadhan yang pertama",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "q",
+     "teks": "Pada tahun kedua Hijriah, puasa Ramadhan diwajibkan:",
+     "hlm": 210,
+     "ayat": {
+      "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ كُتِبَ عَلَيۡكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ",
+      "arti": "“Wahai orang-orang yang beriman! Diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang sebelum kamu agar kamu bertakwa,”",
+      "surah": 2,
+      "ayat": 183,
+      "nama": "Al-Baqarah"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Zakat fitrah dan rincian zakat harta juga ditetapkan tahun itu. Banyak kaum Muhajirin yang miskin terbantu olehnya.",
+     "hlm": 210
+    },
+    {
+     "jenis": "s",
+     "teks": "Penduduk Madinah punya dua hari untuk bermain sejak masa Jahiliah. Nabi ﷺ bersabda, “Allah sudah mengganti keduanya dengan yang lebih baik: Idul Adha dan Idul Fitri.”",
+     "hlm": 210,
+     "sunan": {
+      "id": "abudawud",
+      "no": 1134,
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Hari raya pertama itu jatuh sesudah kemenangan di Badar. Mereka keluar dari rumah dengan suara takbir.",
+     "hlm": 210
+    }
+   ],
+   "tebak": {
+    "tanya": "Sementara itu di Makkah, dua orang duduk berbisik di dekat Ka’bah. Apa yang mereka rencanakan?",
+    "pilihan": [
+     "Membunuh Nabi ﷺ",
+     "Berdamai dengan Madinah",
+     "Pindah ke Syam"
+    ],
+    "benar": 0,
+    "jawab": "Menurut kitab sirah, Umair dan Shafwan merencanakan pembunuhan Nabi ﷺ."
+   },
+   "bawa": "Kegembiraan mereka dimulai dengan takbir, setelah sebulan berpuasa.",
+   "pelajaran": {
+    "teks": "Puasa melatih seseorang mengawasi dirinya sendiri, karena hanya Allah yang tahu.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 184,
+      "page": 180
+     }
+    ]
+   }
+  },
+  {
+   "id": "jeda-2",
+   "nama": "Umair dan Shafwan",
+   "ar": "عمير",
+   "judul": "Rahasia dua orang",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "d",
+     "teks": "Anak Umair ditawan di Badar, dan ayah Shafwan terbunuh di sana. Umair berkata, “Kalau bukan karena utang dan keluargaku, aku akan pergi membunuh Muhammad.”",
+     "hlm": 212,
+     "sampai": 213,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 131,
+       "page": 130
+      }
+     ],
+     "catatan": "Kisah ini terkenal, tetapi sanadnya mursal: tidak bersambung sampai saksi peristiwanya. Al-Umari menilainya lemah."
+    },
+    {
+     "jenis": "d",
+     "teks": "Shafwan menjawab, “Utangmu kutanggung, dan keluargamu bersama keluargaku.” Umair meminta itu dirahasiakan. Ia mengasah pedangnya dan berangkat ke Madinah.",
+     "hlm": 213
+    },
+    {
+     "jenis": "d",
+     "teks": "Di masjid Nabi ﷺ bertanya untuk apa ia datang. “Untuk anakku yang ditawan.” Beliau lalu menceritakan pembicaraannya dengan Shafwan di dekat Ka’bah, kata demi kata.",
+     "hlm": 213
+    },
+    {
+     "jenis": "d",
+     "teks": "Umair terkejut. “Tidak ada yang tahu selain aku dan Shafwan. Aku bersaksi engkau Rasulullah.” Nabi ﷺ berkata, “Ajari saudara kalian agamanya, dan bebaskan tawanannya.”",
+     "hlm": 213
+    }
+   ],
+   "tebak": {
+    "tanya": "Di dalam Madinah sendiri, kabilah mana yang pertama melanggar perjanjian?",
+    "pilihan": [
+     "Bani Nadhir",
+     "Bani Qainuqa",
+     "Bani Quraizhah"
+    ],
+    "benar": 1,
+    "jawab": "Bani Qainuqa, para perajin emas dan besi."
+   },
+   "bawa": "Kisah ini terkenal tetapi sanadnya lemah, jadi dibaca sebagai cerita, bukan kepastian.",
+   "pelajaran": {
+    "teks": "Menurut kitab sirah, Allah menjaga Nabi-Nya dan membukakan rahasia itu kepadanya.",
+    "rujukan": [
+     {
+      "buku": 9820,
+      "hlm": 213,
+      "page": 209
+     }
+    ]
+   }
+  },
+  {
+   "id": "jeda-3",
+   "nama": "Bani Qainuqa",
+   "ar": "بنو قينقاع",
+   "judul": "Pasar para perajin",
+   "gambar": "pasar",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Bani Qainuqa tinggal di dalam Madinah. Mereka perajin emas dan besi, dengan 700 orang yang bisa berperang.",
+     "hlm": 215
+    },
+    {
+     "jenis": "d",
+     "teks": "Sesudah Badar Nabi ﷺ mengingatkan mereka di pasarnya. Mereka menjawab, “Jangan tertipu karena mengalahkan Quraisy. Kalau melawan kami, engkau akan tahu.”",
+     "hlm": 216,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 134,
+       "page": 133
+      }
+     ],
+     "catatan": "Diriwayatkan Abu Dawud. Al-Albani menilai sanadnya lemah."
+    },
+    {
+     "jenis": "d",
+     "teks": "Kitab sirah menyebut pemicunya: seorang perempuan Muslim dipermalukan di toko perajin emas, lalu terjadi saling bunuh.",
+     "hlm": 216,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 133,
+       "page": 132
+      }
+     ],
+     "catatan": "Sanadnya lemah menurut Al-Albani. Penyebab pastinya tidak sampai kepada kita lewat riwayat yang sahih."
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau mengepung benteng mereka lima belas malam sampai mereka menyerah. Ibnu Ubay, sekutu lama mereka, mendesak agar mereka dibiarkan hidup.",
+     "hlm": 216,
+     "sampai": 217
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka tidak dibunuh. Mereka diminta keluar dari Madinah.",
+     "hlm": 217,
+     "hadis": 4028
+    }
+   ],
+   "tebak": {
+    "tanya": "Seorang penyair yang kaya marah mendengar hasil Badar. Apa yang ia lakukan?",
+    "pilihan": [
+     "Pindah ke Yaman",
+     "Meminta damai",
+     "Pergi ke Makkah membangkitkan dendam Quraisy"
+    ],
+    "benar": 2,
+    "jawab": "Ka’b bin Al-Asyraf pergi ke Makkah dan membakar semangat balas dendam mereka."
+   },
+   "bawa": "Perjanjian menjaga semua pihak, selama semua pihak menjaganya.",
+   "pelajaran": {
+    "teks": "Mereka ikut menandatangani perjanjian, tetapi itu tidak mencegah mereka melanggarnya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 206,
+      "page": 201
+     }
+    ]
+   }
+  },
+  {
+   "id": "jeda-4",
+   "nama": "Ka’b bin Al-Asyraf",
+   "ar": "كعب",
+   "judul": "Jalan menuju Uhud",
+   "gambar": "hisn",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Ka’b menangisi orang Quraisy yang tewas di Badar dalam syairnya. Ia pergi ke Makkah mengajak mereka berperang lagi, dan menghina perempuan Muslim.",
+     "hlm": 219
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ bertanya, “Siapa yang menghadapi Ka’b bin Al-Asyraf? Ia sudah menyakiti Allah dan Rasul-Nya.” Muhammad bin Maslamah menyanggupi.",
+     "hlm": 219,
+     "sampai": 220,
+     "hadis": 4037
+    },
+    {
+     "jenis": "s",
+     "teks": "Ia dan beberapa orang datang malam hari ke benteng Ka’b dengan alasan meminjam makanan. Ka’b turun menemui mereka, dan di sanalah ia dibunuh.",
+     "hlm": 220,
+     "sampai": 221,
+     "hadis": 4037
+    },
+    {
+     "jenis": "k",
+     "teks": "Quraisy lalu mencoba jalur dagang baru lewat Irak. Zaid bin Haritsah dengan seratus penunggang merebut kafilahnya. Bagi Quraisy tinggal satu jalan: perang besar.",
+     "hlm": 222,
+     "sampai": 223
+    }
+   ],
+   "bawa": "Ka’b dihukum karena menghasut perang dan melanggar perjanjian, bukan karena syair semata.",
+   "pelajaran": {
+    "teks": "Ka’b dihukum karena menyakiti Allah dan Rasul-Nya.",
+    "hadis": [
+     4037
+    ]
+   }
+  }
+ ]
+}

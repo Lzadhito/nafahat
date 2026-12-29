@@ -10,7 +10,7 @@ const ATRIBUT = new Set(['aria-label', 'title', 'placeholder', 'alt', 'label', '
 const LEWATI = /^(src\/bahasa|worker\/data|src\/lib\/sirah\/gambar|src\/lib\/mufradat\/pengecoh|src\/lib\/mufradat\/imbuhan)/
 // Yang dilewati: daftar kata pembanding arti Indonesia. Arti imbuhan diperiksa test/unit/bahasa.test.js.
 // Nama dan istilah yang sama di semua bahasa, dan nama galat browser.
-const SAMA = /^(Nafahat|Lzadhito™|Saheeh International|XP|QS\.|English|Indonesia|Bahasa \/ Language|Quran Foundation|Quranic Arabic Corpus|Tafsīr Ijmāliyy 30 Juz|Muslim|\w+Error)$/
+const SAMA = /^(Nafahat|Lzadhito™|Saheeh International|XP|QS\.|English|Indonesia|Bahasa \/ Language|Quran Foundation|Quranic Arabic Corpus|Tafsīr Ijmāliyy 30 Juz|Muslim|Zad al-Ma’ad|At-Tamhid \(Syarh Kitab at-Tauhid\)|Syarh as-Safariniyyah|Ar-Rahiq Al-Makhtum|Shahih al-Atsar wa Jamil al-‘Ibar|Mukhtashar Sirah ar-Rasul|Subul as-Salam min Shahih Sirah|\w+Error)$/
 const huruf = (s) => /\p{Script=Latin}{2}/u.test(s) && !SAMA.test(s.trim())
 /** Teks tampilan pada umumnya: diawali huruf besar, atau berisi beberapa kata berhuruf kecil. Kelas CSS, SQL, dan jalur tidak termasuk. */
 const sepertiTeks = (s) => huruf(s) && !/[[\]<>]|--|^(SELECT|INSERT|UPDATE|DELETE|Bearer|Content|Asia\/)|\b(btn|text-|px-|flex|bg-)/.test(s) && (/^[●▶■❚↺✓✕ ]*\p{Lu}\p{Ll}+/u.test(s) || /^\p{Ll}{2,}( \p{Ll}{2,})+/u.test(s.trim()))
@@ -57,7 +57,7 @@ export function periksa(berkas) {
   return { lolos, kunci }
 }
 
-export const KAMUS_EN = () => Object.assign({}, ...['server', 'sirah', 'pahami', 'ayat', 'antarmuka'].map((f) => JSON.parse(readFileSync(`${AKAR}src/bahasa/en/${f}.json`, 'utf8'))))
+export const KAMUS_EN = () => Object.assign({}, ...['server', 'sirah', 'sirah-madinah', 'pahami', 'ayat', 'antarmuka'].map((f) => JSON.parse(readFileSync(`${AKAR}src/bahasa/en/${f}.json`, 'utf8'))))
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const kamus = KAMUS_EN(), berkas = process.argv.slice(2)

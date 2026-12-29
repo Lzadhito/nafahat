@@ -1,22 +1,28 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
+import KartuOrang from '../komponen/KartuOrang.jsx'
 import { bunyikan } from '../lib/bunyi.js'
 import { pemandangan } from '../lib/sirah/gambar.js'
-import { JENIS, perjalanan, rujukan } from '../lib/sirah/isi.js'
-import { keadaan, muatSirah, segel, simpanTebakan, terbuka } from '../lib/sirah/toko.js'
+import { JENIS, perjalanan, rujukan, rujukanPelajaran } from '../lib/sirah/isi.js'
+import { tandai, waktu } from '../lib/sirah/orang.js'
+import { keadaan, muatSirah, PANJANG_CATATAN, segel, simpanCatatan, simpanTebakan, terbuka } from '../lib/sirah/toko.js'
+import LembarAyat from '../komponen/LembarAyat.jsx'
 import { catatHari } from '../lib/belajar.js'
 
 function Adegan(props) {
   const a = props.a
   return (
     <div class="sirah-adegan space-y-4">
-      <p class="text-lg leading-relaxed">{a.teks}</p>
+      <p class="text-lg leading-relaxed">
+        {tandai(a.teks, props.kisah, props.no).map((x) => (typeof x === 'string' ? x : <button type="button" class="sirah-nama" aria-haspopup="dialog" onClick={() => props.buka(x.orang)}>{x.teks}</button>))}
+      </p>
       <Show when={a.sabda}><p class="px-2 text-center text-xl font-extrabold text-primary">{a.sabda}</p></Show>
       <Show when={a.ayat}>
         <div class="card bg-base-100 p-4 text-center">
           <p class="arab-quran text-3xl leading-loose" lang="ar">{a.ayat.ar}</p>
           <p class="mt-2">{a.ayat.arti}</p>
+          <button type="button" class="btn btn-secondary btn-sm mx-auto mt-3" onClick={() => props.bukaAyat(a.ayat)}>{t('Makna dan tafsir')}</button>
         </div>
       </Show>
       <Show when={a.catatan}><p class="border-s-4 border-base-300 ps-3 text-sm">{a.catatan}</p></Show>
@@ -28,7 +34,36 @@ function Adegan(props) {
   )
 }
 
-/** Satu surat dari satu perjalanan: adegan pendek satu per layar, lalu satu tebakan yang dijawab surat berikutnya. */
+/** Halaman sesudah kisah disegel: satu pelajaran bersumber, lalu catatan pribadi yang boleh dilewati. */
+function Tersegel(props) {
+  const s = props.surat
+  const awal = keadaan().catatan[s.id] ?? ''
+  const [buka, setBuka] = createSignal(Boolean(awal))
+  let kotak
+  const tulis = () => { setBuka(true); requestAnimationFrame(() => { kotak?.focus({ preventScroll: true }); kotak?.scrollIntoView({ block: 'center' }) }) }
+  return (
+    <div class="sirah-adegan space-y-3" data-tersegel>
+      <div class="flex items-center gap-3">
+        <span class="cap"><span class="sirah-segel sirah-segel-kecil" lang="ar" aria-hidden="true">{s.ar}</span></span>
+        <div><p class="text-sm font-bold opacity-70">{s.nama}</p><h2 class="text-xl text-primary">{t('Kisah ini tersegel')}</h2></div>
+      </div>
+      <div class="card gap-1 bg-base-100 p-3">
+        <h3 class="text-xs font-extrabold opacity-70">{t('Pelajaran kisah ini')}</h3>
+        <p class="text-base leading-normal">{s.pelajaran.teks}</p>
+        <p class="flex flex-wrap gap-x-3 text-xs"><For each={rujukanPelajaran(s.pelajaran)}>{(r) => <a class="link inline-block py-1.5" href={r.u} target="_blank" rel="noreferrer">{r.t}</a>}</For></p>
+      </div>
+      <Show when={buka()} fallback={<button type="button" class="btn btn-ghost btn-sm px-1" onClick={tulis}>+ {t('Apa yang ingin kamu amalkan?')}</button>}>
+        <label class="block space-y-1 pb-2">
+          <span class="block text-sm font-extrabold">{t('Apa yang ingin kamu amalkan?')}</span>
+          <span class="block text-xs opacity-70">{t('Opsional. Hanya tersimpan di perangkat ini.')}</span>
+          <textarea ref={(el) => { kotak = el }} class="textarea w-full scroll-mb-24 text-base" rows="3" maxlength={PANJANG_CATATAN} value={awal} onInput={(e) => simpanCatatan(s.id, e.currentTarget.value)} />
+        </label>
+      </Show>
+    </div>
+  )
+}
+
+/** Satu surat dari satu perjalanan: adegan pendek satu per layar, lalu satu tebakan yang dijawab surat berikutnya. props.hal: adegan yang dituju saat kembali dari Tafsir. */
 export default function SirahSurat(props) {
   const no = props.no, id = props.id
   const daftar = perjalanan(id).daftar
@@ -36,7 +71,9 @@ export default function SirahSurat(props) {
   const peta = `/sirah/${id}`
   const [siap, setSiap] = createSignal(false)
   const [lama, setLama] = createSignal(false) // sudah pernah disegel: dibaca ulang
-  const [hal, setHal] = createSignal(0)
+  const [hal, setHal] = createSignal(surat?.adegan[props.hal - 1] ? props.hal - 1 : 0)
+  const [lembar, setLembar] = createSignal(null) // ayat yang makna dan tafsirnya sedang dibuka
+  const [tersegel, setTersegel] = createSignal(false)
   onSettled(() => {
     const selesai = muatSirah()
     const buka = () => { if (!surat || no > terbuka(id) + 1) return pergi(peta); setLama(no <= terbuka(id)); setSiap(true) }
@@ -49,42 +86,54 @@ export default function SirahSurat(props) {
   const jumlah = () => surat.adegan.length + (surat.tebak && !lama() ? 1 : 0)
   const diTebak = () => hal() >= surat.adegan.length
   const pilihan = () => keadaan().tebak[surat.id]
+  const [orang, setOrang] = createSignal(null) // kartu nama yang sedang terbuka
+  const keterangan = () => waktu(surat.id, Math.min(hal(), surat.adegan.length - 1) + 1)
   let atas
   const pindah = (n) => { setHal(n); atas?.scrollIntoView({ block: 'nearest' }) }
   function lanjut() {
     if (hal() < jumlah() - 1) return pindah(hal() + 1)
     if (!lama()) { segel(id, no); bunyikan('selesai') }
     catatHari('sirah') // membaca ulang juga dihitung
-    pergi(peta)
+    setTersegel(true)
+    atas?.scrollIntoView({ block: 'nearest' })
   }
-  const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Kembali ke peta') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel kisah ini'))
+  const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Lihat pelajaran') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel kisah ini'))
   return (
     <Show when={siap()} fallback={<span class="loading loading-dots" />}>
-      <Show when={!lama()}>
+      <Show when={!lama() && !props.hal}>
         <div class="sirah-amplop" aria-hidden="true"><div class="sirah-amp"><div class="isi">{surat.ar}</div><div class="depan" /><div class="tutup" /><span class="sirah-segel">{surat.ar}</span></div></div>
       </Show>
       <div class="-mx-3 -mt-3" innerHTML={pemandangan(id, no, surat.gambar)} />
       <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" ref={(el) => { atas = el }}>
-        <div><p class="font-bold opacity-70">{surat.nama}</p><h2 class="text-3xl text-primary">{surat.judul}</h2></div>
-        <div class="sirah-garis" role="img" aria-label={t('Halaman {hal} dari {jumlah}', { hal: hal() + 1, jumlah: jumlah() })}><For each={Array.from({ length: jumlah() }, (_, i) => i)}>{(i) => <i class={i <= hal() ? 'ya' : ''} />}</For></div>
-        <div class="min-h-56 space-y-4" aria-live="polite">
-          <Show when={hal() === 0 && tebakLalu() != null}>
-            <div class={`rounded-box p-3 ${tepat() ? 'bg-success text-white' : 'bg-secondary text-secondary-content'}`} data-hasil-tebakan><b class="block">{tepat() ? t('Tebakanmu tepat.') : t('Ternyata bukan itu.')}</b>{sebelum.tebak.jawab}</div>
-          </Show>
-          <Show when={diTebak()} fallback={<Show when={surat.adegan[hal()]} keyed>{(a) => <Adegan a={a} />}</Show>}>
-            <div class="grid gap-2">
-              <h2 class="text-xl">{surat.tebak.tanya}</h2>
-              <For each={surat.tebak.pilihan}>{(o, i) => (
-                <button type="button" class={`btn pilihan h-auto min-h-14 w-full justify-start text-start ${pilihan() === i() ? 'pilihan-aktif' : ''}`} aria-pressed={pilihan() === i()} onClick={() => simpanTebakan(surat.id, i())}>{o}</button>
-              )}</For>
-            </div>
-          </Show>
-        </div>
-        <div class="sirah-navi">
-          <button class={`btn ${hal() ? '' : 'invisible'}`} onClick={() => pindah(hal() - 1)}>{t('Kembali')}</button>
-          <button class="btn btn-primary flex-1" disabled={diTebak() && pilihan() == null} onClick={lanjut}>{tulisan()}</button>
-        </div>
+        <Show when={!tersegel()} fallback={
+          <>
+            <Tersegel surat={surat} />
+            <div class="sirah-navi"><button class="btn btn-primary flex-1" onClick={() => pergi(peta)}>{t('Kembali ke peta')}</button></div>
+          </>
+        }>
+          <div><p class="font-bold opacity-70">{surat.nama}</p><h2 class="text-3xl text-primary">{surat.judul}</h2><Show when={keterangan()}><p class="mt-1 text-sm opacity-80" data-waktu>{keterangan().teks}</p></Show></div>
+          <div class="sirah-garis" role="img" aria-label={t('Halaman {hal} dari {jumlah}', { hal: hal() + 1, jumlah: jumlah() })}><For each={Array.from({ length: jumlah() }, (_, i) => i)}>{(i) => <i class={i <= hal() ? 'ya' : ''} />}</For></div>
+          <div class="min-h-56 space-y-4" aria-live="polite">
+            <Show when={hal() === 0 && tebakLalu() != null}>
+              <div class={`rounded-box p-3 ${tepat() ? 'bg-success text-white' : 'bg-secondary text-secondary-content'}`} data-hasil-tebakan><b class="block">{tepat() ? t('Tebakanmu tepat.') : t('Ternyata bukan itu.')}</b>{sebelum.tebak.jawab}</div>
+            </Show>
+            <Show when={diTebak()} fallback={<Show when={surat.adegan[hal()]} keyed>{(a) => <Adegan a={a} kisah={surat.id} no={hal() + 1} buka={setOrang} bukaAyat={setLembar} />}</Show>}>
+              <div class="grid gap-2">
+                <h2 class="text-xl">{surat.tebak.tanya}</h2>
+                <For each={surat.tebak.pilihan}>{(o, i) => (
+                  <button type="button" class={`btn pilihan h-auto min-h-14 w-full justify-start text-start ${pilihan() === i() ? 'pilihan-aktif' : ''}`} aria-pressed={pilihan() === i()} onClick={() => simpanTebakan(surat.id, i())}>{o}</button>
+                )}</For>
+              </div>
+            </Show>
+          </div>
+          <div class="sirah-navi">
+            <button class={`btn ${hal() ? '' : 'invisible'}`} onClick={() => pindah(hal() - 1)}>{t('Kembali')}</button>
+            <button class="btn btn-primary flex-1" disabled={diTebak() && pilihan() == null} onClick={lanjut}>{tulisan()}</button>
+          </div>
+        </Show>
       </article>
+      <Show when={orang()} keyed>{(o) => <KartuOrang orang={o} kisah={surat.id} tutup={() => setOrang(null)} />}</Show>
+      <Show when={lembar()} keyed>{(ayat) => <LembarAyat ayat={ayat} asal={{ id, no, hal: hal() + 1 }} tutup={() => setLembar(null)} />}</Show>
     </Show>
   )
 }

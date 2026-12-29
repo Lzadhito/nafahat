@@ -1,0 +1,487 @@
+{
+ "perjalanan": 16,
+ "surat": [
+  {
+   "id": "khandaq-1",
+   "nama": "Menggali parit",
+   "ar": "حفر الخندق",
+   "judul": "Sepuluh ribu menuju Madinah",
+   "gambar": "parit",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Dua puluh tokoh Yahudi mendatangi Quraisy dan Ghathafan, mengajak mereka menyerang Madinah bersama. Terkumpullah sepuluh ribu orang. Mereka disebut al-Ahzab, pasukan gabungan.",
+     "hlm": 275
+    },
+    {
+     "jenis": "d",
+     "teks": "Kaum Muslimin menggali parit di sisi Madinah yang terbuka. Menurut kisah yang terkenal, Salman Al-Farisi yang mengusulkannya.",
+     "hlm": 277,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 162,
+       "page": 161
+      }
+     ],
+     "catatan": "Penggalian parit itu sahih. Tetapi menurut Al-Ausyan, usulan Salman tidak punya sanad yang kuat."
+    },
+    {
+     "jenis": "s",
+     "teks": "Pagi itu dingin, dan mereka lapar. Melihat mereka, Nabi ﷺ berdoa:",
+     "hlm": 277,
+     "hadis": 4099,
+     "sabda": "“Ya Allah, kehidupan yang sebenarnya adalah kehidupan akhirat. Ampunilah kaum Anshar dan Muhajirin.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau ikut mengangkut tanah sampai debu menutupi perutnya, sambil melantunkan: “Tanpa Engkau, ya Allah, kami tidak mendapat petunjuk, tidak bersedekah, dan tidak shalat.”",
+     "hlm": 278,
+     "hadis": 2837
+    }
+   ],
+   "tebak": {
+    "tanya": "Sudah tiga hari mereka tidak makan. Jabir hanya punya satu sha’ gandum dan seekor anak kambing. Untuk berapa orang?",
+    "pilihan": [
+     "Beberapa orang saja",
+     "Seratus orang",
+     "Sekitar seribu orang"
+    ],
+    "benar": 2,
+    "jawab": "Jabir mengundang beberapa orang. Nabi ﷺ mengajak semua penggali parit."
+   },
+   "bawa": "Pemimpin mereka ikut mengangkut tanah.",
+   "pelajaran": {
+    "teks": "Pemimpin yang mengajak kepada kebaikan hendaknya menjadi yang pertama melakukannya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 231,
+      "page": 226
+     }
+    ]
+   }
+  },
+  {
+   "id": "khandaq-2",
+   "nama": "Batu besar dan hidangan Jabir",
+   "ar": "طعام جابر",
+   "judul": "Sedikit yang mencukupi seribu orang",
+   "gambar": "parit",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Sebongkah batu keras menghalangi parit. Nabi ﷺ turun, dengan batu terikat di perutnya karena lapar. Beliau memukulnya, dan batu itu hancur seperti pasir.",
+     "hlm": 278,
+     "sampai": 279,
+     "hadis": 4101
+    },
+    {
+     "jenis": "s",
+     "teks": "Jabir pulang dan bertanya kepada istrinya, “Kamu punya sesuatu? Aku melihat Nabi ﷺ sangat lapar.” Mereka memasak satu sha’ gandum dan seekor anak kambing.",
+     "hlm": 278,
+     "hadis": 4102
+    },
+    {
+     "jenis": "s",
+     "teks": "Dengan berbisik ia mengundang beliau dan beberapa orang saja. Beliau berseru, “Wahai para penggali parit, Jabir sudah menyiapkan hidangan. Mari!”",
+     "hlm": 278,
+     "hadis": 4102
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau mendoakan berkah pada adonan dan periuk itu. Mereka yang seribu orang makan sampai kenyang, dan periuknya masih mendidih penuh.",
+     "hlm": 278,
+     "hadis": 4102
+    },
+    {
+     "jenis": "k",
+     "teks": "Diriwayatkan juga bahwa pada tiap pukulan ke batu itu beliau mengabarkan kemenangan yang akan datang: Syam, Persia, lalu Yaman.",
+     "hlm": 279
+    }
+   ],
+   "tebak": {
+    "tanya": "Melihat pasukan gabungan yang begitu besar, apa kata orang-orang beriman?",
+    "pilihan": [
+     "“Kita pasti kalah”",
+     "“Inilah yang dijanjikan Allah dan Rasul-Nya”",
+     "“Mari pulang ke rumah”"
+    ],
+    "benar": 1,
+    "jawab": "Ujian itu justru menambah iman mereka. Yang minta pulang adalah orang munafik."
+   },
+   "bawa": "Lapar bersama, lalu kenyang bersama.",
+   "pelajaran": {
+    "teks": "Yakinlah kepada pertolongan Allah, juga saat keadaan paling sulit.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 232,
+      "page": 227
+     }
+    ]
+   }
+  },
+  {
+   "id": "khandaq-3",
+   "nama": "Pengepungan",
+   "ar": "الحصار",
+   "judul": "Hati sampai ke tenggorokan",
+   "gambar": "parit",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Tiga ribu Muslim bertahan dengan Gunung Sal’ di belakang mereka dan parit di depan. Pasukan gabungan terkejut. Mereka belum pernah melihat siasat seperti itu.",
+     "hlm": 280
+    },
+    {
+     "jenis": "q",
+     "teks": "Orang beriman yang melihat pasukan itu berkata:",
+     "hlm": 279,
+     "ayat": {
+      "ar": "وَلَمَّا رَءَا ٱلۡمُؤۡمِنُونَ ٱلۡأَحۡزَابَ قَالُواْ هَٰذَا مَا وَعَدَنَا ٱللَّهُ وَرَسُولُهُۥ وَصَدَقَ ٱللَّهُ وَرَسُولُهُۥۚ وَمَا زَادَهُمۡ إِلَّآ إِيمَٰنٗا وَتَسۡلِيمٗا",
+      "arti": "“Dan ketika orang-orang mukmin melihat golongan-golongan (yang bersekutu) itu, mereka berkata, \"Inilah yang dijanjikan Allah dan Rasul-Nya kepada kita.\" Dan benarlah Allah dan Rasul-Nya. Dan yang demikian itu menambah keimanan dan keislaman mereka.”",
+      "surah": 33,
+      "ayat": 22,
+      "nama": "Al-Ahzab"
+     }
+    },
+    {
+     "jenis": "q",
+     "teks": "Orang munafik berkata sebaliknya:",
+     "hlm": 279,
+     "sampai": 280,
+     "ayat": {
+      "ar": "وَإِذۡ يَقُولُ ٱلۡمُنَٰفِقُونَ وَٱلَّذِينَ فِي قُلُوبِهِم مَّرَضٞ مَّا وَعَدَنَا ٱللَّهُ وَرَسُولُهُۥٓ إِلَّا غُرُورٗا",
+      "arti": "“Dan (ingatlah) ketika orang-orang munafik dan orang-orang yang hatinya berpenyakit berkata, \"Yang dijanjikan Allah dan Rasul-Nya kepada kami hanya tipu daya belaka.\"”",
+      "surah": 33,
+      "ayat": 12,
+      "nama": "Al-Ahzab"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Serangan begitu gencar sampai mereka terlewat shalat Ashar. Setelah matahari terbenam, Nabi ﷺ berwudhu, shalat Ashar, lalu Maghrib.",
+     "hlm": 282,
+     "hadis": 4112
+    },
+    {
+     "jenis": "s",
+     "teks": "Sa’d bin Mu’adz terkena panah di lengannya. Nabi ﷺ mendirikan kemah untuknya di dalam masjid agar bisa menjenguknya dari dekat.",
+     "hlm": 282,
+     "hadis": 4122
+    }
+   ],
+   "tebak": {
+    "tanya": "Di belakang mereka ada Bani Quraizhah, yang terikat perjanjian. Apa yang mereka lakukan?",
+    "pilihan": [
+     "Membantu kaum Muslimin",
+     "Tetap netral",
+     "Memutus perjanjian"
+    ],
+    "benar": 2,
+    "jawab": "Mereka memihak musuh saat kota sedang dikepung."
+   },
+   "bawa": "Pasukan yang sama. Ada yang bertambah iman, ada yang bertambah ragu.",
+   "pelajaran": {
+    "teks": "Shalat wajib yang terlewat karena uzur harus diganti, seperti yang dilakukan Nabi ﷺ.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 232,
+      "page": 227
+     }
+    ]
+   }
+  },
+  {
+   "id": "khandaq-4",
+   "nama": "Pengkhianatan dari belakang",
+   "ar": "نقض العهد",
+   "judul": "Musuh dari dua arah",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Huyay bin Akhthab, pemimpin Bani Nadhir yang terusir, membujuk Ka’b bin Asad, pemimpin Bani Quraizhah. Mula-mula Ka’b menolak, lalu ia memutus perjanjian.",
+     "hlm": 282,
+     "sampai": 283
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ bertanya, “Siapa yang mau mencari kabar tentang mereka?” Az-Zubair menjawab, “Aku.” Tiga kali beliau bertanya, tiga kali ia yang menjawab.",
+     "hlm": 284,
+     "hadis": 4113,
+     "sabda": "“Setiap nabi punya penolong setia, dan penolong setiaku adalah Az-Zubair.”"
+    },
+    {
+     "jenis": "q",
+     "teks": "Al-Quran menggambarkan saat itu:",
+     "hlm": 284,
+     "sampai": 285,
+     "ayat": {
+      "ar": "إِذۡ جَآءُوكُم مِّن فَوۡقِكُمۡ وَمِنۡ أَسۡفَلَ مِنكُمۡ وَإِذۡ زَاغَتِ ٱلۡأَبۡصَٰرُ وَبَلَغَتِ ٱلۡقُلُوبُ ٱلۡحَنَاجِرَ وَتَظُنُّونَ بِٱللَّهِ ٱلظُّنُونَا۠",
+      "arti": "“(Yaitu) ketika mereka datang kepadamu dari atas dan dari bawahmu, dan ketika penglihatan(mu) terpana dan hatimu menyesak sampai ke tenggorokan dan kamu berprasangka yang bukan-bukan terhadap Allah.”",
+      "surah": 33,
+      "ayat": 10,
+      "nama": "Al-Ahzab"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ berdoa:",
+     "hlm": 286,
+     "hadis": 4115,
+     "sabda": "“Ya Allah, yang menurunkan Kitab dan yang cepat perhitungan-Nya, kalahkanlah pasukan gabungan itu. Kalahkan dan guncangkan mereka.”"
+    }
+   ],
+   "tebak": {
+    "tanya": "Dengan apa Allah mengusir pasukan gabungan itu?",
+    "pilihan": [
+     "Angin dan tentara yang tidak terlihat",
+     "Banjir besar",
+     "Pasukan bantuan dari Yaman"
+    ],
+    "benar": 0,
+    "jawab": "Angin kencang memporak-porandakan kemah mereka."
+   },
+   "bawa": "Saat semua arah tertutup, arah ke atas tetap terbuka.",
+   "pelajaran": {
+    "teks": "Pertolongan datang dengan doa yang sungguh-sungguh, disertai usaha semampunya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 232,
+      "page": 227
+     }
+    ]
+   }
+  },
+  {
+   "id": "khandaq-5",
+   "nama": "Malam yang dingin",
+   "ar": "ليلة الأحزاب",
+   "judul": "Hudzaifah masuk ke perkemahan musuh",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "q",
+     "teks": "Allah mengirim pertolongan yang tidak mereka duga:",
+     "hlm": 286,
+     "ayat": {
+      "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ نِعۡمَةَ ٱللَّهِ عَلَيۡكُمۡ إِذۡ جَآءَتۡكُمۡ جُنُودٞ فَأَرۡسَلۡنَا عَلَيۡهِمۡ رِيحٗا وَجُنُودٗا لَّمۡ تَرَوۡهَاۚ وَكَانَ ٱللَّهُ بِمَا تَعۡمَلُونَ بَصِيرًا",
+      "arti": "“Wahai orang-orang yang beriman! Ingatlah akan nikmat Allah (yang telah dikaruniakan) kepadamu ketika bala tentara datang kepadamu, lalu Kami kirimkan kepada mereka angin topan dan bala tentara yang tidak dapat terlihat olehmu. Allah Maha Melihat apa yang kamu kerjakan.”",
+      "surah": 33,
+      "ayat": 9,
+      "nama": "Al-Ahzab"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Malam itu dingin dan berangin kencang. “Siapa yang mau membawakan kabar musuh kepadaku? Allah akan menjadikannya bersamaku pada hari Kiamat.” Tiga kali beliau bertanya, dan semua diam.",
+     "hlm": 286,
+     "muslim": "1788"
+    },
+    {
+     "jenis": "s",
+     "teks": "“Bangunlah, Hudzaifah.” Ia berangkat dan merasa hangat seperti di pemandian. Ia melihat Abu Sufyan menghangatkan punggung di dekat api, tetapi tidak memanahnya, karena ia dipesan agar tidak memancing mereka.",
+     "hlm": 286,
+     "muslim": "1788"
+    },
+    {
+     "jenis": "s",
+     "teks": "Setelah melapor, ia kembali kedinginan. Nabi ﷺ menyelimutinya, dan ia tidur sampai pagi. “Bangunlah, wahai tukang tidur.”",
+     "hlm": 286,
+     "muslim": "1788"
+    },
+    {
+     "jenis": "s",
+     "teks": "Pasukan gabungan pulang tanpa hasil. Nabi ﷺ bersabda:",
+     "hlm": 287,
+     "hadis": 4110,
+     "sabda": "“Sekarang kitalah yang akan mendatangi mereka, dan mereka tidak akan menyerang kita lagi.”"
+    }
+   ],
+   "tebak": {
+    "tanya": "Nabi ﷺ baru saja meletakkan senjata dan mandi. Siapa yang datang?",
+    "pilihan": [
+     "Utusan Quraisy",
+     "Jibril",
+     "Abu Sufyan"
+    ],
+    "benar": 1,
+    "jawab": "Jibril menyuruh beliau berangkat menuju Bani Quraizhah."
+   },
+   "bawa": "Kewajiban yang berat terasa ringan ketika dijalankan.",
+   "pelajaran": {
+    "teks": "Jalankan perintah persis seperti yang dipesankan, tidak lebih dan tidak kurang.",
+    "muslim": [
+     "1788"
+    ]
+   }
+  },
+  {
+   "id": "khandaq-6",
+   "nama": "Bani Quraizhah",
+   "ar": "بنو قريظة",
+   "judul": "Shalat Ashar di tengah jalan",
+   "gambar": "hisn",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Jibril datang dan berkata, “Engkau sudah meletakkan senjata? Demi Allah, kami belum. Berangkatlah.” Ia menunjuk ke arah Bani Quraizhah.",
+     "hlm": 287,
+     "hadis": 4117
+    },
+    {
+     "jenis": "s",
+     "teks": "“Jangan ada yang shalat Ashar kecuali di Bani Quraizhah.” Di jalan waktu Ashar tiba. Sebagian shalat di jalan, sebagian menunggu sampai tiba. Nabi ﷺ tidak menyalahkan siapa pun.",
+     "hlm": 288,
+     "hadis": 4119
+    },
+    {
+     "jenis": "s",
+     "teks": "Bani Quraizhah menyerah dan menerima keputusan Sa’d bin Mu’adz, sekutu lama mereka. Ia memutuskan: para lelaki yang berperang dihukum mati, para perempuan dan anak ditawan.",
+     "hlm": 289,
+     "sampai": 290,
+     "hadis": 4122
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ berkata kepadanya, “Engkau memutuskan dengan hukum Allah.” Hukuman itu karena pengkhianatan mereka saat seluruh kota terancam.",
+     "hlm": 290,
+     "muslim": "1769"
+    },
+    {
+     "jenis": "s",
+     "teks": "Athiyyah Al-Qurazhi masih kecil saat itu, sehingga ia dibiarkan hidup. Ia lalu masuk Islam dan menceritakan kisah ini.",
+     "hlm": 291,
+     "sunan": {
+      "id": "abudawud",
+      "no": "4404",
+      "nilai": "sahih"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Sa’d bin Mu’adz berdoa dengan lukanya. Apa yang terjadi setelah Bani Quraizhah?",
+    "pilihan": [
+     "Lukanya terbuka dan ia wafat",
+     "Ia sembuh total",
+     "Ia pindah ke Syam"
+    ],
+    "benar": 0,
+    "jawab": "Allah mengabulkan doanya, dan ia wafat sebagai syahid."
+   },
+   "bawa": "Dua kelompok berbeda pendapat dan sama-sama ingin taat. Keduanya tidak dicela.",
+   "pelajaran": {
+    "teks": "Berbeda pendapat dalam memahami dalil bukan alasan untuk saling mencela.",
+    "hadis": [
+     4119
+    ]
+   }
+  },
+  {
+   "id": "khandaq-7",
+   "nama": "Wafatnya Sa’d bin Mu’adz",
+   "ar": "سعد بن معاذ",
+   "judul": "’Arsy bergetar",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Sa’d berdoa, “Ya Allah, kalau masih ada perang dengan Quraisy, panjangkan umurku. Kalau perang itu sudah selesai, bukalah lukaku ini dan jadikan ia sebab kematianku.”",
+     "hlm": 282,
+     "sampai": 292,
+     "hadis": 4122
+    },
+    {
+     "jenis": "s",
+     "teks": "Malam itu lukanya terbuka. Orang-orang di kemah sebelah terkejut melihat darah mengalir ke arah mereka. Sa’d wafat karenanya.",
+     "hlm": 292,
+     "hadis": 4122
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ bersabda:",
+     "hlm": 292,
+     "hadis": 3803,
+     "sabda": "“’Arsy bergetar karena wafatnya Sa’d bin Mu’adz.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Orang munafik berkata, “Alangkah ringan jenazahnya.” Nabi ﷺ menjawab, “Para malaikat ikut mengusungnya.”",
+     "hlm": 292,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": "3849",
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Kelak Nabi ﷺ mendapat hadiah kain sutra, dan orang-orang mengagumi halusnya. “Saputangan Sa’d bin Mu’adz di surga lebih baik dan lebih halus.”",
+     "hlm": 292,
+     "hadis": 3802
+    }
+   ],
+   "tebak": {
+    "tanya": "Seorang pemimpin kabilah ditangkap dan diikat di tiang masjid. Apa yang Nabi ﷺ lakukan setelah tiga hari?",
+    "pilihan": [
+     "Meminta tebusan besar",
+     "Mengirimnya ke Makkah",
+     "Melepaskannya begitu saja"
+    ],
+    "benar": 2,
+    "jawab": "Beliau melepaskannya tanpa syarat, dan hatinya berubah."
+   },
+   "bawa": "Hanya beberapa tahun memeluk Islam, dan ’Arsy bergetar karenanya.",
+   "pelajaran": {
+    "teks": "Mintalah hidup dan mati yang baik kepada Allah, seperti doa Sa’d.",
+    "hadis": [
+     4122
+    ]
+   }
+  },
+  {
+   "id": "khandaq-8",
+   "nama": "Tsumamah dan ikan raksasa",
+   "ar": "ثمامة بن أثال",
+   "judul": "Tawanan yang dilepas",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Tsumamah bin Utsal, pemimpin Bani Hanifah, diikat di tiang masjid. “Kalau engkau melepaskanku, engkau berbuat baik kepada orang yang tahu berterima kasih.” Tiga hari berturut-turut Nabi ﷺ menyapanya.",
+     "hlm": 295,
+     "hadis": 4372
+    },
+    {
+     "jenis": "s",
+     "teks": "“Lepaskan Tsumamah.” Ia pergi mandi, kembali, dan bersyahadat. “Dulu tidak ada wajah yang lebih kubenci daripada wajahmu. Sekarang wajahmu yang paling kucintai.”",
+     "hlm": 295,
+     "hadis": 4372
+    },
+    {
+     "jenis": "s",
+     "teks": "Dalam perjalanan lain, 300 orang dipimpin Abu Ubaidah kehabisan bekal di tepi laut, sampai memakan daun. Lalu laut melemparkan seekor ikan besar, dan mereka makan darinya selama setengah bulan.",
+     "hlm": 297,
+     "hadis": 4361
+    },
+    {
+     "jenis": "s",
+     "teks": "Tulang rusuknya ditegakkan, dan seekor unta bisa lewat di bawahnya.",
+     "hlm": 297,
+     "hadis": 4361
+    }
+   ],
+   "bawa": "Kelembutan membuka hati yang tidak bisa dibuka dengan pedang.",
+   "pelajaran": {
+    "teks": "Perlakukan orang dengan baik. Kebaikan bisa mengubah benci menjadi cinta.",
+    "hadis": [
+     4372
+    ]
+   }
+  }
+ ]
+}

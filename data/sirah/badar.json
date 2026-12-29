@@ -1,0 +1,622 @@
+{
+ "perjalanan": 12,
+ "surat": [
+  {
+   "id": "badar-1",
+   "nama": "Izin berperang",
+   "ar": "الإذن",
+   "judul": "Diancam, lalu diizinkan",
+   "gambar": "surat",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Quraisy menulis surat kepada Ibnu Ubay di Madinah: perangi orang yang kalian lindungi itu atau usir dia, atau kami datang menyerang kalian semua.",
+     "hlm": 175,
+     "sunan": {
+      "id": "abudawud",
+      "no": 3004,
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Suatu malam Nabi ﷺ sulit tidur. “Seandainya ada orang saleh yang menjagaku malam ini.” Terdengar bunyi senjata. Sa’d bin Abi Waqqash datang untuk berjaga, dan beliau pun tidur.",
+     "hlm": 176,
+     "hadis": 2885
+    },
+    {
+     "jenis": "q",
+     "teks": "Bertahun-tahun mereka diminta bersabar dan menahan tangan. Sekarang turun izin:",
+     "hlm": 177,
+     "ayat": {
+      "ar": "أُذِنَ لِلَّذِينَ يُقَٰتَلُونَ بِأَنَّهُمۡ ظُلِمُواْۚ وَإِنَّ ٱللَّهَ عَلَىٰ نَصۡرِهِمۡ لَقَدِيرٌ",
+      "arti": "“Diizinkan (berperang) bagi orang-orang yang diperangi, karena sesungguhnya mereka dizalimi. Dan sungguh, Allah Mahakuasa menolong mereka,”",
+      "surah": 22,
+      "ayat": 39,
+      "nama": "Al-Hajj"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Quraisy menguasai harta yang ditinggalkan kaum Muhajirin di Makkah. Kaum Muslimin mulai mengirim pasukan kecil untuk mengawasi jalur dagang Quraisy ke Syam.",
+     "hlm": 177,
+     "sampai": 178
+    },
+    {
+     "jenis": "s",
+     "teks": "Pada bulan-bulan itu juga kiblat berpindah dari Baitul Maqdis ke Ka’bah. Orang yang sedang rukuk di masjid lain langsung berputar begitu mendengar kabarnya.",
+     "hlm": 183,
+     "hadis": 4486
+    }
+   ],
+   "tebak": {
+    "tanya": "Kabar datang: kafilah besar Quraisy sedang pulang. Siapa pemimpinnya?",
+    "pilihan": [
+     "Abu Jahl",
+     "Umayyah bin Khalaf",
+     "Abu Sufyan"
+    ],
+    "benar": 2,
+    "jawab": "Pemimpinnya Abu Sufyan, dengan seribu unta bermuatan."
+   },
+   "bawa": "Izin berperang turun kepada orang yang dizalimi, setelah kesabaran yang panjang.",
+   "pelajaran": {
+    "teks": "Para sahabat segera menjalankan perintah: mereka berputar ke kiblat baru di tengah salat.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 183,
+      "page": 179
+     }
+    ]
+   }
+  },
+  {
+   "id": "badar-2",
+   "nama": "Kafilah Abu Sufyan",
+   "ar": "العير",
+   "judul": "Kafilah dari Syam",
+   "gambar": "pasar",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Kafilah dagang Quraisy pulang dari Syam: seribu unta bermuatan, dijaga hanya sekitar 40 orang. Pemimpinnya Abu Sufyan.",
+     "hlm": 184
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ mengirim seorang pengintai. Setelah kabarnya datang, beliau mengajak yang kendaraannya sudah siap saja, tanpa menunggu yang lain.",
+     "hlm": 184,
+     "muslim": "1901"
+    },
+    {
+     "jenis": "s",
+     "teks": "Yang tidak ikut pun tidak dicela, karena tujuannya kafilah itu, bukan perang. Allah yang mempertemukan mereka dengan musuh tanpa janji sebelumnya.",
+     "hlm": 184,
+     "hadis": 3951
+    },
+    {
+     "jenis": "s",
+     "teks": "Jumlah mereka tiga ratus sepuluh orang lebih sedikit, sama dengan pasukan Thalut yang menyeberangi sungai bersamanya.",
+     "hlm": 184,
+     "hadis": 3957
+    },
+    {
+     "jenis": "k",
+     "teks": "Kuda mereka hanya dua, dan untanya tujuh puluh. Satu unta dinaiki bergantian. Nabi ﷺ bergiliran dengan Ali dan Martsad.",
+     "hlm": 184,
+     "sampai": 185
+    }
+   ],
+   "tebak": {
+    "tanya": "Abu Sufyan mendengar kafilahnya diincar. Apa yang ia lakukan?",
+    "pilihan": [
+     "Kembali ke Syam",
+     "Mengirim utusan minta tolong ke Makkah",
+     "Menyerahkan kafilahnya"
+    ],
+    "benar": 1,
+    "jawab": "Abu Sufyan mengupah seorang utusan untuk memanggil bantuan dari Makkah."
+   },
+   "bawa": "Mereka berangkat untuk sebuah kafilah. Allah menyiapkan sesuatu yang lain.",
+   "pelajaran": {
+    "teks": "Mereka dijanjikan salah satu dari dua, dan ingin yang mudah. Allah memilihkan yang lebih baik.",
+    "hadis": [
+     3951
+    ]
+   }
+  },
+  {
+   "id": "badar-3",
+   "nama": "Quraisy berangkat",
+   "ar": "النفير",
+   "judul": "Seribu orang dari Makkah",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Dhamdham sampai di Makkah dengan baju yang dikoyak. Ia berteriak dari atas untanya, “Harta kalian! Tolong! Tolong!”",
+     "hlm": 185,
+     "sampai": 186
+    },
+    {
+     "jenis": "s",
+     "teks": "Umayyah bin Khalaf enggan ikut. Sa’d bin Mu’adz pernah memberitahunya sabda Nabi ﷺ bahwa ia akan terbunuh, dan kabar itu membuatnya sangat takut.",
+     "hlm": 186,
+     "hadis": 3950
+    },
+    {
+     "jenis": "s",
+     "teks": "Abu Jahl terus mendesaknya. Akhirnya Umayyah ikut, dengan niat pulang di tengah jalan. Ia tidak pernah pulang.",
+     "hlm": 186,
+     "hadis": 3950
+    },
+    {
+     "jenis": "k",
+     "teks": "Abu Sufyan membelokkan kafilahnya ke tepi laut dan selamat. Ia menulis kepada Quraisy: harta kalian selamat, pulanglah.",
+     "hlm": 187
+    },
+    {
+     "jenis": "k",
+     "teks": "Abu Jahl menolak. “Kita tidak pulang sebelum sampai di Badar, makan, minum, dan bernyanyi tiga hari, supaya orang Arab terus takut kepada kita.” Bani Zuhrah memilih pulang.",
+     "hlm": 187
+    },
+    {
+     "jenis": "q",
+     "teks": "Al-Quran menggambarkan cara mereka berangkat:",
+     "hlm": 186,
+     "ayat": {
+      "ar": "وَلَا تَكُونُواْ كَٱلَّذِينَ خَرَجُواْ مِن دِيَٰرِهِم بَطَرٗا وَرِئَآءَ ٱلنَّاسِ وَيَصُدُّونَ عَن سَبِيلِ ٱللَّهِۚ وَٱللَّهُ بِمَا يَعۡمَلُونَ مُحِيطٞ",
+      "arti": "“Dan janganlah kamu seperti orang-orang yang keluar dari kampung halamannya dengan rasa angkuh dan ingin dipuji orang (ria) serta menghalang-halangi (orang) dari jalan Allah. Allah meliputi segala yang mereka kerjakan.”",
+      "surah": 8,
+      "ayat": 47,
+      "nama": "Al-Anfal"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Tujuan pertama sudah lolos, dan seribu orang bersenjata mendekat. Apa yang Nabi ﷺ lakukan?",
+    "pilihan": [
+     "Pulang ke Madinah malam itu juga",
+     "Memutuskan sendiri tanpa bertanya",
+     "Bermusyawarah dengan para sahabatnya"
+    ],
+    "benar": 2,
+    "jawab": "Beliau bermusyawarah, dan sengaja menunggu suara kaum Anshar."
+   },
+   "bawa": "Kafilahnya sudah selamat. Kesombongan yang membawa mereka ke Badar.",
+   "pelajaran": {
+    "teks": "Kesombongan dan ingin dilihat orang membawa Quraisy ke kekalahannya sendiri.",
+    "rujukan": [
+     {
+      "buku": 9820,
+      "hlm": 186,
+      "page": 183
+     }
+    ]
+   }
+  },
+  {
+   "id": "badar-4",
+   "nama": "Musyawarah",
+   "ar": "الشورى",
+   "judul": "“Katakan pendapat kalian”",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "q",
+     "teks": "Sebagian kaum Mukminin berat menghadapi pasukan itu. Allah sudah menjanjikan salah satu: kafilah, atau kemenangan atas pasukan.",
+     "hlm": 188,
+     "ayat": {
+      "ar": "وَإِذۡ يَعِدُكُمُ ٱللَّهُ إِحۡدَى ٱلطَّآئِفَتَيۡنِ أَنَّهَا لَكُمۡ وَتَوَدُّونَ أَنَّ غَيۡرَ ذَاتِ ٱلشَّوۡكَةِ تَكُونُ لَكُمۡ وَيُرِيدُ ٱللَّهُ أَن يُحِقَّ ٱلۡحَقَّ بِكَلِمَٰتِهِۦ وَيَقۡطَعَ دَابِرَ ٱلۡكَٰفِرِينَ",
+      "arti": "“Dan (ingatlah) ketika Allah menjanjikan kepadamu bahwa salah satu dari dua golongan (yang kamu hadapi) adalah untukmu, sedang kamu menginginkan bahwa yang tidak mempunyai kekuatan senjatalah untukmu. Tetapi Allah hendak membenarkan yang benar dengan ayat-ayat-Nya dan memusnahkan orang-orang kafir sampai ke akar-akarnya,”",
+      "surah": 8,
+      "ayat": 7,
+      "nama": "Al-Anfal"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Al-Miqdad berkata, “Kami tidak akan berkata seperti kaum Musa: pergilah engkau bersama Tuhanmu dan berperanglah. Kami akan berperang di kanan, kiri, depan, dan belakangmu.” Wajah Nabi ﷺ berseri.",
+     "hlm": 188,
+     "hadis": 3952
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau masih meminta pendapat. Janji Aqabah dulu hanya untuk menjaga beliau di Madinah, jadi beliau ingin mendengar kaum Anshar.",
+     "hlm": 188,
+     "sampai": 189
+    },
+    {
+     "jenis": "s",
+     "teks": "Pemimpin Anshar berdiri. “Engkau menghendaki kami, wahai Rasulullah? Seandainya engkau menyuruh kami memacu kendaraan ke laut, kami lakukan.”",
+     "hlm": 189,
+     "muslim": "1779",
+     "catatan": "Dalam riwayat Muslim yang bicara adalah Sa’d bin Ubadah. Dalam kitab sirah, Sa’d bin Mu’adz."
+    },
+    {
+     "jenis": "s",
+     "teks": "Pasukan berangkat ke Badar. Di sana beliau menunjuk tanah dengan tangannya, “Di sini si fulan akan jatuh, dan di sini si fulan.” Tidak satu pun meleset.",
+     "hlm": 192,
+     "muslim": "1779"
+    }
+   ],
+   "tebak": {
+    "tanya": "Para sahabat menangkap pembawa air Quraisy. Bagaimana Nabi ﷺ memperkirakan jumlah musuh?",
+    "pilihan": [
+     "Dari jumlah unta yang mereka sembelih setiap hari",
+     "Dari panjang barisan tenda",
+     "Dari jumlah api unggun"
+    ],
+    "benar": 0,
+    "jawab": "Sembilan atau sepuluh unta sehari berarti sekitar 900 sampai 1.000 orang."
+   },
+   "bawa": "Beliau meminta pendapat sampai semua pihak bicara, lalu berangkat dengan hati yang bulat.",
+   "pelajaran": {
+    "teks": "Nabi ﷺ bermusyawarah dengan sahabatnya, untuk mendidik umat sesudahnya melakukan hal yang sama.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 204,
+      "page": 199
+     }
+    ]
+   }
+  },
+  {
+   "id": "badar-5",
+   "nama": "Malam di Badar",
+   "ar": "ليلة بدر",
+   "judul": "Hujan, kantuk, dan doa",
+   "gambar": "malam",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Pembawa air itu dipukul karena menjawab tidak tahu tentang Abu Sufyan. Selesai salat, Nabi ﷺ menegur, “Kalian memukulnya ketika ia jujur, dan membiarkannya ketika ia berdusta.”",
+     "hlm": 190,
+     "muslim": "1779"
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau bertanya berapa unta yang disembelih Quraisy setiap hari. “Sembilan, atau sepuluh.” Beliau berkata, “Mereka antara 900 dan 1.000 orang.”",
+     "hlm": 190
+    },
+    {
+     "jenis": "d",
+     "teks": "Kisah yang terkenal: Al-Hubab mengusulkan pindah ke sumur terdekat dengan musuh, lalu Nabi ﷺ setuju.",
+     "hlm": 191,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 110,
+       "page": 109
+      }
+     ],
+     "catatan": "Al-Albani menilai sanadnya lemah. Musyawarah beliau di Badar sendiri sahih dari riwayat lain."
+    },
+    {
+     "jenis": "q",
+     "teks": "Malam itu Allah menurunkan rasa kantuk yang menenangkan, dan hujan yang menguatkan pijakan mereka.",
+     "hlm": 191,
+     "sampai": 192,
+     "ayat": {
+      "ar": "إِذۡ يُغَشِّيكُمُ ٱلنُّعَاسَ أَمَنَةٗ مِّنۡهُ وَيُنَزِّلُ عَلَيۡكُم مِّنَ ٱلسَّمَآءِ مَآءٗ لِّيُطَهِّرَكُم بِهِۦ وَيُذۡهِبَ عَنكُمۡ رِجۡزَ ٱلشَّيۡطَٰنِ وَلِيَرۡبِطَ عَلَىٰ قُلُوبِكُمۡ وَيُثَبِّتَ بِهِ ٱلۡأَقۡدَامَ",
+      "arti": "“(Ingatlah), ketika Allah membuat kamu mengantuk untuk memberi ketentraman dari-Nya, dan Allah menurunkan air (hujan) dari langit kepadamu untuk menyucikan kamu dengan (hujan) itu dan menghilangkan gangguan-gangguan setan dari dirimu dan untuk menguatkan hatimu serta memperteguh telapak kakimu (teguh pendirian).”",
+      "surah": 8,
+      "ayat": 11,
+      "nama": "Al-Anfal"
+     }
+    },
+    {
+     "jenis": "k",
+     "teks": "Kaum Muslimin tidur nyenyak. Nabi ﷺ salat di dekat sebatang pohon sampai pagi. Malam itu malam Jumat, 17 Ramadhan tahun ke-2.",
+     "hlm": 192
+    }
+   ],
+   "tebak": {
+    "tanya": "Pagi datang. Bagaimana perang dimulai?",
+    "pilihan": [
+     "Hujan panah dari kedua pihak",
+     "Quraisy menantang duel tiga lawan tiga",
+     "Kaum Muslimin menyerang tenda musuh"
+    ],
+    "benar": 1,
+    "jawab": "Tiga tokoh Quraisy maju dan menantang duel."
+   },
+   "bawa": "Mereka tidur dalam ketenangan dari Allah, dan pemimpinnya berjaga dalam salat.",
+   "pelajaran": {
+    "teks": "Pada saat genting, berlindunglah kepada Allah dengan doa, sambil tetap menyiapkan usaha.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 204,
+      "page": 199
+     }
+    ]
+   }
+  },
+  {
+   "id": "badar-6",
+   "nama": "Duel dan doa",
+   "ar": "المبارزة",
+   "judul": "Selendang yang terjatuh",
+   "gambar": "medan",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Beliau merapikan barisan dan berpesan, “Kalau mereka sudah mendekat, panahlah, dan hematlah anak panah kalian.”",
+     "hlm": 195,
+     "hadis": 3984
+    },
+    {
+     "jenis": "s",
+     "teks": "Utbah maju bersama saudaranya Syaibah dan anaknya Al-Walid. Mereka menolak pemuda Anshar dan meminta kerabat sendiri. Nabi ﷺ berkata, “Bangkitlah, Hamzah. Bangkitlah, Ali. Bangkitlah, Ubaidah.”",
+     "hlm": 196,
+     "sunan": {
+      "id": "abudawud",
+      "no": 2665,
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Hamzah dan Ali mengalahkan lawan mereka. Ubaidah dan lawannya sama-sama terluka, lalu ia digendong kembali ke barisan.",
+     "hlm": 196,
+     "sunan": {
+      "id": "abudawud",
+      "no": 2665,
+      "nilai": "sahih"
+     },
+     "catatan": "Dalam Ar-Rahiq pasangan duelnya sedikit berbeda. Ubaidah wafat beberapa hari kemudian."
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ menghadap kiblat dan mengangkat tangan. “Ya Allah, penuhilah janji-Mu kepadaku. Kalau kelompok kecil ini binasa, Engkau tidak akan disembah di bumi.”",
+     "hlm": 197,
+     "muslim": "1763"
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau terus berdoa sampai selendangnya jatuh. Abu Bakar memasangnya kembali dan memeluk beliau dari belakang. “Cukup, wahai Nabi Allah. Dia pasti memenuhi janji-Nya.”",
+     "hlm": 197,
+     "muslim": "1763"
+    },
+    {
+     "jenis": "q",
+     "teks": "Jawabannya turun:",
+     "hlm": 197,
+     "ayat": {
+      "ar": "إِذۡ تَسۡتَغِيثُونَ رَبَّكُمۡ فَٱسۡتَجَابَ لَكُمۡ أَنِّي مُمِدُّكُم بِأَلۡفٖ مِّنَ ٱلۡمَلَٰٓئِكَةِ مُرۡدِفِينَ",
+      "arti": "“(Ingatlah), ketika kamu memohon pertolongan kepada tuhanmu, lalu diperkenankan-Nya bagimu, \"Sungguh, aku akan mendatangkan bala bantuan kepadamu dengan seribu malaikat yang datang berturut-turut.\"”",
+      "surah": 8,
+      "ayat": 9,
+      "nama": "Al-Anfal"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Siapa yang datang membantu?",
+    "pilihan": [
+     "Kabilah tetangga Madinah",
+     "Pasukan cadangan Anshar",
+     "Malaikat"
+    ],
+    "benar": 2,
+    "jawab": "Allah menolong dengan seribu malaikat yang datang berturut-turut."
+   },
+   "bawa": "Barisan sudah rapi dan panah sudah siap, tetapi beliau tetap meminta seperti orang yang tidak punya apa-apa.",
+   "pelajaran": {
+    "teks": "Kemenangan tidak hanya soal jumlah. Sabar, taat, dan bersatu termasuk syaratnya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 203,
+      "page": 198
+     }
+    ]
+   }
+  },
+  {
+   "id": "badar-7",
+   "nama": "Pertolongan",
+   "ar": "المدد",
+   "judul": "Hari pembeda",
+   "gambar": "langit",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ keluar dan bersabda, “Ini Jibril, memegang kepala kudanya, dengan perlengkapan perang.”",
+     "hlm": 197,
+     "hadis": 3995
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau membaca ayat, “Kelompok itu pasti akan dikalahkan, dan mereka akan mundur ke belakang.”",
+     "hlm": 197,
+     "hadis": 3953
+    },
+    {
+     "jenis": "s",
+     "teks": "Seorang sahabat mengejar musuh dan mendengar bunyi cambuk di atasnya, “Maju, Haizum!” Musuh itu sudah jatuh di depannya. Nabi ﷺ berkata, “Itu bantuan dari langit ketiga.”",
+     "hlm": 198,
+     "muslim": "1763"
+    },
+    {
+     "jenis": "q",
+     "teks": "Beliau melemparkan segenggam kerikil ke arah musuh, dan Allah menurunkan:",
+     "hlm": 197,
+     "ayat": {
+      "ar": "فَلَمۡ تَقۡتُلُوهُمۡ وَلَٰكِنَّ ٱللَّهَ قَتَلَهُمۡۚ وَمَا رَمَيۡتَ إِذۡ رَمَيۡتَ وَلَٰكِنَّ ٱللَّهَ رَمَىٰ وَلِيُبۡلِيَ ٱلۡمُؤۡمِنِينَ مِنۡهُ بَلَآءً حَسَنًاۚ إِنَّ ٱللَّهَ سَمِيعٌ عَلِيمٞ",
+      "arti": "“Maka (sebenarnya) bukan kamu yang membunuh mereka, melainkan Allah yang membunuh mereka, dan bukan engkau yang melempar ketika engkau melempar, tetapi Allah yang melempar. (Allah berbuat demikian untuk membinasakan mereka) dan untuk memberi kemenangan kepada orang-orang mukmin, dengan kemenangan yang baik. Sungguh, Allah Maha Mendengar, Maha Mengetahui.”",
+      "surah": 8,
+      "ayat": 17,
+      "nama": "Al-Anfal"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "“Bangkitlah menuju surga seluas langit dan bumi.” Umair bin Al-Humam sedang makan kurma. “Kalau aku menunggu kurma ini habis, itu hidup yang terlalu lama.” Ia melemparkannya, lalu maju sampai gugur.",
+     "hlm": 197,
+     "sampai": 198,
+     "muslim": "1901"
+    },
+    {
+     "jenis": "s",
+     "teks": "Haritsah yang masih muda juga gugur. Ibunya bertanya apakah ia di surga. Nabi ﷺ menjawab, “Surga itu banyak, dan anakmu di Firdaus yang tertinggi.”",
+     "hlm": 203,
+     "hadis": 3982
+    }
+   ],
+   "tebak": {
+    "tanya": "Dua pemuda Anshar mendekati Abdurrahman bin Auf dan berbisik. Siapa yang mereka cari?",
+    "pilihan": [
+     "Abu Jahl",
+     "Abu Sufyan",
+     "Abu Lahab"
+    ],
+    "benar": 0,
+    "jawab": "Mereka mencari Abu Jahl, karena mendengar ia mencaci Rasulullah ﷺ."
+   },
+   "bawa": "Mereka menyiapkan semua yang mereka mampu. Kemenangannya datang dari Allah.",
+   "pelajaran": {
+    "teks": "Umair memilih surga daripada menunggu kurmanya habis.",
+    "muslim": [
+     "1901"
+    ]
+   }
+  },
+  {
+   "id": "badar-8",
+   "nama": "Akhir Abu Jahl",
+   "ar": "القليب",
+   "judul": "Dua pemuda dan sebuah sumur",
+   "gambar": "sumur",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "“Paman, engkau kenal Abu Jahl?” tanya pemuda di kanan Abdurrahman bin Auf. Pemuda di kirinya membisikkan pertanyaan yang sama.",
+     "hlm": 199,
+     "sampai": 200,
+     "hadis": 3141
+    },
+    {
+     "jenis": "s",
+     "teks": "Begitu Abu Jahl terlihat, keduanya melesat dan menebasnya. Nabi ﷺ melihat pedang mereka dan berkata, “Kalian berdua yang membunuhnya.”",
+     "hlm": 200,
+     "hadis": 3141
+    },
+    {
+     "jenis": "s",
+     "teks": "Ibnu Mas’ud menemukannya di ujung napas. Masih dengan sombong, Abu Jahl berkata, “Adakah orang yang lebih hebat dari yang kalian bunuh ini?”",
+     "hlm": 200,
+     "hadis": 3962
+    },
+    {
+     "jenis": "s",
+     "teks": "Umayyah bin Khalaf ditawan Abdurrahman, kawan lamanya. Bilal, yang dulu ia siksa, melihatnya dan memanggil kaum Anshar. Umayyah pun terbunuh, seperti yang dulu ia takutkan.",
+     "hlm": 202,
+     "hadis": 2301
+    },
+    {
+     "jenis": "s",
+     "teks": "Pada hari ketiga, beliau berdiri di tepi sumur tempat para pemimpin Quraisy dikubur. Beliau memanggil nama mereka satu per satu. “Kami sudah mendapati janji Tuhan kami benar. Apakah kalian juga?”",
+     "hlm": 204,
+     "hadis": 3976
+    },
+    {
+     "jenis": "s",
+     "teks": "Umar bertanya, “Engkau bicara dengan jasad tanpa ruh?” Beliau menjawab, “Kalian tidak lebih mendengar ucapanku daripada mereka.”",
+     "hlm": 204,
+     "hadis": 3976
+    }
+   ],
+   "tebak": {
+    "tanya": "Tujuh puluh orang Quraisy ditawan. Apa yang terjadi pada mereka?",
+    "pilihan": [
+     "Semua dihukum mati",
+     "Sebagian besar dilepas dengan tebusan",
+     "Dijadikan budak di Madinah"
+    ],
+    "benar": 1,
+    "jawab": "Setelah bermusyawarah, Nabi ﷺ menerima tebusan."
+   },
+   "bawa": "Orang yang paling keras melawan Islam jatuh di tangan dua pemuda.",
+   "pelajaran": {
+    "teks": "Penghuni kubur mengalami kehidupan barzakh, dengan nikmat atau azab di dalamnya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 204,
+      "page": 199
+     }
+    ]
+   }
+  },
+  {
+   "id": "badar-9",
+   "nama": "Para tawanan",
+   "ar": "الأسرى",
+   "judul": "Roti untuk tawanan",
+   "gambar": "yatsrib",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Hari itu 70 orang Quraisy terbunuh dan 70 ditawan.",
+     "hlm": 203,
+     "muslim": "1763"
+    },
+    {
+     "jenis": "k",
+     "teks": "Nabi ﷺ berpesan agar tawanan diperlakukan dengan baik. Para sahabat makan kurma, dan memberikan rotinya kepada tawanan.",
+     "hlm": 208
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau bermusyawarah. Abu Bakar mengusulkan tebusan, semoga Allah memberi mereka hidayah. Umar mengusulkan hukuman mati. Beliau memilih pendapat Abu Bakar.",
+     "hlm": 208,
+     "muslim": "1763"
+    },
+    {
+     "jenis": "q",
+     "teks": "Keesokan harinya Umar mendapati beliau dan Abu Bakar menangis. Teguran dari Allah telah turun:",
+     "hlm": 208,
+     "ayat": {
+      "ar": "مَا كَانَ لِنَبِيٍّ أَن يَكُونَ لَهُۥٓ أَسۡرَىٰ حَتَّىٰ يُثۡخِنَ فِي ٱلۡأَرۡضِۚ تُرِيدُونَ عَرَضَ ٱلدُّنۡيَا وَٱللَّهُ يُرِيدُ ٱلۡأٓخِرَةَۗ وَٱللَّهُ عَزِيزٌ حَكِيمٞ",
+      "arti": "“Tidaklah pantas, bagi seorang Nabi mempunyai tawanan sebelum dia dapat melumpuhkan musuhnya di bumi. Kamu menghendaki harta benda duniawi sedangkan Allah menghendaki (pahala) akhirat (untukmu). Allah Mahaperkasa, Mahabijaksana.”",
+      "surah": 8,
+      "ayat": 67,
+      "nama": "Al-Anfal"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Zainab, putri beliau, mengirim kalung untuk menebus suaminya. Kalung itu dulu milik Khadijah. Beliau sangat terharu, lalu bertanya apakah mereka rela mengembalikannya. Mereka rela.",
+     "hlm": 209,
+     "sunan": {
+      "id": "abudawud",
+      "no": 2692,
+      "nilai": "hasan"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Kaum Anshar ingin membebaskan Al-Abbas, paman beliau, tanpa tebusan. Beliau menjawab, “Jangan kurangi satu dirham pun.”",
+     "hlm": 208,
+     "hadis": 4018
+    },
+    {
+     "jenis": "k",
+     "teks": "Tawanan yang tidak punya harta tetapi pandai menulis mengajar sepuluh anak Madinah. Kalau anak-anak itu sudah mahir, ia bebas.",
+     "hlm": 209
+    }
+   ],
+   "bawa": "Yang menang memberi roti kepada yang kalah, dan pemimpinnya tidak mengistimewakan keluarga sendiri.",
+   "pelajaran": {
+    "teks": "Hubungan keluarga tidak membuat beliau memberi keringanan yang tidak didapat orang lain.",
+    "hadis": [
+     4018
+    ]
+   }
+  }
+ ]
+}

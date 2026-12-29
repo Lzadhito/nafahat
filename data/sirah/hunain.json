@@ -1,0 +1,344 @@
+{
+ "perjalanan": 24,
+ "surat": [
+  {
+   "id": "hunain-1",
+   "nama": "Lembah Hunain",
+   "ar": "حنين",
+   "judul": "“Kita tidak akan kalah hari ini”",
+   "gambar": "lembah",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Kabilah Hawazin dan Tsaqif bersiap menyerang. Pemimpin mereka, Malik bin Auf, membawa juga perempuan, anak, dan ternak ke medan perang agar tidak ada yang lari.",
+     "hlm": 380,
+     "sampai": 381
+    },
+    {
+     "jenis": "k",
+     "teks": "Nabi ﷺ berangkat dari Makkah dengan 12.000 orang. Ada yang berkata, “Hari ini kita tidak akan kalah.” Ucapan itu terasa berat bagi beliau.",
+     "hlm": 381,
+     "sampai": 382
+    },
+    {
+     "jenis": "s",
+     "teks": "Di jalan mereka melewati pohon tempat orang musyrik menggantung senjata. “Buatkan kami pohon seperti itu.” Nabi ﷺ menjawab, “Subhanallah! Ini seperti kata kaum Musa: buatkan kami tuhan seperti tuhan mereka.”",
+     "hlm": 382,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": "2180",
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Saat subuh mereka menuruni lembah. Pemanah Hawazin yang bersembunyi menghujani mereka dengan panah, dan pasukan pun berbalik lari.",
+     "hlm": 382,
+     "hadis": 4315
+    },
+    {
+     "jenis": "q",
+     "teks": "Al-Quran mengingatkan hari itu:",
+     "hlm": 383,
+     "ayat": {
+      "ar": "لَقَدۡ نَصَرَكُمُ ٱللَّهُ فِي مَوَاطِنَ كَثِيرَةٖ وَيَوۡمَ حُنَيۡنٍ إِذۡ أَعۡجَبَتۡكُمۡ كَثۡرَتُكُمۡ فَلَمۡ تُغۡنِ عَنكُمۡ شَيۡـٔٗا وَضَاقَتۡ عَلَيۡكُمُ ٱلۡأَرۡضُ بِمَا رَحُبَتۡ ثُمَّ وَلَّيۡتُم مُّدۡبِرِينَ",
+      "arti": "“Sungguh, Allah telah menolong kamu (mukminin) di banyak medan perang, dan (ingatlah) Perang Hunain, ketika jumlahmu yang besar itu membanggakan kamu, tetapi (jumlah yang banyak itu) sama sekali tidak berguna bagimu, dan bumi yang luas itu terasa sempit bagimu, kemudian kamu berbalik ke belakang dan lari tunggang langgang.”",
+      "surah": 9,
+      "ayat": 25,
+      "nama": "At-Taubah"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Hampir semua lari. Apa yang dilakukan Nabi ﷺ?",
+    "pilihan": [
+     "Mundur ke Makkah",
+     "Bersembunyi di balik batu",
+     "Maju ke arah musuh"
+    ],
+    "benar": 2,
+    "jawab": "Beliau memacu bagalnya ke arah musuh sambil menyebut namanya."
+   },
+   "bawa": "Saat sedikit mereka menang. Saat merasa banyak, mereka hampir kalah.",
+   "pelajaran": {
+    "teks": "Jangan terpesona dengan jumlah. Kemenangan datang dari Allah.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 267,
+      "page": 260
+     }
+    ]
+   }
+  },
+  {
+   "id": "hunain-2",
+   "nama": "“Akulah Nabi, tidak dusta”",
+   "ar": "أنا النبي لا كذب",
+   "judul": "Panggilan untuk orang-orang pohon",
+   "gambar": "medan",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Beliau di atas bagal putihnya, menghadap musuh. Abu Sufyan bin Al-Harits, sepupunya, memegang tali kekang.",
+     "hlm": 382,
+     "sampai": 383,
+     "hadis": 4315,
+     "sabda": "“Akulah Nabi, tidak dusta. Akulah putra Abdul Muththalib.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "“Abbas, panggillah orang-orang yang berbai’at di bawah pohon.” Suara Al-Abbas sangat keras. Mendengarnya, mereka berbalik seperti induk sapi berbalik kepada anaknya. “Kami datang, kami datang!”",
+     "hlm": 383,
+     "muslim": "1775"
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau melempar segenggam kerikil ke arah musuh. “Mereka kalah, demi Rabb Muhammad.” Tidak lama kemudian kekuatan mereka patah.",
+     "hlm": 383,
+     "muslim": "1775"
+    },
+    {
+     "jenis": "q",
+     "teks": "Allah menurunkan ketenangan:",
+     "hlm": 383,
+     "ayat": {
+      "ar": "ثُمَّ أَنزَلَ ٱللَّهُ سَكِينَتَهُۥ عَلَىٰ رَسُولِهِۦ وَعَلَى ٱلۡمُؤۡمِنِينَ وَأَنزَلَ جُنُودٗا لَّمۡ تَرَوۡهَا وَعَذَّبَ ٱلَّذِينَ كَفَرُواْۚ وَذَٰلِكَ جَزَآءُ ٱلۡكَٰفِرِينَ",
+      "arti": "“Kemudian Allah menurunkan ketenangan kepada Rasul-Nya dan kepada orang-orang yang beriman, dan Dia menurunkan bala tentara (para malaikat) yang tidak terlihat olehmu, dan Dia menimpakan azab kepada orang-orang kafir. Itulah balasan bagi orang-orang yang kafir.”",
+      "surah": 9,
+      "ayat": 26,
+      "nama": "At-Taubah"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Sebagian musuh berlindung di benteng Thaif, yang sulit ditembus. Apa akhirnya?",
+    "pilihan": [
+     "Kaum Muslimin pulang dan mendoakan mereka",
+     "Benteng dibakar habis",
+     "Penduduknya menyerah hari itu"
+    ],
+    "benar": 0,
+    "jawab": "Kota itu tidak ditaklukkan dengan pedang. Kelak mereka datang sendiri."
+   },
+   "bawa": "Ketika semua lari, beliau justru menyebutkan namanya.",
+   "pelajaran": {
+    "teks": "Keberanian Nabi ﷺ tampak saat semua orang lari.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 267,
+      "page": 260
+     }
+    ]
+   }
+  },
+  {
+   "id": "hunain-3",
+   "nama": "Pengepungan Thaif",
+   "ar": "الطائف",
+   "judul": "Kota yang dulu melemparinya",
+   "gambar": "hisn",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Sisa pasukan musuh berlindung di Thaif, dengan persediaan untuk setahun. Pengepungan berlangsung berhari-hari, dan panah dari atas benteng melukai banyak orang.",
+     "hlm": 384,
+     "sampai": 385
+    },
+    {
+     "jenis": "k",
+     "teks": "Diumumkan, “Budak mana pun yang turun dari benteng, ia merdeka.” Dua puluh tiga orang turun. Seorang di antaranya memakai kerekan timba, dan dijuluki Abu Bakrah, bapak kerekan.",
+     "hlm": 385
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ berkata, “Kita pulang, insya Allah.” Orang-orang keberatan. “Kalau begitu berperanglah besok.” Esoknya banyak yang terluka. “Kita pulang besok, insya Allah.” Kali ini mereka senang, dan beliau tertawa.",
+     "hlm": 385,
+     "hadis": 4325
+    },
+    {
+     "jenis": "k",
+     "teks": "Seseorang meminta beliau mendoakan keburukan bagi Tsaqif. Beliau justru berdoa, “Ya Allah, beri Tsaqif petunjuk, dan datangkanlah mereka.”",
+     "hlm": 386
+    }
+   ],
+   "tebak": {
+    "tanya": "Shafwan bin Umayyah dulu sangat membenci Nabi ﷺ. Apa yang mengubah hatinya?",
+    "pilihan": [
+     "Ancaman",
+     "Pemberian yang terus-menerus",
+     "Kekalahan di Hunain"
+    ],
+    "benar": 1,
+    "jawab": "Seratus unta, lalu seratus lagi, lalu seratus lagi."
+   },
+   "bawa": "Kota yang dulu melemparinya batu, kini beliau doakan mendapat petunjuk.",
+   "pelajaran": {
+    "teks": "Doakan petunjuk bagi orang yang memusuhi, selama masih ada harapan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 267,
+      "page": 260
+     }
+    ]
+   }
+  },
+  {
+   "id": "hunain-4",
+   "nama": "Unta dan kambing",
+   "ar": "الغنائم",
+   "judul": "Pemberian yang melunakkan hati",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Dari harta Hunain, Nabi ﷺ memberi para pemimpin yang baru masuk Islam, seratus unta seorang. Shafwan berkata, “Beliau orang yang paling kubenci. Beliau terus memberiku sampai menjadi orang yang paling kucintai.”",
+     "hlm": 386,
+     "muslim": "2313"
+    },
+    {
+     "jenis": "s",
+     "teks": "Orang badui berebut meminta sampai selendang beliau tersangkut di pohon. “Kembalikan selendangku. Andai aku punya unta sebanyak pohon ini, pasti kubagikan semua. Aku bukan orang kikir, pendusta, atau penakut.”",
+     "hlm": 386,
+     "hadis": 3148
+    },
+    {
+     "jenis": "s",
+     "teks": "Lalu utusan Hawazin datang sebagai Muslim, meminta keluarga mereka kembali. Nabi ﷺ berbicara kepada orang-orang, dan mereka merelakan enam ribu tawanan pulang.",
+     "hlm": 388,
+     "hadis": 4318
+    },
+    {
+     "jenis": "d",
+     "teks": "Menurut kitab sirah, di antara tawanan ada Asy-Syaima’, saudari sesusuan beliau. Beliau membentangkan selendang untuknya.",
+     "hlm": 384,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 208,
+       "page": 207
+      }
+     ],
+     "catatan": "Kisah ini sangat terkenal, tetapi menurut Al-Ausyan riwayatnya terputus dan tidak kuat."
+    }
+   ],
+   "tebak": {
+    "tanya": "Kaum Anshar tidak mendapat bagian dan merasa sedih. Apa yang dikatakan Nabi ﷺ?",
+    "pilihan": [
+     "“Kalian akan diberi tahun depan”",
+     "“Kalian pulang membawa Rasulullah”",
+     "“Jangan mengeluh”"
+    ],
+    "benar": 1,
+    "jawab": "Orang lain membawa kambing dan unta. Mereka membawa beliau."
+   },
+   "bawa": "Harta di tangan beliau hanya alat untuk membuka hati.",
+   "pelajaran": {
+    "teks": "Memberi bisa melunakkan hati yang tidak mempan dengan kata-kata.",
+    "muslim": [
+     "2313"
+    ]
+   }
+  },
+  {
+   "id": "hunain-5",
+   "nama": "Kaum Anshar menangis",
+   "ar": "بكاء الأنصار",
+   "judul": "Bagian yang paling besar",
+   "gambar": "tenda",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Kaum Anshar tidak diberi apa-apa dan merasa sedih. Nabi ﷺ mengumpulkan mereka. “Bukankah kalian dulu tersesat, lalu Allah memberi petunjuk lewat aku? Kalian berpecah, lalu Allah menyatukan?”",
+     "hlm": 387,
+     "hadis": 4330
+    },
+    {
+     "jenis": "s",
+     "teks": "Setiap kali beliau berbicara, mereka menjawab, “Allah dan Rasul-Nya lebih berjasa.”",
+     "hlm": 387,
+     "hadis": 4330
+    },
+    {
+     "jenis": "s",
+     "teks": "Lalu beliau berkata:",
+     "hlm": 387,
+     "sampai": 388,
+     "hadis": 4330,
+     "sabda": "“Tidakkah kalian rela orang-orang pulang membawa kambing dan unta, sedangkan kalian pulang membawa Nabi ke rumah kalian? Andai bukan karena hijrah, aku pasti seorang Anshar.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Mereka menangis sampai janggut mereka basah. “Kami rela dengan Rasulullah ﷺ sebagai bagian kami.”",
+     "hlm": 388
+    },
+    {
+     "jenis": "s",
+     "teks": "Dari Ji’ranah beliau berihram untuk umrah, lalu pulang ke Madinah bersama kaum Anshar.",
+     "hlm": 389,
+     "hadis": 1780
+    }
+   ],
+   "tebak": {
+    "tanya": "Adi bin Hatim, seorang pemimpin Nasrani, datang dengan ragu. Apa yang diramalkan Nabi ﷺ kepadanya?",
+    "pilihan": [
+     "Perempuan bepergian sendiri dengan aman",
+     "Ia akan menjadi raja",
+     "Hujan akan turun besok"
+    ],
+    "benar": 0,
+    "jawab": "Dari Hirah sampai Ka’bah, tanpa takut kepada siapa pun selain Allah."
+   },
+   "bawa": "Yang tidak mendapat unta ternyata mendapat bagian terbaik.",
+   "pelajaran": {
+    "teks": "Mencintai kaum Anshar termasuk tanda iman.",
+    "hadis": [
+     17
+    ]
+   }
+  },
+  {
+   "id": "hunain-6",
+   "nama": "Adi bin Hatim",
+   "ar": "عدي بن حاتم",
+   "judul": "Tiga hal yang akan ia lihat",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Adi, pemimpin kabilah Thayyi’, lari ke Syam. Saudarinya tertawan, dan Nabi ﷺ membebaskannya. Ia menyusul Adi. “Datangilah beliau.”",
+     "hlm": 392,
+     "sampai": 393
+    },
+    {
+     "jenis": "s",
+     "teks": "Saat Adi duduk bersama Nabi ﷺ, seorang mengeluhkan kemiskinan, dan yang lain mengeluhkan perampok. “Kalau umurmu panjang, kamu akan melihat perempuan bepergian dari Hirah sampai thawaf di Ka’bah tanpa takut kecuali kepada Allah.”",
+     "hlm": 393,
+     "hadis": 3595
+    },
+    {
+     "jenis": "s",
+     "teks": "“Dan harta simpanan Kisra akan dibuka. Dan orang akan membawa segenggam emas mencari penerimanya, tetapi tidak ada yang mau menerima.”",
+     "hlm": 393,
+     "hadis": 3595,
+     "sabda": "“Jagalah diri kalian dari neraka, walau dengan separuh kurma. Kalau tidak punya, dengan kata yang baik.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Bertahun-tahun kemudian Adi berkata, “Aku sudah melihat perempuan itu, dan aku ikut membuka harta Kisra. Kalau umur kalian panjang, kalian akan melihat yang ketiga.”",
+     "hlm": 393,
+     "hadis": 3595
+    }
+   ],
+   "bawa": "Dua sudah ia lihat dengan matanya. Yang ketiga ia tunggu dengan yakin.",
+   "pelajaran": {
+    "teks": "Bersedekahlah walau dengan separuh kurma atau satu kata yang baik.",
+    "hadis": [
+     3595
+    ]
+   }
+  }
+ ]
+}

@@ -97,7 +97,7 @@ export default function Beranda() {
 
       <div class="kertas surat relative z-10 -mt-7">
         <section class="beranda-lebar beranda-bagian space-y-8">
-            <Teks judul={t('Sirah, kisah demi kisah')}>{t('{perjalanan} perjalanan masa Makkah berisi {kisah} kisah pendek sudah bisa dibuka, dari Arab sebelum Islam sampai Hijrah. Setiap adegan mencantumkan sumbernya. Masa Madinah segera hadir.', { perjalanan: PERJALANAN.length, kisah: PERJALANAN.reduce((n, p) => n + p.daftar.length, 0) })}</Teks>
+            <Teks judul={t('Sirah, kisah demi kisah')}>{t('{perjalanan} perjalanan berisi {kisah} kisah pendek sudah bisa dibuka, dari Arab sebelum Islam sampai {akhir}. Setiap adegan mencantumkan sumbernya.', { akhir: PERJALANAN.at(-1).judul, perjalanan: PERJALANAN.length, kisah: PERJALANAN.reduce((n, p) => n + p.daftar.length, 0) })}</Teks>
             <ul class="grid gap-4 sm:grid-cols-3">
               <For each={CONTOH}>{({ p, no }) => (
                 <li><a class="card h-full overflow-hidden bg-(--biru-muda)" href={`#/sirah/${p.id}`}>
