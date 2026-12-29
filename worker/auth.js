@@ -6,7 +6,7 @@ const BATAS_GAGAL = 10
 const JENDELA_MS = 10 * 60 * 1000
 const KODE_BERLAKU_MS = 10 * 60 * 1000
 
-export const bentukOrang = (r) => ({ id: r.id, nama: r.nama, peran: r.peran.split(','), zona: r.zona, email: r.email ?? null })
+export const bentukOrang = (r) => ({ id: r.id, nama: r.nama, zona: r.zona, email: r.email ?? null })
 
 /** Siapa pemanggil, dari header Authorization: Bearer <sesi>. Null bila tidak sah. */
 export async function siapa(request, env) {
@@ -37,15 +37,14 @@ async function bukaSesi(env, orangId) {
 }
 
 /**
- * Akun Google yang sudah diverifikasi -> sesi. Email baru otomatis terdaftar
- * dengan peran 'peserta'. Peran tidak dipakai lagi sejak kelas matn pindah.
+ * Akun Google yang sudah diverifikasi -> sesi. Email baru otomatis terdaftar.
  */
 export async function masukAkunGoogle(env, { email, nama }) {
   let o = await env.UTAMA.prepare('SELECT id, aktif FROM orang WHERE email = ?').bind(email).first()
   if (!o) {
     const namaAwal = (nama || email.split('@')[0]).slice(0, 80)
     // OR IGNORE: dua ketukan bersamaan dengan email sama tetap menghasilkan satu orang (indeks unik email).
-    await env.UTAMA.prepare("INSERT OR IGNORE INTO orang (id, nama, peran, zona, email) VALUES (?, ?, 'peserta', 'Asia/Jakarta', ?)").bind(idAcak('o'), namaAwal, email).run()
+    await env.UTAMA.prepare("INSERT OR IGNORE INTO orang (id, nama, zona, email) VALUES (?, ?, 'Asia/Jakarta', ?)").bind(idAcak('o'), namaAwal, email).run()
     o = await env.UTAMA.prepare('SELECT id, aktif FROM orang WHERE email = ?').bind(email).first()
   }
   if (!o.aktif) return galat(403, 'Akun ini dinonaktifkan admin.')

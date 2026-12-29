@@ -26,7 +26,7 @@ const surah1 = { surah: 1, sumber: { kata: 'uji' }, ayat: tanzil.slice(0, 7).map
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
 const sql = [`INSERT INTO mufradat_surah (surah, data) VALUES (1, '${JSON.stringify(surah1).replace(/'/g, "''")}')`]
-for (const id of ['baru', 'lama']) sql.push(`INSERT INTO orang (id, nama, peran, email) VALUES ('${id}', 'Orang ${id}', 'peserta', '${id}@contoh.id')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}')`)
+for (const id of ['baru', 'lama']) sql.push(`INSERT INTO orang (id, nama, email) VALUES ('${id}', 'Orang ${id}', '${id}@contoh.id')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}')`)
 const berkasSql = join(mkdtempSync(join(tmpdir(), 'nafahat-')), 'isi.sql')
 writeFileSync(berkasSql, sql.join(';\n') + ';')
 wr('d1', 'execute', 'nafahat-utama', '--local', '--file', berkasSql)

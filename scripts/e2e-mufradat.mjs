@@ -64,8 +64,8 @@ const isiSurah = (s) => { const d = dataUji(s), perlu = ayatPerlu.get(s); const 
 
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
-const sql = [`INSERT INTO orang (id, nama, peran) VALUES ('dito', 'Dito', 'peserta,admin')`, `INSERT INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-dito')}', 'dito')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-dito')}', 'dito')`,
-  `INSERT INTO orang (id, nama, peran) VALUES ('ani', 'Ani', 'peserta')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-ani')}', 'ani')`]
+const sql = [`INSERT INTO orang (id, nama) VALUES ('dito', 'Dito')`, `INSERT INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-dito')}', 'dito')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-dito')}', 'dito')`,
+  `INSERT INTO orang (id, nama) VALUES ('ani', 'Ani')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-ani')}', 'ani')`]
 for (const s of ayatPerlu.keys()) sql.push(`INSERT INTO mufradat_surah (surah, data) VALUES (${s}, '${JSON.stringify(isiSurah(s)).replace(/'/g, "''")}')`)
 const berkasSql = join(mkdtempSync(join(tmpdir(), 'nafahat-')), 'isi.sql') // terlalu panjang untuk baris perintah
 writeFileSync(berkasSql, sql.join(';\n') + ';')

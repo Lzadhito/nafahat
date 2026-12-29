@@ -10,7 +10,7 @@ describe('Masuk lewat tautan pribadi', () => {
     const ok = await publik('/api/masuk', { token: 'tautan-lain' })
     expect(ok.status).toBe(200)
     const { sesi, orang } = await ok.json()
-    expect(orang).toMatchObject({ id: 'lain', peran: ['peserta'] })
+    expect(orang).toMatchObject({ id: 'lain' })
     expect((await dengan(sesi)('/api/saya')).status).toBe(200)
     expect((await publik('/api/masuk', { token: 'tautan-palsu' }, '2.2.2.2')).status).toBe(401)
   })
@@ -48,7 +48,7 @@ describe('Kode masuk sekali pakai', () => {
 
 describe('Keluar', () => {
   it('keluar menghapus sesi', async () => {
-    const { sesi } = await (await publik('/api/masuk', { token: 'tautan-ustadz' }, '7.7.7.7')).json()
+    const { sesi } = await (await publik('/api/masuk', { token: 'tautan-budi' }, '7.7.7.7')).json()
     expect((await dengan(sesi)('/api/keluar', { method: 'POST' })).status).toBe(200)
     expect((await dengan(sesi)('/api/saya')).status).toBe(401)
   })
@@ -63,11 +63,11 @@ describe('Masuk dengan Google', () => {
     const req = new Request(BASIS + '/api/masuk', { method: 'POST', body: JSON.stringify({ token: 'tautan-lain' }) })
     expect((await rutePublik(req, { ...env, GOOGLE_CLIENT_ID: 'klien' }, ['masuk'])).status).toBe(410)
   })
-  it('akun Google baru otomatis menjadi murid dan masuk; masuk ulang memakai akun yang sama', async () => {
+  it('akun Google baru otomatis terdaftar dan masuk; masuk ulang memakai akun yang sama', async () => {
     const r = await masukAkunGoogle(env, { email: 'baru@contoh.id', nama: 'Fulan Baru' })
     expect(r.status).toBe(200)
     const { sesi, orang } = await r.json()
-    expect(orang).toMatchObject({ nama: 'Fulan Baru', peran: ['peserta'], email: 'baru@contoh.id', zona: 'Asia/Jakarta' })
+    expect(orang).toMatchObject({ nama: 'Fulan Baru', email: 'baru@contoh.id', zona: 'Asia/Jakarta' })
     expect((await dengan(sesi)('/api/saya')).status).toBe(200)
     const lagi = await (await masukAkunGoogle(env, { email: 'baru@contoh.id', nama: 'Nama Lain' })).json()
     expect(lagi.orang).toMatchObject({ id: orang.id, nama: 'Fulan Baru' })
@@ -79,21 +79,17 @@ describe('Masuk dengan Google', () => {
     await env.UTAMA.prepare('UPDATE orang SET aktif = 0 WHERE id = ?').bind(orang.id).run()
     expect((await masukAkunGoogle(env, { email: 'tanpanama@contoh.id', nama: '' })).status).toBe(403)
   })
-  it('peran di database tetap: ustadz yang masuk dengan Google tetap ustadz', async () => {
-    await env.UTAMA.prepare("UPDATE orang SET email = 'ustadz@contoh.id' WHERE id = 'ustadz'").run()
-    expect((await (await masukAkunGoogle(env, { email: 'ustadz@contoh.id', nama: 'X' })).json()).orang.peran).toEqual(['ustadz'])
-  })
 })
 
 describe('Kelas matn sudah pindah ke BIP', () => {
-  it('alamat API kelas tidak ada lagi, juga untuk admin dan ustadz', async () => {
-    for (const orang of ['dito', 'ustadz']) for (const j of ['admin/orang', 'admin/pesan', 'pekan', 'beranda', 'kitab', 'latihan/sesi', 'saya/penugasan']) expect((await sebagai(orang)(`/api/${j}`)).status).toBe(404)
+  it('alamat API kelas tidak ada lagi', async () => {
+    for (const orang of ['dito', 'budi']) for (const j of ['admin/orang', 'admin/pesan', 'pekan', 'beranda', 'kitab', 'latihan/sesi', 'saya/penugasan']) expect((await sebagai(orang)(`/api/${j}`)).status).toBe(404)
   })
   it('saya butuh sesi yang sah dan tidak memuat nomor WhatsApp', async () => {
     expect((await sebagai(null)('/api/saya')).status).toBe(401)
     expect((await sebagai('palsu')('/api/saya')).status).toBe(401)
     const saya = await (await sebagai('lain')('/api/saya')).json()
-    expect(saya).toMatchObject({ id: 'lain', peran: ['peserta'] })
+    expect(saya).toMatchObject({ id: 'lain' })
     expect(saya).not.toHaveProperty('wa')
   })
 })

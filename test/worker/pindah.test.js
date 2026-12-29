@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { catatTamu, pratinjau, ringkasanTamu, TAMU_KOSONG } from '../../src/lib/tamu.js'
 import { idBaru, kirimJson, sebagai } from './bantu.js'
 
-const lain = sebagai('lain'), korea = sebagai('korea'), dito = sebagai('dito'), ustadz = sebagai('ustadz')
+const lain = sebagai('lain'), korea = sebagai('korea'), dito = sebagai('dito'), budi = sebagai('budi')
 const pindah = (f, isi) => kirimJson(f, '/api/pindah', 'POST', isi)
 const saya = async (f) => (await f('/api/mufradat/saya')).json()
 const sirah = async (f) => (await f('/api/sirah')).json()
@@ -64,8 +64,8 @@ describe('Pindahan progres tanpa akun', () => {
     const m = belajar(pelajaran({ waktu: '2999-01-01T00:00:00.000Z' }))
     m.riwayat.push({ ...m.riwayat[0], kunci: idBaru(), jenis: 'aneh' }, null, { ...m.riwayat[0], kunci: idBaru(), xp: 9999 })
     m.kata = { 'x|x': { t: 9, j: '2026-01-01', l: '1:1:1' }, 'y|y': { t: 1, j: 'besok', l: '1:1:1' }, 'z|z': null, ...Object.fromEntries(Array.from({ length: 4500 }, (_, i) => [`k${i}|arti`, { t: 1, j: '2026-01-01', l: '2:1:1', w: jamLalu(1) }])) }
-    expect((await pindah(ustadz, { mufradat: m, sirah: { selesai: 'x' } })).status).toBe(200)
-    const s = await saya(ustadz)
+    expect((await pindah(budi, { mufradat: m, sirah: { selesai: 'x' } })).status).toBe(200)
+    const s = await saya(budi)
     expect(Object.keys(s.kata)).toHaveLength(4500)
     expect(s).toMatchObject({ istiqamah: 1, xp_hari_ini: 10 })
   })
