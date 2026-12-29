@@ -10,9 +10,9 @@ beforeAll(async () => {
 })
 
 describe('Router: sedikit layar untuk HP', () => {
-  it('jalur lama diarahkan ke jalur baru; layar awal adalah Mufradat', () => {
-    expect(rute.jalur()).toBe('/kata')
-    expect(rute.arahkan('/')).toBe('/kata')
+  it('jalur lama diarahkan ke jalur baru; layar awal adalah Sirah', () => {
+    expect(rute.jalur()).toBe('/sirah')
+    expect(rute.arahkan('/')).toBe('/sirah')
     expect(rute.arahkan('/pengaturan')).toBe('/akun')
     expect(rute.arahkan('/uji')).toBe('/akun')
   })
@@ -37,7 +37,7 @@ describe('Router: sedikit layar untuk HP', () => {
     for (const tab of ['/kata', '/sirah', '/tilawah']) expect(rute.lembar(tab)).toBeNull()
   })
   it('tab bawah hanya fitur utama', () => {
-    expect(rute.tabUntuk().map((x) => [x.j, x.t])).toEqual([['/kata', 'Bahasa Arab'], ['/sirah', 'Sirah'], ['/tilawah', 'Tafsir']])
+    expect(rute.tabUntuk().map((x) => [x.j, x.t])).toEqual([['/sirah', 'Sirah'], ['/kata', 'Bahasa Arab'], ['/tilawah', 'Tafsir']])
   })
   it('hanya akun yang perlu masuk; semua fitur terbuka tanpa akun', () => {
     for (const j of ['/kata', '/kata/belajar/lanjut', '/sirah/hijrah/2', '/tilawah/2/6-10']) expect(rute.perluMasuk(j)).toBe(false)
