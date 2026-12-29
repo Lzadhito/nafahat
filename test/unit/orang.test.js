@@ -46,8 +46,9 @@ describe('Kartu nama', () => {
 })
 
 describe('Baris tahun', () => {
-  it('setiap kisah punya keterangan waktu, dan adegan tertentu boleh berbeda', () => {
-    for (const s of KISAH) s.adegan.forEach((_, i) => {
+  it('setiap kisah masa Makkah punya keterangan waktu, dan adegan tertentu boleh berbeda', () => {
+    // Perjalanan sesudahnya boleh belum punya baris tahun: layarnya cukup tidak menampilkannya.
+    for (const s of PERJALANAN.filter((p) => p.no <= 10).flatMap((p) => p.daftar)) s.adegan.forEach((_, i) => {
       const w = waktu(s.id, i + 1)
       expect(w?.teks, s.id).toBeTruthy()
       for (const r of rujukan(w)) expect(r.u).toMatch(/^https:/)

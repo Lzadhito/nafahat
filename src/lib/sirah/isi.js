@@ -22,6 +22,20 @@ export const perjalanan = (id) => PERJALANAN.find((p) => p.id === id)
 
 export const JENIS = { q: t('Al-Quran'), s: t('Hadis sahih'), k: t('Kitab sirah'), d: t('Diperselisihkan') }
 
+/** Kitab yang dikutip pelajaran tiap kisah, menurut nomornya di Turath. */
+const KITAB = {
+  197: 'Zad al-Ma’ad', 4426: 'At-Tamhid (Syarh Kitab at-Tauhid)', 9725: 'Syarh as-Safariniyyah', 9820: 'Ar-Rahiq Al-Makhtum',
+  10816: 'Shahih al-Atsar wa Jamil al-‘Ibar', 31465: 'Mukhtashar Sirah ar-Rasul', 97933: 'Subul as-Salam min Shahih Sirah',
+}
+
+/** Sumber pelajaran satu kisah sebagai tautan: halaman kitab, lalu hadis. */
+export function rujukanPelajaran(p) {
+  return [
+    ...(p.rujukan ?? []).map((r) => ({ t: t('{buku}, hlm. {hlm}', { buku: KITAB[r.buku], hlm: r.jilid ? `${r.jilid}/${r.hlm}` : r.hlm }), u: `https://turath.io/book/${r.buku}?page=${r.page}` })),
+    ...(p.hadis ?? []).map((n) => ({ t: `al-Bukhari ${n}`, u: `https://sunnah.com/bukhari:${n}` })),
+  ]
+}
+
 /** Rujukan satu adegan sebagai tautan: ayat, hadis, halaman buku, lalu kitab lain (`lain`). */
 export function rujukan(a) {
   const r = []

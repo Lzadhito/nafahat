@@ -51,6 +51,16 @@
     }
    ],
    "bawa": "Abdullah selamat. Kelak ia menjadi ayah Nabi ﷺ.",
+   "pelajaran": {
+    "teks": "Allah menjaga Abdullah dari penyembelihan, karena darinya akan lahir Rasulullah ﷺ.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 34,
+      "page": 43
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Seorang penguasa Yaman ingin semua orang berhaji ke gerejanya. Apa yang ia lakukan terhadap Ka’bah?",
     "pilihan": [
@@ -109,6 +119,16 @@
     }
    ],
    "bawa": "Allah menjaga rumah-Nya, tepat sebelum Nabi ﷺ lahir.",
+   "pelajaran": {
+    "teks": "Allah melindungi rumah-Nya. Kehancuran pasukan gajah menjadi tanda menjelang diutusnya Nabi ﷺ.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 80,
+      "page": 78
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Bayi itu tidak pernah bertemu ayahnya. Di mana ayahnya wafat?",
     "pilihan": [
@@ -156,6 +176,16 @@
     }
    ],
    "bawa": "Beliau lahir yatim, dan kakeknya menyambutnya dengan syukur.",
+   "pelajaran": {
+    "teks": "Nabi ﷺ juga seorang yatim. Di situ ada penghiburan bagi setiap anak yatim.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 84,
+      "page": 82
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Para ibu susu dari desa datang ke Makkah mencari bayi. Mengapa mereka menolak beliau?",
     "pilihan": [
@@ -212,6 +242,21 @@
     }
    ],
    "bawa": "Bayi yang tidak dipilih siapa pun menjadi berkah bagi yang mengambilnya.",
+   "pelajaran": {
+    "teks": "Pilihan Allah untukmu mengandung kebaikan, walaupun awalnya bukan itu yang kamu inginkan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 84,
+      "page": 82
+     },
+     {
+      "buku": 10816,
+      "hlm": 85,
+      "page": 83
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Beliau kembali kepada ibunya. Berapa lama mereka bersama?",
     "pilihan": [
@@ -264,6 +309,16 @@
     }
    ],
    "bawa": "Ayah, ibu, lalu kakek. Setiap kali, Allah menyiapkan orang yang menjaganya.",
+   "pelajaran": {
+    "teks": "Allah sendiri yang mengurus beliau, dan menggerakkan kerabatnya untuk menjaga beliau.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 84,
+      "page": 82
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Pekerjaan pertama beliau adalah pekerjaan semua nabi. Apa itu?",
     "pilihan": [
@@ -317,6 +372,21 @@
     }
    ],
    "bawa": "Kejujuran beliau dikenal seluruh kota sebelum wahyu turun.",
+   "pelajaran": {
+    "teks": "Bekerjalah dengan cara yang halal, walaupun hasilnya sedikit. Para nabi pun bekerja.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 85,
+      "page": 83
+     },
+     {
+      "buku": 97933,
+      "hlm": 48,
+      "page": 57
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Quraisy membangun ulang Ka’bah, lalu hampir berperang. Apa yang mereka perebutkan?",
     "pilihan": [
@@ -372,7 +442,17 @@
      "hlm": 52
     }
    ],
-   "bawa": "Kota yang hampir berperang didamaikan oleh orang yang mereka percaya."
+   "bawa": "Kota yang hampir berperang didamaikan oleh orang yang mereka percaya.",
+   "pelajaran": {
+    "teks": "Beliau menyelesaikan perselisihan dengan bijak dan adil. Taufik itu dari Allah.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 90,
+      "page": 88
+     }
+    ]
+   }
   }
  ]
 }
