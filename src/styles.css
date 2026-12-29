@@ -308,6 +308,9 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .sirah-garis { display: flex; gap: .3rem; }
 .sirah-garis i { flex: 1; height: 5px; border-radius: 9px; background: var(--tepi); }
 .sirah-garis i.ya { background: var(--color-error); }
+/* Kata di ayat yang bisa diketuk untuk membuka Kartu Kata. */
+.kata-ketuk { cursor: pointer; border-radius: .375rem; padding-inline: .125rem; text-decoration: underline dotted 1px; text-underline-offset: 14px; }
+.kata-ketuk.dikutip { background: color-mix(in oklab, var(--color-accent) 40%, transparent); }
 .sirah-adegan { animation: sirah-masuk .3s; }
 @keyframes sirah-masuk { from { opacity: 0; transform: translateX(18px); } }
 .sirah-cap { display: inline-block; border-radius: 99px; padding: .1rem .7rem; font-size: .85rem; font-weight: 800; color: #fff; }
