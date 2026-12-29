@@ -75,9 +75,9 @@ export const bolehTilawah = (peran) => peran.some((x) => x === 'admin' || x === 
 /** Tab bawah: satu per fitur utama. Peran hanya mengubah isi tab Matn dan menampilkan Tilawah. */
 export const tabUntuk = (peran) => [
   { j: '/', t: t('Matn') },
-  { j: '/kata', t: t('Mufradat') },
+  { j: '/kata', t: t('Bahasa Arab') },
   { j: '/sirah', t: t('Sirah') },
-  ...(bolehTilawah(peran) ? [{ j: '/tilawah', t: t('Tilawah') }] : []),
+  ...(bolehTilawah(peran) ? [{ j: '/tilawah', t: t('Tafsir') }] : []),
 ]
 export const tabAktif = (j, tab) => (tab === '/' ? j === '/' : j === tab || j.startsWith(tab + '/'))
 

@@ -46,8 +46,8 @@ describe('Router: sedikit layar untuk HP', () => {
     for (const tab of ['/', '/kata', '/sirah', '/tilawah']) expect(rute.lembar(tab)).toBeNull()
   })
   it('tab bawah hanya fitur utama; Tilawah baru untuk ustadz dan admin', () => {
-    expect(rute.tabUntuk(['peserta']).map((x) => [x.j, x.t])).toEqual([['/', 'Matn'], ['/kata', 'Mufradat'], ['/sirah', 'Sirah']])
-    for (const p of [['ustadz'], ['peserta', 'admin']]) expect(rute.tabUntuk(p).map((x) => x.t)).toEqual(['Matn', 'Mufradat', 'Sirah', 'Tilawah'])
+    expect(rute.tabUntuk(['peserta']).map((x) => [x.j, x.t])).toEqual([['/', 'Matn'], ['/kata', 'Bahasa Arab'], ['/sirah', 'Sirah']])
+    for (const p of [['ustadz'], ['peserta', 'admin']]) expect(rute.tabUntuk(p).map((x) => x.t)).toEqual(['Matn', 'Bahasa Arab', 'Sirah', 'Tafsir'])
     expect(rute.segmenKelas(['ustadz']).map((s) => s.k)).toEqual(['pekan', 'matn'])
     expect(rute.segmenKelas(['admin']).map((s) => s.k)).toEqual(['pekan', 'orang', 'matn', 'laporan'])
   })
