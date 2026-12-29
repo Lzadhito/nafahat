@@ -43,6 +43,10 @@ Tab Sirah: 30 perjalanan mengikuti urutan Ar-Rahiq Al-Makhtum (`data/sirah/perja
 
 `src/layar/Beranda.jsx` tampil di `/` untuk yang baru pertama kali datang lewat browser, dan selalu di `/#/tentang`. Yang sudah pernah membuka aplikasinya, punya sesi, atau memasangnya di HP langsung ke layar awal (`pengunjungBaru` di `src/rute.js`). Contoh ayat dan artinya ada di `data/beranda.json`, disalin dari sumber terbitan tanpa diubah (dijaga `test/unit/beranda.test.js`). Gambar pratinjau tautan: `public/bagikan.png`.
 
+## Perkenalan
+
+Orang yang baru mendaftar melihat perkenalan Sirah (`src/layar/KenalanSirah.jsx`) di layar awal. Server menandai akun yang baru dibuat dengan `baru` pada jawaban `/api/masuk-google`; tandanya disimpan di perangkat (`src/lib/kenalan.js`) sampai perkenalannya selesai atau dilewati. Yang sudah membaca kisah sebelum mendaftar tidak melihatnya. Perkenalan Bahasa Arab (`src/layar/KenalanArab.jsx`) tampil di `/kata`, juga tanpa akun, selama target belajar belum dipilih. Spesifikasi: `openspec/changes/perkenalan/`.
+
 ## Tanpa akun
 
 Masuk tidak wajib. Tanpa akun, Mufradat, Sirah, dan Tilawah terbuka dan progresnya disimpan di localStorage (`nafahat-mufradat-tamu`, `nafahat-sirah-`, `nafahat-tilawah-`; bentuk dan aturannya di `src/lib/tamu.js`). Sesudah masuk, `src/layar/Pindah.jsx` mengirimnya ke `POST /api/pindah` (`worker/pindah.js`): akun kosong langsung diisi, akun yang sudah berisi dijawab 409 beserta pratinjaunya dan baru diganti bila orangnya memilih progres perangkat. `orang.progres_versi` menandai penggantian itu, supaya perangkat lain tidak mengirim balik surat lama. Uji alurnya: `pnpm build && pnpm test:tamu`. Spesifikasi: `openspec/changes/tanpa-akun/`.

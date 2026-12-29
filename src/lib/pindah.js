@@ -7,6 +7,7 @@ import { lepasSirahTamu, sirahTamu } from './sirah/toko.js'
 import { lepasTilawahTamu, tilawahTamu } from './tilawah/toko.js'
 import { pratinjau, ringkasanTamu } from './tamu.js'
 import { lepasBelajarTamu } from './belajar.js'
+import { selesaiKenalan } from './kenalan.js'
 
 export const adaTamu = () => ['nafahat-mufradat-tamu', 'nafahat-sirah-', 'nafahat-tilawah-'].some((k) => localStorage.getItem(k) !== null)
 
@@ -33,6 +34,7 @@ export async function pindahkan(ganti = false) {
 
 /** Hapus progres tanpa akun dari perangkat; `dipakai` bila sudah tersimpan di akun. */
 export function lepas(dipakai = false) {
+  if (dipakai && sirahTamu().selesai.length) selesaiKenalan(saya().id) // sudah membaca sirah tanpa akun
   lepasMufradatTamu()
   lepasSirahTamu(dipakai)
   lepasTilawahTamu(dipakai)

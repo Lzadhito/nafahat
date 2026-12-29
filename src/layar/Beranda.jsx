@@ -3,6 +3,7 @@ import ISI from '../../data/beranda.json'
 import { saya } from '../api.js'
 import { bahasa, gantiBahasa, PILIHAN_BAHASA, t } from '../bahasa/index.js'
 import { Arab, TombolDengar } from '../komponen/AyatKata.jsx'
+import AyatPerKata from '../komponen/AyatPerKata.jsx'
 import { ALAMAT_ISTIQAMAH } from '../lib/istiqamah.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { pemandangan } from '../lib/sirah/gambar.js'
@@ -28,18 +29,6 @@ function AmplopSirah() {
     </figure>
   )
 }
-
-/** Satu ayat yang diartikan per kata. */
-const AyatPerKata = () => (
-  <figure class="beranda-ayat text-center">
-    <div class="flex flex-wrap justify-center gap-x-1.5 gap-y-4 sm:gap-x-5" dir="rtl">
-      <For each={K.ar}>{(ar, i) => (
-        <span class="grid justify-items-center gap-2"><Arab class="text-3xl leading-relaxed sm:text-4xl sm:leading-relaxed">{ar}</Arab><span class="arti" dir="ltr">{K.arti[bahasa][i()]}</span></span>
-      )}</For>
-    </div>
-    <figcaption class="mt-4"><b class="block text-lg">{K.terjemah[bahasa]}</b><span class="text-sm opacity-80">{namaSurah(K.surah)} {K.a}</span></figcaption>
-  </figure>
-)
 
 /** Satu soal sungguhan, supaya pengunjung mencoba sebelum mulai. */
 function ContohSoal() {

@@ -2,6 +2,7 @@ import { For, Match, onSettled, Show, Switch } from 'solid-js'
 import { baruMasuk, galatMasuk, mulaiSesi, saya, setBaruMasuk, setGalatMasuk, siap } from './api.js'
 import { bagianJalur, BERANDA, jalur, lembar, pergi, perluMasuk, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
 import { perluPindah } from './lib/pindah.js'
+import { kenalanTampil } from './lib/kenalan.js'
 import { t } from './bahasa/index.js'
 import BukaAmplop from './komponen/BukaAmplop.jsx'
 import PasangAplikasi from './komponen/PasangAplikasi.jsx'
@@ -81,7 +82,7 @@ export default function App() {
                   <Match when={jalur() === '/kata'}><Mufradat /></Match>
                   <Match when={jalur() === '/tilawah'}><Tilawah /></Match>
                 </Switch>
-                <Show when={!saya()}><AjakMasuk /></Show>
+                <Show when={!saya() && !kenalanTampil()}><AjakMasuk /></Show>
               </main>
               <nav class="dock pb-[env(safe-area-inset-bottom)]">
                 <For each={tabUntuk()}>{(m) => (
@@ -113,7 +114,7 @@ export default function App() {
         )}</Show>
         {/* Ditahan selama layar pindahan, supaya amplopnya terbuka tepat ke halaman utama. */}
         <Show when={baruMasuk() && !perluPindah()}><BukaAmplop selesai={() => setBaruMasuk(false)} /></Show>
-        <PasangAplikasi tampil={!perluPindah() && !lembar(jalur())} />
+        <PasangAplikasi tampil={!perluPindah() && !lembar(jalur()) && !kenalanTampil()} />
       </Show>
     </Show>
     </Show>
