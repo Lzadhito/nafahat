@@ -31,7 +31,7 @@ export const arahkan = (j) => {
 
 /**
  * Halaman depan tampil di alamat polos hanya untuk yang baru pertama kali datang lewat browser. Siapa pun yang sudah pernah
- * membuka aplikasinya (punya catatan `nafahat-…` selain pilihan bahasa) atau memasangnya di HP langsung ke tab Bahasa Arab.
+ * membuka aplikasinya (punya catatan `nafahat-…` selain pilihan bahasa) atau memasangnya di HP langsung ke layar awal.
  */
 export const BERANDA = '/tentang'
 const PERNAH = 'nafahat-pernah-buka'

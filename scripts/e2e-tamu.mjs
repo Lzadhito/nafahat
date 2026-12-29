@@ -109,7 +109,7 @@ try {
     await p.setViewportSize({ width: 320, height: 640 })
     catat(await p.evaluate(() => Math.max(...[...document.querySelectorAll('[data-beranda] :is(a, button, p, h1, h2)')].map((e) => e.getBoundingClientRect().right)) <= 320), 'halaman depan muat di 320 px')
     await p.setViewportSize({ width: 390, height: 844 })
-    await p.getByRole('link', { name: 'Mulai belajar' }).first().click()
+    await p.getByRole('link', { name: 'Belajar bahasa Arab' }).click()
     await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
     await p.evaluate(() => history.replaceState(null, '', '/'))
     await p.reload()

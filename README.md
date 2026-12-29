@@ -41,7 +41,7 @@ Tab Sirah: 30 perjalanan mengikuti urutan Ar-Rahiq Al-Makhtum (`data/sirah/perja
 
 ## Halaman depan
 
-`src/layar/Beranda.jsx` tampil di `/` untuk yang baru pertama kali datang lewat browser, dan selalu di `/#/tentang`. Yang sudah pernah membuka aplikasinya, punya sesi, atau memasangnya di HP langsung ke tab Bahasa Arab (`pengunjungBaru` di `src/rute.js`). Contoh ayat dan artinya ada di `data/beranda.json`, disalin dari sumber terbitan tanpa diubah (dijaga `test/unit/beranda.test.js`). Gambar pratinjau tautan: `public/bagikan.png`.
+`src/layar/Beranda.jsx` tampil di `/` untuk yang baru pertama kali datang lewat browser, dan selalu di `/#/tentang`. Yang sudah pernah membuka aplikasinya, punya sesi, atau memasangnya di HP langsung ke layar awal (`pengunjungBaru` di `src/rute.js`). Contoh ayat dan artinya ada di `data/beranda.json`, disalin dari sumber terbitan tanpa diubah (dijaga `test/unit/beranda.test.js`). Gambar pratinjau tautan: `public/bagikan.png`.
 
 ## Tanpa akun
 

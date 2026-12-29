@@ -345,12 +345,14 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .beranda-lebar { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: max(1.25rem, env(safe-area-inset-left)); }
 .beranda-bagian { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .beranda-judul { font: 400 clamp(2.5rem, 6.5vw, 4.25rem)/1.05 "Gloock", Georgia, serif; font-synthesis: none; letter-spacing: 0; text-wrap: balance; }
-.beranda-amplop { position: relative; width: 100%; max-width: 35rem; margin: 0 auto -1.75rem; padding: 0 clamp(.75rem, 3vw, 1.25rem) 9rem; text-align: center; }
+.beranda-amplop { position: relative; width: 100%; max-width: 35rem; margin: 0 auto -1.75rem; padding: 0 clamp(.75rem, 3vw, 1.25rem) 7rem; text-align: center; }
 .beranda-amplop > .belakang { position: absolute; inset: auto 0 0; height: 15rem; border-radius: 1.25rem 1.25rem 0 0; background: var(--biru-tepi); }
-.beranda-amplop > .isi { position: relative; padding: 1.5rem .5rem 4.5rem; border-radius: .6rem; color: var(--color-base-content); background: var(--color-base-200) var(--serat); box-shadow: 0 6px 22px rgb(47 76 105 / .4); }
+.beranda-amplop > .isi { position: relative; padding: 1.25rem .75rem .75rem; border-radius: .6rem; color: var(--color-base-content); background: var(--color-base-200) var(--serat); box-shadow: 0 6px 22px rgb(47 76 105 / .4); }
 .beranda-amplop > .depan { position: absolute; inset: auto 0 0; height: 15rem; border-radius: 1.25rem 1.25rem 0 0; background: #bfd2e5; clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); }
 .beranda-amplop > .segel { position: absolute; left: 50%; bottom: 5.6rem; width: 4.5rem; translate: -50% 0; border-radius: 1rem; box-shadow: 0 3px 8px rgb(47 76 105 / .45); }
-.beranda-amplop .arti { padding: .1rem .6rem; font-size: clamp(.875rem, 2.5vw, 1rem); border-radius: 99px; background: var(--biru-muda); color: var(--biru-gelap); font-weight: 800; }
+.beranda-nama { font: 400 1.75rem/1.1 "Gloock", Georgia, serif; color: var(--color-primary); }
+.beranda-ayat { padding: 1.5rem .5rem; border-radius: .6rem; background: var(--color-base-200) var(--serat); box-shadow: var(--bayang-kertas); }
+.beranda-ayat .arti { padding: .1rem .6rem; font-size: clamp(.875rem, 2.5vw, 1rem); border-radius: 99px; background: var(--biru-muda); color: var(--biru-gelap); font-weight: 800; }
 .beranda-tutup { padding-bottom: 7rem; }
 .beranda-tutup > .tutup-amplop { background: var(--color-base-300) var(--serat); border-radius: 0 0 50% 50% / 0 0 5rem 5rem; }
 .beranda-kaki { background: var(--biru-gelap); color: #fff; }
