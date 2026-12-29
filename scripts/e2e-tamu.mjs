@@ -105,9 +105,9 @@ try {
     await bonus
     await p.locator('progress.progress-success').waitFor()
     catat(true, 'tanpa akun: pelajaran terbuka')
-    await p.goto(`${ALAMAT}/#/setor`)
+    await p.goto(`${ALAMAT}/#/akun`)
     await tombol('Masuk dengan Google').waitFor()
-    catat(true, 'tautan kelas tanpa akun: diminta masuk')
+    catat(true, 'halaman akun tanpa akun: diminta masuk')
     await tombol('Lanjut tanpa akun').click()
     await p.locator('.mushaf').waitFor()
     // Kata tanpa kunci Quran Foundation di uji ini menjawab 502/503; yang tidak boleh ada: 401.
@@ -132,7 +132,7 @@ try {
     await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
     catat(true, 'Logout: kembali ke tampilan tanpa akun, progres akun tidak tampil')
     await d.masuk()
-    await p.getByText(/Assalamu/).first().waitFor()
+    await p.locator('.mushaf').waitFor()
     catat(true, 'masuk lagi tanpa progres perangkat: tidak ditanya')
     await d.ctx.close()
   }

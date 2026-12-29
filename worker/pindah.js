@@ -1,6 +1,6 @@
 // Pindahan progres belajar tanpa akun ke akun: POST /api/pindah { mufradat, sirah, tilawah, ganti }.
 // Akun yang masih kosong langsung diisi. Akun yang sudah berisi dijawab 409 beserta pratinjaunya, dan baru diganti
-// bila orangnya memilih progres perangkat (ganti: true). Hanya mufradat, sirah, dan tilawah; data kelas tidak disentuh.
+// bila orangnya memilih progres perangkat (ganti: true). Tabel kelas lama tidak disentuh.
 import { ATURAN_MUFRADAT } from '../src/lib/mufradat/jadwal.js'
 import { cariBagian } from '../src/lib/mufradat/jalur.js'
 import { soalPahamiAda } from '../src/lib/mufradat/pahami.js'

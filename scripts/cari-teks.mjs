@@ -7,10 +7,10 @@ import { parseSync } from '@babel/core'
 const AKAR = fileURLToPath(new URL('..', import.meta.url))
 const FUNGSI = new Set(['t', 'tj'])
 const ATRIBUT = new Set(['aria-label', 'title', 'placeholder', 'alt', 'label', 'judul', 'teks', 'tombol'])
-const LEWATI = /^(src\/bahasa|worker\/data|worker\/pengingat|src\/lib\/pengingat|src\/lib\/sirah\/gambar|src\/lib\/matn\/(cocokkan|gerbang|impor|laporan|mushaf|turath)|src\/lib\/mufradat\/pengecoh|src\/lib\/perangkat|src\/lib\/mufradat\/imbuhan)/
-// Yang dilewati: pesan pengingat (dikirim lewat WhatsApp, tetap Indonesia), alat olah data, daftar kata pembanding arti Indonesia, dan nama browser. Arti imbuhan diperiksa test/unit/bahasa.test.js.
-// Nama dan istilah yang sama di semua bahasa, nama galat browser, dan nilai jenis baris matn.
-const SAMA = /^(Nafahat|XP|QS\.|English|Indonesia|Bahasa \/ Language|Quran Foundation|Quranic Arabic Corpus|Tafsīr Ijmāliyy 30 Juz|Muslim|Judul|\w+Error)$/
+const LEWATI = /^(src\/bahasa|worker\/data|src\/lib\/sirah\/gambar|src\/lib\/mufradat\/pengecoh|src\/lib\/mufradat\/imbuhan)/
+// Yang dilewati: daftar kata pembanding arti Indonesia. Arti imbuhan diperiksa test/unit/bahasa.test.js.
+// Nama dan istilah yang sama di semua bahasa, dan nama galat browser.
+const SAMA = /^(Nafahat|XP|QS\.|English|Indonesia|Bahasa \/ Language|Quran Foundation|Quranic Arabic Corpus|Tafsīr Ijmāliyy 30 Juz|Muslim|\w+Error)$/
 const huruf = (s) => /\p{Script=Latin}{2}/u.test(s) && !SAMA.test(s.trim())
 /** Teks tampilan pada umumnya: diawali huruf besar, atau berisi beberapa kata berhuruf kecil. Kelas CSS, SQL, dan jalur tidak termasuk. */
 const sepertiTeks = (s) => huruf(s) && !/[[\]<>]|--|^(SELECT|INSERT|UPDATE|DELETE|Bearer|Content|Asia\/)|\b(btn|text-|px-|flex|bg-)/.test(s) && (/^[●▶■❚↺✓✕ ]*\p{Lu}\p{Ll}+/u.test(s) || /^\p{Ll}{2,}( \p{Ll}{2,})+/u.test(s.trim()))
@@ -19,7 +19,7 @@ export function berkasSumber(dir) {
   return readdirSync(AKAR + dir).flatMap((n) => { const j = `${dir}/${n}`; return statSync(AKAR + j).isDirectory() ? berkasSumber(j) : /\.jsx?$/.test(n) && !LEWATI.test(j) ? [j] : [] })
 }
 
-/** @returns {{lolos: {letak: string, teks: string}[], kunci: {letak: string, teks: string}[]}} lolos = belum diterjemahkan; kunci = teks yang dipakai t()/tj()/galat() atau kartu beranda. */
+/** @returns {{lolos: {letak: string, teks: string}[], kunci: {letak: string, teks: string}[]}} lolos = belum diterjemahkan; kunci = teks yang dipakai t()/tj()/galat(). */
 export function periksa(berkas) {
   const kode = readFileSync(AKAR + berkas, 'utf8')
   const ast = parseSync(kode, { filename: AKAR + berkas, configFile: false, babelrc: false, sourceType: 'module', parserOpts: { plugins: ['jsx', 'importAttributes'] } })

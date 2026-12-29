@@ -50,7 +50,9 @@ export async function mulaiSesi() {
   setSiap(true)
 }
 export async function keluar() {
-  try { await api('/api/keluar', { method: 'POST' }) } catch {}
+  // Perangkat dulu, baru server: layar tidak sempat memuat dengan sesi yang sudah dihapus.
+  const authorization = `Bearer ${token()}`
   localStorage.setItem(KELUAR, '1')
   hapusSesi()
+  await fetch('/api/keluar', { method: 'POST', headers: { authorization } }).catch(() => {})
 }

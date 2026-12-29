@@ -64,7 +64,6 @@ const isiSurah = (s) => { const d = dataUji(s), perlu = ayatPerlu.get(s); const 
 
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
-wr('d1', 'migrations', 'apply', 'nafahat-audio', '--local')
 const sql = [`INSERT INTO orang (id, nama, peran) VALUES ('dito', 'Dito', 'peserta,admin')`, `INSERT INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-dito')}', 'dito')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-dito')}', 'dito')`,
   `INSERT INTO orang (id, nama, peran) VALUES ('ani', 'Ani', 'peserta')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-ani')}', 'ani')`]
 for (const s of ayatPerlu.keys()) sql.push(`INSERT INTO mufradat_surah (surah, data) VALUES (${s}, '${JSON.stringify(isiSurah(s)).replace(/'/g, "''")}')`)
@@ -200,8 +199,6 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
 
 try {
   await p.goto(`${ALAMAT}/#t=tautan-dito`)
-  await p.getByText(/Assalamu/).waitFor()
-  await p.getByRole('button', { name: /Bahasa Arab/ }).click()
   await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
   await foto('0-mulai')
   await p.getByRole('button', { name: /Ringan/ }).click()

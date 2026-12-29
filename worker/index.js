@@ -1,23 +1,14 @@
 // Worker Nafahat: menyajikan aplikasi (static assets) dan API.
-import { ruteAdmin } from './admin.js'
-import { ruteBeranda } from './beranda.js'
 import { rutePublik, ruteSaya, siapa } from './auth.js'
-import { ruteCek } from './cek.js'
 import { ruteIstiqamah } from './istiqamah.js'
-import { ruteKoreksi } from './koreksi.js'
-import { ruteLatihan } from './latihan.js'
-import { ruteMatn } from './matn.js'
 import { ruteIsiMufradat, ruteMufradat } from './mufradat.js'
-import { jalankanPengingat, rutePengingat } from './pengingat.js'
 import { rutePindah } from './pindah.js'
-import { rutePenugasan } from './penugasan.js'
-import { ruteRekaman } from './rekaman.js'
 import { ruteSirah } from './sirah.js'
 import { ruteTilawah } from './tilawah.js'
 import { galat, json } from './util.js'
 
 /** Rute berurutan; tiap rute mengembalikan Response, atau null bila bukan miliknya. */
-const RUTE = [ruteSaya, ruteAdmin, ruteRekaman, ruteMatn, ruteCek, rutePenugasan, ruteBeranda, ruteKoreksi, ruteLatihan, rutePengingat, ruteMufradat, ruteSirah, ruteTilawah, rutePindah]
+const RUTE = [ruteSaya, ruteMufradat, ruteSirah, ruteTilawah, rutePindah]
 
 export default {
   async fetch(request, env) {
@@ -29,10 +20,6 @@ export default {
       console.error(e)
       return galat(500, 'Kesalahan server')
     }
-  },
-  /** Pemicu cron (wrangler.jsonc): pengingat menurut jam lokal dan pembersihan masa simpan. */
-  async scheduled(_event, env) {
-    console.log(JSON.stringify({ pengingat: await jalankanPengingat(env) }))
   },
 }
 

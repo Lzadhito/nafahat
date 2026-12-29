@@ -18,14 +18,9 @@
       "database_name": "nafahat-utama",
       "database_id": "GANTI-SETELAH-wrangler-d1-create",
       "migrations_dir": "worker/migrasi-utama"
-    },
-    {
-      "binding": "AUDIO",
-      "database_name": "nafahat-audio",
-      "database_id": "GANTI-SETELAH-wrangler-d1-create",
-      "migrations_dir": "worker/migrasi-audio"
     }
   ],
-  "triggers": { "crons": ["*/15 * * * *"] },
+  // Daftar kosong menghapus jadwal lama di Cloudflare; menghapus baris ini justru membiarkannya tetap jalan.
+  "triggers": { "crons": [] },
   "observability": { "enabled": true }
 }

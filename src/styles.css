@@ -136,8 +136,6 @@ h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock"
   :where(button.card, a.card) { border-bottom-width: 3px; border-bottom-color: var(--tepi); transition: translate .1s, border-bottom-width .1s; }
   :where(button.card, a.card):active { translate: 0 1.5px; border-bottom-width: 1.5px; }
   :where(.card.amplop) { border-color: var(--biru-tepi); padding-bottom: 5rem; }
-  :where(.list.rounded-box) { border: 1.5px solid var(--color-base-300); box-shadow: var(--bayang-kertas); }
-  :where(.list-row)::after { border-color: var(--color-base-300); }
 
   /* Isian: kertas terang bertepi jelas, fokus biru. */
   :where(.input, .select, .textarea) { --input-color: var(--tinta-pudar); background-color: var(--color-base-200); font-weight: 600; }
@@ -156,12 +154,6 @@ h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock"
   /* Bilah kemajuan: tebal dan bulat. */
   :where(.progress) { height: .9rem; border-radius: 999px; background-color: var(--color-base-300); }
 
-  /* Segmen (tabs-box): wadah biru amplop, segmen aktif kertas. */
-  :where(.tabs-box) { background-color: var(--color-secondary); border: 0; border-radius: 1rem; padding: .25rem; box-shadow: none; }
-  .tabs-box .tab:not(.tab-active) { color: var(--color-secondary-content); }
-  :where(.tabs-box .tab) { font-weight: 800; border-radius: .75rem; }
-  :where(.tabs-box .tab-active) { background-color: var(--color-base-200); color: var(--color-primary); box-shadow: var(--bayang-kertas); }
-
   /* Tab bawah: saku depan amplop; tab aktif berupa secarik kertas. */
   :where(.dock) { background: var(--color-secondary) var(--serat); border-top: 0; border-radius: 1.25rem 1.25rem 0 0; box-shadow: 0 -2px 10px rgb(47 76 105 / .25); gap: .5rem; padding-inline: .75rem; }
   :where(.dock > *) { font-weight: 800; border-radius: 1rem; margin-block: .375rem; color: var(--color-secondary-content); }
@@ -179,32 +171,11 @@ h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock"
   /* Tanpa koma, titik koma, dan tanda tanya Arab (U+060C, U+061B, U+061F): di font ini digambar sebagai hiasan bulat; pakai font cadangan. */
   unicode-range: U+0-60B, U+60D-61A, U+61C-61E, U+620-10FFFF; }
 
-/* Teks Arab: besar, longgar, harakat terbaca. Ukuran bisa diatur (variabel --ukuran-arab). */
-:root { --ukuran-arab: 1.75rem; }
-.arab { font-family: "KFGQPC Hafs", "Noto Naskh Arabic", "Scheherazade New", "Geeza Pro", "Traditional Arabic", serif; font-size: var(--ukuran-arab); line-height: 2.6; direction: rtl; unicode-bidi: isolate; }
-.kata { display: inline-block; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .5rem; margin: .1rem; border-radius: .5rem; text-align: center; cursor: default; }
-/* :where: kekhususan sama dengan .kata, supaya latar .kata-tanda, .kata-ragu, dst. tetap tampak di tombol. */
-:where(button).kata { cursor: pointer; background: transparent; }
-button.kata:active { background: var(--color-base-300); }
-.kata-tanda { background: color-mix(in oklab, var(--color-accent) 50%, transparent); }
-.kata-tanda-aktif { outline: 2px solid var(--color-primary); }
-.kata-kosong { background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
-.kata-masalah { background: color-mix(in oklab, var(--color-error) 25%, transparent); }
-.kata-ragu { background: var(--color-secondary); color: var(--color-secondary-content); }
-.kata-meleset { background: color-mix(in oklab, var(--color-error) 25%, transparent); }
-.kata-pudar { opacity: .5; }
-/* Tanda murid di layar koreksi ustadz: garis bawah, supaya tidak tertukar dengan ketukan ustadz (latar). */
-.kata-murid-meleset, .kata-murid-ragu { border-bottom: 3px dotted var(--color-error); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.kata-murid-ragu { border-bottom-color: var(--biru-gelap); }
-.kata-usulan { background: color-mix(in oklab, var(--color-warning) 30%, transparent); }
-
 /* Lembar layar penuh muncul dari bawah, seperti bottom sheet. */
 @keyframes lembar-naik { from { transform: translateY(1.5rem); opacity: 0 } to { transform: none; opacity: 1 } }
 .lembar { animation: lembar-naik .18s ease-out; }
 @media (prefers-reduced-motion: reduce) { .lembar { animation: none; } }
-/* Kepala lembar setinggi tetap supaya pemutar koreksi bisa menempel tepat di bawahnya. */
 .kepala-lembar { height: calc(3.5rem + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
-.di-bawah-kepala { top: calc(3.5rem + env(safe-area-inset-top) + .25rem); }
 
 /*
  * Mufradat: pilihan berupa kartu kertas, pilihan terpilih biru amplop, umpan balik hijau/bata pekat berteks putih di bilah bawah,

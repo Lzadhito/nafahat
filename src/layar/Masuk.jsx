@@ -2,7 +2,6 @@ import { createSignal, onSettled, Show } from 'solid-js'
 import { bahasa, t } from '../bahasa/index.js'
 import PilihBahasa from '../komponen/PilihBahasa.jsx'
 import { baruKeluar, masukGoogle } from '../api.js'
-import { adaTamu } from '../lib/pindah.js'
 import { jalur, pergi } from '../rute.js'
 
 const SKRIP_GOOGLE = 'https://accounts.google.com/gsi/client'
@@ -24,8 +23,7 @@ export default function Masuk(props) {
 
   async function terima({ credential }) {
     setSibuk(true); setGalat(null)
-    const tujuan = adaTamu() ? '/kata' : '/' // yang sudah belajar tanpa akun kembali ke pelajarannya
-    try { await masukGoogle(credential); if (jalur() === '/masuk') pergi(tujuan) } catch (e) { setGalat(e.message) } finally { setSibuk(false) }
+    try { await masukGoogle(credential); if (jalur() === '/masuk') pergi('/kata') } catch (e) { setGalat(e.message) } finally { setSibuk(false) }
   }
 
   onSettled(() => {

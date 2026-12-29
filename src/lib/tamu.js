@@ -2,10 +2,10 @@
 // supaya bisa dipindahkan apa adanya ke akun saat orangnya masuk. Fungsi murni; penyimpanannya di toko masing-masing.
 import { ATURAN_MUFRADAT, istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk } from './mufradat/jadwal.js'
 import { AL_FATIHAH } from './mufradat/jalur.js'
-import { tanggalLokal, ZONA_WIB } from './waktu.js'
+import { tanggalLokal } from './waktu.js'
 
 /** Zona tamu sama dengan zona bawaan akun baru, supaya tanggal belajarnya tidak bergeser saat dipindahkan. */
-export const ZONA_TAMU = ZONA_WIB
+export const ZONA_TAMU = 'Asia/Jakarta'
 export const TAMU_KOSONG = { profil: null, kata: {}, riwayat: [], tuntas: {}, pahami: {} }
 
 /** Catat satu pelajaran/murajaah/tes penempatan selesai. Aturannya sama dengan catatSelesai di worker/mufradat.js. */

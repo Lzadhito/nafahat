@@ -14,4 +14,4 @@ Orang harus masuk dengan Google sebelum bisa mencoba apa pun. Radhiyya ingin mas
 ## Out of scope
 
 - Menggabungkan kedua progres.
-- Kelas matn dan akun tetap butuh masuk.
+- Halaman akun tetap butuh masuk.

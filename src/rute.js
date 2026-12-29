@@ -1,22 +1,19 @@
 // Router hash sederhana: #/jalur/bagian. Tautan masuk (#t=…) ditangani di api.js sebelum router jalan.
-// Tanpa akun tab Matn tidak tampil dan layar awalnya Bahasa Arab (Mufradat).
-// Aplikasi hanya untuk HP. Empat tab untuk semua peran, satu per fitur utama: Matn (setoran), Mufradat, Sirah, dan Tilawah.
-// Sisanya lembar layar penuh (tanpa tab): kerja fokus, arsip (Buku koreksi), dan pengelolaan (Kelola kelas).
+// Aplikasi hanya untuk HP. Tiga tab untuk semua orang, satu per fitur utama: Bahasa Arab (layar awal), Sirah, dan Tafsir.
+// Sisanya lembar layar penuh (tanpa tab) untuk kerja fokus.
 import { createSignal } from 'solid-js'
 import { t } from './bahasa/index.js'
 import { namaSurah } from './lib/mufradat/jalur.js'
 import { perjalanan } from './lib/sirah/isi.js'
 import { bacaPilihan, jalurPilihan, rentang } from './lib/tilawah/isi.js'
 
-/** Jalur lama (tautan di pesan pengingat yang sudah terkirim) diarahkan ke jalur baru. */
+/** Kelas matn pindah ke aplikasi Belajar Islam Perlahan. Tautan lamanya (mis. di pesan WhatsApp) diteruskan dengan jalur yang sama. */
+const BIP = 'https://bip.lzadhito.com'
+export const tautanKelas = (j) => (/^\/(setor|cek|latihan|buku|koreksi|kelas|ustadz|admin)(\/|$)/.test(j) ? `${BIP}/#${j}` : null)
+
+/** Jalur lama diarahkan ke jalur baru. */
 const ALIAS = [
-  [/^\/buku$/, '/koreksi'],
-  [/^\/ustadz\/antrean$/, '/'],
-  [/^\/admin\/pesan$/, '/'],
-  [/^\/ustadz\/penugasan$/, '/kelas/pekan'],
-  [/^\/admin\/peserta$/, '/kelas/orang'],
-  [/^\/admin\/matn$/, '/kelas/matn'],
-  [/^\/admin\/matn\/(.+)$/, '/kelas/matn/$1'],
+  [/^\/$/, '/kata'],
   [/^\/pengaturan$/, '/akun'],
   [/^\/uji$/, '/akun'],
   [/^\/kata\/belajar\/murajaah$/, '/kata/belajar/lanjut'],
@@ -34,8 +31,10 @@ export const arahkan = (j) => {
 
 const baca = () => {
   const mentah = location.hash.replace(/^#/, '').split('?')[0] || '/'
-  const baru = arahkan(mentah)
-  if (baru !== mentah) history.replaceState(null, '', location.pathname + location.search + '#' + baru)
+  const baru = tautanKelas(mentah) ? '/kata' : arahkan(mentah)
+  const kelas = tautanKelas(mentah)
+  if (kelas) location.replace(kelas)
+  else if (baru !== mentah) history.replaceState(null, '', location.pathname + location.search + '#' + baru)
   return baru
 }
 export const [jalur, setJalur] = createSignal(baca())
@@ -46,10 +45,7 @@ export const bagianJalur = () => jalur().split('/').filter(Boolean)
 /** Lembar layar penuh: judul dan jalur induk (tujuan tombol ✕). Null bila jalur adalah tab. */
 export function lembar(j) {
   const b = j.split('/').filter(Boolean)
-  if (j === '/setor') return { judul: t('Setor bacaan'), induk: '/' }
-  if (b[0] === 'cek' && b[1]) return { judul: t('Cek bacaanmu'), induk: '/setor' }
-  if (j === '/latihan') return { judul: t('Latihan harian'), induk: '/' }
-  if (j === '/akun') return { judul: t('Akun'), induk: '/' }
+  if (j === '/akun') return { judul: t('Akun'), induk: '/kata' }
   if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? t('Belajar') : b[2] === 'penempatan' ? t('Tes penempatan') : t('Pelajaran'), induk: '/kata' }
   if (j === '/kata/pilih') return { judul: t('Pilih surah atau juz'), induk: '/kata' }
   if (j === '/kata/kenal') return { judul: t('Kata yang kukenal'), induk: '/kata' }
@@ -61,33 +57,16 @@ export function lembar(j) {
   if (j === '/tilawah/sumber') return { judul: t('Sumber tafsir'), induk: '/tilawah' }
   const ayat = pilihanJalur(j)
   if (ayat) return { judul: `${namaSurah(ayat.s)} ${rentang(ayat.a, ayat.b)}`, induk: b[3] ? jalurPilihan(ayat) : '/tilawah' }
-  if (j === '/koreksi') return { judul: t('Buku koreksi'), induk: '/' }
-  if (b[0] === 'koreksi' && b[1]) return { judul: t('Hasil koreksi'), induk: '/koreksi' }
-  if (b[0] === 'ustadz' && b[1] === 'koreksi' && b[2]) return { judul: t('Koreksi setoran'), induk: '/' }
-  if (b[0] === 'kelas' && b[1] === 'matn' && b[2]) return { judul: t('Periksa matn'), induk: '/kelas/matn' }
-  if (b[0] === 'kelas') return { judul: t('Kelola kelas'), induk: '/' }
   return null
 }
 
-/** Layar yang tetap butuh akun: kelas matn dan akun. Mufradat, Sirah, dan Tilawah terbuka tanpa masuk. */
-export const perluMasuk = (j) => !/^\/($|(kata|sirah|tilawah)(\/|$))/.test(j)
+/** Layar yang butuh akun. Selain ini semuanya terbuka tanpa masuk. */
+export const perluMasuk = (j) => j === '/masuk' || j === '/akun'
 
-/** Tab bawah: satu per fitur utama. Peran hanya mengubah isi tab Matn; tanpa akun (`tamu`) tab itu tidak ada. */
-export const tabUntuk = (tamu = false) => [
-  ...(tamu ? [] : [{ j: '/', t: t('Matn') }]),
+/** Tab bawah: satu per fitur utama, sama untuk semua orang. */
+export const tabUntuk = () => [
   { j: '/kata', t: t('Bahasa Arab') },
   { j: '/sirah', t: t('Sirah') },
   { j: '/tilawah', t: t('Tafsir') },
 ]
-export const tabAktif = (j, tab) => (tab === '/' ? j === '/' : j === tab || j.startsWith(tab + '/'))
-
-/** Segmen di lembar Kelola kelas. */
-export const segmenKelas = (peran) => {
-  const admin = peran.includes('admin')
-  return [
-    { k: 'pekan', t: t('Pekan') },
-    ...(admin ? [{ k: 'orang', t: t('Orang') }] : []),
-    { k: 'matn', t: t('Matn') },
-    ...(admin ? [{ k: 'laporan', t: t('Laporan') }] : []),
-  ]
-}
+export const tabAktif = (j, tab) => j === tab || j.startsWith(tab + '/')
