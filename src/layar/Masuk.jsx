@@ -47,9 +47,7 @@ export default function Masuk(props) {
   return (
     <div class="amplop mx-auto flex min-h-dvh max-w-xl flex-col">
       <div class="tutup-amplop flex min-h-[52dvh] flex-col justify-center gap-2 !rounded-b-[4.5rem] p-8 pb-14 text-center">
-        <img src="/ikon.svg" alt="" class="mx-auto mb-4 size-24" />
-        <h1><img src="/nafahat.svg" alt="Nafahat" class="mx-auto mb-3 h-9" /></h1>
-        <p class="text-lg">{t('Masuk dengan akun Google Anda.')}</p>
+        <h1><img src="/nafahat.svg" alt="Nafahat" class="mx-auto h-12" /></h1>
       </div>
       <div class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 p-6 pt-20">
       <Show when={galat() ?? props.galat}><div role="alert" class="alert alert-warning text-sm">{galat() ?? props.galat}</div></Show>
@@ -57,10 +55,8 @@ export default function Masuk(props) {
         <div ref={wadah} class="flex min-h-11 w-full justify-center" data-uji="tombol-google" />
         <Show when={sibuk()}><p class="text-center text-sm opacity-70">{t('Memeriksa…')}</p></Show>
       </Show>
-      <p class="text-center text-sm">{t('Belum punya akun? Cukup masuk dengan Google; Anda otomatis terdaftar sebagai murid.')}</p>
-      <Show when={adaTamu()}><p class="text-center text-sm font-semibold">{t('Progres belajarmu di perangkat ini ikut dibawa ke akunmu.')}</p></Show>
       <button class="btn btn-ghost border border-white/55 text-white" onClick={() => props.tanpaAkun()}>{t('Lanjut tanpa akun')}</button>
-      <PilihBahasa />
+      <PilihBahasa bendera />
       </div>
     </div>
   )
