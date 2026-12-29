@@ -22,7 +22,7 @@ export const perjalanan = (id) => PERJALANAN.find((p) => p.id === id)
 
 export const JENIS = { q: t('Al-Quran'), s: t('Hadis sahih'), k: t('Kitab sirah'), d: t('Diperselisihkan') }
 
-/** Rujukan satu adegan sebagai tautan: ayat, hadis, lalu halaman buku. */
+/** Rujukan satu adegan sebagai tautan: ayat, hadis, halaman buku, lalu kitab lain (`lain`). */
 export function rujukan(a) {
   const r = []
   if (a.ayat) r.push({ t: t(a.ayat.potongan ? 'Potongan {surah} ayat {a}' : '{surah} ayat {a}', { surah: a.ayat.nama, a: String(a.ayat.ayat).replace('-', '–') }), u: `https://quran.com/${a.ayat.surah}/${a.ayat.ayat}` })
@@ -30,6 +30,7 @@ export function rujukan(a) {
   if (a.muslim) r.push({ t: `Muslim ${parseInt(a.muslim)}`, u: `https://sunnah.com/muslim:${a.muslim}` })
   // Sampai hlm. 157, nomor halaman di Turath selalu dua lebih kecil dari halaman cetaknya.
   if (a.hlm) r.push({ t: t(a.sampai ? 'Ar-Rahiq hlm. {hlm}–{sampai}' : 'Ar-Rahiq hlm. {hlm}', { hlm: a.hlm, sampai: a.sampai }), u: `${BUKU.tautan}?page=${a.hlm - 2}` })
+  for (const l of a.lain ?? []) r.push({ t: l.t, u: l.tautan })
   return r
 }
 
