@@ -27,7 +27,7 @@ export function HasilPahami(props) {
       <ul class="space-y-3">
         <For each={props.surah.pesan}>{(x) => <li class="border-b-2 border-base-300 pb-3"><b>{x.ayat}.</b> {x.isi}</li>}</For>
       </ul>
-      <p><Show when={props.salah} fallback={<b>{t('Semua soal langsung tepat.')}</b>}><b>{t('{n} soal belum tepat', { n: props.salah })}</b> {t('dan akan lebih sering muncul.')}</Show> {t('Soal ini muncul lagi sendiri di antara latihan mufradat, makin jarang bila kamu makin ingat.')}</p>
+      <p><Show when={props.salah} fallback={<b>{t('Semua soal langsung tepat.')}</b>}><b>{t('{n} soal belum tepat', { n: props.salah })}</b> {t('dan akan lebih sering muncul.')}</Show> {t('Soal ini muncul lagi sendiri di antara latihan bahasa Arab, makin jarang bila kamu makin ingat.')}</p>
       <p class="text-xs opacity-70">{t('Soal dan rangkuman disusun dengan bantuan AI. Kutipan tafsir disalin apa adanya dari bukunya.')}</p>
       <button class="btn btn-primary w-full" onClick={() => props.lanjut()}>{t('Lanjut')}</button>
     </div>

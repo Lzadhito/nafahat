@@ -1,6 +1,5 @@
 // Router hash sederhana: #/jalur/bagian. Tautan masuk (#t=…) ditangani di api.js sebelum router jalan.
-// Aplikasi hanya untuk HP. Dua tab untuk semua orang, satu per fitur utama: Mufradat (layar awal) dan Sirah.
-// Tab ketiga, Tilawah, hanya untuk ustadz dan admin selama isinya belum diperiksa.
+// Aplikasi hanya untuk HP. Tiga tab untuk semua orang, satu per fitur utama: Bahasa Arab (layar awal), Sirah, dan Tafsir.
 // Sisanya lembar layar penuh (tanpa tab) untuk kerja fokus.
 import { createSignal } from 'solid-js'
 import { t } from './bahasa/index.js'
@@ -61,13 +60,10 @@ export function lembar(j) {
   return null
 }
 
-/** Tilawah dibuka untuk murid sesudah ustadz memeriksa judul, pertanyaan, dan pengelompokan ayatnya. */
-export const bolehTilawah = (peran) => peran.some((x) => x === 'admin' || x === 'ustadz')
-
-/** Tab bawah: satu per fitur utama. Peran hanya menentukan apakah Tilawah tampil. */
-export const tabUntuk = (peran) => [
-  { j: '/kata', t: t('Mufradat') },
+/** Tab bawah: satu per fitur utama, sama untuk semua orang. */
+export const tabUntuk = () => [
+  { j: '/kata', t: t('Bahasa Arab') },
   { j: '/sirah', t: t('Sirah') },
-  ...(bolehTilawah(peran) ? [{ j: '/tilawah', t: t('Tilawah') }] : []),
+  { j: '/tilawah', t: t('Tafsir') },
 ]
 export const tabAktif = (j, tab) => j === tab || j.startsWith(tab + '/')

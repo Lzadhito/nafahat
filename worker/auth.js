@@ -38,7 +38,7 @@ async function bukaSesi(env, orangId) {
 
 /**
  * Akun Google yang sudah diverifikasi -> sesi. Email baru otomatis terdaftar
- * dengan peran 'peserta'. Peran lain (ustadz, admin) hanya membuka tab Tilawah dan diatur langsung di database.
+ * dengan peran 'peserta'. Peran tidak dipakai lagi sejak kelas matn pindah.
  */
 export async function masukAkunGoogle(env, { email, nama }) {
   let o = await env.UTAMA.prepare('SELECT id, aktif FROM orang WHERE email = ?').bind(email).first()

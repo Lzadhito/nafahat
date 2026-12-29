@@ -36,16 +36,16 @@ try {
     return p
   }
   const murid = await masuk('murid')
-  catat(await murid.locator('.dock button').count() === 2, 'murid belum melihat tab Tilawah')
+  catat(await murid.locator('.dock button').count() === 3, 'murid melihat tab Tafsir')
   const ustadz = await masuk('ustadz')
-  catat(await ustadz.locator('.dock button').count() === 3, 'ustadz melihat tab Tilawah')
+  catat(await ustadz.locator('.dock button').count() === 3, 'ustadz melihat tab Tafsir')
 
   let p = await masuk('dito')
   const foto = async (nama, penuh = false) => { if (!o.gambar) return; mkdirSync(o.gambar, { recursive: true }); await tidur(400); await p.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 85, fullPage: penuh }) }
   const tombol = (n) => p.getByRole('button', { name: n })
   const isian = async () => [Number(await p.locator('select').inputValue()), ...(await p.locator('input[type=number]').evaluateAll((e) => e.map((x) => Number(x.value))))].join()
-  catat(await p.locator('.dock button').count() === 3, 'admin melihat tab Tilawah')
-  await tombol('Tilawah').click()
+  catat(await p.locator('.dock button').count() === 3, 'admin melihat tab Tafsir')
+  await tombol('Tafsir').click()
   await p.getByText('Kamu mau memahami yang mana?').waitFor()
   await foto('1-pilih')
 
@@ -104,7 +104,7 @@ try {
 
   // Perangkat baru: lanjut dari surat yang terakhir dibuka.
   p = await masuk('dito')
-  await tombol('Tilawah').click()
+  await tombol('Tafsir').click()
   await p.waitForFunction(() => document.querySelector('input[type=number]')?.value === '1' && document.querySelector('select').value === '1')
   await p.locator('select').selectOption('55')
   await p.locator('ol li').first().waitFor()
