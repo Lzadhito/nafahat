@@ -3,6 +3,7 @@ import { galatMasuk, mulaiSesi, saya, setGalatMasuk, siap } from './api.js'
 import { bagianJalur, BERANDA, jalur, lembar, pergi, perluMasuk, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
 import { perluPindah } from './lib/pindah.js'
 import { t } from './bahasa/index.js'
+import PasangAplikasi from './komponen/PasangAplikasi.jsx'
 import { TombolIstiqamah } from './komponen/Istiqamah.jsx'
 import Akun from './layar/Akun.jsx'
 import Beranda from './layar/Beranda.jsx'
@@ -108,6 +109,7 @@ export default function App() {
           )}</Show>
         </Show>
         )}</Show>
+        <PasangAplikasi tampil={!perluPindah() && !lembar(jalur())} />
       </Show>
     </Show>
     </Show>
