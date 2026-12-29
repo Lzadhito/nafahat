@@ -4,7 +4,7 @@ import { tambahHari } from '../../src/lib/waktu.js'
 import { satuanSurah } from '../../src/lib/mufradat/urai.js'
 import { idBaru, kirimJson, sebagai } from './bantu.js'
 
-const dito = sebagai('dito'), ustadz = sebagai('ustadz'), korea = sebagai('korea'), tanpa = sebagai(null)
+const dito = sebagai('dito'), budi = sebagai('budi'), korea = sebagai('korea'), tanpa = sebagai(null)
 const selesai = (f, isi) => kirimJson(f, '/api/mufradat/selesai', 'POST', { kunci: idBaru().replace(/[^A-Za-z0-9_-]/g, ''), waktu: new Date().toISOString(), ...isi })
 const saya = async (f) => (await f('/api/mufradat/saya')).json()
 // Data uji: huruf polos dan arti buatan, bukan teks Al-Qur'an.
@@ -20,7 +20,7 @@ describe('Data surah', () => {
   })
   it('dari cache bila sudah ada', async () => {
     await env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (114, ?)').bind(JSON.stringify(DATA)).run()
-    const r = await ustadz('/api/mufradat/surah/114')
+    const r = await budi('/api/mufradat/surah/114')
     expect(r.status).toBe(200)
     const d = await r.json()
     expect(d).toMatchObject(DATA)
@@ -29,18 +29,18 @@ describe('Data surah', () => {
   it('data tersimpan berejaan lama dikirim tanpa mim kecil', async () => {
     const lama = { ...DATA, surah: 112, ayat: [{ ...DATA.ayat[0], kata: [{ p: 1, ar: 'اب\u064C\u06ED', arti: 'arti satu' }] }] }
     await env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_surah (surah, data) VALUES (112, ?)').bind(JSON.stringify(lama)).run()
-    expect((await (await ustadz('/api/mufradat/surah/112?e=2')).json()).ayat[0].kata[0].ar).toBe('اب\u065E')
+    expect((await (await budi('/api/mufradat/surah/112?e=2')).json()).ayat[0].kata[0].ar).toBe('اب\u065E')
     await env.UTAMA.prepare('DELETE FROM mufradat_surah WHERE surah = 112').run()
   })
   it('bahasa Inggris: arti Inggris, arti Indonesia tetap ikut supaya kunci progres sama', async () => {
     const en = { ...DATA, ayat: [{ a: 1, terjemah: 'test translation', kata: [{ p: 1, ar: 'ابت', arti: 'meaning one', asal: 'arti satu' }, { p: 2, ar: 'ثجح', arti: 'meaning two', asal: 'arti dua' }] }] }
     await env.UTAMA.prepare("INSERT OR REPLACE INTO mufradat_surah_bahasa (surah, bahasa, data) VALUES (114, 'en', ?)").bind(JSON.stringify(en)).run()
-    const [id, d] = await Promise.all(['', '?b=en'].map(async (q) => (await ustadz('/api/mufradat/surah/114' + q)).json()))
+    const [id, d] = await Promise.all(['', '?b=en'].map(async (q) => (await budi('/api/mufradat/surah/114' + q)).json()))
     expect(d.ayat[0]).toMatchObject({ terjemah: 'test translation', kata: [{ arti: 'meaning one', asal: 'arti satu' }, {}] })
     expect(d.ayat[0].kata[0].u[0]).toMatchObject({ arti: 'to say', asal: 'berkata' })
     expect(satuanSurah(d).map((s) => s.kunci)).toEqual(satuanSurah(id).map((s) => s.kunci))
     expect(satuanSurah(d).map((s) => s.arti)).not.toEqual(satuanSurah(id).map((s) => s.arti))
-    const k = await (await ustadz('/api/mufradat/kartu/114:1:1?b=en')).json()
+    const k = await (await budi('/api/mufradat/kartu/114:1:1?b=en')).json()
     expect(JSON.stringify(k)).toContain('meaning one')
   })
 })
@@ -66,7 +66,7 @@ describe('Profil dan progres', () => {
     expect(s.kata['ثجح|arti dua'].t).toBe(1)
     expect(s.kata['ثجح|arti dua'].j > s.hari_ini).toBe(true)
     // Progres tidak terlihat oleh orang lain.
-    expect((await saya(ustadz)).kata).toEqual({})
+    expect((await saya(budi)).kata).toEqual({})
   })
   it('bagian tuntas tercatat; jawaban lama tidak menimpa yang baru', async () => {
     await selesai(korea, { jenis: 'murajaah', kata: [{ kunci: 'x|y', lokasi: '1:1:1', benar: true }], bagian_tuntas: 's1a1-7' })
@@ -97,17 +97,17 @@ describe('Profil dan progres', () => {
 describe('Tes penempatan Al-Fatihah', () => {
   const kataTes = (benar) => Array.from({ length: 10 }, (_, i) => ({ kunci: `uji${i}|arti ${i}`, lokasi: `1:${1 + (i % 7)}:${1 + i}`, benar: i < benar }))
   it('tidak lulus: skor tercatat, Al-Fatihah belum tuntas, kata tidak masuk jadwal', async () => {
-    const r = await selesai(ustadz, { jenis: 'penempatan', kata: kataTes(7), bagian_tuntas: 's1a1-7' })
+    const r = await selesai(budi, { jenis: 'penempatan', kata: kataTes(7), bagian_tuntas: 's1a1-7' })
     expect(r.status).toBe(200)
-    const s = await saya(ustadz)
+    const s = await saya(budi)
     expect(s.penempatan).toMatchObject({ benar: 7, jumlah: 10 })
     expect(s.tuntas).not.toContain('s1a1-7')
     expect(s.kata).toEqual({})
     expect(s.xp_hari_ini).toBe(10)
   })
   it('lulus (8 dari 10): Al-Fatihah tuntas dan kata masuk murajaah', async () => {
-    await selesai(ustadz, { jenis: 'penempatan', kata: kataTes(8) })
-    const s = await saya(ustadz)
+    await selesai(budi, { jenis: 'penempatan', kata: kataTes(8) })
+    const s = await saya(budi)
     expect(s.penempatan).toMatchObject({ benar: 8, jumlah: 10 })
     expect(s.tuntas).toContain('s1a1-7')
     expect(Object.keys(s.kata)).toHaveLength(10)
@@ -178,6 +178,6 @@ describe('Pahami Surah', () => {
     }
     await jawab(false)
     expect((await keadaan())['78-1']).toEqual({ t: 3, j: tambahHari(hariIni, 1) })
-    expect((await saya(ustadz)).pahami).toEqual({})
+    expect((await saya(budi)).pahami).toEqual({})
   })
 })
