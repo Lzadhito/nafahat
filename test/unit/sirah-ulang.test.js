@@ -15,7 +15,7 @@ describe('Ingat lagi', () => {
       expect(s.pilihan[s.benar], id).toBeTruthy()
       expect(s.jawab, id).toBeTruthy()
       expect(rujukan(s.sumber).length, id).toBeGreaterThan(0)
-      expect(Boolean(s.sumber.kitab || s.sumber.hadis || s.sumber.muslim || s.sumber.ayat || s.sumber.hlm), id).toBe(true)
+      expect(Boolean(s.sumber.sanad || s.sumber.hadis || s.sumber.muslim || s.sumber.ayat || s.sumber.hlm), id).toBe(true)
       for (const r of rujukan(s.sumber)) expect(r.u + r.t, id).not.toMatch(/undefined|\{/)
     }
   })

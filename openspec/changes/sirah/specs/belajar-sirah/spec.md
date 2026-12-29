@@ -65,3 +65,14 @@ Sebelum kisah baru pertama pada hari itu, aplikasi SHALL menanyakan satu pertany
 #### Scenario: Semua kisah sudah dibaca
 - **WHEN** masa Makkah selesai dan ada pertanyaan jatuh tempo
 - **THEN** pertanyaannya tampil di tab Sirah
+
+### Requirement: Satu kisah sehari terasa cukup
+Sesudah kisah baru disegel, peta dan tab Sirah SHALL mengajak berhenti untuk hari itu, dan MUST tetap membiarkan murid melanjutkan tanpa batas. Alasannya SHALL tersedia lewat ikon (?), dengan sumbernya.
+
+#### Scenario: Kisah baru disegel
+- **WHEN** murid menyegel kisah baru
+- **THEN** peta menampilkan "Cukup untuk hari ini" dengan tombol "Selesai" dan "Lanjut membaca"
+
+#### Scenario: Hari berikutnya
+- **WHEN** murid membuka Sirah keesokan harinya
+- **THEN** tombol kisah berikutnya tampil seperti biasa

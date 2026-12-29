@@ -57,7 +57,7 @@ export function periksa(berkas) {
   return { lolos, kunci }
 }
 
-export const KAMUS_EN = () => Object.assign({}, ...['server', 'sirah', 'pahami', 'ayat', 'antarmuka'].map((f) => JSON.parse(readFileSync(`${AKAR}src/bahasa/en/${f}.json`, 'utf8'))))
+export const KAMUS_EN = () => Object.assign({}, ...['server', 'sirah', 'sirah-madinah', 'pahami', 'ayat', 'antarmuka'].map((f) => JSON.parse(readFileSync(`${AKAR}src/bahasa/en/${f}.json`, 'utf8'))))
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const kamus = KAMUS_EN(), berkas = process.argv.slice(2)

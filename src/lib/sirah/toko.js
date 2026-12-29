@@ -1,6 +1,7 @@
 // Kemajuan Sirah: disimpan di perangkat dulu (tetap jalan saat luring), lalu disamakan dengan server bila punya akun.
 import { createSignal } from 'solid-js'
 import { api, saya } from '../../api.js'
+import { hariIni } from '../belajar.js'
 import { jumlahUrut, perjalanan } from './isi.js'
 
 const kunci = () => `nafahat-sirah-${saya()?.id ?? ''}`
@@ -64,10 +65,13 @@ export function simpanCatatan(id, teks) {
 export function segel(p, no) {
   const id = perjalanan(p).daftar[no - 1].id, k = baca()
   if (k.selesai.includes(id)) return
-  simpan({ ...k, selesai: [...k.selesai, id], waktu: { ...k.waktu, [id]: new Date().toISOString() } })
+  simpan({ ...k, selesai: [...k.selesai, id], hariSegel: hariIni(), waktu: { ...k.waktu, [id]: new Date().toISOString() } })
   baru = { id: p, no }
   if (saya()) api('/api/sirah', { method: 'POST', body: { selesai: [id] } }).catch(() => {})
 }
+
+/** Sudah ada kisah baru yang disegel hari ini (di perangkat ini). */
+export const cukup = () => keadaan().hariSegel === hariIni()
 
 /** Catatan yang dibuat tanpa akun: { selesai, tebak, catatan, waktu, ulang }. */
 const KUNCI_TAMU = 'nafahat-sirah-'
@@ -76,7 +80,7 @@ export const sirahTamu = () => { try { return { ...KOSONG, ...JSON.parse(localSt
 export function lepasSirahTamu(dipakai) {
   if (dipakai) {
     const k = baca(), tamu = sirahTamu()
-    localStorage.setItem(kunci(), JSON.stringify({ ...k, tebak: { ...k.tebak, ...tamu.tebak }, catatan: { ...k.catatan, ...tamu.catatan } }))
+    localStorage.setItem(kunci(), JSON.stringify({ ...k, tebak: { ...k.tebak, ...tamu.tebak }, catatan: { ...k.catatan, ...tamu.catatan }, hariSegel: tamu.hariSegel ?? k.hariSegel }))
   }
   localStorage.removeItem(KUNCI_TAMU)
 }

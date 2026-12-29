@@ -159,18 +159,19 @@
     },
     {
      "jenis": "d",
-     "teks": "Beliau lahir hari Senin pagi di bulan Rabiul Awal, Tahun Gajah. Buku ini memilih tanggal 9. Tanggal 12 lebih dikenal banyak orang.",
+     "teks": "Beliau lahir hari Senin pagi di bulan Rabiul Awal, Tahun Gajah.",
      "hlm": 45,
-     "catatan": "Perbedaan tanggal ini tidak memengaruhi isi kisahnya."
+     "catatan": "Buku ini memilih tanggal 9. Al-Albani menilai hanya pendapat tanggal 8 yang sanadnya sahih (dari seorang tabi’in), sedangkan kebanyakan ulama menyebut tanggal 12.",
+     "lain": [
+      {
+       "t": "Al-Albani, Sahih As-Sirah hlm. 13",
+       "tautan": "https://turath.io/book/592?page=11"
+      }
+     ]
     },
     {
      "jenis": "k",
      "teks": "Aminah mengirim kabar kepada Abdul Muththalib. Ia datang dengan gembira, membawa cucunya masuk ke Ka’bah, bersyukur kepada Allah, dan memberinya nama yang jarang dipakai orang Arab: Muhammad.",
-     "hlm": 45
-    },
-    {
-     "jenis": "d",
-     "teks": "Ada riwayat bahwa malam itu balkon istana Kisra runtuh dan api Majusi padam. Al-Baihaqi meriwayatkannya, tetapi tidak semua ulama menerimanya.",
      "hlm": 45
     }
    ],

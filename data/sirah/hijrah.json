@@ -595,8 +595,17 @@
     },
     {
      "jenis": "d",
-     "teks": "Anak-anak perempuan Ansar menyambut dengan syair tentang bulan purnama. Kapan syair itu dinyanyikan, ulama berbeda pendapat: Ibnul Qayyim menyebut saat beliau pulang dari Tabuk, sedangkan buku ini memilih saat hijrah.",
-     "hlm": 156
+     "teks": "Kisah yang terkenal menyebut anak-anak perempuan Ansar menyambut dengan syair bulan purnama. Al-Albani menilai kisah itu tidak sahih. Yang sahih, penduduk Madinah belum pernah tampak segembira hari itu.",
+     "hlm": 156,
+     "hadis": 3925,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 89,
+       "page": 88
+      }
+     ],
+     "catatan": "Ibnul Qayyim menyebut syair itu untuk kepulangan dari Tabuk. Ar-Rahiq memilih saat hijrah."
     },
     {
      "jenis": "k",
