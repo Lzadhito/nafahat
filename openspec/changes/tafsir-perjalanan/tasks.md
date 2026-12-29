@@ -8,4 +8,5 @@
 - [x] 6. Juz 3–6, gambarnya disusun dari data; verifikasi `test/unit/perjalananTafsir.test.js` dan `pnpm test:tilawah`
 - [x] 7. Juz 7–12; verifikasi `test/unit/perjalananTafsir.test.js` dan `pnpm test:tilawah`
 - [x] 8. Juz 13–18; verifikasi `test/unit/perjalananTafsir.test.js` dan `pnpm test:tilawah`
-- [ ] 9. Juz 19–30
+- [x] 9. Juz 19–24
+- [ ] 10. Juz 25–30
