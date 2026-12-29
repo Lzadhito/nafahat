@@ -14,7 +14,9 @@ export const [galatMasuk, setGalatMasuk] = createSignal(null)
 
 export const token = () => localStorage.getItem(KUNCI)
 const simpan = (sesi) => localStorage.setItem(KUNCI, sesi)
-export const hapusSesi = () => { localStorage.removeItem(KUNCI); setSaya(null) }
+/** Baru saja masuk lewat tombol Google (bukan sesi yang dipulihkan): amplop layar masuk masih harus dibuka. */
+export const [baruMasuk, setBaruMasuk] = createSignal(false)
+export const hapusSesi = () => { localStorage.removeItem(KUNCI); setSaya(null); setBaruMasuk(false) }
 
 export const kirim = (path, init = {}) =>
   fetch(path, { ...init, headers: { ...init.headers, ...(token() && { authorization: `Bearer ${token()}` }) } })
@@ -37,7 +39,7 @@ const KELUAR = 'nafahat-baru-keluar'
 export const baruKeluar = () => localStorage.getItem(KELUAR) === '1'
 
 /** Tukar ID token "Masuk dengan Google" menjadi sesi. */
-export const masukGoogle = (credential) => { localStorage.removeItem(KELUAR); return tukar('/api/masuk-google', { credential }) }
+export const masukGoogle = async (credential) => { localStorage.removeItem(KELUAR); await tukar('/api/masuk-google', { credential }); setBaruMasuk(true) }
 /** Dipanggil sekali saat aplikasi dibuka: tukar tautan bila ada, lalu pulihkan sesi. */
 export async function mulaiSesi() {
   const m = location.hash.match(/[#&]t=([^&]+)/)

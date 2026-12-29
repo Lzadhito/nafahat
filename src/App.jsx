@@ -1,8 +1,9 @@
 import { For, Match, onSettled, Show, Switch } from 'solid-js'
-import { galatMasuk, mulaiSesi, saya, setGalatMasuk, siap } from './api.js'
+import { baruMasuk, galatMasuk, mulaiSesi, saya, setBaruMasuk, setGalatMasuk, siap } from './api.js'
 import { bagianJalur, BERANDA, jalur, lembar, pergi, perluMasuk, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
 import { perluPindah } from './lib/pindah.js'
 import { t } from './bahasa/index.js'
+import BukaAmplop from './komponen/BukaAmplop.jsx'
 import PasangAplikasi from './komponen/PasangAplikasi.jsx'
 import { TombolIstiqamah } from './komponen/Istiqamah.jsx'
 import Akun from './layar/Akun.jsx'
@@ -109,6 +110,8 @@ export default function App() {
           )}</Show>
         </Show>
         )}</Show>
+        {/* Ditahan selama layar pindahan, supaya amplopnya terbuka tepat ke halaman utama. */}
+        <Show when={baruMasuk() && !perluPindah()}><BukaAmplop selesai={() => setBaruMasuk(false)} /></Show>
         <PasangAplikasi tampil={!perluPindah() && !lembar(jalur())} />
       </Show>
     </Show>

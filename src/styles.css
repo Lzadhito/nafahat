@@ -99,6 +99,19 @@ h2:is(.text-xl, .text-2xl, .text-3xl), .kepala-lembar h1 { font-family: "Gloock"
 }
 
 /*
+ * Sesudah masuk: salinan amplop layar masuk menutupi halaman utama, lalu dibuka. Talinya lepas, tutupnya terangkat,
+ * dan badan amplopnya turun. Diketuk: langsung selesai.
+ */
+.buka-amplop { position: fixed; inset: 0; z-index: 900; max-width: 36rem; margin-inline: auto; overflow: hidden; perspective: 1100px; cursor: pointer; }
+.buka-amplop > .badan { position: absolute; inset: 0; background: var(--color-secondary) var(--serat); animation: amplop-turun .65s .65s cubic-bezier(.5, 0, .75, 0) forwards; }
+.buka-amplop > .tutup-amplop { transform-origin: top; backface-visibility: hidden; animation: amplop-angkat .7s .25s cubic-bezier(.55, 0, .7, .4) forwards; }
+.buka-amplop > .tutup-amplop::after { animation: amplop-tali .25s ease-in forwards; }
+@keyframes amplop-tali { to { opacity: 0; scale: 1.35; } }
+@keyframes amplop-angkat { to { transform: rotateX(96deg); } }
+@keyframes amplop-turun { to { transform: translateY(100%); box-shadow: 0 -6px 18px rgb(47 76 105 / .35); } }
+@media (prefers-reduced-motion: reduce) { .buka-amplop { display: none; } }
+
+/*
  * Penimpa komponen daisyUI. Ditulis di lapisan utilities langsung (daisyUI ada di sublapisannya, jadi kalah),
  * dengan :where() supaya kelas utilitas Tailwind di JSX (bg-primary, border-warning, …) tetap menang.
  */
