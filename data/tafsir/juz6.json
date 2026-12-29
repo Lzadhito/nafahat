@@ -3,17 +3,6 @@
   "juz": 6,
   "singgahan": [
     {
-      "nama": "Argumentasinya menghadapi Ahli Kitab", "ayat": "4:157-171",
-      "gambar": "hijau | 0:gulungan@90 ; 0:gulungan@310 ; 1:mushaf@200 ; 2:cahaya@200,1,130",
-      "inti": {"kutip": "… keempatnya adalah surah yang begitu kuat argumentasinya menghadapi Ahli Kitab yaitu Yahudi dan Nasrani.", "hlm": 89},
-      "soal": {"kutip": "… penekanan pada sūrah al-Baqarah dan an-Nisā' lebih terhadap Yahudi sedangkan penekanan pada sūrah Āli ‘Imrān dan al-Mā'idah lebih terhadap Nasrani.", "hlm": 89, "pilihan": [{"ayat": "4:157", "potong": "dan (Kami hukum juga) karena ucapan mereka, \"Sesungguhnya kami telah membunuh Al-Masih, Isa putra Maryam, Rasul Allah, padahal mereka tidak membunuhnya dan tidak (pula) menyalibnya, tetapi"}, {"ayat": "4:171", "potong": "Wahai Ahli Kitab! Janganlah kamu melampaui batas dalam agamamu, dan janganlah kamu mengatakan terhadap Allah kecuali yang benar."}, {"ayat": "4:176", "potong": "Mereka meminta fatwa kepadamu (tentang kalālah). Katakanlah, \"Allah memberi fatwa kepadamu tentang kalālah (yaitu), jika seseorang mati dan dia tidak mempunyai anak tetapi mempunyai saudara"}], "benar": 1},
-      "bacaan": [
-        [{"kutip": "Pada akhirnya 4 surah yang kita bahas yaitu al-Baqarah, Āli ‘Imrān, an-Nisā' dan al-Mā'idah, keempatnya adalah surah yang begitu kuat argumentasinya menghadapi Ahli Kitab yaitu Yahudi dan Nasrani. Hanya saja penekanan pada sūrah al-Baqarah dan an-Nisā' lebih terhadap Yahudi sedangkan penekanan pada sūrah Āli ‘Imrān dan al-Mā'idah lebih terhadap Nasrani.", "hlm": 89}],
-        ["4:171"]
-      ],
-      "sambung": {"kutip": "… Dan Allah hukum mereka karena perkataan mereka yang mencemooh …", "hlm": 90}
-    },
-    {
       "nama": "Nabi Isa Allah angkat", "ayat": "4:157-159",
       "gambar": "senja>3:fajar | 0:kota@200 ; 2:kabut@200,1,140 ; 3:awan@200 ; 3:cahaya@200,1,100",
       "inti": {"kutip": "Adapun Nabi Isa Allah angkat kelangit.", "hlm": 90},
@@ -22,6 +11,17 @@
         [{"kutip": "… Dan Allah hukum mereka karena perkataan mereka yang mencemooh dan tidak mengimani Nabi Isa sebagai utusan Allah, dengan tambahan “Rasul Allah” mengejek mungkin dengan senyum kecut.", "hlm": 90}],
         ["4:157", {"kutip": "Dan Allah menjawabnya “mereka tidak membunuhnya dan tidak (pula) menyalibnya, tetapi diserupakan orang lain dengan Nabi Isa, kemudian mereka membunuhnya dan menyalibnya”.", "hlm": 90}],
         ["4:158", {"kutip": "Adapun Nabi Isa Allah angkat kelangit.", "hlm": 90}]
+      ],
+      "sambung": {"kutip": "… Allah melarang membuat keyakinan-keyakinan yang tidak benar …", "hlm": 91}
+    },
+    {
+      "nama": "Keyakinan-keyakinan yang tidak benar", "ayat": "4:171",
+      "gambar": "hijau | 0:gulungan@90 ; 0:gulungan@310 ; 1:mushaf@200 ; 2:cahaya@200,1,130",
+      "inti": {"kutip": "… keempatnya adalah surah yang begitu kuat argumentasinya menghadapi Ahli Kitab yaitu Yahudi dan Nasrani.", "hlm": 89},
+      "soal": {"kutip": "… Allah melarang membuat keyakinan-keyakinan yang tidak benar berkaitan dengan tauhid …", "hlm": 91, "pilihan": [{"ayat": "4:157", "potong": "dan (Kami hukum juga) karena ucapan mereka, \"Sesungguhnya kami telah membunuh Al-Masih, Isa putra Maryam, Rasul Allah, padahal mereka tidak membunuhnya dan tidak (pula) menyalibnya, tetapi"}, {"ayat": "4:171", "potong": "Wahai Ahli Kitab! Janganlah kamu melampaui batas dalam agamamu, dan janganlah kamu mengatakan terhadap Allah kecuali yang benar."}, {"ayat": "4:176", "potong": "Mereka meminta fatwa kepadamu (tentang kalālah). Katakanlah, \"Allah memberi fatwa kepadamu tentang kalālah (yaitu), jika seseorang mati dan dia tidak mempunyai anak tetapi mempunyai saudara"}], "benar": 1},
+      "bacaan": [
+        [{"kutip": "Pada akhirnya 4 surah yang kita bahas yaitu al-Baqarah, Āli ‘Imrān, an-Nisā' dan al-Mā'idah, keempatnya adalah surah yang begitu kuat argumentasinya menghadapi Ahli Kitab yaitu Yahudi dan Nasrani. Hanya saja penekanan pada sūrah al-Baqarah dan an-Nisā' lebih terhadap Yahudi sedangkan penekanan pada sūrah Āli ‘Imrān dan al-Mā'idah lebih terhadap Nasrani.", "hlm": 89}],
+        ["4:171"]
       ],
       "sambung": {"kutip": "… Nabi Isa hanyalah Rasul.", "hlm": 95}
     },
