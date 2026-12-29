@@ -105,7 +105,7 @@ export default function App() {
           )}</Show>
         </Show>
         )}</Show>
-        <PasangAplikasi />
+        <PasangAplikasi tampil={!perluPindah() && !lembar(jalur())} />
       </Show>
     </Show>
   )

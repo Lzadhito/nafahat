@@ -1,4 +1,5 @@
 import { render } from '@solidjs/web'
+import './lib/pasang.js'
 import { muatBahasa } from './bahasa/muat.js'
 import './styles.css'
 

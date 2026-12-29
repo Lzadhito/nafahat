@@ -1,3 +1,4 @@
+import { createSignal } from 'solid-js'
 // Ajakan memasang aplikasi ke layar utama. Chrome/Android memberi peristiwa beforeinstallprompt; iOS Safari tidak punya,
 // jadi di sana yang bisa dilakukan hanya menunjukkan langkahnya. Pilihan "nanti" diingat di perangkat ini.
 const KUNCI = 'nafahat-pasang-tunda'
@@ -17,3 +18,11 @@ export function sedangDitunda(simpan, sekarang = Date.now()) {
   try { const w = Number(simpan.getItem(KUNCI)); return w > 0 && sekarang - w < TUNDA_MS } catch { return false }
 }
 export const tundakan = (simpan, sekarang = Date.now()) => { try { simpan.setItem(KUNCI, String(sekarang)) } catch { /* penyimpanan penuh atau dikunci */ } }
+
+// Peristiwa dari peramban hanya datang sekali, jadi ditangkap sejak modul dimuat (diimpor paling awal di main.jsx),
+// bukan menunggu komponennya tampil.
+export const [acaraPasang, setAcaraPasang] = createSignal(null)
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); setAcaraPasang(e) })
+  window.addEventListener('appinstalled', () => setAcaraPasang(null))
+}
