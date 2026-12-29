@@ -201,6 +201,8 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .pembuka-arti { font-size: 1.05rem; line-height: 1.55; text-wrap: balance; }
 .pembuka-arti b { color: var(--color-primary); }
 .pembuka-sumber { margin-top: 1.25rem; font-size: .8rem; text-wrap: balance; }
+.pembuka-lanjut { margin-top: 1.5rem; font-size: .9rem; font-weight: 800; }
+@media (max-height: 30rem) { .pembuka { padding-block: .75rem; } .pembuka-arab { margin: .25rem 0 .5rem; font-size: 1.5rem; line-height: 1.8; } .pembuka-sumber, .pembuka-lanjut { margin-top: .5rem; } }
 #pembuka-ikon { opacity: 0; border-radius: 30px; box-shadow: var(--bayang-kertas); }
 .pembuka-terbang { position: fixed; margin: 0; white-space: nowrap; }
 @keyframes pembuka-muncul { from { opacity: 0 } }
