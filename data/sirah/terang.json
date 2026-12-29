@@ -43,6 +43,17 @@
     }
    ],
    "bawa": "Satu paman menjadi pelindung, satu paman menjadi penentang.",
+   "pelajaran": {
+    "teks": "Sesudah menerima wahyu, beliau lebih dulu memperingatkan keluarga terdekat, baru kaumnya.",
+    "rujukan": [
+     {
+      "buku": 197,
+      "hlm": 71,
+      "jilid": "1",
+      "page": 220
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Beliau naik ke bukit Shafa dan memanggil seluruh Quraisy. Apa pertanyaan pertama beliau?",
     "pilihan": [
@@ -112,6 +123,24 @@
     }
    ],
    "bawa": "Mereka mengakui beliau jujur, tetapi menolak isi beritanya.",
+   "pelajaran": {
+    "teks": "Nasab dan kekerabatan tidak menyelamatkan seseorang di hadapan Allah.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 94,
+      "page": 103
+     },
+     {
+      "buku": 97933,
+      "hlm": 95,
+      "page": 104
+     }
+    ],
+    "hadis": [
+     4771
+    ]
+   },
    "tebak": {
     "tanya": "Musim haji sudah dekat. Quraisy mencari satu sebutan untuk beliau. Apa yang mereka pilih?",
     "pilihan": [
@@ -161,7 +190,8 @@
       "surah": 74,
       "ayat": "24-25",
       "nama": "Al-Muddatstsir"
-     }
+     },
+     "catatan": "Kisah Al-Walid dinilai berbeda. Al-Albani menilai riwayatnya sahih (Shahih As-Sirah An-Nabawiyyah, hlm. 159). Muqbil Al-Wadi’i menilainya lemah (At-Ta’liq ‘ala Ar-Rahiq Al-Makhtum, hlm. 117–118)."
     },
     {
      "jenis": "k",
@@ -175,6 +205,16 @@
     }
    ],
    "bawa": "Usaha membungkam justru menyebarkan kabarnya.",
+   "pelajaran": {
+    "teks": "Tuduhan yang dibuat untuk menghalangi orang justru menjadi sebab orang masuk Islam.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 93,
+      "page": 102
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Quraisy lalu menawarkan jalan tengah dalam beribadah. Seperti apa?",
     "pilihan": [
@@ -213,7 +253,7 @@
      "jenis": "d",
      "teks": "Cara ketiga: menawar. “Kami menyembah Tuhanmu, dan engkau menyembah tuhan kami,” kata mereka ketika beliau tawaf.",
      "hlm": 74,
-     "catatan": "Tawaran bergantian menyembah ini sanadnya dinilai lemah. Al-Albani tetap memuatnya."
+     "catatan": "Sanad tawaran ini dinilai berbeda oleh para ulama. Penjelasannya ada di adegan berikutnya."
     },
     {
      "jenis": "q",
@@ -225,10 +265,21 @@
       "surah": 109,
       "ayat": "1-6",
       "nama": "Al-Kafirun"
-     }
+     },
+     "catatan": "Riwayat tentang tawaran ini dinilai berbeda. Al-Albani menguatkannya dengan riwayat lain (Shahih As-Sirah An-Nabawiyyah, hlm. 201). At-Ta’liq ‘ala Ar-Rahiq Al-Makhtum, hlm. 139–140, menilainya lemah."
     }
    ],
    "bawa": "Dalam ibadah tidak ada jalan tengah.",
+   "pelajaran": {
+    "teks": "Tidak ada tawar-menawar dalam tauhid.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 126,
+      "page": 135
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Karena semua cara gagal, mereka memakai kekerasan. Siapa yang paling menderita?",
     "pilihan": [
@@ -290,6 +341,21 @@
     }
    ],
    "bawa": "Tubuh mereka bisa dipaksa, hati mereka tidak.",
+   "pelajaran": {
+    "teks": "Ujian adalah sunnatullah. Jalan keluarnya adalah sabar dan tidak tergesa-gesa.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 111,
+      "page": 120
+     },
+     {
+      "buku": 97933,
+      "hlm": 112,
+      "page": 121
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Di mana kaum Muslimin belajar supaya tidak terlihat Quraisy?",
     "pilihan": [
@@ -323,7 +389,8 @@
       "surah": 39,
       "ayat": 10,
       "nama": "Az-Zumar"
-     }
+     },
+     "catatan": "Kaitan ayat ini dengan hijrah ke Habasyah adalah penjelasan penulis buku ini."
     },
     {
      "jenis": "k",
@@ -355,6 +422,16 @@
     }
    ],
    "bawa": "Iman lebih berharga daripada kampung halaman.",
+   "pelajaran": {
+    "teks": "Mereka meninggalkan negeri sendiri supaya bisa beribadah kepada Allah.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 143,
+      "page": 152
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Quraisy mengirim dua utusan untuk membawa mereka pulang. Apa yang dibawa utusan itu?",
     "pilihan": [
@@ -406,6 +483,16 @@
     }
    ],
    "bawa": "Mereka berkata jujur walaupun berbahaya, dan kejujuran itu menyelamatkan mereka.",
+   "pelajaran": {
+    "teks": "Siapa yang jujur akan selamat. Ja’far tidak menyembunyikan keyakinannya, dan akhirnya baik.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 144,
+      "page": 153
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Gagal di Habasyah, Quraisy kembali menekan Abu Thalib. Apa ancaman mereka?",
     "pilihan": [
@@ -461,6 +548,21 @@
     }
    ],
    "bawa": "Perlindungan seorang paman, dan di atasnya perlindungan Allah.",
+   "pelajaran": {
+    "teks": "Mencintai dan membela kebenaran saja belum cukup. Kebenaran harus diikuti.",
+    "rujukan": [
+     {
+      "buku": 31465,
+      "hlm": 34,
+      "page": 30
+     },
+     {
+      "buku": 31465,
+      "hlm": 35,
+      "page": 31
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Dua orang terkuat di Makkah masuk Islam hampir bersamaan. Siapa yang lebih dulu?",
     "pilihan": [
@@ -538,6 +640,21 @@
     }
    ],
    "bawa": "Orang yang datang untuk membunuh pulang sebagai pembela.",
+   "pelajaran": {
+    "teks": "Jangan putus asa mendoakan dan mengajak orang. Hati manusia di tangan Allah.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 165,
+      "page": 174
+     },
+     {
+      "buku": 97933,
+      "hlm": 177,
+      "page": 186
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Quraisy mengutus Utbah dengan tawaran harta, jabatan, dan kerajaan. Bagaimana jawaban Nabi ﷺ?",
     "pilihan": [
@@ -596,7 +713,22 @@
      "sampai": 96
     }
    ],
-   "bawa": "Semua tawaran dunia ditolak, dan keluarga besar bersatu melindungi beliau."
+   "bawa": "Semua tawaran dunia ditolak, dan keluarga besar bersatu melindungi beliau.",
+   "pelajaran": {
+    "teks": "Dakwah tidak ditukar dengan harta, kedudukan, atau kekuasaan.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 124,
+      "page": 133
+     },
+     {
+      "buku": 97933,
+      "hlm": 125,
+      "page": 134
+     }
+    ]
+   }
   }
  ]
 }

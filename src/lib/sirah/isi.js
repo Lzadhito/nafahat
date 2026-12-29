@@ -23,7 +23,21 @@ export const perjalanan = (id) => PERJALANAN.find((p) => p.id === id)
 export const JENIS = { q: t('Al-Quran'), s: t('Hadis sahih'), h: t('Riwayat hasan'), k: t('Kitab sirah'), d: t('Diperselisihkan') }
 
 // Kitab penilai sanad di Turath, untuk pertanyaan "Ingat lagi". `pg` = nomor halaman di tautan Turath.
-const KITAB = { 592: t('Sahih As-Sirah (Al-Albani) hlm. {hlm}'), 122396: t('As-Sirah As-Sahihah (Al-Umari) hlm. {hlm}') }
+const KITAB_SANAD = { 592: t('Sahih As-Sirah (Al-Albani) hlm. {hlm}'), 122396: t('As-Sirah As-Sahihah (Al-Umari) hlm. {hlm}') }
+
+/** Kitab yang dikutip pelajaran tiap kisah, menurut nomornya di Turath. */
+const KITAB = {
+  197: 'Zad al-Ma’ad', 4426: 'At-Tamhid (Syarh Kitab at-Tauhid)', 9725: 'Syarh as-Safariniyyah', 9820: 'Ar-Rahiq Al-Makhtum',
+  10816: 'Shahih al-Atsar wa Jamil al-‘Ibar', 31465: 'Mukhtashar Sirah ar-Rasul', 97933: 'Subul as-Salam min Shahih Sirah',
+}
+
+/** Sumber pelajaran satu kisah sebagai tautan: halaman kitab, lalu hadis. */
+export function rujukanPelajaran(p) {
+  return [
+    ...(p.rujukan ?? []).map((r) => ({ t: t('{buku}, hlm. {hlm}', { buku: KITAB[r.buku], hlm: r.jilid ? `${r.jilid}/${r.hlm}` : r.hlm }), u: `https://turath.io/book/${r.buku}?page=${r.page}` })),
+    ...(p.hadis ?? []).map((n) => ({ t: `al-Bukhari ${n}`, u: `https://sunnah.com/bukhari:${n}` })),
+  ]
+}
 
 /** Rujukan satu adegan sebagai tautan: ayat, hadis, lalu halaman buku. */
 export function rujukan(a) {
@@ -33,7 +47,7 @@ export function rujukan(a) {
   if (a.muslim) r.push({ t: `Muslim ${parseInt(a.muslim)}`, u: `https://sunnah.com/muslim:${a.muslim}` })
   // Sampai hlm. 157, nomor halaman di Turath selalu dua lebih kecil dari halaman cetaknya.
   if (a.hlm) r.push({ t: t(a.sampai ? 'Ar-Rahiq hlm. {hlm}–{sampai}' : 'Ar-Rahiq hlm. {hlm}', { hlm: a.hlm, sampai: a.sampai }), u: `${BUKU.tautan}?page=${a.hlm - 2}` })
-  for (const k of a.kitab ?? []) r.push({ t: isikan(KITAB[k.buku], { hlm: k.sampai ? `${k.hlm}–${k.sampai}` : k.hlm }), u: `https://turath.io/book/${k.buku}?page=${k.pg}` })
+  for (const k of a.kitab ?? []) r.push({ t: isikan(KITAB_SANAD[k.buku], { hlm: k.sampai ? `${k.hlm}–${k.sampai}` : k.hlm }), u: `https://turath.io/book/${k.buku}?page=${k.pg}` })
   return r
 }
 

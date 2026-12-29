@@ -9,6 +9,17 @@ Setiap adegan SHALL menampilkan jenis sumbernya dan tautan ke halaman buku; adeg
 - **WHEN** murid membuka adegan berjenis hadis sahih
 - **THEN** label "Hadis sahih", nomor al-Bukhari atau Muslim, dan halaman buku tampil sebagai tautan
 
+### Requirement: Makna dan tafsir ayat
+Setiap adegan ayat SHALL punya tombol yang membuka ayat utuh, arti per kata, terjemahan, dan tafsir terbitan di atas kisahnya. Membuka lembar itu MUST NOT menandai surat tafsir sebagai sudah dibuka.
+
+#### Scenario: Sebagian ayat dikutip
+- **WHEN** murid membuka makna At-Taubah 108 dari adegan Quba
+- **THEN** seluruh ayat tampil, dan bagian yang dikutip adegan ditandai
+
+#### Scenario: Kembali dari Tafsir
+- **WHEN** murid membuka ayat sekitarnya di Tafsir lalu menutupnya
+- **THEN** adegan yang sama terbuka lagi
+
 ### Requirement: Perbedaan riwayat disebutkan
 Riwayat yang berbeda MUST NOT digabung diam-diam; perbedaannya SHALL disebut di adegan atau catatannya.
 

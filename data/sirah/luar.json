@@ -30,6 +30,21 @@
     }
    ],
    "bawa": "Beliau datang membawa kebaikan dan pulang berlumur darah.",
+   "pelajaran": {
+    "teks": "Orang yang berdakwah perlu sabar menghadapi gangguan dan tidak berputus asa.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 176,
+      "page": 185
+     },
+     {
+      "buku": 97933,
+      "hlm": 177,
+      "page": 186
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Beliau berlindung di sebuah kebun. Siapa yang akhirnya menerima ucapan beliau di sana?",
     "pilihan": [
@@ -78,6 +93,16 @@
     }
    ],
    "bawa": "Dari seluruh Thaif, satu hati terbuka.",
+   "pelajaran": {
+    "teks": "Sabar dan mengadu kepada Allah ada buahnya. Sesudah Thaif, Allah memuliakan beliau berkali-kali.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 135,
+      "page": 132
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Malaikat gunung menawarkan untuk menghancurkan mereka. Apa jawaban beliau?",
     "pilihan": [
@@ -130,6 +155,19 @@
     }
    ],
    "bawa": "Pada hari terberat, beliau memilih berharap daripada membalas.",
+   "pelajaran": {
+    "teks": "Beliau tidak membalas untuk dirinya sendiri. Beliau berharap keturunan mereka beriman.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 135,
+      "page": 132
+     }
+    ],
+    "hadis": [
+     3231
+    ]
+   },
    "tebak": {
     "tanya": "Bagaimana beliau bisa masuk lagi ke Makkah?",
     "pilihan": [
@@ -172,6 +210,12 @@
     }
    ],
    "bawa": "Kebaikan orang yang tidak seiman pun beliau kenang.",
+   "pelajaran": {
+    "teks": "Beliau tidak melupakan kebaikan Al-Muth’im, walaupun ia tidak beriman.",
+    "hadis": [
+     3139
+    ]
+   },
    "tebak": {
     "tanya": "Beliau menawarkan Islam kepada kabilah-kabilah yang berhaji. Apa syarat yang diminta Bani Amir?",
     "pilihan": [
@@ -214,6 +258,16 @@
     }
    ],
    "bawa": "Beliau butuh penolong, tetapi tidak menjanjikan kekuasaan untuk mendapatkannya.",
+   "pelajaran": {
+    "teks": "Kepada setiap kabilah, beliau memulai dengan tauhid.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 152,
+      "page": 149
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Seorang tamu menyumbat telinganya dengan kapas supaya tidak mendengar beliau. Apa yang terjadi?",
     "pilihan": [
@@ -270,6 +324,16 @@
     }
    ],
    "bawa": "Yang datang karena peringatan Quraisy justru pulang membawa Islam.",
+   "pelajaran": {
+    "teks": "Bacakan Al-Quran. Kalam Allah berpengaruh besar pada jiwa.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 151,
+      "page": 148
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Suatu malam di Mina, beliau mendengar suara beberapa pemuda. Dari kota mana mereka?",
     "pilihan": [
@@ -315,7 +379,17 @@
      "hlm": 123
     }
    ],
-   "bawa": "Setelah belasan kabilah menolak, enam pemuda membuka jalan."
+   "bawa": "Setelah belasan kabilah menolak, enam pemuda membuka jalan.",
+   "pelajaran": {
+    "teks": "Pertolongan datang bersama kesabaran. Ketika Makkah menutup diri, Allah membuka hati penduduk Madinah.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 208,
+      "page": 217
+     }
+    ]
+   }
   }
  ]
 }
