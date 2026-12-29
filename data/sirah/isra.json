@@ -45,6 +45,16 @@
     }
    ],
    "bawa": "Dari masjid pertama ke masjid para nabi, dalam satu malam.",
+   "pelajaran": {
+    "teks": "Isra Mikraj adalah penghiburan dan pemuliaan dari Allah sesudah masa yang berat.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 139,
+      "page": 136
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Di langit, beliau bertemu para nabi. Siapa yang ada di langit pertama?",
     "pilihan": [
@@ -93,7 +103,21 @@
      "hlm": 126
     }
    ],
-   "bawa": "Setiap nabi menyambut beliau sebagai saudara.",
+   "bawa": "Para nabi menyambut beliau: ada yang menyebutnya anak yang saleh, ada yang menyebutnya saudara yang saleh.",
+   "pelajaran": {
+    "teks": "Adam dan Ibrahim menyambut beliau sebagai anak yang saleh, nabi yang lain sebagai saudara yang saleh. Allah meninggikan nama beliau.",
+    "rujukan": [
+     {
+      "buku": 9725,
+      "hlm": 544,
+      "jilid": "1",
+      "page": 534
+     }
+    ],
+    "hadis": [
+     3887
+    ]
+   },
    "tebak": {
     "tanya": "Di sana Allah mewajibkan salat. Berapa kali sehari pada awalnya?",
     "pilihan": [
@@ -139,7 +163,22 @@
      "hadis": 349
     }
    ],
-   "bawa": "Setiap salat kita berasal dari malam itu.",
+   "bawa": "Salat lima waktu diwajibkan pada malam itu.",
+   "pelajaran": {
+    "teks": "Salat lima waktu diwajibkan di atas langit. Itu menunjukkan betapa tinggi kedudukannya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 140,
+      "page": 137
+     },
+     {
+      "buku": 97933,
+      "hlm": 193,
+      "page": 202
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Paginya beliau bercerita kepada Quraisy. Apa yang mereka minta sebagai bukti?",
     "pilihan": [
@@ -185,7 +224,17 @@
      "hlm": 128
     }
    ],
-   "bawa": "Beliau dimuliakan di langit sebelum diberi tempat di bumi."
+   "bawa": "Beliau dimuliakan di langit sebelum diberi tempat di bumi.",
+   "pelajaran": {
+    "teks": "Abu Bakar membenarkan beliau tanpa ragu, karena ia sudah percaya kabar dari langit.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 140,
+      "page": 137
+     }
+    ]
+   }
   }
  ]
 }

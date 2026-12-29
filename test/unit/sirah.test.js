@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { pemandangan, petaSirah } from '../../src/lib/sirah/gambar.js'
-import { BAGIAN, berikutnya, halamanTurath, JENIS, jumlahUrut, KITAB, PERJALANAN, rujukan } from '../../src/lib/sirah/isi.js'
+import { BAGIAN, berikutnya, halamanTurath, JENIS, jumlahUrut, KITAB, PERJALANAN, rujukan, rujukanPelajaran } from '../../src/lib/sirah/isi.js'
 
 const semua = BAGIAN.flatMap((b) => b.perjalanan)
 const hijrah = PERJALANAN.find((p) => p.id === 'hijrah').daftar
@@ -38,6 +38,14 @@ describe('Isi Sirah', () => {
       expect(titik.at(-1).y).toBeLessThan(tinggi)
     })
   }
+  it('setiap kisah punya satu pelajaran dengan halaman kitab atau nomor hadis', () => {
+    for (const s of PERJALANAN.flatMap((p) => p.daftar)) {
+      expect(s.pelajaran.teks.length, s.id).toBeLessThanOrEqual(140)
+      const r = rujukanPelajaran(s.pelajaran)
+      expect(r.length, s.id).toBeGreaterThan(0)
+      for (const x of r) expect(`${x.t} ${x.u}`, s.id).not.toMatch(/undefined/)
+    }
+  })
   it('rujukan menjadi tautan ke halaman yang benar', () => {
     expect(rujukan({ hlm: 149, hadis: 3905 }).map((r) => r.u)).toEqual(['https://sunnah.com/bukhari:3905', 'https://turath.io/book/9820?page=147'])
     expect(rujukan({ muslim: '162c' })[0]).toEqual({ t: 'Muslim 162', u: 'https://sunnah.com/muslim:162c' })

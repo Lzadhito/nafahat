@@ -58,7 +58,13 @@
     "benar": 1,
     "jawab": "Beliau membangun masjid, dan ikut mengangkat batanya."
    },
-   "bawa": "Orang yang jujur mencari kebenaran mengenalinya, walaupun kaumnya menolak."
+   "bawa": "Orang yang jujur mencari kebenaran mengenalinya, walaupun kaumnya menolak.",
+   "pelajaran": {
+    "teks": "Abdullah bin Salam mengenali kebenaran dari wajah beliau, lalu mengujinya dengan pertanyaan, dan beriman.",
+    "hadis": [
+     3329
+    ]
+   }
   },
   {
    "id": "masyarakat-2",
@@ -122,7 +128,17 @@
     "benar": 0,
     "jawab": "Mulanya mereka berkumpul dengan memperkirakan waktunya, tanpa panggilan."
    },
-   "bawa": "Bangunan pertama umat ini adalah masjid, dan pemimpinnya ikut bekerja."
+   "bawa": "Bangunan pertama umat ini adalah masjid, dan pemimpinnya ikut bekerja.",
+   "pelajaran": {
+    "teks": "Masjid didahulukan karena di sanalah umat salat berjamaah, belajar, dan dibimbing.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 173,
+      "page": 169
+     }
+    ]
+   }
   },
   {
    "id": "masyarakat-3",
@@ -184,7 +200,17 @@
     "benar": 1,
     "jawab": "Mereka tinggal di Suffah, bagian masjid yang beratap."
    },
-   "bawa": "Azan lahir dari musyawarah, mimpi yang benar, dan persetujuan Nabi ﷺ."
+   "bawa": "Azan lahir dari musyawarah, mimpi yang benar, dan persetujuan Nabi ﷺ.",
+   "pelajaran": {
+    "teks": "Azan menampakkan syiar Islam dan kalimat tauhid, memberi tahu waktunya, dan mengajak kepada jamaah.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 183,
+      "page": 179
+     }
+    ]
+   }
   },
   {
    "id": "masyarakat-4",
@@ -233,7 +259,13 @@
     "benar": 0,
     "jawab": "Beliau mempersaudarakan mereka dengan kaum Ansar."
    },
-   "bawa": "Beliau memberi minum yang paling lapar lebih dulu, dan minum paling akhir."
+   "bawa": "Beliau memberi minum yang paling lapar lebih dulu, dan minum paling akhir.",
+   "pelajaran": {
+    "teks": "Beliau mendahulukan orang lain, dan meminum bagian yang terakhir.",
+    "hadis": [
+     6452
+    ]
+   }
   },
   {
    "id": "masyarakat-5",
@@ -304,7 +336,17 @@
     "benar": 1,
     "jawab": "Kitab-kitab sirah memuat sebuah piagam tertulis."
    },
-   "bawa": "Yang punya menawarkan separuh hartanya. Yang ditawari memilih bekerja."
+   "bawa": "Yang punya menawarkan separuh hartanya. Yang ditawari memilih bekerja.",
+   "pelajaran": {
+    "teks": "Persaudaraan itu menghapus rasa asing kaum Muhajirin dan menguatkan yang satu dengan yang lain.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 173,
+      "page": 169
+     }
+    ]
+   }
   },
   {
    "id": "masyarakat-6",
@@ -373,7 +415,13 @@
     "benar": 2,
     "jawab": "Nabi ﷺ mengajarkan akhlak kepada mereka setiap hari."
    },
-   "bawa": "Hidup bersama membutuhkan janji yang jelas, dan janji itu harus dijaga."
+   "bawa": "Hidup bersama membutuhkan janji yang jelas, dan janji itu harus dijaga.",
+   "pelajaran": {
+    "teks": "Janji keamanan dari seorang Muslim, siapa pun ia, wajib dihormati oleh semuanya.",
+    "hadis": [
+     1870
+    ]
+   }
   },
   {
    "id": "masyarakat-7",
@@ -418,7 +466,13 @@
      "sabda": "“Mukmin bagi mukmin lainnya seperti bangunan: bagian yang satu menguatkan yang lain.”"
     }
    ],
-   "bawa": "Masyarakat baru itu dibangun dengan bata, perjanjian, dan terutama akhlak."
+   "bawa": "Masyarakat baru itu dibangun dengan bata, perjanjian, dan terutama akhlak.",
+   "pelajaran": {
+    "teks": "Iman tampak pada sesama: mencintai kebaikan untuk saudara seperti untuk diri sendiri.",
+    "hadis": [
+     13
+    ]
+   }
   }
  ]
 }
