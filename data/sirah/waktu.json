@@ -598,6 +598,156 @@
   "fath-7": {
    "teks": "Ramadhan tahun 8 Hijriah",
    "hlm": 376
+  },
+  "hunain-1": {
+   "teks": "10 Syawal tahun 8 Hijriah",
+   "hlm": 382
+  },
+  "hunain-2": {
+   "teks": "10 Syawal tahun 8 Hijriah",
+   "hlm": 382
+  },
+  "hunain-3": {
+   "teks": "Syawal tahun 8 Hijriah",
+   "hlm": 384
+  },
+  "hunain-4": {
+   "teks": "Dzulqa’dah tahun 8 Hijriah",
+   "hlm": 386
+  },
+  "hunain-5": {
+   "teks": "Dzulqa’dah tahun 8 Hijriah",
+   "hlm": 386
+  },
+  "hunain-6": {
+   "teks": "Tahun 9 Hijriah",
+   "hlm": 392
+  },
+  "tabuk-1": {
+   "teks": "Rajab tahun 9 Hijriah",
+   "hlm": 394
+  },
+  "tabuk-2": {
+   "teks": "Rajab tahun 9 Hijriah",
+   "hlm": 394
+  },
+  "tabuk-3": {
+   "teks": "Ramadhan tahun 9 Hijriah",
+   "hlm": 401
+  },
+  "tabuk-4": {
+   "teks": "Rajab tahun 9 Hijriah",
+   "hlm": 394
+  },
+  "tabuk-5": {
+   "teks": "Ramadhan tahun 9 Hijriah",
+   "hlm": 401
+  },
+  "tabuk-6": {
+   "teks": "Ramadhan tahun 9 Hijriah",
+   "hlm": 401
+  },
+  "tabuk-7": {
+   "teks": "Dzulhijjah tahun 9 Hijriah",
+   "hlm": 404
+  },
+  "delegasi-1": {
+   "teks": "Tahun 9 Hijriah",
+   "hlm": 408
+  },
+  "delegasi-2": {
+   "teks": "Sekitar tahun 5 Hijriah",
+   "hlm": 409,
+   "adegan": {
+    "4": {
+     "teks": "Tahun 8 atau 9 Hijriah",
+     "hlm": 410
+    }
+   }
+  },
+  "delegasi-3": {
+   "teks": "Tahun 9 Hijriah",
+   "hlm": 413
+  },
+  "delegasi-4": {
+   "teks": "Tahun 9 Hijriah",
+   "hlm": 408
+  },
+  "delegasi-5": {
+   "teks": "Tahun 10 Hijriah",
+   "hlm": 420
+  },
+  "haji-1": {
+   "teks": "Dzulqa’dah tahun 10 Hijriah",
+   "hlm": 420
+  },
+  "haji-2": {
+   "teks": "9 Dzulhijjah tahun 10 Hijriah",
+   "hlm": 421
+  },
+  "haji-3": {
+   "teks": "10 Dzulhijjah tahun 10 Hijriah",
+   "hlm": 423
+  },
+  "haji-4": {
+   "teks": "Safar tahun 11 Hijriah",
+   "hlm": 425
+  },
+  "wafat-1": {
+   "teks": "Awal tahun 11 Hijriah",
+   "hlm": 426
+  },
+  "wafat-2": {
+   "teks": "Rabi’ul Awal tahun 11 Hijriah",
+   "hlm": 427
+  },
+  "wafat-3": {
+   "teks": "Rabi’ul Awal tahun 11 Hijriah",
+   "hlm": 429
+  },
+  "wafat-4": {
+   "teks": "12 Rabi’ul Awal tahun 11 Hijriah",
+   "hlm": 431
+  },
+  "wafat-5": {
+   "teks": "12 Rabi’ul Awal tahun 11 Hijriah",
+   "hlm": 431
+  },
+  "rumah-1": {
+   "teks": "Masa Madinah",
+   "hlm": 434
+  },
+  "rumah-2": {
+   "teks": "Masa Madinah",
+   "hlm": 437
+  },
+  "rumah-3": {
+   "teks": "Masa Madinah",
+   "hlm": 439
+  },
+  "rumah-4": {
+   "teks": "Sekitar tahun 8 sampai 10 Hijriah",
+   "hlm": 435
+  },
+  "akhlak-1": {
+   "teks": "Masa Madinah",
+   "hlm": 442
+  },
+  "akhlak-2": {
+   "teks": "Masa Madinah",
+   "hlm": 446
+  },
+  "akhlak-3": {
+   "teks": "Masa Madinah",
+   "hlm": 444
+  },
+  "akhlak-4": {
+   "teks": "Masa Madinah",
+   "hlm": 445
+  },
+  "akhlak-5": {
+   "teks": "Masa Madinah",
+   "hlm": 446
   }
  }
 }

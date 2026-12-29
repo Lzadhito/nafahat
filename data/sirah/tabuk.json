@@ -1,0 +1,410 @@
+{
+ "perjalanan": 25,
+ "surat": [
+  {
+   "id": "tabuk-1",
+   "nama": "Pasukan masa sulit",
+   "ar": "جيش العسرة",
+   "judul": "Musim panas dan panen kurma",
+   "gambar": "kebun",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Kabar datang bahwa Romawi menyiapkan pasukan besar. Saat itu musim sangat panas, uang sedikit, dan kurma sedang masak. Nabi ﷺ mengumumkan tujuan dengan terang: Tabuk, jauh di utara.",
+     "hlm": 396,
+     "sampai": 397
+    },
+    {
+     "jenis": "s",
+     "teks": "Umar membawa separuh hartanya. “Hari ini aku mengalahkan Abu Bakar.” Lalu Abu Bakar datang membawa semuanya. “Apa yang kamu tinggalkan untuk keluargamu?” “Allah dan Rasul-Nya.”",
+     "hlm": 397,
+     "sampai": 398,
+     "sunan": {
+      "id": "abudawud",
+      "no": "1678",
+      "nilai": "hasan"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Utsman membawa seribu dinar dan menuangkannya di pangkuan Nabi ﷺ. Beliau membolak-baliknya.",
+     "hlm": 397,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": "3701",
+      "nilai": "hasan"
+     },
+     "sabda": "“Apa pun yang Utsman lakukan setelah hari ini tidak akan membahayakannya.”"
+    },
+    {
+     "jenis": "q",
+     "teks": "Orang miskin datang meminta tunggangan, dan tidak ada yang tersisa. Al-Quran menceritakan mereka:",
+     "hlm": 402,
+     "ayat": {
+      "ar": "وَلَا عَلَى ٱلَّذِينَ إِذَا مَآ أَتَوۡكَ لِتَحۡمِلَهُمۡ قُلۡتَ لَآ أَجِدُ مَآ أَحۡمِلُكُمۡ عَلَيۡهِ تَوَلَّواْ وَّأَعۡيُنُهُمۡ تَفِيضُ مِنَ ٱلدَّمۡعِ حَزَنًا أَلَّا يَجِدُواْ مَا يُنفِقُونَ",
+      "arti": "“dan tidak ada (pula dosa) atas orang-orang yang datang kepadamu (Muhammad), agar engkau memberi kendaraan kepada mereka, lalu engkau berkata, \"Aku tidak memperoleh kendaraan untuk membawamu,\" lalu mereka kembali, sedang mata mereka bercucuran air mata karena sedih, disebabkan mereka tidak memperoleh apa yang akan mereka infakkan (untuk ikut berperang).”",
+      "surah": 9,
+      "ayat": 92,
+      "nama": "At-Taubah"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Ali diminta tinggal di Madinah menjaga keluarga. Ia sedih. Apa kata Nabi ﷺ?",
+    "pilihan": [
+     "“Kamu bagiku seperti Harun bagi Musa”",
+     "“Kamu masih terlalu muda”",
+     "“Tahun depan kamu ikut”"
+    ],
+    "benar": 0,
+    "jawab": "“Hanya saja tidak ada nabi setelahku.”"
+   },
+   "bawa": "Ada yang menangis karena tidak bisa ikut berkorban.",
+   "pelajaran": {
+    "teks": "Berlomba-lombalah memberi di jalan Allah, seperti Abu Bakar, Umar, dan Utsman.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 278,
+      "page": 271
+     }
+    ]
+   }
+  },
+  {
+   "id": "tabuk-2",
+   "nama": "Jalan ke Tabuk",
+   "ar": "إلى تبوك",
+   "judul": "Tiga puluh ribu orang di gurun",
+   "gambar": "padang",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Ali diminta tinggal menjaga keluarga. “Engkau meninggalkanku bersama perempuan dan anak-anak?” Nabi ﷺ menjawab:",
+     "hlm": 398,
+     "hadis": 4416,
+     "sabda": "“Tidakkah kamu rela kedudukanmu di sisiku seperti Harun di sisi Musa? Hanya saja tidak ada nabi setelahku.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Tiga puluh ribu orang berangkat, pasukan terbesar yang pernah ada. Delapan belas orang bergantian menaiki satu unta, dan bekal mereka begitu sedikit sampai mereka memakan daun.",
+     "hlm": 398
+    },
+    {
+     "jenis": "s",
+     "teks": "Mereka melewati Al-Hijr, reruntuhan kaum Tsamud. Nabi ﷺ menutup kepalanya dan mempercepat jalan. “Jangan masuk ke tempat orang yang menzalimi diri mereka, kecuali sambil menangis.”",
+     "hlm": 398,
+     "hadis": 4419
+    },
+    {
+     "jenis": "s",
+     "teks": "Mata air Tabuk hanya menetes. Beliau membasuh wajah dan tangan dengan airnya, lalu menuangkannya kembali, dan air itu mengalir deras. “Mu’adz, kalau umurmu panjang, kamu akan melihat tempat ini penuh kebun.”",
+     "hlm": 399,
+     "muslim": "706"
+    }
+   ],
+   "tebak": {
+    "tanya": "Bagaimana akhir perjalanan ke Tabuk?",
+    "pilihan": [
+     "Perang besar dengan Romawi",
+     "Tidak ada perang, dan pulang dengan selamat",
+     "Mereka tersesat"
+    ],
+    "benar": 1,
+    "jawab": "Pasukan Romawi tidak datang. Kabilah di perbatasan meminta damai."
+   },
+   "bawa": "Kesulitan di jalan menyaring siapa yang benar-benar ingin ikut.",
+   "pelajaran": {
+    "teks": "Lewati tempat orang yang diazab dengan takut dan mengambil pelajaran.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 278,
+      "page": 271
+     }
+    ]
+   }
+  },
+  {
+   "id": "tabuk-3",
+   "nama": "Pulang dari Tabuk",
+   "ar": "العودة من تبوك",
+   "judul": "Yang di rumah pun mendapat pahala",
+   "gambar": "yatsrib",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Pasukan Romawi tidak muncul. Penguasa Ailah dan beberapa daerah perbatasan datang meminta damai. Beliau tinggal dua puluh hari, lalu pulang.",
+     "hlm": 399,
+     "sampai": 401
+    },
+    {
+     "jenis": "s",
+     "teks": "Mendekati Madinah, beliau berkata, “Di Madinah ada orang-orang yang selalu bersama kalian di setiap lembah yang kalian lewati.” “Padahal mereka di Madinah?” “Ya. Mereka tertahan oleh uzur.”",
+     "hlm": 401,
+     "hadis": 4423
+    },
+    {
+     "jenis": "q",
+     "teks": "Orang munafik sudah membangun sebuah masjid untuk memecah belah. Beliau dilarang shalat di sana:",
+     "hlm": 395,
+     "sampai": 396,
+     "ayat": {
+      "ar": "وَٱلَّذِينَ ٱتَّخَذُواْ مَسۡجِدٗا ضِرَارٗا وَكُفۡرٗا وَتَفۡرِيقَۢا بَيۡنَ ٱلۡمُؤۡمِنِينَ وَإِرۡصَادٗا لِّمَنۡ حَارَبَ ٱللَّهَ وَرَسُولَهُۥ مِن قَبۡلُۚ وَلَيَحۡلِفُنَّ إِنۡ أَرَدۡنَآ إِلَّا ٱلۡحُسۡنَىٰۖ وَٱللَّهُ يَشۡهَدُ إِنَّهُمۡ لَكَٰذِبُونَ",
+      "arti": "“Dan (di antara orang-orang munafik itu) ada yang mendirikan masjid untuk menimbulkan bencana (pada orang-orang yang beriman), untuk kekafiran dan untuk memecah belah di antara orang-orang yang beriman, serta untuk menunggu kedatangan orang-orang yang telah memerangi Allah dan Rasul-Nya sejak dahulu. Mereka dengan pasti bersumpah, \"Kami hanya menghendaki kebaikan.\" Dan Allah menjadi saksi bahwa mereka itu pendusta (dalam sumpahnya).”",
+      "surah": 9,
+      "ayat": 107,
+      "nama": "At-Taubah"
+     }
+    },
+    {
+     "jenis": "d",
+     "teks": "Menurut kitab sirah, beliau menyuruh orang merobohkan dan membakar masjid itu.",
+     "hlm": 395,
+     "sampai": 396,
+     "kitab": [
+      {
+       "id": "ausyan",
+       "hlm": 219,
+       "page": 218
+      }
+     ],
+     "catatan": "Larangan shalat di sana ada dalam Al-Quran. Riwayat pembakarannya dinilai lemah oleh Al-Albani, menurut Al-Ausyan."
+    }
+   ],
+   "tebak": {
+    "tanya": "Delapan puluh lebih orang munafik membawa alasan palsu. Apa yang dikatakan Ka’b bin Malik?",
+    "pilihan": [
+     "Ia sakit",
+     "Untanya hilang",
+     "Ia tidak punya alasan apa pun"
+    ],
+    "benar": 2,
+    "jawab": "Ia memilih jujur, sekalipun akibatnya berat."
+   },
+   "bawa": "Niat yang tulus membawa pahala, sekalipun badan tertahan di rumah.",
+   "pelajaran": {
+    "teks": "Uzur yang jujur dengan niat yang tulus tetap mendapat pahala.",
+    "hadis": [
+     4423
+    ]
+   }
+  },
+  {
+   "id": "tabuk-4",
+   "nama": "Ka’b bin Malik",
+   "ar": "كعب بن مالك",
+   "judul": "“Besok saja aku bersiap”",
+   "gambar": "kebun",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Ka’b tidak pernah sekuat dan sekaya saat itu. Setiap pagi ia pergi untuk bersiap, lalu pulang tanpa berbuat apa-apa. “Aku bisa melakukannya nanti.” Pasukan pun berangkat tanpa dia.",
+     "hlm": 401,
+     "hadis": 4418
+    },
+    {
+     "jenis": "s",
+     "teks": "Di jalan-jalan Madinah ia hanya melihat orang yang dicurigai munafik atau orang lemah yang punya uzur. Ia sangat sedih.",
+     "hlm": 401,
+     "hadis": 4418
+    },
+    {
+     "jenis": "s",
+     "teks": "Saat Nabi ﷺ pulang, ia sempat mencari-cari alasan. Lalu ia sadar bahwa dusta tidak akan menyelamatkannya, dan ia memutuskan untuk jujur.",
+     "hlm": 401,
+     "hadis": 4418
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ tersenyum seperti senyum orang yang marah. “Apa yang menahanmu?” “Demi Allah, aku tidak punya uzur.” “Orang ini jujur. Pergilah sampai Allah memutuskan urusanmu.”",
+     "hlm": 401,
+     "hadis": 4418
+    }
+   ],
+   "tebak": {
+    "tanya": "Semua orang dilarang berbicara dengan Ka’b dan dua temannya. Berapa lama?",
+    "pilihan": [
+     "Tiga hari",
+     "Lima puluh malam",
+     "Satu tahun"
+    ],
+    "benar": 1,
+    "jawab": "Lima puluh malam, sampai bumi terasa sempit bagi mereka."
+   },
+   "bawa": "“Nanti saja” yang diulang setiap hari akhirnya menjadi “tidak pernah”.",
+   "pelajaran": {
+    "teks": "Jangan menunda kebaikan. Menunda itulah awal ujian Ka’b.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 278,
+      "page": 271
+     }
+    ]
+   }
+  },
+  {
+   "id": "tabuk-5",
+   "nama": "Lima puluh malam",
+   "ar": "خمسون ليلة",
+   "judul": "Bumi yang luas terasa sempit",
+   "gambar": "pasar",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Dua orang saleh lain juga jujur: Murarah bin Ar-Rabi’ dan Hilal bin Umayyah, keduanya ikut Badar. Nabi ﷺ melarang orang berbicara dengan ketiganya.",
+     "hlm": 401,
+     "sampai": 402,
+     "hadis": 4418
+    },
+    {
+     "jenis": "s",
+     "teks": "Ka’b tetap shalat di masjid dan berjalan di pasar, dan tidak ada yang bicara dengannya. Ia memberi salam kepada Nabi ﷺ, lalu bertanya dalam hati, “Apakah bibirnya bergerak menjawabku?”",
+     "hlm": 402,
+     "hadis": 4418
+    },
+    {
+     "jenis": "s",
+     "teks": "Ia memanjat tembok kebun Abu Qatadah, sepupu yang paling ia cintai. “Tahukah kamu bahwa aku mencintai Allah dan Rasul-Nya?” Tiga kali ia bertanya. “Allah dan Rasul-Nya lebih tahu.” Ka’b pun menangis.",
+     "hlm": 402,
+     "hadis": 4418
+    },
+    {
+     "jenis": "s",
+     "teks": "Raja Ghassan mengiriminya surat, “Kami dengar sahabatmu memperlakukanmu dengan kasar. Datanglah kepada kami.” Ka’b berkata, “Ini juga ujian,” lalu membakar surat itu di tungku.",
+     "hlm": 402,
+     "hadis": 4418
+    }
+   ],
+   "tebak": {
+    "tanya": "Setelah lima puluh malam, seseorang berteriak dari atas bukit. Apa isinya?",
+    "pilihan": [
+     "“Musuh datang!”",
+     "“Ka’b, bergembiralah!”",
+     "“Tinggalkan kota ini!”"
+    ],
+    "benar": 1,
+    "jawab": "Allah telah menerima tobat mereka."
+   },
+   "bawa": "Pintu lain terbuka lebar untuknya, dan ia memilih menunggu di pintu yang benar.",
+   "pelajaran": {
+    "teks": "Tawaran dunia saat sedang sulit bisa jadi ujian yang lain.",
+    "hadis": [
+     4418
+    ]
+   }
+  },
+  {
+   "id": "tabuk-6",
+   "nama": "Hari terbaik Ka’b",
+   "ar": "توبة الله",
+   "judul": "“Ka’b, bergembiralah!”",
+   "gambar": "bukit",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Setelah shalat Subuh pada malam kelima puluh, Ka’b mendengar teriakan dari atas Gunung Sal’, “Ka’b bin Malik, bergembiralah!” Ia langsung sujud.",
+     "hlm": 402,
+     "hadis": 4418
+    },
+    {
+     "jenis": "s",
+     "teks": "Di masjid, Thalhah berlari menyambut dan menjabat tangannya. Wajah Nabi ﷺ bercahaya karena gembira, seperti sepotong bulan.",
+     "hlm": 402,
+     "hadis": 4418,
+     "sabda": "“Bergembiralah dengan hari terbaik yang pernah kamu lalui sejak ibumu melahirkanmu.”"
+    },
+    {
+     "jenis": "q",
+     "teks": "Ayat tentang mereka:",
+     "hlm": 402,
+     "ayat": {
+      "ar": "وَعَلَى ٱلثَّلَٰثَةِ ٱلَّذِينَ خُلِّفُواْ حَتَّىٰٓ إِذَا ضَاقَتۡ عَلَيۡهِمُ ٱلۡأَرۡضُ بِمَا رَحُبَتۡ وَضَاقَتۡ عَلَيۡهِمۡ أَنفُسُهُمۡ وَظَنُّوٓاْ أَن لَّا مَلۡجَأَ مِنَ ٱللَّهِ إِلَّآ إِلَيۡهِ ثُمَّ تَابَ عَلَيۡهِمۡ لِيَتُوبُوٓاْۚ إِنَّ ٱللَّهَ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ",
+      "arti": "“dan terhadap tiga orang yang ditinggalkan. Hingga ketika bumi terasa sempit bagi mereka, padahal bumi itu luas dan jiwa mereka pun telah (pula terasa) sempit bagi mereka, serta mereka telah mengetahui bahwa tidak ada tempat lari dari (siksaan) Allah, melainkan kepada-Nya saja, kemudian Allah menerima tobat mereka agar mereka tetap dalam tobatnya. Sesungguhnya Allah Maha Penerima tobat, Maha Penyayang.”",
+      "surah": 9,
+      "ayat": 118,
+      "nama": "At-Taubah"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Ka’b berkata, “Allah menyelamatkanku karena kejujuran. Sebagai bagian dari tobatku, aku tidak akan berkata selain yang benar selama aku hidup.”",
+     "hlm": 402,
+     "hadis": 4418
+    }
+   ],
+   "tebak": {
+    "tanya": "Tahun itu Abu Bakar memimpin haji. Apa yang diumumkan di Mina?",
+    "pilihan": [
+     "Haji ditiadakan",
+     "Tidak boleh lagi ada orang musyrik berhaji",
+     "Haji pindah bulan"
+    ],
+    "benar": 1,
+    "jawab": "Dan tidak boleh ada yang thawaf tanpa pakaian."
+   },
+   "bawa": "Kejujuran menyakitkan lima puluh malam, lalu menyelamatkan selamanya.",
+   "pelajaran": {
+    "teks": "Hari terbaik seseorang adalah hari Allah menerima tobatnya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 278,
+      "page": 271
+     }
+    ]
+   }
+  },
+  {
+   "id": "tabuk-7",
+   "nama": "Haji Abu Bakar",
+   "ar": "حج أبي بكر",
+   "judul": "Ka’bah hanya untuk tauhid",
+   "gambar": "kabah",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Ibnu Ubay meninggal. Anaknya meminta baju Nabi ﷺ sebagai kafan, dan beliau memberikannya. Beliau pun menshalatkannya, walau Umar keberatan, sampai turun larangan menshalatkan orang munafik.",
+     "hlm": 403,
+     "hadis": 1269
+    },
+    {
+     "jenis": "q",
+     "teks": "Larangan itu:",
+     "hlm": 403,
+     "ayat": {
+      "ar": "وَلَا تُصَلِّ عَلَىٰٓ أَحَدٖ مِّنۡهُم مَّاتَ أَبَدٗا وَلَا تَقُمۡ عَلَىٰ قَبۡرِهِۦٓۖ إِنَّهُمۡ كَفَرُواْ بِٱللَّهِ وَرَسُولِهِۦ وَمَاتُواْ وَهُمۡ فَٰسِقُونَ",
+      "arti": "“Dan janganlah engkau (Muhammad) melaksanakan salat untuk seseorang yang mati di antara mereka (orang-orang munafik), selama-lamanya dan janganlah engkau berdiri (mendoakan) di atas kuburnya. Sesungguhnya mereka ingkar kepada Allah dan Rasul-Nya dan mereka mati dalam keadaan fasik.”",
+      "surah": 9,
+      "ayat": 84,
+      "nama": "At-Taubah"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Akhir tahun 9 Hijriah, Abu Bakar memimpin haji. Ali menyusul untuk membacakan awal surah At-Taubah.",
+     "hlm": 404,
+     "hadis": 369
+    },
+    {
+     "jenis": "s",
+     "teks": "Di Mina, para penyeru mengumumkan, “Setelah tahun ini tidak boleh ada orang musyrik berhaji, dan tidak boleh ada yang thawaf tanpa pakaian.”",
+     "hlm": 404,
+     "hadis": 369
+    }
+   ],
+   "bawa": "Rumah yang dibangun Ibrahim untuk tauhid akhirnya kembali hanya untuk tauhid.",
+   "pelajaran": {
+    "teks": "Haji dan Masjidil Haram hanya untuk menyembah Allah semata.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 291,
+      "page": 284
+     }
+    ]
+   }
+  }
+ ]
+}
