@@ -42,6 +42,16 @@
     }
    ],
    "bawa": "Arab bebas dari dua kerajaan besar, tetapi terpecah menjadi banyak kabilah.",
+   "pelajaran": {
+    "teks": "Allah menjaga tanah haram dari penjajah luar, tetapi fanatisme kabilah memecah belah penduduknya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 72,
+      "page": 71
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Dulu Makkah hanya lembah tanpa air. Siapa yang pertama tinggal di sana?",
     "pilihan": [
@@ -105,6 +115,12 @@
     }
    ],
    "bawa": "Dari satu sumur, tumbuh kota Makkah. Dari Ismail, lahir bangsa Arab Adnaniyah.",
+   "pelajaran": {
+    "teks": "Hajar tahu itu perintah Allah, maka ia yakin: “Dia tidak akan menyia-nyiakan kami.”",
+    "hadis": [
+     3364
+    ]
+   },
    "tebak": {
     "tanya": "Berabad-abad kemudian, Zamzam hilang. Apa penyebabnya?",
     "pilihan": [
@@ -160,6 +176,16 @@
     }
    ],
    "bawa": "Quraisy menjadi penjaga Ka’bah, dan keluarga Nabi ﷺ menjadi pelayan jamaah haji.",
+   "pelajaran": {
+    "teks": "Di Makkah kezaliman tidak dibiarkan. Jurhum berbuat zalim, lalu mereka terusir.",
+    "rujukan": [
+     {
+      "buku": 31465,
+      "hlm": 25,
+      "page": 22
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Penduduk Makkah dulu mengikuti agama Ibrahim. Siapa yang membawa berhala pertama?",
     "pilihan": [
@@ -224,6 +250,21 @@
     }
    ],
    "bawa": "Kesyirikan masuk lewat orang yang dianggap saleh, bukan lewat musuh.",
+   "pelajaran": {
+    "teks": "Niat baik dan nama besar tidak menjadikan syirik benar. Orang mengikuti Amr karena mengiranya ulama.",
+    "rujukan": [
+     {
+      "buku": 31465,
+      "hlm": 22,
+      "page": 19
+     },
+     {
+      "buku": 31465,
+      "hlm": 23,
+      "page": 20
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Di tengah semua itu, apakah orang Arab masih punya kebaikan?",
     "pilihan": [
@@ -281,7 +322,17 @@
      "hlm": 38
     }
    ],
-   "bawa": "Bangsa yang tersesat dalam ibadah, tetapi memegang janji dan memuliakan tamu."
+   "bawa": "Bangsa yang tersesat dalam ibadah, tetapi memegang janji dan memuliakan tamu.",
+   "pelajaran": {
+    "teks": "Kebodohan menyesatkan mereka, tetapi ketika kebenaran datang, banyak yang segera menerimanya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 72,
+      "page": 71
+     }
+    ]
+   }
   }
  ]
 }

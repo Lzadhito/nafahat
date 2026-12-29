@@ -20,6 +20,7 @@ export default function SirahSumber() {
         <a class="link" href={BUKU.tautan} target="_blank" rel="noreferrer">{t('Baca teks Arabnya di Turath')}</a>
       </div></div>
       <p>{t('Ceritanya ditulis ulang dengan bantuan AI, bukan terjemahan kata demi kata. Ucapan dalam tanda petik adalah maknanya. Setiap adegan punya label dan tautan supaya bisa dicek langsung.')}</p>
+      <p>{t('Pelajarannya diringkas dari kitab para ulama dan hadis, dengan tautan di bawah tiap pelajaran.')}</p>
       <dl class="space-y-3">
         <For each={Object.keys(JENIS)}>{(j) => <div><dt><span class={`sirah-cap sirah-${j}`}>{JENIS[j]}</span></dt><dd class="mt-1">{ARTI[j]}</dd></div>}</For>
       </dl>

@@ -96,6 +96,14 @@ try {
       await tombol(s.tebak.pilihan[s.tebak.benar]).click()
     }
     await tombol('Segel kisah ini').click()
+    await p.getByText(s.pelajaran.teks, { exact: true }).waitFor()
+    if (i === 0) {
+      await foto('3b-tersegel')
+      await tombol('+ Apa yang ingin kamu amalkan?').click()
+      await p.getByRole('textbox').fill('Bertawakal sambil berusaha')
+      await foto('3c-catatan')
+    }
+    await tombol('Kembali ke peta').click()
     if (i === 0) { await tombol(/^Menuju Darun Nadwah/).waitFor(); await foto('4-jalan-digores') }
     if (i === 5) { await p.getByText('Kisah berikutnya: Jalur pesisir').waitFor(); await foto('5-peta-tengah') }
   }
@@ -109,6 +117,10 @@ try {
   await p.locator('.sirah-henti').first().click()
   await p.getByText(SURAT[0].adegan[0].teks).waitFor()
   catat(await p.locator('.sirah-garis i').count() === SURAT[0].adegan.length, 'surat lama bisa dibaca lagi tanpa tebakan')
+  for (let j = 1; j < SURAT[0].adegan.length; j++) await tombol(/^Lanjut$/).click()
+  await tombol('Lihat pelajaran').click()
+  await p.getByText(SURAT[0].pelajaran.teks, { exact: true }).waitFor()
+  catat(await p.locator('[data-tersegel]').count() === 1, 'membaca ulang berakhir di halaman pelajaran')
   for (const j of ['/sirah', '/sirah/hijrah', '/sirah/hijrah/7', '/sirah/sumber']) {
     await p.setViewportSize({ width: 320, height: 640 })
     await p.goto(`${ALAMAT}/#${j}`); await tidur(400)
@@ -126,6 +138,7 @@ try {
     for (const a of s.adegan) { await p.getByText(a.teks, { exact: true }).waitFor(); if (a !== s.adegan.at(-1)) await tombol(/^Lanjut$/).click() }
     if (s.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(s.tebak.pilihan[s.tebak.benar]).click() }
     await tombol('Segel kisah ini').click()
+    await tombol('Kembali ke peta').click()
   }
   await p.getByText(`Perjalanan berikutnya: ${PERJALANAN[4].judul}`).waitFor()
   catat(true, `${satu.judul}: dibaca sampai tamat, lalu ditawari perjalanan berikutnya`)

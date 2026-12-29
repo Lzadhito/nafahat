@@ -5,7 +5,7 @@ import { hariIni } from '../belajar.js'
 import { jumlahUrut, perjalanan } from './isi.js'
 
 const kunci = () => `nafahat-sirah-${saya()?.id ?? ''}`
-const KOSONG = { selesai: [], tebak: {} }
+const KOSONG = { selesai: [], tebak: {}, catatan: {} }
 const baca = () => { try { return { ...KOSONG, ...JSON.parse(localStorage.getItem(kunci()) || '{}') } } catch { return KOSONG } }
 
 const [keadaan, setKeadaan] = createSignal(KOSONG)
@@ -40,6 +40,15 @@ export async function muatSirah() {
 
 export const simpanTebakan = (id, pilihan) => { const k = baca(); simpan({ ...k, tebak: { ...k.tebak, [id]: pilihan } }) }
 
+export const PANJANG_CATATAN = 300
+/** Catatan pribadi "apa yang ingin kamu amalkan", hanya di perangkat. Teks kosong menghapusnya. */
+export function simpanCatatan(id, teks) {
+  const k = baca(), catatan = { ...k.catatan }
+  if (teks.trim()) catatan[id] = teks.slice(0, PANJANG_CATATAN)
+  else delete catatan[id]
+  simpan({ ...k, catatan })
+}
+
 /** Segel surat ke-`no` (mulai 1) di perjalanan `p`. */
 export function segel(p, no) {
   const id = perjalanan(p).daftar[no - 1].id, k = baca()
@@ -52,11 +61,14 @@ export function segel(p, no) {
 /** Sudah ada kisah baru yang disegel hari ini (di perangkat ini). */
 export const cukup = () => keadaan().hariSegel === hariIni()
 
-/** Catatan yang dibuat tanpa akun: { selesai, tebak, waktu }. */
+/** Catatan yang dibuat tanpa akun: { selesai, tebak, catatan, waktu }. */
 const KUNCI_TAMU = 'nafahat-sirah-'
 export const sirahTamu = () => { try { return { ...KOSONG, ...JSON.parse(localStorage.getItem(KUNCI_TAMU) || '{}') } } catch { return KOSONG } }
-/** Hapus catatan tanpa akun. Bila dipakai akun, tebakannya (hanya ada di perangkat) ikut pindah; surat selesainya dimuat dari server. */
+/** Hapus catatan tanpa akun. Bila dipakai akun, tebakan dan catatannya (hanya ada di perangkat) ikut pindah; surat selesainya dimuat dari server. */
 export function lepasSirahTamu(dipakai) {
-  if (dipakai) localStorage.setItem(kunci(), JSON.stringify({ ...baca(), tebak: { ...baca().tebak, ...sirahTamu().tebak }, hariSegel: sirahTamu().hariSegel ?? baca().hariSegel }))
+  if (dipakai) {
+    const k = baca(), tamu = sirahTamu()
+    localStorage.setItem(kunci(), JSON.stringify({ ...k, tebak: { ...k.tebak, ...tamu.tebak }, catatan: { ...k.catatan, ...tamu.catatan }, hariSegel: tamu.hariSegel ?? k.hariSegel }))
+  }
   localStorage.removeItem(KUNCI_TAMU)
 }

@@ -298,6 +298,7 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 @keyframes sirah-ajak { 50% { transform: translateY(-6px) scale(1.06); } }
 .sirah-segel { width: 58px; height: 58px; border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%; background: var(--color-error); box-shadow: inset 0 0 0 5px #bf5a4c, inset 0 0 0 7px var(--merah-gelap), 0 3px 6px #4a332766; color: #fff; font: 19px/1 "KFGQPC Hafs", serif; display: grid; place-items: center; rotate: -7deg; }
 .cap .sirah-segel { animation: sirah-cap .55s cubic-bezier(.3, 1.5, .5, 1); }
+.sirah-segel.sirah-segel-kecil { width: 44px; height: 44px; font-size: 15px; flex: none; }
 @keyframes sirah-cap { from { transform: scale(2.6); opacity: 0; } }
 .sirah-bawah { position: sticky; bottom: 0; z-index: 4; padding: .75rem 1rem calc(.9rem + env(safe-area-inset-bottom)); background: var(--color-secondary) var(--serat); }
 /* Tujuan tetap terbaca di biru selama jalan digoreskan. */

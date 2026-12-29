@@ -37,7 +37,22 @@
      "catatan": "Penulis buku memilih malam Senin, 21 Ramadan. Ulama lain menyebut tanggal yang berbeda."
     }
    ],
-   "bawa": "Sebelum memikul tugas besar, beliau disiapkan dalam kesunyian.",
+   "bawa": "Di Gua Hira beliau menyendiri dan beribadah, jauh dari kepercayaan kaumnya.",
+   "pelajaran": {
+    "teks": "Menjauh dari kesyirikan dan maksiat memberi ruang untuk beribadah dan berpikir.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 72,
+      "page": 81
+     },
+     {
+      "buku": 97933,
+      "hlm": 73,
+      "page": 82
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Malaikat datang dan berkata, “Bacalah!” Apa jawaban beliau?",
     "pilihan": [
@@ -89,6 +104,16 @@
     }
    ],
    "bawa": "Wahyu pertama adalah perintah membaca dengan nama Allah.",
+   "pelajaran": {
+    "teks": "Sejak ayat pertama, Islam mengajak kepada ilmu.",
+    "rujukan": [
+     {
+      "buku": 97933,
+      "hlm": 75,
+      "page": 84
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Setelah tenang, beliau berkata, “Aku khawatir terhadap diriku.” Apa jawaban Khadijah?",
     "pilihan": [
@@ -146,6 +171,20 @@
     }
    ],
    "bawa": "Orang pertama yang percaya adalah orang yang paling mengenal beliau.",
+   "pelajaran": {
+    "teks": "Khadijah tahu: orang yang berakhlak mulia dan beramal saleh tidak akan dihinakan Allah.",
+    "rujukan": [
+     {
+      "buku": 197,
+      "hlm": 23,
+      "jilid": "3",
+      "page": 1399
+     }
+    ],
+    "hadis": [
+     3
+    ]
+   },
    "tebak": {
     "tanya": "Berapa lama wahyu berhenti menurut buku ini?",
     "pilihan": [
@@ -190,6 +229,16 @@
     }
    ],
    "bawa": "Jeda itu bukan ditinggalkan. Beliau sedang disiapkan.",
+   "pelajaran": {
+    "teks": "Jeda wahyu menghilangkan rasa takut beliau dan menumbuhkan kerinduan kepada wahyu.",
+    "rujukan": [
+     {
+      "buku": 9820,
+      "hlm": 59,
+      "page": 57
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Wahyu berikutnya memanggil beliau “wahai orang yang berselimut”. Apa perintahnya?",
     "pilihan": [
@@ -205,7 +254,7 @@
    "id": "wahyu-5",
    "nama": "Bangunlah",
    "ar": "المدثر",
-   "judul": "Waktu tidur sudah lewat",
+   "judul": "Bangun dan beri peringatan",
    "gambar": "rumah",
    "adegan": [
     {
@@ -232,7 +281,7 @@
     },
     {
      "jenis": "k",
-     "teks": "Beliau bangun, dan sejak itu berjuang lebih dari dua puluh tahun. Beliau tidak lagi hidup untuk dirinya sendiri.",
+     "teks": "Beliau bangun, dan sejak itu berjuang lebih dari dua puluh tahun.",
      "hlm": 62,
      "sampai": 63
     },
@@ -242,7 +291,17 @@
      "hlm": 64
     }
    ],
-   "bawa": "Dari selimut yang hangat menuju tugas untuk seluruh manusia."
+   "bawa": "Perintah memberi peringatan turun, dan beliau pun bangun untuk berdakwah.",
+   "pelajaran": {
+    "teks": "Perintah berdakwah yang pertama adalah memperingatkan dari syirik dan mengagungkan Allah saja.",
+    "rujukan": [
+     {
+      "buku": 31465,
+      "hlm": 34,
+      "page": 30
+     }
+    ]
+   }
   }
  ]
 }

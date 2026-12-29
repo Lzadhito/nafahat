@@ -30,6 +30,16 @@
     }
    ],
    "bawa": "Seorang istri, seorang bekas budak, seorang anak, dan seorang sahabat.",
+   "pelajaran": {
+    "teks": "Kebenaran diterima oleh orang dari semua kalangan, bukan milik satu golongan.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 102,
+      "page": 99
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Salah satu dari mereka langsung mengajak teman-temannya. Siapa?",
     "pilihan": [
@@ -70,6 +80,16 @@
     }
    ],
    "bawa": "Iman menyebar lewat pertemanan dan kepercayaan.",
+   "pelajaran": {
+    "teks": "Abu Bakar langsung mengajak orang lain, dengan sungguh-sungguh dan memilih yang ia percaya.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 102,
+      "page": 99
+     }
+    ]
+   },
    "tebak": {
     "tanya": "Mereka belum bisa salat di Ka’bah dengan bebas. Di mana mereka salat?",
     "pilihan": [
@@ -115,7 +135,17 @@
      "hlm": 67
     }
    ],
-   "bawa": "Tiga tahun yang sunyi membentuk barisan yang kuat."
+   "bawa": "Tiga tahun yang sunyi membentuk barisan yang kuat.",
+   "pelajaran": {
+    "teks": "Berhati-hati dan mengambil sebab itu disyariatkan. Beliau membina para sahabat dahulu sampai mereka kuat.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 103,
+      "page": 100
+     }
+    ]
+   }
   }
  ]
 }
