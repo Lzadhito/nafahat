@@ -10,8 +10,8 @@ import { ambilBaru, muatSirah, terbuka } from '../lib/sirah/toko.js'
 function Amplop(props) {
   return (
     <svg width="58" height="44" viewBox="0 0 58 44" aria-hidden="true">
-      <rect x="2" y="2" width="54" height="40" rx="6" fill={props.siap ? '#5a758f' : '#cdbfab'} stroke="#fffcf7" stroke-width="3" />
-      <path d="M4 6L29 27L54 6" fill={props.siap ? '#7d9ab5' : '#ddd1c0'} stroke="#fffcf7" stroke-width="3" stroke-linejoin="round" />
+      <rect x="2" y="2" width="54" height="40" rx="6" fill={props.siap ? '#bfd2e5' : '#cdbfab'} stroke={props.siap ? '#78513d' : '#fffcf7'} stroke-width="3" />
+      <path d="M4 6L29 27L54 6" fill={props.siap ? '#e3ecf5' : '#ddd1c0'} stroke={props.siap ? '#78513d' : '#fffcf7'} stroke-width="3" stroke-linejoin="round" />
       <circle cx="29" cy="25" r="7" fill="#a94236" stroke="#fffcf7" stroke-width="2" />
     </svg>
   )
