@@ -10,6 +10,12 @@ import JUZ9 from '../../../data/tafsir/juz9.json' with { type: 'json' }
 import JUZ10 from '../../../data/tafsir/juz10.json' with { type: 'json' }
 import JUZ11 from '../../../data/tafsir/juz11.json' with { type: 'json' }
 import JUZ12 from '../../../data/tafsir/juz12.json' with { type: 'json' }
+import JUZ13 from '../../../data/tafsir/juz13.json' with { type: 'json' }
+import JUZ14 from '../../../data/tafsir/juz14.json' with { type: 'json' }
+import JUZ15 from '../../../data/tafsir/juz15.json' with { type: 'json' }
+import JUZ16 from '../../../data/tafsir/juz16.json' with { type: 'json' }
+import JUZ17 from '../../../data/tafsir/juz17.json' with { type: 'json' }
+import JUZ18 from '../../../data/tafsir/juz18.json' with { type: 'json' }
 
 /** Isi tiap juz yang sudah ditulis. */
-export default { 1: JUZ1, 2: JUZ2, 3: JUZ3, 4: JUZ4, 5: JUZ5, 6: JUZ6, 7: JUZ7, 8: JUZ8, 9: JUZ9, 10: JUZ10, 11: JUZ11, 12: JUZ12 }
+export default { 1: JUZ1, 2: JUZ2, 3: JUZ3, 4: JUZ4, 5: JUZ5, 6: JUZ6, 7: JUZ7, 8: JUZ8, 9: JUZ9, 10: JUZ10, 11: JUZ11, 12: JUZ12, 13: JUZ13, 14: JUZ14, 15: JUZ15, 16: JUZ16, 17: JUZ17, 18: JUZ18 }
