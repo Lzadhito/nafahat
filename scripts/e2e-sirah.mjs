@@ -103,6 +103,33 @@ try {
   }
   await foto('7-sumber')
 
+  // Makna dan tafsir ayat di atas kisah, lalu ke Tafsir dan kembali ke adegan yang sama.
+  await p.setViewportSize({ width: 390, height: 844 })
+  const kartu = { surah: 9, a: 108, p: 4, ar: 'أَبَدٗا', arti: 'selama-lamanya', terjemah: null, kata: [], akar: null, lema: null, jumlah: 0, u: [], mirip: [], contoh: [], kurang: false }
+  await p.route('**/api/mufradat/kartu/**', (r) => r.fulfill({ json: kartu }))
+  await p.goto(`${ALAMAT}/#/sirah/hijrah/8`)
+  await p.getByText(SURAT[7].adegan[0].teks).waitFor()
+  for (let i = 1; i < SURAT[7].adegan.length; i++) await tombol(/^Lanjut$/).click()
+  await tombol('Makna dan tafsir').click()
+  await p.locator('[data-ayat-sirah="9:108"]').waitFor()
+  await foto('10-makna-dan-tafsir')
+  catat(await p.locator('.kata-ketuk').count() === 23 && await p.locator('.kata-ketuk.dikutip').count() === 7, 'ayat tampil utuh, bagian yang dikutip ditandai')
+  catat(await p.getByText('Nur Fajri Romadhon').count() === 1, 'kutipan Tafsīr Ijmāliyy ikut tampil')
+  await p.locator('[data-kata="9:108:4"]').click()
+  await p.getByText('selama-lamanya', { exact: true }).waitFor()
+  await foto('11-kartu-kata')
+  await tombol('Tutup kartu kata').click()
+  catat(await p.locator('[data-ayat-sirah]').isVisible(), 'menutup Kartu Kata kembali ke lembar ayat')
+  catat(!(await p.evaluate(() => Object.entries(localStorage).some(([k, v]) => k.startsWith('nafahat-tilawah') && v.includes('9:107')))), 'membuka lembar tidak menandai surat tafsir')
+  await p.setViewportSize({ width: 320, height: 640 })
+  catat(await p.evaluate(() => { const m = document.querySelector('.modal[open] .modal-box'); return m.scrollWidth <= m.clientWidth }), 'lembar ayat muat di 320 px')
+  await p.setViewportSize({ width: 390, height: 844 })
+  await tombol('Baca bersama ayat sekitarnya di Tafsir').click()
+  await p.locator('[data-ayat="9:108"]').waitFor()
+  await tombol('Kembali ke kisah').click()
+  await p.getByText(SURAT[7].adegan.at(-1).teks, { exact: true }).waitFor()
+  catat(true, 'dari Tafsir kembali ke adegan yang sama')
+
   // Perjalanan lain: baca satu sampai tamat lewat tombol, lalu buka semua peta dan surat di dua ukuran layar.
   await p.setViewportSize({ width: 390, height: 844 })
   const satu = PERJALANAN[3]

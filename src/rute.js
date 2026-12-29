@@ -5,6 +5,7 @@ import { createSignal } from 'solid-js'
 import { t } from './bahasa/index.js'
 import { namaSurah } from './lib/mufradat/jalur.js'
 import { perjalanan } from './lib/sirah/isi.js'
+import { adeganAsal } from './lib/sirah/ayat.js'
 import { bacaPilihan, jalurPilihan, rentang } from './lib/tilawah/isi.js'
 
 /** Kelas matn pindah ke aplikasi Belajar Islam Perlahan. Tautan lamanya (mis. di pesan WhatsApp) diteruskan dengan jalur yang sama. */
@@ -68,7 +69,7 @@ export function lembar(j) {
   if (sirah) return b[2] ? { judul: t('Kisah {nomor}', { nomor: b[2] }), induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
   if (j === '/tilawah/sumber') return { judul: t('Sumber tafsir'), induk: '/tilawah' }
   const ayat = pilihanJalur(j)
-  if (ayat) return { judul: `${namaSurah(ayat.s)} ${rentang(ayat.a, ayat.b)}`, induk: b[3] ? jalurPilihan(ayat) : '/tilawah' }
+  if (ayat) return { judul: `${namaSurah(ayat.s)} ${rentang(ayat.a, ayat.b)}`, induk: b[4] ? adeganAsal(j) ?? jalurPilihan(ayat) : b[3] ? jalurPilihan(ayat) : '/tilawah' }
   return null
 }
 

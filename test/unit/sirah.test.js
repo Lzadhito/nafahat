@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { pemandangan, petaSirah } from '../../src/lib/sirah/gambar.js'
+import { adeganAsal, jalurTafsir, kataAyat, rentangAyat, suratAyat } from '../../src/lib/sirah/ayat.js'
+import { cocok } from '../../src/lib/tilawah/isi.js'
 import { BAGIAN, berikutnya, JENIS, jumlahUrut, PERJALANAN, rujukan } from '../../src/lib/sirah/isi.js'
 
 const semua = BAGIAN.flatMap((b) => b.perjalanan)
@@ -52,5 +55,34 @@ describe('Isi Sirah', () => {
     expect(berikutnya(tamat('terang')).id).toBe('boikot')
     expect(berikutnya(tamat('hijrah')).id).toBe('arab')
     expect(berikutnya(PERJALANAN.flatMap((p) => tamat(p.id)))).toBeUndefined()
+  })
+})
+
+describe('Makna dan tafsir ayat', () => {
+  const tafsir = (s) => JSON.parse(readFileSync(`public/tilawah/${s}.json`, 'utf8'))
+  const ayat = PERJALANAN.flatMap((p) => p.daftar).flatMap((s) => s.adegan).filter((a) => a.ayat).map((a) => a.ayat)
+  const huruf = (x) => x.replace(/[\u06D6-\u06DC\u0660-\u0669]/g, '').split(/\s+/).filter(Boolean).join(' ')
+  it('setiap ayat di adegan ada di satu surat tafsir, dan teksnya sama dengan yang ada di sana', () => {
+    expect(ayat.length).toBe(26)
+    for (const y of ayat) {
+      const r = rentangAyat(y), d = tafsir(r.s), di = `${r.s}:${y.ayat}`
+      expect(cocok(d.surat, r).length, di).toBe(1)
+      expect(suratAyat(d, r).a, di).toBeLessThanOrEqual(r.a)
+      const kata = d.ayat.slice(r.a - 1, r.b).flatMap(([ar], i) => kataAyat(r.s, r.a + i, ar, y.potongan && y.ar))
+      if (y.potongan) expect(huruf(kata.filter((k) => k.dikutip).map((k) => k.ar).join(' ')), di).toBe(huruf(y.ar))
+      else { expect(huruf(kata.map((k) => k.ar).join(' ')), di).toBe(huruf(y.ar)); expect(kata.some((k) => k.dikutip), di).toBe(false) }
+    }
+  })
+  it('kata bernomor dari 1; arti yang tidak sejalan dengan tafsirnya diganti', () => {
+    const kata = (s, a) => kataAyat(s, a, tafsir(s).ayat[a - 1][0])
+    expect(kata(74, 5).map((k) => [k.lokasi, k.arti])).toEqual([['74:5:1', 'dan berhala-berhala'], ['74:5:2', undefined]])
+    expect(kata(41, 13).filter((k) => k.arti).map((k) => k.lokasi)).toEqual(['41:13:5', '41:13:7'])
+    expect(kata(81, 9)[0].arti).toBe('karena (dosa) apa')
+  })
+  it('jalur ke Tafsir mengingat adegan asalnya', () => {
+    const j = jalurTafsir({ s: 96, a: 1, b: 5 }, { a: 1 }, 'wahyu', 2, 3)
+    expect(j).toBe('/tilawah/96/1-5/1/wahyu-2-3')
+    expect(adeganAsal(j)).toBe('/sirah/wahyu/2/3')
+    expect(adeganAsal('/tilawah/96/1-5/1')).toBeNull()
   })
 })
