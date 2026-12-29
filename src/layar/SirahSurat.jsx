@@ -7,6 +7,7 @@ import { pemandangan } from '../lib/sirah/gambar.js'
 import { JENIS, perjalanan, rujukan, rujukanPelajaran } from '../lib/sirah/isi.js'
 import { tandai, waktu } from '../lib/sirah/orang.js'
 import { keadaan, muatSirah, PANJANG_CATATAN, segel, simpanCatatan, simpanTebakan, terbuka } from '../lib/sirah/toko.js'
+import LembarAyat from '../komponen/LembarAyat.jsx'
 import { catatHari } from '../lib/belajar.js'
 
 function Adegan(props) {
@@ -21,6 +22,7 @@ function Adegan(props) {
         <div class="card bg-base-100 p-4 text-center">
           <p class="arab-quran text-3xl leading-loose" lang="ar">{a.ayat.ar}</p>
           <p class="mt-2">{a.ayat.arti}</p>
+          <button type="button" class="btn btn-secondary btn-sm mx-auto mt-3" onClick={() => props.bukaAyat(a.ayat)}>{t('Makna dan tafsir')}</button>
         </div>
       </Show>
       <Show when={a.catatan}><p class="border-s-4 border-base-300 ps-3 text-sm">{a.catatan}</p></Show>
@@ -61,7 +63,7 @@ function Tersegel(props) {
   )
 }
 
-/** Satu surat dari satu perjalanan: adegan pendek satu per layar, lalu satu tebakan yang dijawab surat berikutnya. */
+/** Satu surat dari satu perjalanan: adegan pendek satu per layar, lalu satu tebakan yang dijawab surat berikutnya. props.hal: adegan yang dituju saat kembali dari Tafsir. */
 export default function SirahSurat(props) {
   const no = props.no, id = props.id
   const daftar = perjalanan(id).daftar
@@ -69,7 +71,8 @@ export default function SirahSurat(props) {
   const peta = `/sirah/${id}`
   const [siap, setSiap] = createSignal(false)
   const [lama, setLama] = createSignal(false) // sudah pernah disegel: dibaca ulang
-  const [hal, setHal] = createSignal(0)
+  const [hal, setHal] = createSignal(surat?.adegan[props.hal - 1] ? props.hal - 1 : 0)
+  const [lembar, setLembar] = createSignal(null) // ayat yang makna dan tafsirnya sedang dibuka
   const [tersegel, setTersegel] = createSignal(false)
   onSettled(() => {
     const selesai = muatSirah()
@@ -97,7 +100,7 @@ export default function SirahSurat(props) {
   const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Lihat pelajaran') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel kisah ini'))
   return (
     <Show when={siap()} fallback={<span class="loading loading-dots" />}>
-      <Show when={!lama()}>
+      <Show when={!lama() && !props.hal}>
         <div class="sirah-amplop" aria-hidden="true"><div class="sirah-amp"><div class="isi">{surat.ar}</div><div class="depan" /><div class="tutup" /><span class="sirah-segel">{surat.ar}</span></div></div>
       </Show>
       <div class="-mx-3 -mt-3" innerHTML={pemandangan(id, no, surat.gambar)} />
@@ -114,7 +117,7 @@ export default function SirahSurat(props) {
             <Show when={hal() === 0 && tebakLalu() != null}>
               <div class={`rounded-box p-3 ${tepat() ? 'bg-success text-white' : 'bg-secondary text-secondary-content'}`} data-hasil-tebakan><b class="block">{tepat() ? t('Tebakanmu tepat.') : t('Ternyata bukan itu.')}</b>{sebelum.tebak.jawab}</div>
             </Show>
-            <Show when={diTebak()} fallback={<Show when={surat.adegan[hal()]} keyed>{(a) => <Adegan a={a} kisah={surat.id} no={hal() + 1} buka={setOrang} />}</Show>}>
+            <Show when={diTebak()} fallback={<Show when={surat.adegan[hal()]} keyed>{(a) => <Adegan a={a} kisah={surat.id} no={hal() + 1} buka={setOrang} bukaAyat={setLembar} />}</Show>}>
               <div class="grid gap-2">
                 <h2 class="text-xl">{surat.tebak.tanya}</h2>
                 <For each={surat.tebak.pilihan}>{(o, i) => (
@@ -130,6 +133,7 @@ export default function SirahSurat(props) {
         </Show>
       </article>
       <Show when={orang()} keyed>{(o) => <KartuOrang orang={o} kisah={surat.id} tutup={() => setOrang(null)} />}</Show>
+      <Show when={lembar()} keyed>{(ayat) => <LembarAyat ayat={ayat} asal={{ id, no, hal: hal() + 1 }} tutup={() => setLembar(null)} />}</Show>
     </Show>
   )
 }
