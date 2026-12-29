@@ -1,7 +1,8 @@
 {
   "name": "Nafahat",
   "short_name": "Nafahat",
-  "start_url": "/",
+  "id": "/",
+  "start_url": "/#/kata",
   "display": "standalone",
   "background_color": "#f7f3ec",
   "theme_color": "#5a758f",

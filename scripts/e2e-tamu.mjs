@@ -57,7 +57,7 @@ async function perangkat(siapa) {
 }
 /** Belajar tanpa akun lewat layar: pilih target, ikut tes penempatan, segel surat pertama Hijrah, lalu buka surat tafsir Al-Fatihah. */
 async function belajar({ p, tombol }) {
-  await p.goto(`${ALAMAT}/`)
+  await p.goto(`${ALAMAT}/#/kata`)
   await tombol('Mulai belajar').click()
   await tombol('Ikut tes penempatan').click()
   for (let i = 0; i < 10; i++) {
@@ -88,8 +88,20 @@ try {
     const ditolak = []
     p.on('response', (r) => { if (r.url().includes('/api/') && r.status() >= 400) ditolak.push(`${r.status()} ${new URL(r.url()).pathname}`) })
     await p.goto(`${ALAMAT}/`)
+    await p.locator('[data-beranda]').waitFor()
+    await foto('0-beranda')
+    await p.locator('[data-contoh-soal] .pilihan').nth(1).click()
+    await p.getByText('Benar! Kamu baru saja').waitFor()
+    catat(await p.locator('footer').innerText().then((x) => x.includes('Lzadhito™')), 'pengunjung baru: halaman depan, contoh soal bisa dijawab, kaki halaman Lzadhito™')
+    await p.setViewportSize({ width: 320, height: 640 })
+    catat(await p.evaluate(() => Math.max(...[...document.querySelectorAll('[data-beranda] :is(a, button, p, h1, h2)')].map((e) => e.getBoundingClientRect().right)) <= 320), 'halaman depan muat di 320 px')
+    await p.setViewportSize({ width: 390, height: 844 })
+    await p.getByRole('link', { name: 'Mulai belajar' }).first().click()
     await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
-    catat(await p.locator('.dock button').allInnerTexts().then((x) => x.join() === 'Bahasa Arab,Sirah,Tafsir'), 'tanpa akun: aplikasi langsung terbuka dengan tab Bahasa Arab, Sirah, dan Tafsir')
+    await p.evaluate(() => history.replaceState(null, '', '/'))
+    await p.reload()
+    await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
+    catat(await p.locator('.dock button').allInnerTexts().then((x) => x.join() === 'Bahasa Arab,Sirah,Tafsir'), 'pernah membuka aplikasi: alamat polos langsung ke aplikasi, dengan tab Bahasa Arab, Sirah, dan Tafsir')
     await foto('1-tanpa-akun')
     await belajar(d)
     await p.reload()

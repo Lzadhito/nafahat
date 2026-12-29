@@ -29,8 +29,20 @@ export const arahkan = (j) => {
   return sirah && sirah !== 'sumber' && !perjalanan(sirah) ? '/sirah' : j
 }
 
+/**
+ * Halaman depan tampil di alamat polos hanya untuk yang baru pertama kali datang lewat browser. Siapa pun yang sudah pernah
+ * membuka aplikasinya (punya catatan `nafahat-…` selain pilihan bahasa) atau memasangnya di HP langsung ke tab Bahasa Arab.
+ */
+export const BERANDA = '/tentang'
+const PERNAH = 'nafahat-pernah-buka'
+export const pengunjungBaru = () => {
+  try { return !window.matchMedia('(display-mode: standalone)').matches && !Object.keys(localStorage).some((k) => k.startsWith('nafahat-') && k !== 'nafahat-bahasa') } catch { return false }
+}
+
 const baca = () => {
   const mentah = location.hash.replace(/^#/, '').split('?')[0] || '/'
+  if (mentah === BERANDA || (mentah === '/' && pengunjungBaru())) return BERANDA
+  try { localStorage.setItem(PERNAH, '1') } catch { /* penyimpanan ditutup: halaman depan tidak pernah tampil di alamat polos */ }
   const baru = tautanKelas(mentah) ? '/kata' : arahkan(mentah)
   const kelas = tautanKelas(mentah)
   if (kelas) location.replace(kelas)

@@ -1,10 +1,11 @@
 import { For, Match, onSettled, Show, Switch } from 'solid-js'
 import { galatMasuk, mulaiSesi, saya, setGalatMasuk, siap } from './api.js'
-import { bagianJalur, jalur, lembar, pergi, perluMasuk, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
+import { bagianJalur, BERANDA, jalur, lembar, pergi, perluMasuk, pilihanJalur, tabAktif, tabUntuk } from './rute.js'
 import { perluPindah } from './lib/pindah.js'
 import { t } from './bahasa/index.js'
 import { TombolIstiqamah } from './komponen/Istiqamah.jsx'
 import Akun from './layar/Akun.jsx'
+import Beranda from './layar/Beranda.jsx'
 import Masuk from './layar/Masuk.jsx'
 import Mufradat, { AturMufradat } from './layar/Mufradat.jsx'
 import MufradatKenal from './layar/MufradatKenal.jsx'
@@ -57,6 +58,7 @@ export default function App() {
   onSettled(() => { mulaiSesi() })
   const tanpaAkun = () => { setGalatMasuk(null); if (perluMasuk(jalur())) pergi('/kata') }
   return (
+    <Show when={jalur() !== BERANDA} fallback={<Beranda />}>
     <Show when={siap()} fallback={<div class="p-8 text-center"><span class="loading loading-dots" /></div>}>
       <Show when={saya() || !(galatMasuk() || perluMasuk(jalur()))} fallback={<Masuk galat={galatMasuk()} tanpaAkun={tanpaAkun} />}>
         {/* Masuk, keluar, atau berganti akun memasang ulang layar, supaya isinya dimuat untuk pemilik yang baru. */}
@@ -105,6 +107,7 @@ export default function App() {
         </Show>
         )}</Show>
       </Show>
+    </Show>
     </Show>
   )
 }
