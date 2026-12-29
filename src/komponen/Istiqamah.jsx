@@ -73,7 +73,7 @@ export function TombolIstiqamah() {
   onSettled(() => { muatBelajar() })
   return (
     <>
-      <button class="btn btn-sm ml-auto shrink-0 gap-1 rounded-full border-0 bg-base-100 px-3 text-base font-black text-primary" onClick={() => setBuka(true)} aria-label={t('{hari} hari istiqamah', { hari: belajar().istiqamah })} data-istiqamah>
+      <button class="btn btn-sm ml-auto shrink-0 gap-1 rounded-full border-0 bg-base-200 px-3 text-base font-black text-primary" onClick={() => setBuka(true)} aria-label={t('{hari} hari istiqamah', { hari: belajar().istiqamah })} data-istiqamah>
         <Matahari class="size-6" />{belajar().istiqamah}
       </button>
       <Show when={buka()}><Lembar tutup={() => setBuka(false)} /></Show>
