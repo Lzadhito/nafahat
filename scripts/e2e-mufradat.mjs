@@ -199,6 +199,7 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
 
 try {
   await p.goto(`${ALAMAT}/#t=tautan-dito`)
+  await p.getByRole('button', { name: /Bahasa Arab/ }).click()
   await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
   await foto('0-mulai')
   await p.getByRole('button', { name: /Ringan/ }).click()

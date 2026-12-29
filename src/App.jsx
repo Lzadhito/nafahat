@@ -57,7 +57,7 @@ function AjakMasuk() {
 
 export default function App() {
   onSettled(() => { mulaiSesi() })
-  const tanpaAkun = () => { setGalatMasuk(null); if (perluMasuk(jalur())) pergi('/kata') }
+  const tanpaAkun = () => { setGalatMasuk(null); if (perluMasuk(jalur())) pergi('/sirah') }
   return (
     <Show when={jalur() !== BERANDA} fallback={<Beranda />}>
     <Show when={siap()} fallback={<div class="p-8 text-center"><span class="loading loading-dots" /></div>}>
@@ -75,8 +75,8 @@ export default function App() {
                 </Show>
               </header>
               <main class="kertas surat flex-1 p-4 pb-28">
-                <Switch fallback={<Mufradat />}>
-                  <Match when={jalur() === '/sirah'}><Sirah /></Match>
+                <Switch fallback={<Sirah />}>
+                  <Match when={jalur() === '/kata'}><Mufradat /></Match>
                   <Match when={jalur() === '/tilawah'}><Tilawah /></Match>
                 </Switch>
                 <Show when={!saya()}><AjakMasuk /></Show>
