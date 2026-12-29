@@ -1,0 +1,478 @@
+{
+ "perjalanan": 11,
+ "surat": [
+  {
+   "id": "masyarakat-1",
+   "nama": "Rumah Abu Ayyub",
+   "ar": "سلام",
+   "judul": "Wajah yang bukan wajah pendusta",
+   "gambar": "yatsrib",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Penduduk Madinah berbondong-bondong melihat Nabi ﷺ. Di antara mereka ada Abdullah bin Salam, seorang ulama Yahudi. Begitu melihat wajah beliau dengan jelas, ia tahu: itu bukan wajah seorang pendusta.",
+     "hlm": 170,
+     "sunan": {
+      "id": "tirmidhi",
+      "no": 2485,
+      "nilai": "sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Kalimat pertama yang ia dengar dari beliau:",
+     "hlm": 170,
+     "sunan": {
+      "id": "ibnmajah",
+      "no": 3251,
+      "nilai": "sahih"
+     },
+     "sabda": "“Wahai manusia, sebarkanlah salam, berilah makan, sambunglah kekerabatan, dan salatlah di malam hari ketika orang-orang tidur. Kalian akan masuk surga dengan selamat.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Ia lalu datang dengan tiga pertanyaan yang jawabannya hanya diketahui seorang nabi: tanda pertama Kiamat, makanan pertama penghuni surga, dan sebab anak mirip ayah atau ibunya.",
+     "hlm": 164,
+     "hadis": 3329
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ menjawab ketiganya. Saat itu juga Abdullah berkata, “Aku bersaksi bahwa engkau utusan Allah.”",
+     "hlm": 164,
+     "hadis": 3329
+    },
+    {
+     "jenis": "s",
+     "teks": "Atas usul Abdullah, beliau bertanya kepada orang-orang Yahudi tentang dirinya. “Orang paling berilmu di antara kami, dan anak orang paling berilmu,” kata mereka. Lalu Abdullah keluar dan mengucapkan syahadat. “Ia orang terburuk di antara kami!” kata mereka.",
+     "hlm": 164,
+     "hadis": 3329
+    }
+   ],
+   "tebak": {
+    "tanya": "Nabi ﷺ masih menumpang di rumah Abu Ayyub. Apa yang pertama kali beliau bangun di Madinah?",
+    "pilihan": [
+     "Rumah untuk keluarganya",
+     "Masjid",
+     "Benteng"
+    ],
+    "benar": 1,
+    "jawab": "Beliau membangun masjid, dan ikut mengangkat batanya."
+   },
+   "bawa": "Orang yang jujur mencari kebenaran mengenalinya, walaupun kaumnya menolak.",
+   "pelajaran": {
+    "teks": "Abdullah bin Salam mengenali kebenaran dari wajah beliau, lalu mengujinya dengan pertanyaan, dan beriman.",
+    "hadis": [
+     3329
+    ]
+   }
+  },
+  {
+   "id": "masyarakat-2",
+   "nama": "Masjid Nabawi",
+   "ar": "مسجد",
+   "judul": "Nabi ﷺ mengangkat bata",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Unta Nabi ﷺ berlutut di tempat menjemur kurma. Tanah itu milik dua anak yatim, Sahl dan Suhail. “Kami hadiahkan saja kepadamu,” kata mereka ketika beliau menanyakan harganya.",
+     "hlm": 166,
+     "hadis": 3906
+    },
+    {
+     "jenis": "k",
+     "teks": "Beliau tidak mau menerimanya cuma-cuma, dan membelinya dari kedua anak itu.",
+     "hlm": 166,
+     "kitab": [
+      {
+       "id": "zad",
+       "hlm": 76,
+       "page": 1452,
+       "bagian": "3"
+      }
+     ],
+     "catatan": "Dalam al-Bukhari 428, Bani Najjar berkata bahwa mereka hanya mengharap harganya dari Allah."
+    },
+    {
+     "jenis": "s",
+     "teks": "Di sana ada kuburan lama, puing, dan pohon kurma. Kuburannya dipindahkan, tanahnya diratakan, dan batang kurmanya dijajarkan di arah kiblat.",
+     "hlm": 166,
+     "hadis": 428
+    },
+    {
+     "jenis": "s",
+     "teks": "Dindingnya dari bata tanah liat, atapnya pelepah kurma, dan tiangnya batang kurma.",
+     "hlm": 166,
+     "hadis": 446
+    },
+    {
+     "jenis": "s",
+     "teks": "Nabi ﷺ ikut mengangkat bata bersama para sahabat, sambil berdoa:",
+     "hlm": 166,
+     "hadis": 3906,
+     "sabda": "“Ya Allah, pahala yang sejati adalah pahala akhirat. Maka rahmatilah kaum Ansar dan Muhajirin.”"
+    },
+    {
+     "jenis": "k",
+     "teks": "Di sampingnya dibangun kamar-kamar kecil untuk keluarga beliau. Setelah selesai, beliau pindah dari rumah Abu Ayyub.",
+     "hlm": 166
+    }
+   ],
+   "tebak": {
+    "tanya": "Masjid sudah berdiri. Bagaimana orang tahu bahwa waktu salat tiba?",
+    "pilihan": [
+     "Mereka memperkirakan waktunya sendiri",
+     "Dengan lonceng",
+     "Dengan menyalakan api"
+    ],
+    "benar": 0,
+    "jawab": "Mulanya mereka berkumpul dengan memperkirakan waktunya, tanpa panggilan."
+   },
+   "bawa": "Bangunan pertama umat ini adalah masjid, dan pemimpinnya ikut bekerja.",
+   "pelajaran": {
+    "teks": "Masjid didahulukan karena di sanalah umat salat berjamaah, belajar, dan dibimbing.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 173,
+      "page": 169
+     }
+    ]
+   }
+  },
+  {
+   "id": "masyarakat-3",
+   "nama": "Panggilan salat",
+   "ar": "أذان",
+   "judul": "Mimpi yang benar",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Kaum Muslimin bermusyawarah. Ada yang mengusulkan lonceng seperti orang Nasrani, dan ada yang mengusulkan terompet seperti orang Yahudi.",
+     "hlm": 167,
+     "hadis": 604
+    },
+    {
+     "jenis": "s",
+     "teks": "Umar berkata, “Mengapa tidak mengutus seseorang untuk memanggil salat?” Nabi ﷺ lalu menyuruh Bilal berdiri dan memanggil.",
+     "hlm": 167,
+     "hadis": 604
+    },
+    {
+     "jenis": "s",
+     "teks": "Abdullah bin Zaid bermimpi bertemu seorang laki-laki yang membawa lonceng. “Maukah kutunjukkan yang lebih baik?” kata orang itu, lalu ia mengajarkan kalimat-kalimat azan.",
+     "hlm": 167,
+     "sunan": {
+      "id": "abudawud",
+      "no": 499,
+      "nilai": "hasan sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Paginya ia menceritakan mimpi itu. “Itu mimpi yang benar, insya Allah,” sabda Nabi ﷺ. Bilal diminta mengumandangkannya karena suaranya lebih lantang.",
+     "hlm": 167,
+     "sunan": {
+      "id": "abudawud",
+      "no": 499,
+      "nilai": "hasan sahih"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Umar mendengarnya dari rumah dan bergegas keluar sampai kainnya terseret. “Aku juga bermimpi seperti itu!” katanya. “Segala puji bagi Allah,” jawab beliau.",
+     "hlm": 167,
+     "sunan": {
+      "id": "abudawud",
+      "no": 499,
+      "nilai": "hasan sahih"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Banyak Muhajirin tidak punya rumah atau keluarga di Madinah. Di mana sebagian dari mereka tinggal?",
+    "pilihan": [
+     "Di tenda di luar kota",
+     "Di serambi masjid",
+     "Di pasar"
+    ],
+    "benar": 1,
+    "jawab": "Mereka tinggal di Suffah, bagian masjid yang beratap."
+   },
+   "bawa": "Azan lahir dari musyawarah, mimpi yang benar, dan persetujuan Nabi ﷺ.",
+   "pelajaran": {
+    "teks": "Azan menampakkan syiar Islam dan kalimat tauhid, memberi tahu waktunya, dan mengajak kepada jamaah.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 183,
+      "page": 179
+     }
+    ]
+   }
+  },
+  {
+   "id": "masyarakat-4",
+   "nama": "Suffah",
+   "ar": "صفة",
+   "judul": "Tamu-tamu Islam",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "k",
+     "teks": "Masjid itu bukan hanya tempat salat. Kaum Muslimin belajar dan bermusyawarah di sana, dan orang miskin yang tidak punya rumah atau keluarga tinggal di sana.",
+     "hlm": 167
+    },
+    {
+     "jenis": "s",
+     "teks": "Abu Hurairah melihat tujuh puluh penghuni Suffah. Tidak ada yang punya pakaian lengkap. Kain mereka diikat di leher, dan dipegangi supaya aurat tidak terbuka.",
+     "hlm": 167,
+     "hadis": 442
+    },
+    {
+     "jenis": "s",
+     "teks": "Abu Hurairah sendiri pernah mengikat batu di perutnya karena lapar. Suatu hari Nabi ﷺ melihat wajahnya, tersenyum, dan mengajaknya pulang. Di rumah hanya ada semangkuk susu.",
+     "hlm": 167,
+     "hadis": 6452
+    },
+    {
+     "jenis": "s",
+     "teks": "“Panggil semua penghuni Suffah,” sabda beliau. Abu Hurairah cemas: apa yang akan tersisa untuknya? Tetapi ia patuh, dan mengedarkan mangkuk itu. Satu demi satu mereka minum sampai puas.",
+     "hlm": 167,
+     "hadis": 6452
+    },
+    {
+     "jenis": "s",
+     "teks": "“Tinggal aku dan kamu,” sabda beliau. “Minumlah.” Ia minum, dan terus disuruh minum sampai tidak ada tempat lagi di perutnya. Barulah Nabi ﷺ minum sisanya.",
+     "hlm": 167,
+     "hadis": 6452
+    }
+   ],
+   "tebak": {
+    "tanya": "Muhajirin lain juga datang tanpa harta. Apa yang dilakukan Nabi ﷺ untuk mereka?",
+    "pilihan": [
+     "Memasangkan mereka dengan kaum Ansar sebagai saudara",
+     "Mengirim mereka berdagang ke Syam",
+     "Meminta semua orang Ansar menyerahkan kebunnya"
+    ],
+    "benar": 0,
+    "jawab": "Beliau mempersaudarakan mereka dengan kaum Ansar."
+   },
+   "bawa": "Beliau memberi minum yang paling lapar lebih dulu, dan minum paling akhir.",
+   "pelajaran": {
+    "teks": "Beliau mendahulukan orang lain, dan meminum bagian yang terakhir.",
+    "hadis": [
+     6452
+    ]
+   }
+  },
+  {
+   "id": "masyarakat-5",
+   "nama": "Persaudaraan",
+   "ar": "إخاء",
+   "judul": "Dua orang, satu saudara",
+   "gambar": "kebun",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Di rumah Anas bin Malik, Nabi ﷺ mempersaudarakan kaum Muhajirin dengan kaum Ansar.",
+     "hlm": 167,
+     "hadis": 2294
+    },
+    {
+     "jenis": "s",
+     "teks": "Sa’d bin Ar-Rabi’ berkata kepada saudara barunya, Abdurrahman bin Auf, “Orang Ansar tahu, akulah yang paling kaya di antara mereka. Hartaku akan kubagi dua denganmu.”",
+     "hlm": 168,
+     "hadis": 3781
+    },
+    {
+     "jenis": "s",
+     "teks": "“Semoga Allah memberkahi keluarga dan hartamu,” jawab Abdurrahman. “Di mana pasar kalian?” Ia pulang membawa keju kering dan minyak samin. Tidak lama kemudian ia sudah mampu menikah.",
+     "hlm": 168,
+     "hadis": 3780
+    },
+    {
+     "jenis": "s",
+     "teks": "Kaum Ansar meminta kebun kurma mereka dibagi. “Tidak,” jawab Nabi ﷺ. Akhirnya disepakati: kebun digarap bersama, dan hasilnya dinikmati berdua.",
+     "hlm": 168,
+     "hadis": 2325
+    },
+    {
+     "jenis": "q",
+     "teks": "Allah memuji kaum Ansar.",
+     "hlm": 168,
+     "ayat": {
+      "ar": "وَٱلَّذِينَ تَبَوَّءُو ٱلدَّارَ وَٱلۡإِيمَٰنَ مِن قَبۡلِهِمۡ يُحِبُّونَ مَنۡ هَاجَرَ إِلَيۡهِمۡ وَلَا يَجِدُونَ فِي صُدُورِهِمۡ حَاجَةٗ مِّمَّآ أُوتُواْ وَيُؤۡثِرُونَ عَلَىٰٓ أَنفُسِهِمۡ وَلَوۡ كَانَ بِهِمۡ خَصَاصَةٞۚ وَمَن يُوقَ شُحَّ نَفۡسِهِۦ فَأُوْلَٰٓئِكَ هُمُ ٱلۡمُفۡلِحُونَ",
+      "arti": "“Dan orang-orang (Ansar) yang telah menempati kota Madinah dan telah beriman sebelum (kedatangan) mereka (Muhajirin), mereka mencintai orang yang berhijrah ke tempat mereka. Dan mereka tidak menaruh keinginan dalam hati mereka terhadap apa yang diberikan kepada mereka (Muhajirin); dan mereka mengutamakan (Muhajirin) atas dirinya sendiri, meskipun mereka juga memerlukan. Dan siapa yang dijaga dirinya dari kekikiran, maka mereka itulah orang-orang yang beruntung.”",
+      "surah": 59,
+      "ayat": 9,
+      "nama": "Al-Hasyr"
+     }
+    },
+    {
+     "jenis": "s",
+     "teks": "Mulanya dua saudara ini bahkan saling mewarisi. Kemudian aturan waris itu dihapus, dan yang tersisa adalah tolong-menolong dan nasihat.",
+     "hlm": 167,
+     "hadis": 4580,
+     "kitab": [
+      {
+       "id": "zad",
+       "hlm": 77,
+       "page": 1453,
+       "bagian": "3"
+      }
+     ],
+     "catatan": "Ibnu Abbas menyebut An-Nisa ayat 33 sebagai penghapusnya. Ibnul Qayyim menyebut Al-Anfal ayat 75."
+    }
+   ],
+   "tebak": {
+    "tanya": "Madinah dihuni kaum Muslimin, orang musyrik, dan orang Yahudi. Bagaimana hidup bersama mereka diatur?",
+    "pilihan": [
+     "Yang bukan Muslim diusir",
+     "Dengan perjanjian tertulis",
+     "Setiap kabilah dibiarkan sendiri-sendiri"
+    ],
+    "benar": 1,
+    "jawab": "Kitab-kitab sirah memuat sebuah piagam tertulis."
+   },
+   "bawa": "Yang punya menawarkan separuh hartanya. Yang ditawari memilih bekerja.",
+   "pelajaran": {
+    "teks": "Persaudaraan itu menghapus rasa asing kaum Muhajirin dan menguatkan yang satu dengan yang lain.",
+    "rujukan": [
+     {
+      "buku": 10816,
+      "hlm": 173,
+      "page": 169
+     }
+    ]
+   }
+  },
+  {
+   "id": "masyarakat-6",
+   "nama": "Piagam",
+   "ar": "كتاب",
+   "judul": "Kota dengan satu perjanjian",
+   "gambar": "surat",
+   "adegan": [
+    {
+     "jenis": "d",
+     "teks": "Kitab-kitab sirah memuat sebuah piagam. Isinya antara lain: kaum Muslimin adalah satu umat, yang lemah dilindungi, dan orang yang berbuat zalim dilawan bersama, walaupun ia anak salah seorang dari mereka.",
+     "hlm": 168,
+     "kitab": [
+      {
+       "id": "umari",
+       "hlm": 275,
+       "page": 267,
+       "bagian": "1"
+      },
+      {
+       "id": "ausyan",
+       "hlm": 91,
+       "page": 90
+      }
+     ],
+     "catatan": "Menurut Al-Albani, kesahihan piagam ini tidak diketahui karena sanadnya tidak bersambung. Menurut Al-Umari, keseluruhannya tidak mencapai derajat sahih, tetapi sebagian isinya ada dalam hadis sahih."
+    },
+    {
+     "jenis": "d",
+     "teks": "Dengan kaum Yahudi, isinya: mereka memegang agama mereka, dan kaum Muslimin memegang agamanya. Semua pihak saling membantu bila Madinah diserang.",
+     "hlm": 173,
+     "sampai": 174,
+     "kitab": [
+      {
+       "id": "umari",
+       "hlm": 276,
+       "page": 268,
+       "bagian": "1"
+      }
+     ]
+    },
+    {
+     "jenis": "s",
+     "teks": "Sebagian isinya memang ada dalam hadis sahih. Ali menyimpan selembar tulisan dari Nabi ﷺ: Madinah adalah tanah haram, dan jaminan keamanan dari satu orang Muslim berlaku atas nama semuanya.",
+     "hlm": 169,
+     "hadis": 1870
+    },
+    {
+     "jenis": "s",
+     "teks": "Perjanjian tertulis dengan kaum Yahudi juga disebut dalam hadis lain, sesudah peristiwa Ka’b bin Al-Asyraf. Nabi ﷺ menulis perjanjian antara beliau, mereka, dan seluruh kaum Muslimin.",
+     "hlm": 173,
+     "sunan": {
+      "id": "abudawud",
+      "no": 3000,
+      "nilai": "sahih"
+     }
+    }
+   ],
+   "tebak": {
+    "tanya": "Perjanjian mengatur orang dari luar. Apa yang mengikat mereka dari dalam?",
+    "pilihan": [
+     "Hukuman yang keras",
+     "Pembagian harta",
+     "Iman dan akhlak yang diajarkan setiap hari"
+    ],
+    "benar": 2,
+    "jawab": "Nabi ﷺ mengajarkan akhlak kepada mereka setiap hari."
+   },
+   "bawa": "Hidup bersama membutuhkan janji yang jelas, dan janji itu harus dijaga.",
+   "pelajaran": {
+    "teks": "Janji keamanan dari seorang Muslim, siapa pun ia, wajib dihormati oleh semuanya.",
+    "hadis": [
+     1870
+    ]
+   }
+  },
+  {
+   "id": "masyarakat-7",
+   "nama": "Pelajaran Nabi ﷺ",
+   "ar": "بنيان",
+   "judul": "Seperti satu bangunan",
+   "gambar": "masjid",
+   "adegan": [
+    {
+     "jenis": "s",
+     "teks": "Seseorang bertanya, “Islam yang bagaimana yang baik?” Beliau menjawab:",
+     "hlm": 170,
+     "hadis": 12,
+     "sabda": "“Memberi makan, dan mengucapkan salam kepada orang yang kamu kenal dan yang tidak kamu kenal.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Tentang tetangga, beliau bersabda:",
+     "hlm": 170,
+     "muslim": "46",
+     "sabda": "“Tidak masuk surga orang yang tetangganya tidak aman dari gangguannya.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Tentang saudara:",
+     "hlm": 170,
+     "hadis": 13,
+     "sabda": "“Tidak beriman salah seorang dari kalian sampai ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Tentang perselisihan:",
+     "hlm": 170,
+     "hadis": 6076,
+     "sabda": "“Jangan saling membenci, saling dengki, dan saling membelakangi. Jadilah hamba-hamba Allah yang bersaudara. Tidak halal seorang Muslim mendiamkan saudaranya lebih dari tiga hari.”"
+    },
+    {
+     "jenis": "s",
+     "teks": "Beliau lalu menjalinkan jari-jarinya, dan bersabda:",
+     "hlm": 170,
+     "hadis": 481,
+     "sabda": "“Mukmin bagi mukmin lainnya seperti bangunan: bagian yang satu menguatkan yang lain.”"
+    }
+   ],
+   "bawa": "Masyarakat baru itu dibangun dengan bata, perjanjian, dan terutama akhlak.",
+   "pelajaran": {
+    "teks": "Iman tampak pada sesama: mencintai kebaikan untuk saudara seperti untuk diri sendiri.",
+    "hadis": [
+     13
+    ]
+   }
+  }
+ ]
+}

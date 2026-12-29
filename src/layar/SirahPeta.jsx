@@ -108,7 +108,7 @@ export default function SirahPeta(props) {
           <ol class="space-y-3">
             <For each={SURAT}>{(s) => <li class="flex items-center gap-3"><span class="sirah-segel shrink-0" lang="ar" aria-hidden="true">{s.ar}</span><span><b>{s.judul}.</b> {s.bawa}<Show when={keadaan().catatan[s.id]}>{(c) => <span class="mt-1 block text-sm break-words opacity-70">{t('Catatanmu: {catatan}', { catatan: c() })}</span>}</Show></span></li>}</For>
           </ol>
-          <Show when={lanjutan} fallback={<p><b>{t('Masa Makkah selesai.')}</b> {t('Berikutnya di buku: Membangun masyarakat baru. Masa Madinah segera hadir.')}</p>}>{(l) => (
+          <Show when={lanjutan} fallback={<p>{ini.no === 30 ? t('Kamu sudah sampai di akhir sirah.') : t('Perjalanan berikutnya di buku segera hadir.')}</p>}>{(l) => (
             <Show when={cukup() && terbuka(l().id) < l().daftar.length} fallback={<button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${l().id}`)}>{t('Perjalanan berikutnya: {judul}', { judul: l().judul })}</button>}>
               <div class="card bg-secondary p-4"><SirahCukup perjalanan nama={l().judul} lanjut={() => pergi(`/sirah/${l().id}/${terbuka(l().id) + 1}`)} /></div>
             </Show>
