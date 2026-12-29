@@ -36,7 +36,7 @@ describe('Router: sedikit layar untuk HP', () => {
     for (const tetap of ['/tilawah', '/tilawah/sumber', '/tilawah/2/6-10/8']) expect(rute.arahkan(tetap)).toBe(tetap)
     for (const tab of ['/kata', '/sirah', '/tilawah']) expect(rute.lembar(tab)).toBeNull()
   })
-  it('tab bawah hanya fitur utama, sama untuk semua peran', () => {
+  it('tab bawah hanya fitur utama', () => {
     expect(rute.tabUntuk().map((x) => [x.j, x.t])).toEqual([['/kata', 'Bahasa Arab'], ['/sirah', 'Sirah'], ['/tilawah', 'Tafsir']])
   })
   it('tab aktif mengikuti awalan jalur', () => {
