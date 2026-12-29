@@ -8,14 +8,18 @@ const segel = (tanggal) => `${tanggal}T03:00:00.000Z`
 const jawab = (j, w) => ({ t: 2, j, w: segel(w) })
 
 describe('Ingat lagi', () => {
-  it('46 pertanyaan, semuanya untuk kisah yang ada, berjawaban, dan bersumber', () => {
-    expect(Object.keys(SOAL)).toHaveLength(46)
+  it('semuanya untuk kisah yang ada, berjawaban, dan bersumber dari adegan yang tidak dipersoalkan', () => {
+    // 46 kisah Makkah, dan setiap kisah Madinah kecuali jeda-2 (seluruh adegannya dipersoalkan).
+    const madinah = PERJALANAN.filter((p) => p.no >= 11).flatMap((p) => p.daftar.map((s) => s.id))
+    expect(madinah.filter((id) => !SOAL[id])).toEqual(['jeda-2'])
+    expect(Object.keys(SOAL)).toHaveLength(46 + madinah.length - 1)
     for (const [id, s] of Object.entries(SOAL)) {
       expect(semua, id).toContain(id)
       expect(s.pilihan[s.benar], id).toBeTruthy()
       expect(s.jawab, id).toBeTruthy()
+      expect(s.sumber.jenis, id).not.toBe('d')
       expect(rujukan(s.sumber).length, id).toBeGreaterThan(0)
-      expect(Boolean(s.sumber.sanad || s.sumber.hadis || s.sumber.muslim || s.sumber.ayat || s.sumber.hlm), id).toBe(true)
+      expect(Boolean(s.sumber.sanad || s.sumber.hadis || s.sumber.muslim || s.sumber.sunan || s.sumber.ayat || s.sumber.hlm), id).toBe(true)
       for (const r of rujukan(s.sumber)) expect(r.u + r.t, id).not.toMatch(/undefined|\{/)
     }
   })
