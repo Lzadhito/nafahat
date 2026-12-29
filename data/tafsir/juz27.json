@@ -1,0 +1,85 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 370-387. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 27,
+  "singgahan": [
+    {
+      "nama": "Tentang Rezeki", "ayat": "51:56-58",
+      "gambar": "fajar>1:siang | 0:ladang@90 ; 0:rumah@310 ; 1:hujan@200 ; 1:tunas@200",
+      "inti": {"kutip": "Allah ingin menegaskan bahwa rezeki itu dari Allah.", "hlm": 370},
+      "soal": {"kutip": "Di mana sūrah aż-Żāriyāt tema besarnya adalah “Tentang Rezeki.”", "hlm": 370, "pilihan": ["51:58", "52:35", "53:4"], "benar": 0},
+      "bacaan": [
+        ["51:58", {"kutip": "Di mana sūrah aż-Żāriyāt tema besarnya adalah “Tentang Rezeki.” Allah ingin menegaskan bahwa rezeki itu dari Allah.", "hlm": 370}]
+      ],
+      "sambung": {"kutip": "… Sūrah aṭ-Ṭūr yakni surah yang ke-52 …", "hlm": 370}
+    },
+    {
+      "nama": "Membantah argumen musyrikin", "ayat": "52:29-43",
+      "gambar": "senja>2:malam>4:fajar | 0:gunung@310 ; 0:kabah@110 ; 2:bintang@200,1,40 ; 3:cahaya@200,1,90",
+      "inti": {"kutip": "Jadi ayat-ayat ini membantah argumen-argumennya orang musyrikin.", "hlm": 371},
+      "soal": {"kutip": "Surah 52 ayat 35 ini argumen yang paling telak bagi ateis.", "hlm": 374, "pilihan": ["52:35", "52:31", "52:37"], "benar": 0},
+      "bacaan": [
+        ["52:29", "52:31", {"kutip": "… Sūrah aṭ-Ṭūr yakni surah yang ke-52, Allah menegaskan atau membantah syubhat-syubhat terkait dengan hari akhir. Jadi boleh dibilang sūrah aṭ-Ṭūr ini Allah kembali mengulang apa yang ada di sūrah Qāf dari konsep hari akhir.", "hlm": 370}],
+        ["52:32", "52:33", {"kutip": "Kemudian Allah ingin membuktikan bahwa Beliau bukan orang gila, bukan penyair. Bagaimana cara membuktikannya?", "hlm": 372}],
+        ["52:35", "52:36", {"kutip": "Jadi ini dua pertanyaan yang dua-duanya salah yang berarti yang benar adalah kemungkinan ketiga.", "hlm": 373}],
+        ["52:35", {"kutip": "Jubair bin Muṭ’im mendengar ketika ayat ini dibacakan oleh Nabi Muhammad saat salat magrib di dekat Ka’bah, kata Jubair: Hampir-hampir jantungku terbang. Saking kuatnya argumen ini. Surah 52 ayat 35 ini argumen yang paling telak bagi ateis.", "hlm": "373–374", "rinci": "Jubair bin Muṭ’im"}]
+      ],
+      "sambung": {"kutip": "Tema besar sūrah an-Najm sesungguhnya adalah …", "hlm": 376}
+    },
+    {
+      "nama": "Keagungan Wahyu", "ayat": "53:1-23",
+      "gambar": "malam>2:fajar | 0:gunung@90 ; 0:bintang@200,1,40 ; 1:cahaya@200,1,90 ; 2:batu@310",
+      "inti": {"kutip": "Tema besar sūrah an-Najm sesungguhnya adalah: “Keagungan Wahyu”.", "hlm": 376},
+      "soal": {"kutip": "Nabi kalau bicara tidak dengan hawa nafsu.", "hlm": 376, "pilihan": ["53:3", "53:19", "52:35"], "benar": 0},
+      "bacaan": [
+        ["53:1", "53:3", "53:4", {"kutip": "… Bahwa wahyu itu termasuk yang Nabi sabdakan. Nabi kalau bicara tidak dengan hawa nafsu. Itu sebenarnya adalah wahyu yang diwahyuk …", "hlm": 376}],
+        ["53:19", "53:23", {"kutip": "… Lāta itu patung, berhala yang mereka sembah. Kalau ‘Uzzā itu pohon. Tidak semua berhala itu batu (patung). Termasuk berhala itu pohon yang dikeramatkan.", "hlm": 377}]
+      ],
+      "sambung": {"kutip": "… Surah ini sebab turunnya adalah karena mereka meminta mengubah bukit Ṣafa …", "hlm": 380}
+    },
+    {
+      "nama": "Membelah bulan", "ayat": "54:1-40",
+      "gambar": "malam>2:senja | 0:gunung@200,1.2 ; 0:bulan@80 ; 1:belahbulan@80 ; 3:mushaf@320",
+      "inti": {"kutip": "Maka tema besar sūrah al-Qamar adalah “Hukuman Bagi Yang Mendustakan Mukjizat.”", "hlm": 381},
+      "soal": {"kutip": "Kemudian beliau diberi mukjizat membelah bulan.", "hlm": 380, "pilihan": ["54:1", "54:17", "53:1"], "benar": 0},
+      "bacaan": [
+        ["54:1", "54:2", {"kutip": "… Surah ini sebab turunnya adalah karena mereka meminta mengubah bukit Ṣafa menjadi emas. Jadi mereka request, “Muhammad! Kalau kamu benar Nabi mana buktinya? Mana mukjizat seperti Nabi Musa, Nabi Isa? Tolong bukit Ṣafa tempat orang Sa’i itu jadikan bukit emas.” Tapi kalau dikabulkan request mereka, Nabi berdoa kepada Allah agar dijadikan emas tapi mereka tetap tidak beriman, bagaimana? Nanti dimusnahkan seperti umat-umat sebelumnya, risiko.", "hlm": 380}],
+        ["54:1", {"kutip": "Kemudian beliau diberi mukjizat membelah bulan. Bulan benderang terbelah. Maka Allah berfirman, Saat (hari Kiamat) semakin dekat, bulan pun terbelah. Dan jika mereka (orang-orang musyrikin) melihat suatu tanda (mukjizat), mereka berpaling dan berkata, “(Ini adalah) sihir yang terus menerus.” (QS Al-Qamar: 1-2) Tapi sayang, mereka sudah melihat bulan terbelah kemudian mereka berpaling, mereka bilang sihir.", "hlm": "380–381"}],
+        ["54:17", {"kutip": "… Seolah-olah Allah ingin berkata, mereka meminta mukjizat yang aneh-aneh, meminta bukit Ṣafa menjadi emas, padahal sebenarnya sudah cukup mukjizat berupa Al-Qur’an.", "hlm": 382}]
+      ],
+      "sambung": {"kutip": "… Sūrah ar-Raḥman tema besarnya adalah …", "hlm": 382}
+    },
+    {
+      "nama": "Mengingatkan Nikmat", "ayat": "55:1-46",
+      "gambar": "pagi>2:siang | 0:pohon@90 ; 0:mataair@200 ; 1:buahpohon@310 ; 2:pohon@140",
+      "inti": {"kutip": "… Sūrah ar-Raḥman tema besarnya adalah: “Mengingatkan Nikmat.”", "hlm": 382},
+      "soal": {"kutip": "… ada dua surga bagi orang yang level tinggi …", "hlm": 383, "pilihan": ["55:46", "55:13", "55:3"], "benar": 0},
+      "bacaan": [
+        ["55:3", "55:13", {"kutip": "… Sūrah ar-Raḥman tema besarnya adalah: “Mengingatkan Nikmat.” Maka nikmat Tuhanmu yang manakah yang kamu dustakan?", "hlm": 382}],
+        ["55:46", {"kutip": "… Jadi ada dua surga bagi orang yang level tinggi, dan ada dua surga yang level rendah. Dua di sini–sebagian penafsir berkata–maksudnya banyak. Karena orang Arab sering berkata dua padahal maksudnya berulang-ulang.", "hlm": 383}]
+      ],
+      "sambung": {"kutip": "… Kita bisa bayangkan sūrah al-Wāqi’ah …", "hlm": 383}
+    },
+    {
+      "nama": "Kedudukan di Surga Neraka", "ayat": "56:10-72",
+      "gambar": "siang>2:pagi>3:senja | 0:ladang@90 ; 2:awan@220 ; 2:hujan@220 ; 3:api@310",
+      "inti": {"kutip": "… sūrah al-Wāqi’ah tema besarnya adalah: “Kedudukan di Surga Neraka.”", "hlm": 383},
+      "soal": {"kutip": "Kalian lihat api yang kalian nyalakan, itu siapa yang menciptakan pohonnya?", "hlm": 384, "pilihan": ["56:72", "56:63", "56:68"], "benar": 0},
+      "bacaan": [
+        ["56:10", {"kutip": "… Kita bisa bayangkan sūrah al-Wāqi’ah tema besarnya adalah: “Kedudukan di Surga Neraka.” Derajat di surga neraka. Ini menegaskan apa yang ada di sūrah ar-Raḥman seolah-olah sūrah ar-Raḥman ini menyebutkan spektrum penduduk …", "hlm": 383}],
+        ["56:63", "56:68", {"kutip": "… Kalian tidak lihat apa yang kalian tanam? Itu siapa yang menumbuhkan? Kalian atau Allah? Kalau Kami mau akan Kami jadikan gagal panen. Apa kalian melihat air yang kalian minum? Siapa yang menurunkan dari awan? Kalian atau Allah? Kalau Kami mau Kami akan jadikan asin. Ini isyarat bahwa air hujan itu kebanyakan dari laut, waktu itu orang belum tahu.", "hlm": 384}],
+        ["56:72", {"kutip": "Kalian lihat api yang kalian nyalakan, itu siapa yang menciptakan pohonnya? Kalian atau Allah? Kata sebagian ulama ini urutan bagus, dari gandum (tanam-tanaman) yang ditanam kemudian gandumnya dimasak dengan diberi air, beras diberi air, sayur diberi air, agar matang dimasak dengan diberi api. Jadi ini urutan, seolah-olah Allah sudah bilang, “Lihat yang kalian makan!” Begitu sebetulnya Allah mampu menciptakannya agar bisa matang.", "hlm": 384}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Ḥadīd, surah terakhir di juz yang ke-27.", "hlm": 385}
+    },
+    {
+      "nama": "Melembutkan Hati", "ayat": "57:16-17",
+      "gambar": "senja>1:hijau | 0:kering@100 ; 0:batu@310 ; 1:hujan@200 ; 2:tunas@200",
+      "inti": {"kutip": "Tema besar dari surah ini adalah “Melembutkan Hati.”", "hlm": 385},
+      "soal": {"kutip": "… semati apapun hati kalian, setandus apapun hati kalian, Allah-lah yang mampu menghidupkannya lagi …", "hlm": 386, "pilihan": ["57:17", {"ayat": "57:25", "potong": "Sungguh, Kami telah mengutus rasul-rasul Kami dengan bukti-bukti yang nyata, dan Kami turunkan bersama mereka Kitab dan neraca (keadilan) agar manusia dapat berlaku adil."}, {"ayat": "57:16", "potong": "Belum tibakah waktunya bagi orang-orang yang beriman, untuk secara khusyuk mengingat Allah dan mematuhi kebenaran yang telah diwahyukan (kepada mereka), dan janganlah mereka (berlaku)"}], "benar": 0},
+      "bacaan": [
+        ["57:25", {"kutip": "… Sūrah al-Ḥadīd, surah terakhir di juz yang ke-27. Tema besar dari surah ini adalah “Melembutkan Hati.” Obat hati yang keras. Seolah-olah Allah berkata, “Besi itu keras tapi Allah melunakkan buat kalian.”", "hlm": 385}],
+        ["57:16", "57:17", {"kutip": "… Tema besarnya al-Ḥadīd melembutkan hati, seolah-olah Allah berkata, “Sekeras apapun hati kalian, semati apapun hati kalian, setandus apapun hati kalian, Allah-lah yang mampu menghidupkannya lagi, menghijaukannya kembali.”", "hlm": 386}]
+      ]
+    }
+  ]
+}

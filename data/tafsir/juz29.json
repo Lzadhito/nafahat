@@ -1,0 +1,123 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 404-411. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 29,
+  "singgahan": [
+    {
+      "nama": "Pengaturan alam semesta", "ayat": "67:1-4",
+      "gambar": "malam>1:fajar | 0:gunung@310 ; 0:bintang@200,1,40 ; 0:bulan@90 ; 1:cahaya@200,1,90",
+      "inti": {"kutip": "… Sūrah al-Mulk tema besarnya adalah “Pengaturan alam semesta di tangan Allah”.", "hlm": 404},
+      "soal": {"kutip": "… maka di dalamnya Allah sebutkan bagaimana Dia menciptakan langit dan bumi …", "hlm": 404, "pilihan": ["67:3", "67:1", "68:4"], "benar": 0},
+      "bacaan": [
+        ["67:1", "67:3", {"kutip": "… Sūrah al-Mulk tema besarnya adalah “Pengaturan alam semesta di tangan Allah”. Pengaturan alam semesta adalah oleh Allah maka di dalamnya Allah sebutkan bagaimana Dia menciptakan langit dan bumi …", "hlm": 404}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Qalam adalah surah kedua yang turun setelah al-‘Alaq.", "hlm": 405}
+    },
+    {
+      "nama": "Berakhlak mulia", "ayat": "68:4",
+      "gambar": "fajar>2:siang | 0:rumah@90 ; 1:pena@220 ; 2:lembaran@320,0.9,100",
+      "inti": {"kutip": "… tema besarnya adalah \"Berakhlak mulia\".", "hlm": 405},
+      "soal": {"kutip": "Di sini Allah akan sebutkan akhlak mulia Nabi …", "hlm": 405, "pilihan": ["68:4", "67:1", "69:1"], "benar": 0},
+      "bacaan": [
+        ["68:4", {"kutip": "… Sūrah al-Qalam adalah surah kedua yang turun setelah al-‘Alaq. Jadi, pertama sūrah al-‘Alaq turun lima ayat kemudian yang kedua turun awal sūrah al-Qalam.", "hlm": 405}],
+        ["68:4", {"kutip": "Di sini Allah akan sebutkan akhlak mulia Nabi, sebaliknya Allah akan sebutkan juga akhlak buruk musuh-musuhnya Nabi …", "hlm": 405}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Hāqqah tema besarnya adalah \"Kepastian terjadinya Kiamat\".", "hlm": 405}
+    },
+    {
+      "nama": "Kepastian terjadinya Kiamat", "ayat": "69:1-3",
+      "gambar": "senja>2:malam | 0:gunung@90 ; 1:jampasir@220",
+      "inti": {"kutip": "… Sūrah al-Hāqqah tema besarnya adalah \"Kepastian terjadinya Kiamat\".", "hlm": 405},
+      "soal": {"kutip": "… yang artinya sesuatu yang riil, sesuatu yang pasti terjadi, hakiki.", "hlm": 405, "pilihan": ["69:1", "68:4", "70:19"], "benar": 0},
+      "bacaan": [
+        ["69:1", "69:2", "69:3", {"kutip": "Allah menyebutkan di sūrah al-Hāqqah bahwa semua yang terjadi di alam adalah di bawah kendali dan kuasa Allah.", "hlm": 405}],
+        ["69:1", {"kutip": "… Al-Hāqqah sendiri berasal dari kata ḥaq yang artinya sesuatu yang riil, sesuatu yang pasti terjadi, hakiki.", "hlm": 405}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Ma’ārij surah ke-70 tema besarnya …", "hlm": 406}
+    },
+    {
+      "nama": "Menaiki tangga-tangga keimanan", "ayat": "70:19-23",
+      "gambar": "pagi>2:siang | 0:gunung@310 ; 0:tangga@200 ; 2:cahaya@200,1,60",
+      "inti": {"kutip": "… \"Menaiki tangga-tangga keimanan\".", "hlm": 406},
+      "soal": {"kutip": "Allah sebutkan karakter orang beriman itu ibadahnya mantap secara ẓahir (salat) …", "hlm": 406, "pilihan": ["70:23", "70:19", "70:11"], "benar": 0},
+      "bacaan": [
+        ["70:19", "70:20", "70:21", {"kutip": "… Sūrah al-Ma’ārij surah ke-70 tema besarnya adalah sama seperti namanya yaitu \"Menaiki tangga-tangga keimanan\". Kalau al-Ma’ārij itu tangga-tangga naik ke langit, tapi surah ini sebenarnya menyinggung tentang tangga-tangga keimanan.", "hlm": 406}],
+        ["70:22", "70:23", {"kutip": "… Adapun orang beriman tidak seperti itu. Allah sebutkan karakter orang beriman itu ibadahnya mantap secara ẓahir (salat), kemudian amalan hatinya kuat, bagus, akhlaknya pun mulia.", "hlm": 406}]
+      ],
+      "sambung": {"kutip": "… Sūrah Nūh tema besarnya adalah …", "hlm": 406}
+    },
+    {
+      "nama": "Maksimal berdakwah", "ayat": "71:5-9",
+      "gambar": "siang>2:badai>3:malam | 0:rumah@90 ; 0:rumah@310 ; 2:pintu@200 ; 3:pelita@200",
+      "inti": {"kutip": "… Sūrah Nūh tema besarnya adalah “Maksimal berdakwah”.", "hlm": 406},
+      "soal": {"kutip": "Nabi Nūh berdakwah 950 tahun.", "hlm": 406, "pilihan": ["71:5", "71:1", "72:1"], "benar": 0},
+      "bacaan": [
+        ["71:1", "71:5", {"kutip": "… Sūrah Nūh tema besarnya adalah “Maksimal berdakwah”. Di dalamnya Allah ceritakan kisah Nabi Nūh. Nabi Nūh berdakwah 950 tahun.", "hlm": 406}],
+        ["71:8", "71:9", {"kutip": "… Nabi Nūh berdakwah dengan cara sembunyi-sembunyi. Kemudian terang-terangan. Kemudian sesungguhnya aku telah menyeru mereka (kepada iman) dengan cara terang-terangan, (QS Nūh: 8) Kemudian beliau gabungkan, terang-terangan dan sembunyi-sembunyi.", "hlm": 407}],
+        ["71:7", {"kutip": "Setiap Nabi Nūh ceramah mereka menutupkan baju mereka ke muka mereka, mereka tutup telinga dengan tangan. Tapi Nabi Nūh terus berdakwah, siang dan malam.", "hlm": 407}]
+      ],
+      "sambung": {"kutip": "… Terkait juga seperti tadi dakwah, hanya saja kalau ini kepada jin.", "hlm": 407}
+    },
+    {
+      "nama": "Jin sama-sama hamba Allah", "ayat": "72:1-14",
+      "gambar": "malam>2:fajar | 0:gunung@90 ; 0:kurma@320 ; 1:angin@200 ; 2:cahaya@200,1,90",
+      "inti": {"kutip": "Tema besarnya adalah \"Jin sama-sama hamba Allah, mukallaf seperti manusia\".", "hlm": 407},
+      "soal": {"kutip": "Maka Allah turunkan atau Allah kemudian takdirkan ada kisah jin masuk Islam.", "hlm": 407, "pilihan": ["72:1", "72:14", "71:5"], "benar": 0},
+      "bacaan": [
+        ["72:11", "72:14", {"kutip": "Allah sebutkan bagaimana karakter jin, bagaimana mereka diperintahkan wajib beribadah juga, ada yang mukmin dan ada yang kafir juga.", "hlm": 407}],
+        ["72:1", {"kutip": "Dan juga menarik di sini, sūrah al-Jinn turun ketika setelah Nabi berdakwah di Ṭaif kemudian dilempari. Jadi seolah-olah apa yang terjadi kepada Nabi Nūh terjadi juga pada Nabi Muhammad, dijahati oleh orang Ṭaif. Maka Allah turunkan atau Allah kemudian takdirkan ada kisah jin masuk Islam. Seolah dikatakan pada Nabi, \"Andai manusia tidak beriman kepadamu, tenang saja masih ada jin\". Maka Nabi terhibur.", "hlm": 407}]
+      ],
+      "sambung": {"kutip": "… Tema besarnya adalah \"Persiapan pra dakwah\".", "hlm": 407}
+    },
+    {
+      "nama": "Persiapan pra dakwah", "ayat": "73:1-6",
+      "gambar": "malam>2:fajar | 0:rumah@90 ; 0:pelita@180 ; 1:mushaf@270 ; 2:cahaya@270",
+      "inti": {"kutip": "… Tema besarnya adalah \"Persiapan pra dakwah\".", "hlm": 407},
+      "soal": {"kutip": "… Nabi diperintahkan mengaji.", "hlm": 408, "pilihan": ["73:4", "73:1", "74:2"], "benar": 0},
+      "bacaan": [
+        ["73:6", {"kutip": "Pendakwah itu berdakwah, berarti sedang mentransfer tidak hanya ilmu tapi juga mentransfer iman.", "hlm": 407}],
+        ["73:4", {"kutip": "… Nabi diperintahkan mengaji. Apa yang hendak didakwahkan jika pendakwah tidak terkuatkan dengan Al-Qur'an? Karena Al-Qur'an itu charger besar terhadap iman. Kita tidak mengerti Al-Qur'an saja itu sudah terasa menambah iman, apalagi kalau kita mengerti.", "hlm": 408}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Muddaṡṡir ini adalah “Saat dakwah”.", "hlm": 408}
+    },
+    {
+      "nama": "Saat dakwah", "ayat": "74:1-2",
+      "gambar": "fajar>1:siang | 0:desa@90 ; 0:desa@310 ; 0:jalan@200 ; 1:matahari@200,0.9,20",
+      "inti": {"kutip": "… Sūrah al-Muddaṡṡir ini adalah “Saat dakwah”.", "hlm": 408},
+      "soal": {"kutip": "… Beri peringatan saja! Kalau ada poster dakwah, share saja!", "hlm": 408, "pilihan": ["74:2", "73:4", "75:16"], "benar": 0},
+      "bacaan": [
+        ["74:1", "74:2", {"kutip": "… Sūrah al-Muddaṡṡir ini adalah “Saat dakwah”. Bagaimana saat berdakwah.", "hlm": 408}]
+      ],
+      "sambung": {"kutip": "… Tidak diperintah tidak di larang.", "hlm": 409}
+    },
+    {
+      "nama": "Kita perlu punya panduan", "ayat": "75:16-36",
+      "gambar": "senja>2:malam | 0:jalan@200 ; 1:timbangan@320 ; 2:mushaf@90",
+      "inti": {"kutip": "… untuk menghadapi Kiamat kita perlu punya panduan yaitu Al-Qur'an …", "hlm": 410},
+      "soal": {"kutip": "… terhadap panduan tersebut harus beradab, beretika.", "hlm": 410, "pilihan": ["75:16", "75:36", "74:2"], "benar": 0},
+      "bacaan": [
+        ["75:36", {"kutip": "… Tidak diperintah tidak di larang. Tidak mungkin Allah menciptakan manusia kemudian tidak ada pertanggung jawabannya.", "hlm": 409}],
+        ["75:16", "75:17", {"kutip": "… Setelah itu baru kembali lagi membahas kiamat. Tapi sebetulnya ada juga munasabah yang lain, itu betul artinya munāsabah ta'limiyyah atau munāsabah i'tiraḍiyyah. Tapi bisa juga dibayangkan munasabah yang lain yaitu bahwa untuk menghadapi Kiamat kita perlu punya panduan yaitu Al-Qur'an, agar kita menghadapi Kiamat itu berhasil, sukses. Dan terhadap panduan tersebut harus beradab, beretika.", "hlm": 410}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Insān menjelaskan tentang …", "hlm": 410}
+    },
+    {
+      "nama": "Tingginya derajat manusia", "ayat": "76:1-3",
+      "gambar": "pagi>1:siang | 0:ladang@90 ; 0:pohon@310 ; 1:tangga@200",
+      "inti": {"kutip": "… Sūrah al-Insān menjelaskan tentang “Tingginya derajat manusia”.", "hlm": 410},
+      "soal": {"kutip": "Bahkan manusia yang saleh lebih tinggi derajatnya daripada malaikat.", "hlm": 410, "pilihan": ["76:3", "77:15", "75:16"], "benar": 0},
+      "bacaan": [
+        ["76:2", "76:3", {"kutip": "… Sūrah al-Insān menjelaskan tentang “Tingginya derajat manusia”. Jadi meskipun Allah katakan bahwa jin pun bisa beriman sama seperti hamba yang lain, tapi manusia istimewa. Bahkan manusia yang saleh lebih tinggi derajatnya daripada malaikat.", "hlm": 410}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Mursalāt yang terakhir dari juz ke-29.", "hlm": 410}
+    },
+    {
+      "nama": "Peringatan Allah kepada manusia", "ayat": "77:15",
+      "gambar": "senja>1:malam | 0:gunung@310 ; 0:jalan@200 ; 1:bintang@200,1,40",
+      "inti": {"kutip": "… \"Peringatan Allah kepada manusia\".", "hlm": 410},
+      "soal": {"kutip": "… Diulang sepuluh kali “celaka orang yang tidak percaya”.", "hlm": 410, "pilihan": ["77:15", "69:1", "67:1"], "benar": 0},
+      "bacaan": [
+        ["77:15", {"kutip": "… Sūrah al-Mursalāt yang terakhir dari juz ke-29. Tema besarnya adalah \"Peringatan Allah kepada manusia\". Kecelakaan yang besarlah pada hari itu bagi orang-orang yang mendustakan. (QS Al-Mursalāt: 15) Diulang sepuluh kali “celaka orang yang tidak percaya”. Jadi Allah beri peringatan kepada manusia. Jika tidak percaya maka siap celaka.", "hlm": 410}]
+      ]
+    }
+  ]
+}

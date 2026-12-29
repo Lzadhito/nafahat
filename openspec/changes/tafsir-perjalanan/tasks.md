@@ -9,4 +9,4 @@
 - [x] 7. Juz 7–12; verifikasi `test/unit/perjalananTafsir.test.js` dan `pnpm test:tilawah`
 - [x] 8. Juz 13–18; verifikasi `test/unit/perjalananTafsir.test.js` dan `pnpm test:tilawah`
 - [x] 9. Juz 19–24
-- [ ] 10. Juz 25–30
+- [x] 10. Juz 25–30; verifikasi `test/unit/perjalananTafsir.test.js` dan `pnpm test:tilawah`

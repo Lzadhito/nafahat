@@ -10,9 +10,8 @@ Radhiyya merasa belajar tafsir tidak menyenangkan dan tidak punya rasa perjalana
 - Tiap singgahan dimulai dengan tebakan, lalu bacaan, lalu segel. Peta juz menyimpan satu kalimat buku dari setiap singgahan yang tersegel.
 - Soal singgahan yang sudah lewat kembali sesudah 1, 3, 7, dan 30 hari.
 - Pemilih ayat yang lama pindah ke "Baru selesai tilawah?".
-- Juz diterbitkan satu per satu; yang sudah ada: Juz 1 sampai Juz 24.
+- Ketiga puluh juz sudah ada.
 
 ## Out of scope
 
-- Juz 25 sampai 30 (tampil "Segera hadir").
 - Menyimpan tebakan dan jadwal mengulang di akun; keduanya hanya ada di perangkat.

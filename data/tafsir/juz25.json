@@ -1,0 +1,82 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 354-360. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 25,
+  "singgahan": [
+    {
+      "nama": "Kesatuan Muslimin", "ayat": "42:13",
+      "gambar": "fajar>2:siang | 0:desa@90 ; 0:desa@310 ; 1:kabah@200 ; 2:jembatan@200",
+      "inti": {"kutip": "Tema besar dari sūrah asy-Syūrā adalah “Kesatuan Muslimin”.", "hlm": 355},
+      "soal": {"kutip": "Apa wasiatnya? “Tegakkanlah agama jangan berpecah belah, jangan tercerai berai”.", "hlm": 355, "pilihan": [{"ayat": "42:13", "potong": "Dia (Allah) telah mensyariatkan kepadamu agama yang telah diwasiatkan-Nya kepada Nuh dan apa yang telah Kami wahyukan kepadamu (Muhammad) dan apa yang telah Kami wasiatkan kepada Ibrahim,"}, "42:38", "42:40"], "benar": 0},
+      "bacaan": [
+        ["42:13", {"kutip": "… Allah ingatkan bahwa umat Islam ini bukan baru datang sekarang, tapi wasiat yang sama yang sudah diwasiatkan kepada Nabi Nuh, Nabi Ibrahim, Nabi Musa, dan Nabi Isa ‘alaihim waṣṣalātu wassalām. Apa wasiatnya? “Tegakkanlah agama jangan berpecah belah, jangan tercerai berai”.", "hlm": 355}],
+        ["42:13", {"kutip": "Dari sini kita paham bahwa ternyata tauhid yang didakwahkan para nabi selain punya makna ifrādullāhi fil ‘ibādah (kalimatu tauḥīd) juga ada dimensi lain yang sama-sama merupakan nilai dan konsekuensi tauhid yaitu tauḥīdul kalimah.", "hlm": 355}]
+      ],
+      "sambung": {"kutip": "Surah ini juga mengajarkan sesuai namanya …", "hlm": 355}
+    },
+    {
+      "nama": "Musyawarah", "ayat": "42:38",
+      "gambar": "pagi>1:siang | 0:rumah@90 ; 0:rumah@310 ; 1:pintubuka@200",
+      "inti": {"kutip": "… di antara yang menyatukan kaum muslimin, menyatukan umat adalah dengan menghidupkan syūrā …", "hlm": 356},
+      "soal": {"kutip": "Surah ini juga mengajarkan sesuai namanya yaitu asy-Syūrā …", "hlm": 355, "pilihan": ["42:38", {"ayat": "42:13", "potong": "Dia (Allah) telah mensyariatkan kepadamu agama yang telah diwasiatkan-Nya kepada Nuh dan apa yang telah Kami wahyukan kepadamu (Muhammad) dan apa yang telah Kami wasiatkan kepada Ibrahim,"}, "42:40"], "benar": 0},
+      "bacaan": [
+        ["42:38", {"kutip": "… Dan ini pesan besar bahwa di antara yang menyatukan kaum muslimin, menyatukan umat adalah dengan menghidupkan syūrā, menjadikan syūrā sebagai tempat pengambilan keputusan, tidak diserahkan kepada orang perorang, tidak diserahkan kepada fulan dan fulan, tidak.", "hlm": 356}]
+      ],
+      "sambung": {"kutip": "Allah juga sebutkan di antara yang membuat umat Islam semakin bersatu adalah …", "hlm": 356}
+    },
+    {
+      "nama": "Memaafkan", "ayat": "42:39-40",
+      "gambar": "senja>1:fajar | 0:pohon@90 ; 1:jalan@200 ; 1:cahaya@320,0.9",
+      "inti": {"kutip": "… Kalau dijahatin lebih utama memaafkan, mendamaikan.", "hlm": 356},
+      "soal": {"kutip": "Pada akhirnya kepala banyak yang berbeda, maka syūrā menyatukannya.", "hlm": 356, "pilihan": ["42:40", "42:38", {"ayat": "42:13", "potong": "Dia (Allah) telah mensyariatkan kepadamu agama yang telah diwasiatkan-Nya kepada Nuh dan apa yang telah Kami wahyukan kepadamu (Muhammad) dan apa yang telah Kami wasiatkan kepada Ibrahim,"}], "benar": 0},
+      "bacaan": [
+        ["42:39", "42:40", {"kutip": "Allah juga sebutkan di antara yang membuat umat Islam semakin bersatu adalah, Dan (bagi) orang-orang yang apabila mereka diperlakukan dengan zalim mereka membela diri. Dan balasan suatu kejahatan adalah kejahatan yang serupa, maka barang siapa memaafkan dan berbuat baik maka pahalanya atas (tanggungan) Allah.", "hlm": 356}]
+      ],
+      "sambung": {"kutip": "… Lanjut sūrah az-Zukhruf …", "hlm": 356}
+    },
+    {
+      "nama": "Fitnah dunia", "ayat": "43:33-35",
+      "gambar": "siang>3:senja | 0:istana@120 ; 1:harta@230 ; 2:tangga@320",
+      "inti": {"kutip": "… tema besar sūrah az-Zukhruf “Fitnah dunia”.", "hlm": 357},
+      "soal": {"kutip": "Jangan tergoda, tertipu dengan dunia. Sungguh semua itu hanyalah sementara.", "hlm": 356, "pilihan": ["43:35", "44:25", {"ayat": "45:23", "potong": "Maka pernahkah kamu melihat orang yang menjadikan hawa nafsunya sebagai tuhannya, dan Allah membiarkannya sesat dengan sepengetahuan-Nya, dan Allah telah mengunci pendengaran dan hatinya"}], "benar": 0},
+      "bacaan": [
+        ["43:35", {"kutip": "… Lanjut sūrah az-Zukhruf, Allah ingatkan bahwa di antara yang membuat rusak kesatuan muslimin adalah Fitnah ad-Dunyā. Betapa banyak orang yang bersatu dalam akidah dan ibadah ternyata persatuannya tercerai berai karena fitnah ad-dunyā.", "hlm": 356}],
+        ["43:33", "43:34", "43:35", {"kutip": "… Kalau kalian berpikir “Sukses dakwahku adalah kaya” maka kalian salah. Karena Allah katakan sebenarnya kalau bukan karena khawatir orang seplanet bumi kafir semua, Allah akan beri atap-atap rumah mereka dengan perak, pintu yang banyak, pagar-pagar yang cantik, kasur-kasur yang indah, perhiasan. Jadi kalau ada yang kafir lalu oleh Allah diberi banyak nikmat, kaya, jadi milyarder, maka semua orang di dunia bisa jadi kafir semua, karena manusia tertipu dengan fitnah ad-dunyā.", "hlm": 357}],
+        ["43:33", {"kutip": "Andai dunia berharga seharga sayap nyamuk saja maka orang kafir tidak Allah beri barang seteguk air. Jangankan gaji, pulau, jabatan komisaris, direksi bahkan air segelas saja tidak Allah beri. Tapi dunia tidak berharga di sisi Allah, karena tidak berharga makanya Allah di sini katakan orang kafir akan diberi yang mewah-mewah, hanya saja nanti orang terfitnah semua, kafir semua. Maka hikmahnya, Allah buat orang kafir ada yang miskin.", "hlm": 357}]
+      ],
+      "sambung": {"kutip": "… Sūrah ad-Dukhān mirip sūrah az-Zukhruf.", "hlm": 358}
+    },
+    {
+      "nama": "Godaan kekuasaan", "ayat": "44:17-24",
+      "gambar": "senja>2:badai | 0:istana@90 ; 1:takhta@200 ; 2:belah@300",
+      "inti": {"kutip": "… sūrah ad-Dukhān “Fitnah as-Sulṭah (godaan kekuasaan)”.", "hlm": 358},
+      "soal": {"kutip": "Karena Firaun enggan beriman kepada Nabi Musa karena khawatir kehilangan kekuasaan.", "hlm": 358, "pilihan": ["44:17", "44:23", "43:35"], "benar": 0},
+      "bacaan": [
+        ["44:17", {"kutip": "… Sūrah ad-Dukhān mirip sūrah az-Zukhruf. Kalau sūrah az-Zukhruf fitnah ad-dunyā atau lebih tepatnya fitnah al-māl karena az-Zukhruf perhiasan, sūrah ad-Dukhān “Fitnah as-Sulṭah (godaan kekuasaan)”. Jadi alurnya begitu, sūrah Fuṣṣilat kalimatu tauḥīd, sūrah asy-Syūrā tauḥīdul kalimah, kemudian baru di surah-surah setelahnya Allah beri tahu apa yang merusak tauhid dan ukhuwah. Yang pertama sūrah az-Zukhruf (fitnah al-māl), sūrah ad-Dukhān …", "hlm": 358}],
+        ["44:22", "44:23", "44:24", {"kutip": "… Nabi Musa disuruh mengetuk di dekat laut kemudian Laut Merah terbelah. Ada pendapat yang mengatakan terbelah dua, ada juga pendapat yang mengatakan terbelah dua belas. Kemudian laut dibiarkan saja seperti itu dan ketika Firaun bersama pasukannya menyeberang laut, mereka tenggelam.", "hlm": 359}]
+      ],
+      "sambung": {"kutip": "Allah katakan (ini kalimat legendaris …", "hlm": 359}
+    },
+    {
+      "nama": "Langit dan bumi tidak menangisi mereka", "ayat": "44:25-29",
+      "gambar": "pagi>2:senja | 0:mataair@90 ; 0:pohon@200 ; 0:istana@310 ; 3:hujan@200",
+      "inti": {"kutip": "Demikianlah fitnah kekuasaan pada akhirnya Allah wariskan kepada kaum yang lain.", "hlm": 359},
+      "soal": {"kutip": "Tidak ada langit dan bumi menangis karena Kisra kalah, Firaun tenggelam.", "hlm": 359, "pilihan": ["44:29", "44:17", {"ayat": "45:23", "potong": "Maka pernahkah kamu melihat orang yang menjadikan hawa nafsunya sebagai tuhannya, dan Allah membiarkannya sesat dengan sepengetahuan-Nya, dan Allah telah mengunci pendengaran dan hatinya"}], "benar": 0},
+      "bacaan": [
+        ["44:25", "44:27", {"kutip": "Allah katakan (ini kalimat legendaris karena dibacakan oleh Sa’ad bin Abi Waqqāṣ saat menaklukkan Persia, saat memenangkan perang Madain melawan kerajaan Persia, orang Islam masuk ke istana putihnya Kisra kemudian Sa’ad bin Abi Waqqāṣ bacakan surah ini) …", "hlm": 359, "rinci": "Sa’ad bin Abi Waqqāṣ"}],
+        ["44:28", "44:29", {"kutip": "… Betapa banyak kebun-kebun dan mata air yang mereka tinggalkan, ladang-ladang dan kedudukan mulia dan nikmat yang mereka dahulu menikmatinya. Demikianlah fitnah kekuasaan pada akhirnya Allah wariskan kepada kaum yang lain. Maka langit dan bumi tidaklah menangisi mereka. Tidak ada langit dan bumi menangis karena Kisra kalah, Firaun tenggelam. Dan mereka juga tidak diberi tangguh.", "hlm": 359}],
+        ["44:29", {"kutip": "Ternyata di situ artefaknya diterjemahkan isinya “Sungguh langit dan bumi menangisi tenggelamnya Firaun”. Allah abadikan di sini ternyata, bukan sekedar puitis saja tapi ternyata menyindir dongengnya orang-orang Mesir yang mengatakan bahwa langit dan bumi menangisi tenggelamnya Firaun.", "hlm": 359, "rinci": "Artefak Ramesses II"}]
+      ],
+      "sambung": {"kutip": "… Surah yang ke-45 sūrah al-Jāṡiyah …", "hlm": 360}
+    },
+    {
+      "nama": "Godaan hawa nafsu", "ayat": "45:23",
+      "gambar": "senja>2:malam | 0:jalan@200 ; 1:kabut@200,1,120 ; 2:lentera@320",
+      "inti": {"kutip": "… pesannya adalah “Fitnah al-Hawā …", "hlm": 360},
+      "soal": {"kutip": "… Surah yang ke-45 sūrah al-Jāṡiyah adalah kelanjutan …", "hlm": 360, "pilihan": [{"ayat": "45:23", "potong": "Maka pernahkah kamu melihat orang yang menjadikan hawa nafsunya sebagai tuhannya, dan Allah membiarkannya sesat dengan sepengetahuan-Nya, dan Allah telah mengunci pendengaran dan hatinya"}, "43:35", "44:17"], "benar": 0},
+      "bacaan": [
+        ["45:23", {"kutip": "… Surah yang ke-45 sūrah al-Jāṡiyah adalah kelanjutan dari sūrah az-Zukhruf dan ad-Dukhān pesannya adalah “Fitnah al-Hawā (godaan dari dalam diri manusia/godaan hawa nafsu)”. Makanya di sūrah al-Jāṡiyah Allah sebutkan di ayat yang ke-23 …", "hlm": 360}],
+        ["45:23", {"kutip": "… Ternyata hal yang merusak kalimatu tauḥīd itu di sūrah Fuṣṣilat, yang merusak tauḥīdul kalimah di sūrah asy-Syūrā, yang merusak akidah dan ukhuwah adalah fitnah al-māl (sūrah az-Zukhruf), fitnah as-sulṭah (sūrah ad-Dukhān) dan fitnah al-hawā (sūrah al-Jāṡiyah).", "hlm": 360}]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 412-437. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 30,
+  "singgahan": [
+    {
+      "nama": "Bagaimana jika tidak percaya", "ayat": "78:6-40",
+      "gambar": "fajar>2:siang | 0:gunung@90 ; 0:gunung@310 ; 0:ladang@200 ; 2:cahaya@200,1,80",
+      "inti": {"kutip": "… kita lihat bagaimana 37 surah di juz ini berserikat pada 3 tema tadi …", "hlm": 412},
+      "soal": {"kutip": "… Di sūrah an-Naba' juga sama, Allah berfirman …", "hlm": 413, "pilihan": ["78:6", "78:31", "78:40"], "benar": 0},
+      "bacaan": [
+        ["78:6", {"kutip": "… Pada hadirin peserta daurah tafsīr ijmāliyy yang semoga Allah terima amal saleh kita. Juz 30 ini semua surahnya hampir se-tema jadi tidak perlu kita sebutkan satu persatu tema besar surahnya karena pada akhirnya semua surah berkisar pada 3 hal.", "hlm": 412}],
+        ["78:31", {"kutip": "Seolah sūrah an-Naba' memberitahu bagaimana jika tidak percaya? Itu neraka. Dan bagaimana jika percaya?", "hlm": 413}],
+        ["78:40", "78:39", {"kutip": "… Juga di sūrah an-Naba' ada jawaban dari pertanyaan sūrah al-Mursalāt.", "hlm": 413}]
+      ],
+      "sambung": {"kutip": "… An-Nāzi’āt artinya malaikat yang mencabut nyawa dengan keras.", "hlm": 414}
+    },
+    {
+      "nama": "Akulah tuhanmu yang paling tinggi", "ayat": "79:15-26",
+      "gambar": "senja>2:badai | 0:istana@120 ; 0:sungai@200 ; 1:takhta@300",
+      "inti": {"kutip": "Firaun melampaui batas …", "hlm": 415},
+      "soal": {"kutip": "… Inilah tokoh besar yang mengatakan demikian ketika di dunia …", "hlm": 414, "pilihan": ["79:24", "79:15", "79:1"], "benar": 0},
+      "bacaan": [
+        ["79:15", "79:16", {"kutip": "… Siapa contoh orang kafir di sini? Maka Allah tanya di sūrah an-Nāzi’āt.", "hlm": 414}],
+        ["79:24", {"kutip": "… Inilah tokoh besar yang mengatakan demikian ketika di dunia dan ketika di akhirat dia nanti akan mengatakan …", "hlm": 414}],
+        ["79:25", {"kutip": "… Maka Allah menghukum dia–sebagai hukuman dari ucapannya–dengan hukuman di dunia dan akhirat.", "hlm": 414}]
+      ],
+      "sambung": {"kutip": "… Sūrah ‘Abasa yang kita dapat pesannya adalah …", "hlm": 416}
+    },
+    {
+      "nama": "Teguran Allah kepada Nabi", "ayat": "80:1-4",
+      "gambar": "siang>2:pagi | 0:rumah@90 ; 0:rumah@310 ; 1:lembaran@200,1,100",
+      "inti": {"kutip": "… “Teguran Allah kepada Nabi ”.", "hlm": 416},
+      "soal": {"kutip": "Allah menegur Nabi itu di Al-Qur'an setidaknya 6 kali …", "hlm": 416, "pilihan": ["80:1", "79:24", "81:19"], "benar": 0},
+      "bacaan": [
+        ["80:1", "80:2", "80:3", {"kutip": "… Sūrah ‘Abasa yang kita dapat pesannya adalah “Teguran Allah kepada Nabi ”. Allah menegur Nabi itu di Al-Qur'an setidaknya 6 kali yang eksplisit, sisanya mungkin hanya tersirat. Teguran yang eksplisit–bisa kita bilang \"teguran keras\"–itu 6 kali …", "hlm": 416}],
+        ["80:1", {"kutip": "… Jadi pesannya adalah benar jika Nabi itu jujur. Allah turunkan ayat Al-Qur'an kemudian Nabi sampaikan. Dan ini juga membuktikan bahwa Al-Qur'an bukan dari Nabi Muhammad karena jika karangan Nabi Muhammad mungkin tidak akan ada ayat seperti itu …", "hlm": 418}]
+      ],
+      "sambung": {"kutip": "Di sūrah at-Takwīr selain Allah tekankan …", "hlm": 418}
+    },
+    {
+      "nama": "Utusan yang mulia", "ayat": "81:19",
+      "gambar": "malam>1:fajar | 0:gunung@310 ; 0:bintang@200,1,40 ; 1:mushaf@200",
+      "inti": {"kutip": "… itu bukti bahwa Al-Qur'an itu original.", "hlm": 419},
+      "soal": {"kutip": "… Ini membuktikan bahwa Nabi Muhammad tidak mengarang …", "hlm": 419, "pilihan": ["81:19", "80:1", "82:6"], "benar": 0},
+      "bacaan": [
+        ["81:19", {"kutip": "… Ini membuktikan bahwa Nabi Muhammad tidak mengarang kalau Al-Qur'an itu disampaikan utusan yang mulia dan ini menjadi penegasan dari sūrah ‘Abasa tadi ketika Nabi ditegur oleh Allah, itu bukti bahwa Al-Qur'an itu original.", "hlm": 419}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Infiṭār mirip dengan sūrah at-Takwīr.", "hlm": 419}
+    },
+    {
+      "nama": "Ketertipuan", "ayat": "82:6",
+      "gambar": "senja>2:malam | 0:istana@120 ; 1:harta@250 ; 2:kabut@200,1,120",
+      "inti": {"kutip": "… penekanannya kepada “Ketertipuan”.", "hlm": 419},
+      "soal": {"kutip": "… Manusia sering tertipu dengan karimnya Allah.", "hlm": 419, "pilihan": ["82:6", "81:19", "84:6"], "benar": 0},
+      "bacaan": [
+        ["82:6", {"kutip": "… Sūrah al-Infiṭār mirip dengan sūrah at-Takwīr. Jadi at-Takwīr, al-Infiṭār kemudian al-Insyiqāq itu sama-sama menceritakan tentang Kiamat dan yang menarik adalah di sūrah al-Infiṭār penekanannya kepada “Ketertipuan”.", "hlm": 419}],
+        ["82:6", {"kutip": "… Manusia sering tertipu dengan karimnya Allah. Manusia berbuat dosa Allah tetap menjadikannya kaya, manusia durhaka Allah tetap beri kemudahan karena Allah Maha Pemurah maka sebagian orang tertipu dengan kekariman-Nya.", "hlm": 419}]
+      ],
+      "sambung": {"kutip": "… Adapun sūrah al-Insyiqāq penekanannya pada …", "hlm": 419}
+    },
+    {
+      "nama": "Berjuang keras dalam hidup", "ayat": "84:6-12",
+      "gambar": "pagi>1:senja | 0:gunung@310 ; 0:jalan@200 ; 1:gulungan@90",
+      "inti": {"kutip": "… penekanannya pada “Berjuang keras dalam hidup”", "hlm": 419},
+      "soal": {"kutip": "Seharusnya perjuangan keras selama di dunia ujungnya adalah menerima kitab dari tangan kanan.", "hlm": 419, "pilihan": ["84:7", "84:10", "82:6"], "benar": 0},
+      "bacaan": [
+        ["84:6", "84:7", "84:10", {"kutip": "… Adapun sūrah al-Insyiqāq penekanannya pada “Berjuang keras dalam hidup” maka jangan sampai ujungnya adalah menerima kitab dari belakang punggung. Seharusnya perjuangan keras selama di dunia ujungnya adalah menerima kitab dari tangan kanan.", "hlm": 419}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Muṭaffifīn terselip di antara surah-surah ini …", "hlm": 419}
+    },
+    {
+      "nama": "Kelanjutan setelah manusia dibangkitkan", "ayat": "83:6-18",
+      "gambar": "senja>2:fajar | 0:batu@90 ; 1:gulungan@130 ; 2:gulungan@290 ; 3:timbangan@200",
+      "inti": {"kutip": "… “Kelanjutan setelah manusia dibangkitkan”", "hlm": 420},
+      "soal": {"kutip": "Apa gerangan sūrah al-Muṭaffifīn diselipkan di antara dua surah …", "hlm": 419, "pilihan": ["83:6", "84:7", "82:6"], "benar": 0},
+      "bacaan": [
+        ["83:6", {"kutip": "… Sūrah al-Muṭaffifīn terselip di antara surah-surah ini menjadi pertanyaan besar bagi para penafsir, sampai tafsir Ar-Rāziyy mengatakan ini merupakan salah satu teka-teki Al-Qur'an.", "hlm": 419}],
+        ["83:6", {"kutip": "Tapi setidaknya ulama akhirnya menemukan pesan tersebut yaitu bahwa sūrah at-Takwīr, sūrah al-Infiṭār dan sūrah al-Insyiqāq mereka bicara awal hari Kiamat adapun sūrah al-Muṭaffifīn berbicara tentang “Kelanjutan setelah manusia dibangkitkan”, makanya ada ayat …", "hlm": "419–420"}],
+        ["83:7", "83:18", {"kutip": "… Maka di sūrah al-Muṭaffifīn Allah katakan, “Nanti catatan amalnya namanya Sijjīn (atau di simpan di Sijjīn)”, “Nanti catatan amalnya namanya ‘Illiyyīn (atau di simpan di ‘Illiyyīn).”", "hlm": 420}]
+      ],
+      "sambung": {"kutip": "… Di sūrah al-Burūj Allah beri contoh lebih tegas …", "hlm": 421}
+    },
+    {
+      "nama": "Mengajak ke masa lalu", "ayat": "85:4-9",
+      "gambar": "senja>2:badai>3:malam>4:senja | 0:kota@120 ; 1:api@250 ; 4:reruntuhan@330",
+      "inti": {"kutip": "Adapun sūrah al-Burūj “Mengajak ke masa lalu” (kepada sejarah) …", "hlm": 421},
+      "soal": {"kutip": "… maka Allah berikan contoh umat yang paling dekat dengan Nabi …", "hlm": 421, "pilihan": ["85:4", "86:5", "89:6"], "benar": 0},
+      "bacaan": [
+        ["85:4", {"kutip": "Di sūrah al-Burūj banyak nama orang-orang jahat mulai dari Aṡḥābul Ukhdud, Firaun, dan Ṡamūd.", "hlm": 421}],
+        ["85:4", {"kutip": "Adapun sūrah al-Burūj “Mengajak ke masa lalu” (kepada sejarah) maka Allah berikan contoh umat yang paling dekat dengan Nabi yang dibinasakan yaitu Aṡḥābul Ukhdūd35.", "hlm": 421}],
+        ["85:8", "85:9", {"kutip": "Diceritakan di hadis riwayat Muslim, Nabi bercerita bahwa ada penyihir kerajaan (memang Yahudi dekat sekali dengan sihir) ketika hendak pensiun maka dipilihlah calon penyihir baru.", "hlm": 421, "rinci": "Kisah pemuda (HR Muslim)"}],
+        ["85:4", {"kutip": "Aṡḥābul Ukhdūd sejatinya nama kerajaan Himyar, rajanya bernama Yusuf, mereka mengklaim beragama Yahudi pengikut Nabi Musa tetapi melakukan kemusyrikan bahkan menyuruh masyarakat untuk menyembah raja.", "hlm": 421, "rinci": "Kerajaan Himyar"}]
+      ],
+      "sambung": {"kutip": "… Sūrah aṭ-Ṭāriq melanjutkan sūrah al-Burūj …", "hlm": 421}
+    },
+    {
+      "nama": "Fenomena di alam", "ayat": "86:5-11",
+      "gambar": "siang>1:badai | 0:gunung@90 ; 0:ladang@260 ; 1:hujan@200 ; 1:tunas@200",
+      "inti": {"kutip": "… hanya saja kalau sūrah aṭ-Ṭāriq lebih …", "hlm": 421},
+      "soal": {"kutip": "… Ada tentang penciptaan manusia, ada tentang hujan.", "hlm": 421, "pilihan": ["86:5", "85:4", "88:21"], "benar": 0},
+      "bacaan": [
+        ["86:5", "86:11", {"kutip": "… Sūrah aṭ-Ṭāriq melanjutkan sūrah al-Burūj, hanya saja kalau sūrah aṭ-Ṭāriq lebih “Mengingatkankepada fenomena di alam” yang kita saksikan. Maka hendaklah manusia memperhatikan dari apakah dia diciptakan? (QS Aṭ-Ṭāriq: 5) Ada tentang penciptaan manusia, ada tentang hujan.", "hlm": 421}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Gāsyiyah dan sūrah al-A’lā sepaket …", "hlm": 423}
+    },
+    {
+      "nama": "Berilah peringatan", "ayat": "88:3-21",
+      "gambar": "senja>2:malam | 0:gunung@310 ; 0:jalan@200 ; 2:api@90",
+      "inti": {"kutip": "… Orang-orang celaka kelak di akhirat akan begitu.", "hlm": 424},
+      "soal": {"kutip": "… Sūrah al-Gāsyiyah dan sūrah al-A’lā sepaket …", "hlm": 423, "pilihan": ["88:21", "86:5", "89:15"], "benar": 0},
+      "bacaan": [
+        ["88:21", "87:9", {"kutip": "… Sūrah al-Gāsyiyah dan sūrah al-A’lā sepaket, satu rumpun, seperti yang disebutkan tadi karena Nabi sering meme …", "hlm": 423}],
+        ["88:3", "88:4", "88:5", {"kutip": "… Orang-orang celaka kelak di akhirat akan begitu.", "hlm": 424}]
+      ],
+      "sambung": {"kutip": "… Sūrah al-Fajr sudah pindah ke tema lain.", "hlm": 424}
+    },
+    {
+      "nama": "Menghimpun kisah orang-orang terdahulu", "ayat": "89:6-19",
+      "gambar": "pagi>2:senja | 0:pilar@100 ; 0:batu@310 ; 2:harta@220 ; 3:hidangan@220",
+      "inti": {"kutip": "… “Menghimpun kisah orang-orang terdahulu”", "hlm": 424},
+      "soal": {"kutip": "… Surah ini meluruskan pola pikir manusia …", "hlm": 425, "pilihan": ["89:15", "89:6", "90:11"], "benar": 0},
+      "bacaan": [
+        ["89:6", "89:9", "89:10", {"kutip": "… Sūrah al-Fajr sudah pindah ke tema lain. Sūrah al-Fajr “Menghimpun kisah orang-orang terdahulu”, sama seperti sūrah al-Burūj. Ada kemiripan dengan sūrah al-Burūj karena sama-sama menyinggung tokoh-tokoh orang musyrikin terdahulu.", "hlm": 424}],
+        ["89:15", {"kutip": "… Surah ini meluruskan pola pikir manusia yang menganggap bahwa ajaran yang benar itu adalah yang sukses di dunia.", "hlm": 425}],
+        ["89:17", "90:14", {"kutip": "… Karena cinta dunia maka manusia menjadikan kesuksesan dunia sebagai standar kebenaran. Jadi, sūrah al-Fajr ingin membenahi itu.", "hlm": 426}]
+      ],
+      "sambung": {"kutip": "… Di sūrah asy-Syams Allah bersumpah …", "hlm": 426}
+    },
+    {
+      "nama": "Tenanglah wahai Nabi", "ayat": "93:1-4",
+      "gambar": "pagi>2:malam>3:fajar | 0:gunung@90 ; 0:rumah@310 ; 1:matahari@200 ; 2:bintang@200,1,40",
+      "inti": {"kutip": "… “Tenanglah wahai Nabi, tenang sehangat ḍuḥā …", "hlm": 428},
+      "soal": {"kutip": "Allah katakan, “Akhir dakwahmu akan lebih baik daripada awal dakwahmu.”", "hlm": 428, "pilihan": ["93:4", "93:1", "94:1"], "benar": 0},
+      "bacaan": [
+        ["91:9", "91:10", {"kutip": "… Di sūrah asy-Syams Allah bersumpah dengan sumpah yang sangat banyak (yaitu dengan sumpah terbanyak …", "hlm": 426}],
+        ["93:1", "93:2", {"kutip": "… Ayat 1: Ḍuḥā itu tenang, waktu matahari naik semakin terang. Ayat 2: Malam dimulai magrib kemudian malam semakin gelap.", "hlm": 428}],
+        ["93:3", "93:4", {"kutip": "Kemudian Allah katakan, “Tenanglah wahai Nabi, tenang sehangat ḍuḥā dan setenang malam ketika mulai gelap. Tuhan tidak akan meninggalkanmu dan tidak akan membencimu.” Ada kehangatan dan kesejukan yang tersirat. Allah katakan, “Akhir dakwahmu akan lebih baik daripada awal dakwahmu.” Atau tafsiran lain, kehidupan akhirat bagimu akan lebih baik daripada kehidupan di dunia.", "hlm": 428}]
+      ],
+      "sambung": {"kutip": "Sūrah asy-Syarḥ surah terapi psikologi.", "hlm": 429}
+    },
+    {
+      "nama": "Surah terapi psikologi", "ayat": "94:1-3",
+      "gambar": "malam>1:fajar>2:siang | 0:gunung@310 ; 0:jalan@200 ; 1:pintubuka@90",
+      "inti": {"kutip": "Sūrah asy-Syarḥ surah terapi psikologi.", "hlm": 429},
+      "soal": {"kutip": "… jadi jika sempit dada kita maka kita ingat sūrah asy-Syarḥ.", "hlm": 429, "pilihan": ["94:1", "93:4", "95:4"], "benar": 0},
+      "bacaan": [
+        ["94:1", {"kutip": "Sūrah asy-Syarḥ surah terapi psikologi. Apa yang membuat kita susah? “Bukankah Kami telah melapangkan untukmu dadamu?”, jadi jika sempit dada kita maka kita ingat sūrah asy-Syarḥ.", "hlm": 429}],
+        ["94:2", "94:3", {"kutip": "Ternyata yang membuat berat jiwa adalah dosa, yang dosa itu membebani …", "hlm": 429}]
+      ],
+      "sambung": {"kutip": "… Yang mana fisik tersebut akan berdampingan …", "hlm": 429}
+    },
+    {
+      "nama": "Kemuliaan jiwa", "ayat": "95:4-6",
+      "gambar": "pagi>1:siang | 0:zaitun@90 ; 0:pohon@310 ; 0:gunung@200",
+      "inti": {"kutip": "… Yang mana fisik tersebut akan berdampingan dengan kemuliaan jiwa.", "hlm": 429},
+      "soal": {"kutip": "… Jika orang beriman, beramal saleh, ia mulia fisiknya …", "hlm": 430, "pilihan": ["95:6", "95:4", "94:1"], "benar": 0},
+      "bacaan": [
+        ["95:4", "95:5", "95:6", {"kutip": "… Yang mana fisik tersebut akan berdampingan dengan kemuliaan jiwa. Tetapi kalau orang tersebut mengotori jiwa sedangkan kemuliaan fisik hanya sementara maka, Kemudian Kami kembalikan dia ke tempat yang serendah-rendahnya (neraka), (QS At-Tīn: 5) Makanya Allah kecualikan: kecuali orang-orang yang beriman dan mengerjakan amal saleh; maka bagi mereka pahala yang tiada putus-putusnya. (QS At-Tīn: 5-6) Jika orang beriman, beramal saleh, ia mulia fisiknya, maka bagi mereka pahala yang tiada putus.", "hlm": "429–430"}]
+      ],
+      "sambung": {"kutip": "… Surah yang pertama turun tetapi posisinya …", "hlm": 430}
+    },
+    {
+      "nama": "Turunnya Al-Qur'an", "ayat": "96:2-97:1",
+      "gambar": "malam>2:fajar | 0:gunung@200,1.2 ; 0:bintang@200,1,40 ; 1:cahaya@200,1,80 ; 2:mushaf@320",
+      "inti": {"kutip": "Ini isyarat bahwa dia itu Al-Qur'an.", "hlm": 431},
+      "soal": {"kutip": "Surah sebelumnya yaitu sūrah al-‘Alaq merupakan turunnya Al-Qur'an pertama kali di malam qadr.", "hlm": 431, "pilihan": ["97:1", "96:2", "95:4"], "benar": 0},
+      "bacaan": [
+        ["96:2", {"kutip": "… Surah yang pertama turun tetapi posisinya surah ke-96 di Al-Qur’an. Al-‘Alaq melanjutkan sūrah at-Tīn “ … dalam bentuk yang sebaik-baiknya.” Maka di sūrah al-‘Alaq Allah terangkan dari mana manusia diciptakan.", "hlm": 430}],
+        ["97:1", {"kutip": "… Kami turunkan dia di malam Qadr. Surah sebelumnya yaitu sūrah al-‘Alaq merupakan turunnya Al-Qur'an pertama kali di malam qadr. Ini isyarat bahwa dia itu Al-Qur'an. Di sūrah al-Qadr Allah katakan “Kami telah menurunkannya” yaitu menurunkan Al-Qur'an.", "hlm": 431}]
+      ],
+      "sambung": {"kutip": "… Sūrah az-Zalzalah kemudian menegur …", "hlm": 431}
+    },
+    {
+      "nama": "Guncangan", "ayat": "99:1-7",
+      "gambar": "senja>2:badai | 0:gunung@90 ; 0:rumah@310 ; 2:batu@200",
+      "inti": {"kutip": "Az-Zalzalah menegur dengan guncangan.", "hlm": 432},
+      "soal": {"kutip": "… sebelum itu ada peristiwa mengerikan.", "hlm": 431, "pilihan": ["99:1", "97:1", "103:2"], "benar": 0},
+      "bacaan": [
+        ["98:6", "98:7", {"kutip": "… Adapun jika beriman justru balasannya adalah …", "hlm": 431}],
+        ["99:1", "99:7", {"kutip": "… Sūrah az-Zalzalah kemudian menegur, tadi sudah dibahas ada yang masuk neraka dan ada yang masuk surga tapi sebelum itu ada peristiwa mengerikan.", "hlm": 431}]
+      ],
+      "sambung": {"kutip": "… Kemudian Allah memberi jawaban apa yang membuat manusia lalai?", "hlm": 432}
+    },
+    {
+      "nama": "Waktu", "ayat": "103:1-2",
+      "gambar": "siang>2:senja | 0:desa@120 ; 1:jampasir@260",
+      "inti": {"kutip": "Apa yang mereka sia-siakan? Waktu.", "hlm": 432},
+      "soal": {"kutip": "… Allah sudah memberi waktu justru dihabiskan untuk dunia …", "hlm": 433, "pilihan": ["103:2", "102:1", "99:1"], "benar": 0},
+      "bacaan": [
+        ["102:1", "102:2", {"kutip": "Az-Zalzalah menegur dengan guncangan. Maka surah berikutnya menegur dengan suara yang meme …", "hlm": 432}],
+        ["103:1", "103:2", {"kutip": "… Kemudian Allah memberi jawaban apa yang membuat manusia lalai? Apa yang mereka sia-siakan? Waktu. Ternyata itu yang mereka lalaikan dan sia-siakan. Maka surah selanjutnya al-Aṣr. Sūrah Al-Aṣr Demi masa. Sesungguhnya manusia itu benar-benar dalam kerugian, (QS Al-Aṣr: 1-2) Allah sudah memberi waktu justru dihabiskan untuk dunia, lalai juga, disia-siakan untuk mengomentari kehidupan orang lain.", "hlm": "432–433"}]
+      ],
+      "sambung": {"kutip": "… Gagalnya tentara Aṣḥābul Fīl menyerang Makkah …", "hlm": 433}
+    },
+    {
+      "nama": "Nikmat besar", "ayat": "105:2-108:3",
+      "gambar": "senja>2:pagi>3:siang | 0:kabah@200 ; 2:hidangan@90 ; 3:mataair@320",
+      "inti": {"kutip": "… Gagalnya tentara Aṣḥābul Fīl menyerang Makkah adalah nikmat besar …", "hlm": 433},
+      "soal": {"kutip": "… Harusnya mereka bertauhid tapi mereka tidak mau.", "hlm": 434, "pilihan": ["106:3", "107:3", "108:2"], "benar": 0},
+      "bacaan": [
+        ["105:2", "106:3", {"kutip": "… Gagalnya tentara Aṣḥābul Fīl menyerang Makkah adalah nikmat besar, tapi sayangnya orang Quraisy penduduk Makkah justru lalai dari nikmat tersebut. Maka Allah ingatkan, Karena kebiasaan orang-orang Quraisy. (QS Quraisy: 1) Harusnya orang Quraisy ingat nikmat Allah karena sudah diselamatkan dari pasukan bergajah, sudah diizinkan … , sudah diamankan dari rasa takut dan rasa lapar. Maka hendaklah mereka menyembah Tuhan pemilik rumah ini (Ka'bah). (QS Quraisy: 3) Harusnya mereka bertauhid tapi mereka tidak mau.", "hlm": "433–434"}],
+        ["107:3", {"kutip": "… Allah sudah baik memberi makan supaya tida …", "hlm": 434}],
+        ["108:2", "108:3", {"kutip": "… Berkurbanlah. Lalu bagi-bagikan.", "hlm": 435}]
+      ],
+      "sambung": {"kutip": "… Di sūrah al-Kāfirūn lagi-lagi Allah menegaskan …", "hlm": 435}
+    },
+    {
+      "nama": "Menjaga tauhid", "ayat": "112:1-4",
+      "gambar": "senja>2:fajar>3:pagi>4:siang | 0:jalan@200 ; 0:rumah@90 ; 1:pelita@140 ; 3:mushaf@320 ; 4:cahaya@200,1,80",
+      "inti": {"kutip": "Maka solusinya harus mengikhlaskan (sūrah al-Ikhlāṣ) akidah …", "hlm": 435},
+      "soal": {"kutip": "… Dan untuk menjaga tauhid tersebut kita harus meminta perlindungan …", "hlm": 435, "pilihan": ["114:4", "112:1", "109:6"], "benar": 0},
+      "bacaan": [
+        ["109:6", "110:1", "111:1", {"kutip": "… Di sūrah al-Kāfirūn lagi-lagi Allah menegaskan akidah bahwa ada orang yang bertauhid dan musyrik, keduanya berbeda. Apakah balasan bagi orang yang konsisten di atas tauhid? An-Naṣr. Apa balasan bagi orang yang berbuat musyrik? Seperti Abu Lahab (sūrah al-Masad).", "hlm": 435}],
+        ["112:1", "112:2", "112:3", "112:4", {"kutip": "Maka solusinya harus mengikhlaskan (sūrah al-Ikhlāṣ) akidah, ibadah hanya kepada Allah yang ḥaq.", "hlm": 435}],
+        ["114:4", {"kutip": "… Dan untuk menjaga tauhid tersebut kita harus meminta perlindungan dari gangguan eksternal dan gangguan inter …", "hlm": 435}],
+        ["114:5", "114:6", {"kutip": "… Teruslah semangat untuk tadabur. Setidaknya dengan kita melewati highlight-highlight Al-Qur’an kita mendapat grand idea-nya Al-Qur’an. Mudah-mudahan bisa memberikan pencerahan dan kita bisa menyelam lebih dalam agar kemudian kita mendapat faidah dari tafsīr ijmāliyy maupun tahlīliyy.", "hlm": 436}]
+      ]
+    }
+  ]
+}
