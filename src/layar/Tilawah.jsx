@@ -13,7 +13,7 @@ export function BarisSurat(props) {
   return (
     <li>
       <button class="card w-full flex-row items-center gap-3 bg-base-100 p-3 text-start" onClick={() => pergi(`${jalurPilihan(props.p)}/${props.x.a}`)}>
-        <span class={`grid size-9 shrink-0 place-items-center rounded-full font-extrabold text-white ${sudah() ? 'bg-success' : 'bg-secondary'}`} aria-label={sudah() ? t('sudah dibuka') : t('belum dibuka')}>{sudah() ? '✓' : '✉\uFE0E'}</span>
+        <span class={`grid size-9 shrink-0 place-items-center rounded-full font-extrabold ${sudah() ? 'bg-success text-white' : 'bg-secondary text-secondary-content'}`} aria-label={sudah() ? t('sudah dibuka') : t('belum dibuka')}>{sudah() ? '✓' : '✉\uFE0E'}</span>
         <b>{namaSurah(props.s)} {rentang(props.x.a, props.x.b)}</b>
       </button>
     </li>
