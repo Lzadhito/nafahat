@@ -26,6 +26,7 @@ const browser = await chromium.launch()
 try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
+  await ctx.addInitScript(() => { try { sessionStorage.setItem('nafahat-lewati-pembuka', '1') } catch {} })
   await ctx.addInitScript(() => localStorage.setItem('nafahat-bahasa', 'id'))
   const p = await ctx.newPage()
   p.setDefaultTimeout(10000)

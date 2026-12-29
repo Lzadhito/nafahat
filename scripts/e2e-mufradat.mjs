@@ -76,6 +76,7 @@ for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok
 
 const browser = await chromium.launch()
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
+await ctx.addInitScript(() => { try { sessionStorage.setItem('nafahat-lewati-pembuka', '1') } catch {} })
 await ctx.addInitScript(() => localStorage.setItem('nafahat-bahasa', 'id'))
 // Catat frekuensi setiap nada yang dimainkan, supaya bunyi bisa diperiksa tanpa pengeras suara.
 await ctx.addInitScript(() => {
@@ -341,6 +342,7 @@ try {
 
   // Tes penempatan (pengguna baru): jawab semua benar → Al-Fatihah dilewati.
   const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
+  await ctx2.addInitScript(() => { try { sessionStorage.setItem('nafahat-lewati-pembuka', '1') } catch {} })
   await ctx2.addInitScript(() => localStorage.setItem('nafahat-bahasa', 'id'))
   const p2 = await ctx2.newPage()
   p2.setDefaultTimeout(10000)

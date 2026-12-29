@@ -20,7 +20,6 @@ export function bukaLayar() {
     removeEventListener('keydown', tutup)
     delete akar.dataset.pembuka
     layar.remove()
-    try { sessionStorage.setItem('nafahat-pembuka', '1') } catch { /* penyimpanan ditutup: layar ini tampil lagi lain kali */ }
   }
   layar.addEventListener('click', tutup)
   addEventListener('keydown', tutup)
