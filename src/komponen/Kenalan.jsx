@@ -1,4 +1,4 @@
-import { For, onSettled, Show } from 'solid-js'
+import { createSignal, For, onSettled, Show } from 'solid-js'
 import { t } from '../bahasa/index.js'
 import { setKenalanTampil } from '../lib/kenalan.js'
 
@@ -9,9 +9,10 @@ import { setKenalanTampil } from '../lib/kenalan.js'
 export default function Kenalan(props) {
   let atas
   onSettled(() => { setKenalanTampil(true); return () => setKenalanTampil(false) })
-  const pindah = (n) => { props.pindah(n); window.scrollTo(0, 0); atas?.focus({ preventScroll: true }) }
+  const [arah, setArah] = createSignal(1) // -1 saat mundur, supaya isinya masuk dari kiri
+  const pindah = (n) => { setArah(n < props.hal ? -1 : 1); props.pindah(n); window.scrollTo(0, 0); atas?.focus({ preventScroll: true }) }
   return (
-    <section class="space-y-5 outline-none" tabindex="-1" ref={(el) => { atas = el }} data-kenalan={props.nama}>
+    <section class="space-y-5 outline-none" tabindex="-1" ref={(el) => { atas = el }} data-kenalan={props.nama} style={{ '--arah': arah() }}>
       <div class="flex items-center gap-3">
         <div class="sirah-garis flex-1" role="img" aria-label={t('Langkah {hal} dari {jumlah}', { hal: props.hal + 1, jumlah: props.jumlah })}>
           <For each={Array.from({ length: props.jumlah }, (_, i) => i)}>{(i) => <i class={i <= props.hal ? 'ya' : ''} />}</For>

@@ -79,6 +79,8 @@ function MushafBercahaya(props) {
     const el = id && wadah?.querySelector('.mkata-berikut')
     if (el && el.offsetTop + el.offsetHeight > wadah.clientHeight) wadah.scrollTo({ top: Math.max(0, el.offsetTop - wadah.clientHeight / 3) })
   })
+  /** Urutan menyala kata yang sudah dipahami, dibatasi supaya surah panjang tidak lama menunggu. */
+  const giliran = (a, p) => Math.min(props.pl.data.ayat.filter((x) => x.a >= props.pl.bagian.dari && x.a < a).reduce((n, x) => n + x.kata.length, 0) + p - 1, 30)
   return (
     <div class="space-y-3">
       <p class="text-sm opacity-70">{t('{dikenal} dari {jumlah} kata sudah kamu pahami', { dikenal: keadaan().dikenal.length, jumlah: keadaan().jumlah })}</p>
@@ -94,6 +96,7 @@ function MushafBercahaya(props) {
                       <button
                         type="button"
                         class={`mkata mkata-${st()}`}
+                        style={{ '--i': giliran(ay.a, k.p) }}
                         title={st() === 'selesai' ? k.arti : undefined}
                         aria-label={st() === 'selesai' ? t('{ar}: sudah dipahami, artinya {arti}', { ar: k.ar, arti: k.arti }) : t('{ar}: pelajaran berikutnya', { ar: k.ar })}
                         onClick={() => (st() === 'selesai' ? setKartu(kartuUntuk(ay, k)) : pergi('/kata/belajar/lanjut'))}

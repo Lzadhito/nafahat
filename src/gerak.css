@@ -1,0 +1,193 @@
+/*
+ * Gerak seluruh aplikasi. Temanya kertas dan embusan angin: isi layar naik seperti surat yang baru ditarik dari amplop,
+ * pemandangan sirah berdiri seperti buku timbul lalu berembus pelan, dan pelajaran bahasa Arab yang selesai dirayakan serpihan kertas.
+ *
+ * Aturan:
+ * - Semua ada di dalam prefers-reduced-motion: no-preference. Tanpa gerak, setiap layar langsung tampil utuh.
+ * - Gerakan masuk memakai `backwards`, bukan `both`, supaya sesudahnya tidak ada transform yang menahan position: fixed.
+ * - Pemilih umum ditulis dengan :where() supaya gerakan khusus sebuah komponen selalu menang.
+ * - Gerakan yang berulang tidak dipasang pada tombolnya sendiri, hanya pada gambar di dalamnya.
+ * - Serpihan kertas tidak dipakai di Sirah dan Pahami Surah: sebagian isinya tentang wafat, perang, atau peringatan.
+ * - Teks Al-Qur'an dan hadis hanya memudar masuk atau menyala; tidak digoyang.
+ */
+.taburan { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Selama layar pembuka menutupi aplikasi, gerakannya menunggu. */
+  [data-pembuka] #app :is(*, *::before, *::after) { animation-play-state: paused; }
+
+  @keyframes naik { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes muncul { from { opacity: 0; } }
+  @keyframes geser { from { opacity: 0; transform: translateX(calc(var(--arah, 1) * 26px)); } }
+  @keyframes letup { from { opacity: 0; transform: scale(.6); } 60% { opacity: 1; transform: scale(1.07); } }
+  @keyframes goyang { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+  /* ---- Layar: bagian-bagiannya naik bergiliran ---- */
+  /* Isi yang bergeser masuk tidak boleh melebarkan halaman walau sesaat. */
+  .lembar > main, main.surat { overflow-x: clip; }
+  :where(main.surat > * > *, .lembar > main > :not(.pelajaran, .mufradat, .-m-3, .sirah-surat) > *, .lembar > main > .mufradat:not(.pelajaran) > *) { animation: naik .45s cubic-bezier(.2, .8, .3, 1) backwards; }
+  :where(main.surat > * > :nth-child(2), .lembar > main > * > :nth-child(2)) { animation-delay: .06s; }
+  :where(main.surat > * > :nth-child(3), .lembar > main > * > :nth-child(3)) { animation-delay: .12s; }
+  :where(main.surat > * > :nth-child(4), .lembar > main > * > :nth-child(4)) { animation-delay: .18s; }
+  :where(main.surat > * > :nth-child(n + 5), .lembar > main > * > :nth-child(n + 5)) { animation-delay: .24s; }
+  .progress { animation: bilah-isi .8s .2s cubic-bezier(.3, .7, .2, 1) backwards; }
+  .progress::-webkit-progress-value { transition: inline-size .5s cubic-bezier(.3, 1.3, .5, 1); }
+  .progress::-moz-progress-bar { transition: inline-size .5s cubic-bezier(.3, 1.3, .5, 1); }
+  @keyframes bilah-isi { from { clip-path: inset(0 100% 0 0 round 99px); } to { clip-path: inset(0 0 0 0 round 99px); } }
+  @media (hover: hover) {
+    :where(button.card, a.card) { transition: translate .18s, border-bottom-width .1s, box-shadow .18s; }
+    :where(button.card, a.card):hover:not(:active, :disabled) { translate: 0 -3px; box-shadow: 0 2px 4px rgb(86 56 40 / .12), 0 8px 18px rgb(86 56 40 / .14); }
+  }
+
+  /* ---- Tab bawah: ikon melompat, dan kertas penandanya bergeser ke tab yang dipilih ---- */
+  .dock > .dock-active svg { animation: ikon-lompat .5s cubic-bezier(.3, 1.5, .5, 1); }
+  @keyframes ikon-lompat { 40% { transform: translateY(-6px) rotate(-6deg) scale(1.12); } }
+  @supports (anchor-name: --tab) and (left: anchor(--tab left)) {
+    .dock > .dock-active { anchor-name: --tab; background-color: transparent; box-shadow: none; }
+    .dock::before {
+      content: ""; position: absolute; border-radius: 1rem; background: var(--color-base-200); box-shadow: var(--bayang-kertas);
+      left: anchor(--tab left); right: anchor(--tab right); top: anchor(--tab top); bottom: anchor(--tab bottom);
+      transition: left .38s cubic-bezier(.3, 1.25, .5, 1), right .38s cubic-bezier(.3, 1.25, .5, 1);
+    }
+  }
+
+  /* ---- Matahari istiqamah: terbit di kepala layar, dan hari-hari sepekan bermunculan ---- */
+  .matahari { overflow: hidden; }
+  .matahari > .terbit { animation: terbit .9s .3s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+  .matahari > .sinar { animation: muncul .5s 1s backwards, sinar 3.2s 1.5s ease-in-out infinite; }
+  @keyframes terbit { from { transform: translateY(13px); } }
+  @keyframes sinar { 50% { opacity: .45; } }
+  dialog ol.grid-cols-7 > li { animation: letup .4s backwards; }
+  dialog ol.grid-cols-7 > li:nth-child(1) { animation-delay: .15s; }
+  dialog ol.grid-cols-7 > li:nth-child(2) { animation-delay: .21s; }
+  dialog ol.grid-cols-7 > li:nth-child(3) { animation-delay: .27s; }
+  dialog ol.grid-cols-7 > li:nth-child(4) { animation-delay: .33s; }
+  dialog ol.grid-cols-7 > li:nth-child(5) { animation-delay: .39s; }
+  dialog ol.grid-cols-7 > li:nth-child(6) { animation-delay: .45s; }
+  dialog ol.grid-cols-7 > li:nth-child(7) { animation-delay: .51s; }
+
+  /* ---- Pemandangan sirah: berdiri satu per satu, lalu pohon, awan, kapal, bintang, dan apinya hidup ----
+     Memakai `translate`, bukan `transform`, supaya letaknya di atribut transform tetap berlaku. */
+  .sirah-amplop + div { --mulai: 1.3s; } /* tunggu amplop pembukanya selesai */
+  .sirah-gambar > :not(rect, .g-bintang) { animation: gambar-berdiri .7s var(--mulai, 0s) cubic-bezier(.2, .9, .3, 1.1) backwards; }
+  .sirah-gambar > :nth-child(3) { animation-delay: calc(var(--mulai, 0s) + .06s); }
+  .sirah-gambar > :nth-child(4) { animation-delay: calc(var(--mulai, 0s) + .12s); }
+  .sirah-gambar > :nth-child(5) { animation-delay: calc(var(--mulai, 0s) + .18s); }
+  .sirah-gambar > :nth-child(6) { animation-delay: calc(var(--mulai, 0s) + .24s); }
+  .sirah-gambar > :nth-child(7) { animation-delay: calc(var(--mulai, 0s) + .3s); }
+  .sirah-gambar > :nth-child(8) { animation-delay: calc(var(--mulai, 0s) + .36s); }
+  .sirah-gambar > :nth-child(n + 9) { animation-delay: calc(var(--mulai, 0s) + .42s); }
+  @keyframes gambar-berdiri { from { opacity: 0; translate: 0 26px; } }
+  .sirah-gambar .g-kurma { animation: g-kurma 4.5s ease-in-out infinite; }
+  .sirah-gambar g:nth-of-type(even) > .g-kurma { animation-duration: 5.6s; animation-delay: -2s; }
+  @keyframes g-kurma { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(2deg); } }
+  .sirah-gambar .g-awan { animation: g-awan 14s ease-in-out infinite; }
+  @keyframes g-awan { 50% { transform: translateX(34px); } }
+  .sirah-gambar .g-kapal { animation: g-kapal 4s ease-in-out infinite; }
+  @keyframes g-kapal { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: translateY(-2px) rotate(2.5deg); } }
+  .sirah-gambar .g-ombak { animation: g-ombak 3.6s ease-in-out infinite; }
+  @keyframes g-ombak { 50% { translate: 9px 0; } }
+  .sirah-gambar .g-bintang { animation: g-bintang 3s ease-in-out infinite; }
+  .sirah-gambar .g-bintang:nth-of-type(3n) { animation-duration: 4.2s; animation-delay: -1.3s; }
+  .sirah-gambar .g-bintang:nth-of-type(3n + 1) { animation-duration: 3.6s; animation-delay: -2.4s; }
+  @keyframes g-bintang { 50% { opacity: .25; } }
+  .sirah-gambar .g-api { transform-box: fill-box; transform-origin: 50% 100%; animation: g-api .9s ease-in-out infinite; }
+  @keyframes g-api { 0%, 100% { transform: scale(1); } 35% { transform: scale(.9, 1.12); } 70% { transform: scale(1.06, .9); } }
+
+  /* ---- Sirah: daftar, peta, dan adegan ---- */
+  .sirah-jalan .kini .sirah-titik::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--biru-tepi); animation: riak 2.2s ease-out infinite; }
+  @keyframes riak { to { transform: scale(1.7); opacity: 0; } }
+  .sirah-henti { animation: henti-muncul .45s calc(.1s + var(--i, 0) * .07s) cubic-bezier(.3, 1.4, .5, 1) backwards; }
+  @keyframes henti-muncul { from { opacity: 0; scale: .5; } }
+  .sirah-adegan { animation: none; }
+  .sirah-adegan > * { animation: geser .42s cubic-bezier(.2, .8, .3, 1) backwards; }
+  .sirah-adegan > :nth-child(2) { animation-delay: .09s; }
+  .sirah-adegan > :nth-child(3) { animation-delay: .18s; }
+  .sirah-adegan > :nth-child(n + 4) { animation-delay: .27s; }
+  .sirah-garis i { position: relative; overflow: hidden; }
+  .sirah-garis i.ya { background: var(--tepi); }
+  .sirah-garis i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-error); scale: 0 1; transform-origin: left; transition: scale .4s ease-out; }
+  .sirah-garis i.ya::after { scale: 1; }
+  [data-hasil-tebakan], [data-ingat] .rounded-box { animation: letup .4s backwards; }
+  /* Riak tinta sesudah segel dicapkan. */
+  [data-tersegel] .cap { position: relative; }
+  [data-tersegel] .cap::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--color-error); opacity: 0; animation: cap-riak .8s .35s ease-out; }
+  @keyframes cap-riak { from { opacity: .7; } to { transform: scale(2.1); opacity: 0; } }
+  /* Peta yang baru tamat: segel-segel di ringkasannya dicapkan bergiliran. */
+  [data-tamat-sirah] ol > li { animation: naik .45s calc(.2s + var(--i, 0) * .12s) backwards; }
+  [data-tamat-sirah] ol > li .sirah-segel { animation: sirah-cap .5s calc(.3s + var(--i, 0) * .12s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+
+  /* ---- Perkenalan: setiap langkah bergeser masuk, garis langkah dan tombolnya diam ---- */
+  :where([data-kenalan]) > :not(:first-child, :last-child) { animation: geser .42s .05s cubic-bezier(.2, .8, .3, 1) backwards; }
+
+  /* ---- Pelajaran Bahasa Arab ---- */
+  .pelajaran > :not(progress, .bilah-periksa, .hasil) { animation: geser .35s cubic-bezier(.2, .8, .3, 1) backwards; }
+  .pelajaran [role=radiogroup] > * { animation: naik .35s backwards; }
+  .pelajaran [role=radiogroup] > :nth-child(2) { animation-delay: .06s; }
+  .pelajaran [role=radiogroup] > :nth-child(3) { animation-delay: .12s; }
+  .pelajaran [role=radiogroup] > :nth-child(n + 4) { animation-delay: .18s; }
+  .pilihan { transition: background-color .18s, border-color .18s, color .18s; }
+  .pilihan-aktif .nomor-pilihan { animation: letup .3s; }
+  /* Dua rupa ini hanya muncul sesudah diperiksa dan tidak kembali lagi, jadi gerakan masuknya tidak terulang. */
+  .pelajaran [role=radiogroup] > .pilihan-benar, [data-contoh-soal] .pilihan-benar { animation: benar .5s cubic-bezier(.3, 1.4, .5, 1); }
+  /* Pilihan berteks Arab tidak digoyang; warnanya saja yang berubah. */
+  .pelajaran [role=radiogroup] > .pilihan-salah { animation: none; }
+  :is(.pelajaran [role=radiogroup], .pasangan, [data-contoh-soal]) .pilihan-salah:not(:has(.arab-quran)) { animation: goyang .4s; }
+  .pasangan .pilihan-padam { animation: cocok .6s; }
+  @keyframes benar { 40% { transform: scale(1.04); box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-success) 28%, transparent); } }
+  @keyframes cocok { 0%, 45% { background-color: var(--color-success); border-color: var(--color-success); color: #fff; } 25% { transform: scale(1.06); } }
+  .pelajaran .ubin { transition: background-color .2s, color .2s; }
+  .jawaban-susun > .ubin { animation: letup .25s; }
+  .pelajaran [data-kosong] { animation: kosong 1.4s ease-in-out infinite; }
+  @keyframes kosong { 50% { border-color: var(--biru-tepi); } }
+  .bilah-periksa { transition: background-color .2s; }
+  .bilah-benar, .bilah-salah { animation: bilah-naik .32s cubic-bezier(.2, 1.2, .4, 1); }
+  @keyframes bilah-naik { from { transform: translateY(45%); } }
+  .bilah-periksa .lencana-umpan { animation: lencana .5s .08s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+  @keyframes lencana { from { transform: scale(0) rotate(-120deg); } }
+  /* Mushaf: kata yang sudah dipahami menyala satu per satu setiap kali petanya dibuka. */
+  .mkata-selesai:not(.legenda) { animation: nyala .7s calc(var(--i, 0) * .045s) ease-out backwards; }
+  @keyframes nyala { from { background-color: transparent; border-color: transparent; color: var(--tinta-pudar); } 55% { background-color: var(--color-accent); } }
+
+  /* ---- Hasil belajar ---- */
+  .hasil-ikon { animation: hasil-ikon .8s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  @keyframes hasil-ikon { from { opacity: 0; transform: scale(.2) rotate(-35deg); } 60% { transform: scale(1.2) rotate(9deg); } }
+  .hasil .kotak-stat { animation: letup .45s .25s backwards; }
+  .hasil li { animation: naik .4s calc(.35s + min(var(--i, 0), 10) * .07s) backwards; }
+  .hasil li .badge, .hasil li .lencana-umpan { animation: letup .35s calc(.6s + min(var(--i, 0), 10) * .07s) backwards; }
+
+  /* Serpihan kertas yang terbawa embusan angin (komponen/Taburan.jsx). */
+  .taburan { display: block; position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+  .taburan > i { position: absolute; top: -6%; left: var(--x); width: 13px; height: 9px; border-radius: 2px; background: var(--w); box-shadow: 0 1px 2px rgb(86 56 40 / .25); opacity: 0; animation: tabur var(--l) var(--t) cubic-bezier(.3, .3, .6, 1) both; }
+  .taburan > .amplopnya { width: 22px; height: 15px; background: linear-gradient(to bottom right, transparent 48%, var(--biru-tepi) 49% 53%, transparent 54%) left / 50% 60% no-repeat, linear-gradient(to bottom left, transparent 48%, var(--biru-tepi) 49% 53%, transparent 54%) right / 50% 60% no-repeat, var(--color-secondary); }
+  @keyframes tabur {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0) rotateX(0); }
+    8% { opacity: 1; }
+    35% { transform: translate(calc(var(--g) * .7), 38vh) rotate(calc(var(--p) * .4)) rotateX(200deg); }
+    65% { transform: translate(calc(var(--g) * .35), 70vh) rotate(calc(var(--p) * .7)) rotateX(380deg); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--g), 112vh) rotate(var(--p)) rotateX(600deg); }
+  }
+
+  /* ---- Layar pembuka: hadisnya muncul baris demi baris ---- */
+  .pembuka-hadis { animation: none; }
+  .pembuka-hadis > p { animation: muncul .8s ease-out both; }
+  .pembuka-hadis > .pembuka-arab { animation-delay: .2s; }
+  .pembuka-hadis > .pembuka-arti { animation-delay: .5s; }
+  .pembuka-hadis > .pembuka-sumber { animation-delay: .8s; }
+  .pembuka-hadis > .pembuka-lanjut { animation: muncul .8s 1.1s ease-out both, ajak 2.4s 2.4s ease-in-out infinite; }
+  @keyframes ajak { 50% { opacity: .5; } }
+
+  /* ---- Halaman depan ---- */
+  .beranda-lebar > div > .beranda-judul, .beranda-lebar > div > .beranda-judul ~ * { animation: naik .7s cubic-bezier(.2, .8, .3, 1) backwards; }
+  .beranda-lebar > div > .beranda-judul ~ :nth-child(2) { animation-delay: .1s; }
+  .beranda-lebar > div > .beranda-judul ~ :nth-child(3) { animation-delay: .2s; }
+  .beranda-lebar > div > .beranda-judul ~ :nth-child(4) { animation-delay: .3s; }
+  .beranda-amplop > .isi { animation: surat-keluar 1.1s .25s cubic-bezier(.25, .9, .3, 1.05) backwards; }
+  @keyframes surat-keluar { from { transform: translateY(58%); } }
+  .beranda-amplop > .segel { animation: segel-tempel .5s 1.15s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  @keyframes segel-tempel { from { opacity: 0; scale: 2.2; } }
+  /* Contoh ayat: kata dan artinya menyala bergiliran. */
+  .beranda-ayat .arti { animation: arti-nyala 5.5s calc(var(--i, 0) * .7s) ease-in-out infinite; }
+  @keyframes arti-nyala { 0%, 22%, 100% { background-color: var(--biru-muda); } 8%, 14% { background-color: var(--color-accent); } }
+}

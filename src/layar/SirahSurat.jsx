@@ -94,7 +94,8 @@ export default function SirahSurat(props) {
   const [orang, setOrang] = createSignal(null) // kartu nama yang sedang terbuka
   const keterangan = () => waktu(surat.id, Math.min(hal(), surat.adegan.length - 1) + 1)
   let atas
-  const pindah = (n) => { setHal(n); atas?.scrollIntoView({ block: 'nearest' }) }
+  const [arah, setArah] = createSignal(1) // -1 saat mundur, supaya adegannya masuk dari kiri
+  const pindah = (n) => { setArah(n < hal() ? -1 : 1); setHal(n); atas?.scrollIntoView({ block: 'nearest' }) }
   function lanjut() {
     if (hal() < jumlah() - 1) return pindah(hal() + 1)
     if (!lama()) { segel(id, no); bunyikan('selesai') }
@@ -110,7 +111,7 @@ export default function SirahSurat(props) {
         <div class="sirah-amplop" aria-hidden="true"><div class="sirah-amp"><div class="isi">{surat.ar}</div><div class="depan" /><div class="tutup" /><span class="sirah-segel">{surat.ar}</span></div></div>
       </Show>
       <div class="-mx-3 -mt-3" innerHTML={pemandangan(id, no, surat.gambar)} />
-      <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" ref={(el) => { atas = el }}>
+      <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" style={{ '--arah': arah() }} ref={(el) => { atas = el }}>
         <Show when={!tersegel()} fallback={
           <>
             <Tersegel surat={surat} />

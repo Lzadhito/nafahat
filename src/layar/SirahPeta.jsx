@@ -106,7 +106,7 @@ export default function SirahPeta(props) {
           <h2 class="text-3xl text-primary">{id === 'hijrah' ? t('Kamu sampai di Madinah') : t('Perjalanan ini selesai')}</h2>
           <p>{t('Begini satu peristiwa membawa ke peristiwa berikutnya:')}</p>
           <ol class="space-y-3">
-            <For each={SURAT}>{(s) => <li class="flex items-center gap-3"><span class="sirah-segel shrink-0" lang="ar" aria-hidden="true">{s.ar}</span><span><b>{s.judul}.</b> {s.bawa}<Show when={keadaan().catatan[s.id]}>{(c) => <span class="mt-1 block text-sm break-words opacity-70">{t('Catatanmu: {catatan}', { catatan: c() })}</span>}</Show></span></li>}</For>
+            <For each={SURAT}>{(s, i) => <li style={{ '--i': i() }} class="flex items-center gap-3"><span class="sirah-segel shrink-0" lang="ar" aria-hidden="true">{s.ar}</span><span><b>{s.judul}.</b> {s.bawa}<Show when={keadaan().catatan[s.id]}>{(c) => <span class="mt-1 block text-sm break-words opacity-70">{t('Catatanmu: {catatan}', { catatan: c() })}</span>}</Show></span></li>}</For>
           </ol>
           <Show when={lanjutan} fallback={<p>{ini.no === 30 ? t('Kamu sudah sampai di akhir sirah.') : t('Perjalanan berikutnya di buku segera hadir.')}</p>}>{(l) => (
             <Show when={cukup() && terbuka(l().id) < l().daftar.length} fallback={<button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${l().id}`)}>{t('Perjalanan berikutnya: {judul}', { judul: l().judul })}</button>}>
@@ -125,7 +125,7 @@ export default function SirahPeta(props) {
         <Show when={gambar.hias}>{(h) => <div class="sirah-hias" innerHTML={h()} />}</Show>
         <div class="sirah-pena" innerHTML={PENA} ref={(el) => { pena = el }} />
         <For each={SURAT}>{(s, i) => (
-          <button class={`sirah-henti ${keadaanHenti(i())} ${capBaru() === i() ? 'cap' : ''} ${cukup() ? 'tenang' : ''}`} style={{ left: `${titik[i()].x / 4}%`, top: `${(titik[i()].y / tinggi) * 100}%`, '--muat': Math.min(titik[i()].x, 400 - titik[i()].x) / 2 }} disabled={keadaanHenti(i()) === 'kunci'} aria-label={LABEL(s.nama, keadaanHenti(i()))} onClick={() => pergi(`/sirah/${id}/${i() + 1}`)}>
+          <button class={`sirah-henti ${keadaanHenti(i())} ${capBaru() === i() ? 'cap' : ''} ${cukup() ? 'tenang' : ''}`} style={{ left: `${titik[i()].x / 4}%`, top: `${(titik[i()].y / tinggi) * 100}%`, '--i': i(), '--muat': Math.min(titik[i()].x, 400 - titik[i()].x) / 2 }} disabled={keadaanHenti(i()) === 'kunci'} aria-label={LABEL(s.nama, keadaanHenti(i()))} onClick={() => pergi(`/sirah/${id}/${i() + 1}`)}>
             <span class="ik"><Show when={keadaanHenti(i()) === 'usai'} fallback={<Amplop siap={keadaanHenti(i()) === 'siap'} />}><span class="sirah-segel" lang="ar">{s.ar}</span></Show></span>
             <span class="nm">{s.nama}</span>
           </button>

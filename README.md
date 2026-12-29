@@ -63,6 +63,10 @@ Saat aplikasi dibuka atau dimuat ulang (kecuali sesudah mengganti bahasa), layar
 
 Sumber: ath-Thabrani, al-Mu'jam al-Kabir 720, dari Anas bin Malik ([Turath](https://app.turath.io/book/1733?page=841)). Dinilai hasan oleh al-Albani dalam as-Silsilah ash-Shahihah 1890 karena syawahidnya, meski sanad ini sendiri beliau nilai lemah ([Turath](https://app.turath.io/book/9442?page=2705)). Lafal yang mirip, "Uthlubul khaira dahrakum kullah…", beliau nilai lemah di Dha'if al-Jami' 902. Terjemahannya disusun dengan bantuan AI.
 
+## Gerak
+
+Semua animasi aplikasi ada di `src/gerak.css`, di dalam `prefers-reduced-motion: no-preference`; aturannya ditulis di kepala berkas itu. `munculSaatTerlihat` (`src/lib/gerak.js`) memunculkan elemen saat tergulir ke layar, dan `komponen/Taburan.jsx` menaburkan serpihan kertas sesudah pelajaran bahasa Arab (tidak dipakai di Sirah). Bagian gambar sirah yang bergerak diberi kelas `g-…` di `src/lib/sirah/gambar.js`: pohon, awan, kapal, ombak, bintang, dan api.
+
 ## Tilawah
 
 Tab ini berlabel "Tafsir" di aplikasi (jalurnya tetap `/tilawah`), dan tab `/kata` (mufradat) berlabel "Bahasa Arab" / "Arabic".
