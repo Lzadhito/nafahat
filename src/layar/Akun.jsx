@@ -2,6 +2,7 @@ import { keluar, saya } from '../api.js'
 import PilihBahasa from '../komponen/PilihBahasa.jsx'
 import { pergi, setJalur } from '../rute.js'
 import { t, tj } from '../bahasa/index.js'
+import { BarisIstiqamah } from '../komponen/Istiqamah.jsx'
 
 /** Lembar akun: bahasa dan logout. Dibuka dari nama di kepala layar. */
 export default function Akun() {
@@ -11,6 +12,7 @@ export default function Akun() {
         <h2 class="card-title text-base">{t('Bahasa')}</h2>
         <PilihBahasa />
       </div></div>
+      <BarisIstiqamah />
       <p class="text-sm opacity-70">{tj('Masuk sebagai {nama}', { nama: <b>{saya().nama}</b> })}{saya().email ? ` · ${saya().email}` : ''}</p>
       <button class="btn btn-error" onClick={() => { setJalur('/kata'); keluar(); pergi('/kata') }}>
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" /></svg>

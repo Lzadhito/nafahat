@@ -242,21 +242,26 @@ try {
   await dialog.getByRole('button', { name: 'Tutup kartu kata' }).click()
   await dialog.waitFor({ state: 'detached' })
   catat(!(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible()), 'tawaran tes hilang setelah pelajaran Al-Fatihah dimulai')
-  catat(await p.getByText('🔥 1').isVisible() && await p.getByText(/XP/).count() === 0, 'istiqamah tampil; tidak ada XP')
+  catat((await p.locator('[data-istiqamah]').innerText()).trim() === '1' && await p.getByText(/XP/).count() === 0, 'istiqamah tampil; tidak ada XP')
   const letak = await p.evaluate(() => {
     const kotak = (el) => el.getBoundingClientRect()
     const cari = (sel, teks) => [...document.querySelectorAll(sel)].find((e) => e.textContent.includes(teks))
-    const m = document.querySelector('.mushaf'), judul = cari('h2', 'Al-Fatihah'), api = document.querySelector('[data-istiqamah]')
+    const m = document.querySelector('.mushaf'), judul = cari('h2', 'Al-Fatihah')
     const kenal = cari('button', 'Kata yang kukenal'), isi = document.querySelector('.mufradat')
     return {
       bergulir: getComputedStyle(m).overflowY === 'auto' && m.clientHeight <= innerHeight * 0.46,
-      kiri: kotak(api).right <= kotak(judul).left && kotak(api).top < kotak(judul).bottom,
       bawah: isi.lastElementChild.textContent === 'Belajar' && isi.lastElementChild.previousElementSibling === kenal && kotak(kenal).top > kotak(m).bottom,
-      ringkas: api.textContent.trim() === '🔥 1',
       lebar: document.documentElement.scrollWidth <= innerWidth,
     }
   })
-  catat(Object.values(letak).every(Boolean), 'kotak ayat bergulir sendiri; istiqamah di kiri judul; Kata yang kukenal lalu Belajar paling bawah', JSON.stringify(letak))
+  catat(Object.values(letak).every(Boolean), 'kotak ayat bergulir sendiri; Kata yang kukenal lalu Belajar paling bawah', JSON.stringify(letak))
+  await p.locator('[data-istiqamah]').click()
+  const lembar = p.getByRole('dialog')
+  await lembar.getByRole('link', { name: 'Buka Istiqamah' }).waitFor()
+  catat(await lembar.getByRole('heading', { name: '1 hari istiqamah' }).isVisible() && await lembar.getByRole('img', { name: 'belajar', exact: true }).count() === 1, 'istiqamah di kepala layar membuka lembar sepekan dengan ajakan')
+  await foto('9b-istiqamah')
+  await lembar.getByRole('button', { name: 'Tutup' }).click()
+  await lembar.waitFor({ state: 'detached' })
   await p.getByRole('button', { name: 'Pengaturan belajar' }).click()
   const sakelar = p.getByRole('checkbox', { name: /Bunyi saat belajar/ })
   const bawaan = await sakelar.isChecked()

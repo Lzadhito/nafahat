@@ -6,6 +6,7 @@ import { kirimTertunda, lepasMufradatTamu, mufradatTamu } from './mufradat/toko.
 import { lepasSirahTamu, sirahTamu } from './sirah/toko.js'
 import { lepasTilawahTamu, tilawahTamu } from './tilawah/toko.js'
 import { pratinjau, ringkasanTamu } from './tamu.js'
+import { lepasBelajarTamu } from './belajar.js'
 
 export const adaTamu = () => ['nafahat-mufradat-tamu', 'nafahat-sirah-', 'nafahat-tilawah-'].some((k) => localStorage.getItem(k) !== null)
 
@@ -35,6 +36,7 @@ export function lepas(dipakai = false) {
   lepasMufradatTamu()
   lepasSirahTamu(dipakai)
   lepasTilawahTamu(dipakai)
+  lepasBelajarTamu(dipakai)
   setDitunda(null)
   setBeres((n) => n + 1)
 }

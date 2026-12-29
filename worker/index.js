@@ -1,5 +1,6 @@
 // Worker Nafahat: menyajikan aplikasi (static assets) dan API.
 import { rutePublik, ruteSaya, siapa } from './auth.js'
+import { ruteBelajar } from './belajar.js'
 import { ruteIstiqamah } from './istiqamah.js'
 import { ruteIsiMufradat, ruteMufradat } from './mufradat.js'
 import { rutePindah } from './pindah.js'
@@ -8,7 +9,7 @@ import { ruteTilawah } from './tilawah.js'
 import { galat, json } from './util.js'
 
 /** Rute berurutan; tiap rute mengembalikan Response, atau null bila bukan miliknya. */
-const RUTE = [ruteSaya, ruteMufradat, ruteSirah, ruteTilawah, rutePindah]
+const RUTE = [ruteSaya, ruteMufradat, ruteSirah, ruteTilawah, ruteBelajar, rutePindah]
 
 export default {
   async fetch(request, env) {

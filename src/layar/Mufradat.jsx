@@ -56,14 +56,6 @@ export function AturMufradat(props) {
   )
 }
 
-function Istiqamah(props) {
-  return (
-    <div class="card shrink-0 bg-base-100 px-3 py-2 text-lg font-black text-[var(--oranye-gelap)]" role="img" aria-label={t('{hari} hari istiqamah', { hari: props.hari })} data-istiqamah>
-      🔥 {props.hari}
-    </div>
-  )
-}
-
 const angkaArab = (n) => n.toLocaleString('ar-EG')
 
 /**
@@ -154,11 +146,10 @@ export default function Mufradat() {
           </div>
         }>
           <Show when={bagianAktif(r().tuntas, r().profil.pilihan)} fallback={
-            <div class="flex items-center gap-3"><Istiqamah hari={r().istiqamah} /><p class="font-bold">{t('Masya Allah, semua bagian sudah tuntas.')}</p></div>
+            <p class="font-bold">{t('Masya Allah, semua bagian sudah tuntas.')}</p>
           }>{(b) => (
             <div class="space-y-3">
               <div class="flex items-center gap-3">
-                <Istiqamah hari={r().istiqamah} />
                 <div class="min-w-0 flex-1">
                   <p class="text-xs font-bold uppercase tracking-wide opacity-60">{r().profil.pilihan === b().id ? t('Juz {juz} · pilihanmu', { juz: b().juz }) : t('Juz {juz}', { juz: b().juz })}</p>
                   <h2 class="text-xl font-extrabold">{b().judul}<Show when={b().rentang}><span class="text-base font-semibold opacity-70"> · {b().rentang}</span></Show></h2>

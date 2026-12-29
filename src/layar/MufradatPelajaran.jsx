@@ -1,4 +1,6 @@
 import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js'
+import { KartuIstiqamah } from '../komponen/Istiqamah.jsx'
+import { HARI_KARTU_PELAJARAN } from '../lib/istiqamah.js'
 import { saya } from '../api.js'
 import { Arab, KonteksAyat, TombolDengar } from '../komponen/AyatKata.jsx'
 import KartuKata from '../komponen/KartuKata.jsx'
@@ -384,6 +386,7 @@ export default function MufradatPelajaran(props) {
           <Show when={pahamiUntuk(sesi().bagianTuntas)} fallback={<button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>{t('Lanjut')}</button>}>{(s) => (
             <button class="btn btn-primary w-full" onClick={() => mulaiPahami(s())}>{t('Pahami pesan {nama}', { nama: s().nama })}</button>
           )}</Show>
+          <KartuIstiqamah judul={t('Jaga terus setiap hari')} isi={t('Istiqamah otomatis mencentang hari belajarmu di Nafahat, bersama kebiasaan harianmu yang lain.')} minHari={HARI_KARTU_PELAJARAN} sinkron />
           <Show when={kartu()} keyed>{(k) => <KartuKata kata={k} tutup={() => setKartu(null)} />}</Show>
         </div>
         }><HasilPenempatan h={h()} /></Show>}><HasilPahami surah={sesi().surah} salah={h().salahPahami} lanjut={() => pergi('/kata')} /></Show>

@@ -45,7 +45,9 @@ Masuk tidak wajib. Tanpa akun, Mufradat, Sirah, dan Tilawah terbuka dan progresn
 
 ## Istiqamah
 
-Habit "Belajar bahasa Arab" dan "Belajar sirah" di Istiqamah tercentang sendiri lewat `GET /api/istiqamah?since=YYYY-MM-DD` (`worker/istiqamah.js`). Jawabannya hanya tanggal: hari dengan pelajaran atau murajaah mufradat yang selesai, dan hari dengan surat sirah yang selesai untuk pertama kali. Tanpa `since` jawabannya seluruh riwayat, dipakai Istiqamah untuk memindahkan hari-hari lama saat orangnya baru mulai memakai Istiqamah. Pemanggil memakai sesi Istiqamah; sesi itu diperiksa ke Supabase Istiqamah lalu dicocokkan lewat email Google, jadi kedua aplikasi harus memakai akun Google yang sama.
+Habit "Belajar bahasa Arab" dan "Belajar sirah" di Istiqamah tercentang sendiri lewat `GET /api/istiqamah?since=YYYY-MM-DD` (`worker/istiqamah.js`). Jawabannya hanya tanggal: hari dengan pelajaran atau murajaah mufradat yang selesai, dan hari dengan surat sirah yang selesai (termasuk dibaca ulang). Tanpa `since` jawabannya seluruh riwayat, dipakai Istiqamah untuk memindahkan hari-hari lama saat orangnya baru mulai memakai Istiqamah. Pemanggil memakai sesi Istiqamah; sesi itu diperiksa ke Supabase Istiqamah lalu dicocokkan lewat email Google, jadi kedua aplikasi harus memakai akun Google yang sama.
+
+Di Nafahat, hitungan istiqamah di kepala layar mencakup bahasa Arab, Sirah, dan Tafsir (`/api/belajar`, `src/lib/belajar.js`). Panggilan dari Istiqamah dicatat di `orang.istiqamah_sinkron`, supaya yang sudah tersambung tidak diajak lagi. Kartu ajakan baru tampil sejak `MULAI_KARTU` (`src/lib/istiqamah.js`).
 
 ## Tilawah
 

@@ -45,7 +45,7 @@ const SISIP = {
   sirah: "INSERT OR IGNORE INTO sirah_surat (orang_id, surat, waktu) SELECT ?, value->>'k', value->>'w' FROM json_each(?) ORDER BY key",
   tilawah: "INSERT OR IGNORE INTO tilawah_surat (orang_id, surat, waktu) SELECT ?, value->>'k', value->>'w' FROM json_each(?) ORDER BY key",
 }
-const TABEL = ['mufradat_kata', 'mufradat_riwayat', 'mufradat_bagian', 'mufradat_pahami', 'sirah_surat', 'tilawah_surat']
+const TABEL = ['mufradat_kata', 'mufradat_riwayat', 'mufradat_bagian', 'mufradat_pahami', 'sirah_surat', 'tilawah_surat', 'hari_belajar']
 
 /** Progres akun yang akan dibandingkan dengan progres perangkat. */
 async function progresAkun(env, orang) {
