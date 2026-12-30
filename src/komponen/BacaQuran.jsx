@@ -24,6 +24,7 @@ export default function BacaQuran(props) {
   const basmalah = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ'
   return (
     <article class="scroll-mt-20 space-y-3 px-1" ref={(el) => { atas = el }} data-baca-quran={no()}>
+      <div class="flex justify-end"><button type="button" class="btn btn-sm" data-lewati onClick={() => props.selesai()}>{t('Lewati, langsung ke tafsir')} <span aria-hidden="true">›</span></button></div>
       <div>
         <h2 class="text-2xl text-primary">{t('Baca Al-Qur\'annya dulu')}</h2>
         <p class="text-sm">{props.halaman.length > 1 ? t('Halaman {n} dari {jumlah} sebelum tafsirnya.', { n: n() + 1, jumlah: props.halaman.length }) : t('Satu halaman sebelum tafsirnya.')}</p>
@@ -42,7 +43,6 @@ export default function BacaQuran(props) {
         <footer>{no()}</footer>
       </section>
       <p class="text-center text-sm opacity-80" data-khatam>{t('Khatam: {n} dari {jumlah} halaman sudah dibaca', { n: jumlahDibaca(dibuka()), jumlah: JUMLAH_HALAMAN })}</p>
-      <div class="text-center"><button type="button" class="btn btn-ghost btn-sm" onClick={() => props.selesai()}>{t('Lewati, langsung ke tafsir')}</button></div>
       <div class="sirah-navi tafsir-navi">
         <button type="button" class={`btn ${n() ? '' : 'invisible'}`} onClick={() => pindah(n() - 1)}>{t('Kembali')}</button>
         <button type="button" class="btn btn-primary flex-1" onClick={lanjut}>{akhir() ? t('Sudah dibaca, mulai tafsirnya') : t('Sudah dibaca, lanjut')}</button>

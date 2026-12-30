@@ -1,6 +1,6 @@
-/** Lewati surat dan doa sebelum belajar di uji e2e. `tombol` = pilihan di layar doa. */
-export async function lewatiSurat(p, tombol = 'Mulai belajar') {
+/** Lewati surat dan doa sebelum belajar di uji e2e. */
+export async function lewatiSurat(p) {
   await p.getByRole('button', { name: 'Bismillah, buka suratnya' }).click()
-  await p.getByRole('button', { name: tombol, exact: true }).click()
+  await p.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
   await p.locator('[data-surat-belajar]').waitFor({ state: 'detached' })
 }

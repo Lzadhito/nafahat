@@ -69,14 +69,18 @@ try {
       await tombol('Mulai perjalanan').click()
       await p.locator('.tafsir-navi button').click()
     }
-    // Juz 1 membaca mushafnya dulu; juz 2 langsung ke tafsir.
-    await lewatiSurat(p, no === 1 ? /Baca Al-Qur'an dulu/ : 'Langsung ke tafsir')
+    await lewatiSurat(p)
     // Halaman mushaf sebelum tebakan.
-    await p.locator(no === 1 ? '[data-baca-quran]' : '[data-jawab]').first().waitFor()
-    if (no === 2 && i === 0) catat(await p.locator('[data-baca-quran]').count() === 0, 'membaca mushaf bisa dilewati')
+    // Juz 1 membaca mushafnya; juz 2 melewatinya lewat tombol di atas halaman.
+    await p.locator('[data-baca-quran]').waitFor()
+    if (no === 2) {
+      await p.locator('[data-lewati]').click()
+      await p.locator('[data-jawab]').first().waitFor()
+      if (i === 0) catat(await p.locator('[data-baca-quran]').count() === 0, 'membaca mushaf bisa dilewati dari atas halaman')
+    }
     if (no === 1 && i < 2) await foto(`0-quran-${i + 1}`, true)
     if (no === 1 && i === 0) catat(await p.locator('[data-jawab]').count() === 0 && await p.locator('.halaman-quran [data-ayat]').count() === 7, 'halaman mushaf tampil sebelum tebakan')
-    if (no === 1 && i === 1) await p.reload().then(() => lewatiSurat(p, /Baca Al-Qur'an dulu/))
+    if (no === 1 && i === 1) await p.reload().then(() => lewatiSurat(p))
     for (;;) {
       if (no === 2) break
       const h = await p.locator('[data-baca-quran]').getAttribute('data-baca-quran')
