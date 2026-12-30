@@ -24,12 +24,12 @@ export default function PasangAplikasi(props) {
         <div role="alert" class="alert di-biru w-full border-0 bg-secondary items-start gap-3 shadow-lg">
           <img src="/ikon.svg" alt="" class="size-10 shrink-0 rounded-xl ring-2 ring-base-200" />
           <div class="min-w-0 flex-1 text-sm">
-            <p class="font-bold">{t('Pasang Nafahat')}</p>
+            <p class="font-bold">{t('Install Nafahat')}</p>
             <Show when={ios} fallback={<p>{t('Buka langsung dari layar utama, tanpa peramban.')}</p>}>
               <p>{t('Ketuk tombol Bagikan, lalu pilih "Tambah ke Layar Utama".')}</p>
             </Show>
             <div class="mt-2 flex gap-2">
-              <Show when={acara()}><button class="btn btn-sm btn-primary" onClick={pasang}>{t('Pasang')}</button></Show>
+              <Show when={acara()}><button class="btn btn-sm btn-primary" onClick={pasang}>{t('Install')}</button></Show>
               <button class="btn btn-sm btn-ghost rounded-full border border-primary/45" onClick={nanti}>{t('Nanti saja')}</button>
             </div>
           </div>
