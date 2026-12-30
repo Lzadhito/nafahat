@@ -449,6 +449,7 @@
    "ar": "النجاشي",
    "judul": "Raja yang mau mendengar",
    "gambar": "istana",
+   "benda": "peti",
    "adegan": [
     {
      "jenis": "k",
@@ -509,7 +510,7 @@
    "nama": "Abu Thalib",
    "ar": "أبو طالب",
    "judul": "Matahari dan bulan",
-   "gambar": "malam",
+   "gambar": "kotamalam",
    "adegan": [
     {
      "jenis": "k",
@@ -580,6 +581,7 @@
    "ar": "الفاروق",
    "judul": "Busur dan pedang",
    "gambar": "rumah",
+   "benda": "panah",
    "adegan": [
     {
      "jenis": "d",
@@ -672,6 +674,7 @@
    "ar": "فصلت",
    "judul": "Harta, jabatan, kerajaan",
    "gambar": "kabah",
+   "benda": "peti",
    "adegan": [
     {
      "jenis": "d",

@@ -103,6 +103,7 @@
    "ar": "الحلم",
    "judul": "Selendang yang ditarik, masjid yang dikotori",
    "gambar": "masjid",
+   "benda": "ember",
    "adegan": [
     {
      "jenis": "s",
@@ -148,7 +149,7 @@
    "nama": "Paling berani, paling dermawan",
    "ar": "أشجع الناس",
    "judul": "“Jangan takut, jangan takut”",
-   "gambar": "malam",
+   "gambar": "kotamalam",
    "adegan": [
     {
      "jenis": "s",

@@ -9,7 +9,7 @@ const kanvas = (w, h) => Object.assign(document.createElement('canvas'), { width
 async function muatDunia({ svg, tinggi, tulisan }, skala) {
   const contoh = document.body.appendChild(Object.assign(document.createElement('i'), { className: 'sirah-warna', hidden: true }))
   const gaya = getComputedStyle(contoh)
-  const teks = svg.replace(/var\((--[\w-]+)\)/g, (_, n) => gaya.getPropertyValue(n).trim()).replace('<svg ', `<svg width="${LEBAR * skala}" height="${tinggi * skala}" `)
+  const teks = svg.replace(/var\((--[\w-]+)(?:, ?([^)]+))?\)/g, (_, n, bawaan) => gaya.getPropertyValue(n).trim() || bawaan).replace('<svg ', `<svg width="${LEBAR * skala}" height="${tinggi * skala}" `)
   contoh.remove()
   const g = new Image()
   g.src = `data:image/svg+xml,${encodeURIComponent(teks)}`

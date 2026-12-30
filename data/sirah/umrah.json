@@ -6,7 +6,8 @@
    "nama": "Kaki yang dibalut kain",
    "ar": "ذات الرقاع",
    "judul": "“Siapa yang melindungimu dariku?”",
-   "gambar": "gunung",
+   "gambar": "pohon",
+   "benda": "pedang",
    "adegan": [
     {
      "jenis": "s",
@@ -63,6 +64,7 @@
    "ar": "عمرة القضاء",
    "judul": "Masuk Makkah setelah tujuh tahun",
    "gambar": "kabah",
+   "benda": "pedangsarung",
    "adegan": [
     {
      "jenis": "k",

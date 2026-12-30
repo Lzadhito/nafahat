@@ -78,17 +78,20 @@
 
   /* ---- Pemandangan sirah: berdiri satu per satu, lalu pohon, awan, kapal, bintang, dan apinya hidup ----
      Memakai `translate`, bukan `transform`, supaya letaknya di atribut transform tetap berlaku. */
-  .sirah-gambar > :not(rect, .g-bintang) { animation: gambar-berdiri .7s cubic-bezier(.2, .9, .3, 1.1) backwards; }
-  .sirah-gambar > :nth-child(3) { animation-delay: .06s; }
-  .sirah-gambar > :nth-child(4) { animation-delay: .12s; }
-  .sirah-gambar > :nth-child(5) { animation-delay: .18s; }
-  .sirah-gambar > :nth-child(6) { animation-delay: .24s; }
-  .sirah-gambar > :nth-child(7) { animation-delay: .3s; }
-  .sirah-gambar > :nth-child(8) { animation-delay: .36s; }
-  .sirah-gambar > :nth-child(n + 9) { animation-delay: .42s; }
+  .sirah-gambar > .panggung > * { animation: gambar-berdiri .7s cubic-bezier(.2, .9, .3, 1.1) backwards; }
+  .sirah-gambar > .panggung > :nth-child(3) { animation-delay: .06s; }
+  .sirah-gambar > .panggung > :nth-child(4) { animation-delay: .12s; }
+  .sirah-gambar > .panggung > :nth-child(5) { animation-delay: .18s; }
+  .sirah-gambar > .panggung > :nth-child(6) { animation-delay: .24s; }
+  .sirah-gambar > .panggung > :nth-child(7) { animation-delay: .3s; }
+  .sirah-gambar > .panggung > :nth-child(8) { animation-delay: .36s; }
+  .sirah-gambar > .panggung > :nth-child(n + 9) { animation-delay: .42s; }
   @keyframes gambar-berdiri { from { opacity: 0; translate: 0 26px; } }
   .sirah-gambar .g-kurma { animation: g-kurma 4.5s ease-in-out infinite; }
   .sirah-gambar g:nth-of-type(even) > .g-kurma { animation-duration: 5.6s; animation-delay: -2s; }
+  .sirah-gambar .jauh .g-kurma { animation: none; } /* yang jauh diam, supaya HP tetap ringan */
+  .sirah-gambar .g-panji { transform-box: fill-box; transform-origin: 0 50%; animation: g-panji 2.8s ease-in-out infinite; }
+  @keyframes g-panji { 50% { transform: skewY(5deg) scaleX(.95); } }
   @keyframes g-kurma { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(2deg); } }
   .sirah-gambar .g-awan { animation: g-awan 14s ease-in-out infinite; }
   @keyframes g-awan { 50% { transform: translateX(34px); } }

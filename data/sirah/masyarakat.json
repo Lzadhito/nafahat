@@ -72,6 +72,7 @@
    "ar": "مسجد",
    "judul": "Nabi ﷺ mengangkat bata",
    "gambar": "masjid",
+   "benda": "bata",
    "adegan": [
     {
      "jenis": "s",
@@ -218,6 +219,7 @@
    "ar": "صفة",
    "judul": "Tamu-tamu Islam",
    "gambar": "masjid",
+   "benda": "susu",
    "adegan": [
     {
      "jenis": "k",
@@ -272,7 +274,7 @@
    "nama": "Persaudaraan",
    "ar": "إخاء",
    "judul": "Dua orang, satu saudara",
-   "gambar": "kebun",
+   "gambar": "kebunkurma",
    "adegan": [
     {
      "jenis": "s",

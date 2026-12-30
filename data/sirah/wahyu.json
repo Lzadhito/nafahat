@@ -7,6 +7,7 @@
    "ar": "حراء",
    "judul": "Menyendiri di atas gunung",
    "gambar": "gua",
+   "benda": "kantong",
    "adegan": [
     {
      "jenis": "k",
@@ -69,7 +70,7 @@
    "nama": "Iqra’",
    "ar": "اقرأ",
    "judul": "Bacalah",
-   "gambar": "malam",
+   "gambar": "gua",
    "adegan": [
     {
      "jenis": "s",
@@ -131,6 +132,7 @@
    "ar": "خديجة",
    "judul": "Kalimat yang menenangkan",
    "gambar": "rumah",
+   "benda": "kain",
    "adegan": [
     {
      "jenis": "s",

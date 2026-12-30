@@ -43,7 +43,7 @@ export function tj(teks, isi) {
 export const teksGalat = (d, status) => (d?.galat ? t(d.pola ?? d.galat, d.isi) : `HTTP ${status}`)
 
 // Bagian berkas isi (data/*.json) yang bukan teks untuk dibaca.
-const BUKAN_TEKS = new Set(['ar', 'id', 'gambar', 'jenis', 'tautan', 'bagian', 'hlm', 'muslim'])
+const BUKAN_TEKS = new Set(['ar', 'id', 'gambar', 'benda', 'jenis', 'tautan', 'bagian', 'hlm', 'muslim'])
 /** Terjemahkan semua teks di dalam satu berkas isi. */
 export function terjemahkan(x, ganti = t) {
   if (typeof x === 'string') return ganti(x)
