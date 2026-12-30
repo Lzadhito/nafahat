@@ -27,7 +27,7 @@
     },
     {
       "nama": "Allah menghidupkan kotanya lagi", "ayat": "2:259",
-      "gambar": "senja>3:siang | 0:reruntuhan@130 ; -3:kering@300 ; 3:desa@140 ; 2:keranjang@262 ; 3:kurma@332 ; 3:kurma@44",
+      "gambar": "senja>3:siang | -3:reruntuhan@130 ; -3:kering@300 ; 3:desa@140 ; 2:keranjang@262 ; 3:kurma@332 ; 3:kurma@44",
       "inti": {"kutip": "Ketika sudah jelas hal itu kepadanya maka berkatalah dia: “Sungguh aku makin yakin Allah Mahakuasa atas segala sesuatu”", "hlm": 36},
       "soal": {"kutip": "Di saat Yerussalem sudah rata dengan tanah, sepi dan kosong tidak ada satupun penghuni, Nabi ‘Uzair pulang ke Yerussalem dan berkata: “Bagaimana Allah akan menghidupkan ini?”", "hlm": 36, "pilihan": [{"ayat": "2:259", "potong": "Atau seperti orang yang melewati suatu negeri yang (bangunan-bangunannya) telah runtuh hingga menutupi (puing-puing) atap-atapnya, dia berkata, \"Bagaimana Allah menghidupkan kembali (negeri) ini setelah hancur?\"", "kata": [1, 16]}, {"ayat": "2:243", "potong": "Tidakkah kamu memperhatikan orang-orang yang keluar dari kampung halamannya, sedang jumlahnya ribuan karena takut mati? Lalu Allah berfirman kepada mereka, \"Matilah kamu!", "kata": [1, 15]}, {"ayat": "2:253", "potong": "Rasul-rasul itu Kami lebihkan sebagian mereka dari sebagian yang lain. Di antara mereka ada yang (langsung) Allah berfirman dengannya dan sebagian lagi ada yang ditinggikan-Nya beberapa derajat.", "kata": [1, 13]}], "benar": 0},
       "bacaan": [
@@ -62,7 +62,7 @@
     },
     {
       "nama": "Zakaria berdoa", "ayat": "3:38-41",
-      "gambar": "malam>2:fajar | 0:masjid@200 ; 1:pelita@70 ; 2:tunas@320,1.6 ; 2:cahaya@320,0.7,150",
+      "gambar": "malam>2:fajar | 0:masjid@200 ; 1:pelita@70 ; 2:tunas@338 ; 2:cahaya@320,0.7,150",
       "inti": {"kutip": "… Allah karuniakan kepadanya seorang putra yaitu Nabi Yahya yang kelak menjadi pendamping dakwahnya Nabi Isa …", "hlm": 39},
       "soal": {"kutip": "… memberinya keturunan di usianya yang sudah tua renta (lebih dari 90 tahun).", "hlm": 38, "pilihan": ["3:38", "3:33", {"ayat": "2:255", "potong": "Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus (makhluk-Nya), tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi.", "kata": [1, 19]}], "benar": 0},
       "bacaan": [
@@ -107,7 +107,7 @@
     },
     {
       "nama": "Yang terbaiknya kepada Allah", "ayat": "3:92",
-      "gambar": "pagi>2:hijau | 1:kantong@110 ; 1:harta@160 ; 2:buahpohon@270,1.2 ; 2:gandum@340 ; 2:matahari@300",
+      "gambar": "pagi>2:hijau | 1:harta@130 ; 2:buahpohon@270,1.2 ; 2:gandum@340 ; 2:matahari@300",
       "inti": {"kutip": "… Tidak perlu khawatir Allah tak mencatatnya, tidak perlu khawatir Allah mengabaikan pengorbanan kalian karena Allah Maha Mengetahui setiap amalan kalian.", "hlm": 44},
       "soal": {"kutip": "Bagaimana mungkin kebaikan akan tercapai dari orang yang tidak menyerahkan yang terbaiknya kepada Allah?", "hlm": 44, "pilihan": ["3:92", {"ayat": "3:64", "potong": "Katakanlah (Muhammad), \"Wahai Ahli Kitab! Marilah (kita) menuju kepada satu kalimat (pegangan) yang sama antara kami dan kamu, bahwa kita tidak menyembah selain Allah dan kita tidak mempersekutukan-Nya dengan sesuatu pun,", "kata": [1, 17]}, {"ayat": "2:261", "potong": "Perumpamaan orang yang menginfakkan hartanya di jalan Allah seperti sebutir biji yang menumbuhkan tujuh tangkai, pada setiap tangkai ada seratus biji.", "kata": [1, 17]}], "benar": 0},
       "bacaan": [

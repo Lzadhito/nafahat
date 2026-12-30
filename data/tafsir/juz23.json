@@ -26,7 +26,7 @@
     },
     {
       "nama": "Tauhid yang murni", "ayat": "39:3",
-      "gambar": "malam>1:fajar | 0:gunung@200 ; 1:bintang@200,1,40 ; 1:cahaya@200,1,90",
+      "gambar": "malam>1:fajar | 0:gunung@200 ; 1:cahaya@200,1,90",
       "inti": {"kutip": "… Ketahuilah, milik Allahlah agama peribadahan yang murni yang ikhlas.", "hlm": 335},
       "soal": {"kutip": "… Sūrah az-Zumar tema besarnya adalah \"Tauhid yang murni\".", "hlm": 335, "pilihan": [{"ayat": "39:3", "potong": "Ingatlah! Hanya milik Allah agama yang murni (dari syirik). Dan orang-orang yang mengambil pelindung selain Dia (berkata), \"Kami tidak menyembah mereka melainkan (berharap) agar mereka mendekatkan kami kepada Allah dengan sedekat-dekatnya.\"", "kata": [1, 16]}, {"ayat": "39:6", "potong": "Dia menciptakan kamu dari diri yang satu (Adam), kemudian darinya Dia jadikan pasangannya. Dan Dia menurunkan delapan pasang hewan ternak untukmu.", "kata": [1, 14]}, {"ayat": "39:9", "potong": "(Apakah kamu orang musyrik yang lebih beruntung) ataukah orang yang beribadah pada waktu malam dengan sujud dan berdiri, karena takut kepada (azab) akhirat dan mengharapkan rahmat Tuhannya?", "kata": [1, 12]}], "benar": 0},
       "bacaan": [
@@ -59,7 +59,7 @@
     },
     {
       "nama": "Sakit dan kemiskinan pun ujian", "ayat": "38:41-44",
-      "gambar": "senja>2:pagi | 0:desa@320,0.8 ; 0:kering@90 ; 2:mataair@160 ; 2:tunas@90",
+      "gambar": "senja>2:pagi | 0:desa@320,0.8 ; -2:kering@90 ; 2:mataair@160 ; 2:tunas@90",
       "inti": {"kutip": "Kalau hal-hal yang tidak bagus jangan disandarkan pada Allah.", "hlm": 337},
       "soal": {"kutip": "Allah lalu memberinya obat berupa air sejuk yang muncul dari hentakan kaki.", "hlm": 337, "pilihan": ["38:42", "38:41", "38:45"], "benar": 0},
       "bacaan": [

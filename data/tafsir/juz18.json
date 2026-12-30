@@ -28,7 +28,7 @@
     },
     {
       "nama": "Deskripsi Mukmin", "ayat": "23:1-61",
-      "gambar": "fajar>2:siang | 0:masjid@200 ; 1:pelita@90 ; 2:jalan@200 ; 3:pohon@70 ; 3:sungai@200",
+      "gambar": "fajar>2:siang | 0:masjid@200 ; 1:pelita@90 ; 2:jalan@200 ; 3:pohon@350 ; 3:sungai@200",
       "inti": {"kutip": "Beruntunglah tersebab merekalah orang-orang yang bersegera dalam banyak kebaikan.", "hlm": 272},
       "soal": {"kutip": "… yang memelihara amanat dan janjinya, yang memelihara salatnya …", "hlm": 272, "pilihan": ["23:8", "23:60", "23:57"], "benar": 0},
       "bacaan": [
@@ -52,7 +52,7 @@
     },
     {
       "nama": "Fatamorgana di padang luas", "ayat": "24:39-40",
-      "gambar": "siang>2:malam | 0:batu@90 ; 0:sungai@250 ; -2:sungai@250 ; 2:laut@200 ; 2:awan@200 ; 2:gelap@200",
+      "gambar": "siang>2:malam | 0:batu@90 ; -2:sungai@250 ; 2:laut@200 ; 2:awan@200 ; 2:gelap@200",
       "inti": {"kutip": "Barangsiapa tidak diberi cahaya (petunjuk) oleh Allah, maka dia tidak mempunyai cahaya sedikit pun.", "hlm": 274},
       "soal": {"kutip": "Disangka air oleh orang-orang yang haus.", "hlm": 274, "pilihan": [{"ayat": "24:39", "potong": "Dan orang-orang yang kafir, perbuatan mereka seperti fatamorgana di tanah yang datar, yang disangka air oleh orang-orang yang dahaga, tetapi apabila didatangi tidak ada apa pun.", "kata": [1, 12]}, {"ayat": "24:40", "potong": "atau (keadaan orang-orang kafir) seperti gelap gulita di lautan yang dalam, yang diliputi oleh gelombang demi gelombang, di atasnya ada (lagi) awan gelap. Itulah gelap gulita yang berlapis-lapis.", "kata": [1, 17]}, {"ayat": "24:35", "potong": "Allah (pemberi) cahaya (kepada) langit dan bumi. Perumpamaan cahaya-Nya, seperti sebuah lubang yang tidak tembus, yang di dalamnya ada pelita besar.", "kata": [1, 9]}], "benar": 0},
       "bacaan": [
@@ -99,7 +99,7 @@
     },
     {
       "nama": "Pembedaan Hak dan Batil", "ayat": "25:1-20",
-      "gambar": "malam>2:fajar | 0:cabang@200 ; 1:gelap@60 ; 2:cahaya@320,1,120",
+      "gambar": "malam>2:fajar | 0:cabang@200 ; 1:kabut@90,0.9,112 ; 2:cahaya@320,1,120",
       "inti": {"kutip": "… bagaimana hak dan batil itu berduel untuk membedakan.", "hlm": 281},
       "soal": {"kutip": "… Allah menutup dengan karakter pribadi Ibadurrahman …", "hlm": 281, "pilihan": ["25:1", {"ayat": "25:3", "potong": "Namun mereka mengambil tuhan-tuhan selain Dia (untuk disembah), padahal mereka (tuhan-tuhan itu) tidak menciptakan apa pun, bahkan mereka sendiri diciptakan, dan tidak kuasa untuk (menolak) bahaya terhadap dirinya dan tidak dapat (mendatangkan) manfaat", "kata": [1, 15]}, "25:5"], "benar": 0},
       "bacaan": [

@@ -38,7 +38,7 @@
     },
     {
       "nama": "Asma'ul Husna", "ayat": "7:180",
-      "gambar": "fajar | 0:masjid@200 ; 1:pelita@80 ; 2:mushaf@320",
+      "gambar": "fajar | 0:masjid@170,0.9 ; 1:pelita@50 ; 2:mushaf@320",
       "inti": {"kutip": "Kita beramal sesuai dengan konsekuensi nama-nama yang ḥusna tersebut.", "hlm": 140},
       "soal": {"kutip": "… tinggalkanlah orang-orang yang menyalahartikan nama-nama-Nya.", "hlm": 140, "pilihan": [{"ayat": "7:180", "potong": "Dan Allah memiliki Asmāul Ḥusnā (nama-nama yang terbaik), maka bermohonlah kepada-Nya dengan menyebut Asmāul Ḥusnā itu dan tinggalkanlah orang-orang yang menyalahartikan nama-nama-Nya", "kata": [1, 10]}, "7:199", "7:205"], "benar": 0},
       "bacaan": [
@@ -98,7 +98,7 @@
     },
     {
       "nama": "Perang Badar", "ayat": "8:5-19",
-      "gambar": "pagi>3:fajar | 0:sumur@70 ; 0:kemah@130 ; 1:barisan@310 ; 2:hujan@200 ; 3:cahaya@200,1,70",
+      "gambar": "pagi>3:fajar | 0:sumur@64 ; 0:kemah@172 ; 1:barisan@310 ; 2:hujan@200 ; 3:cahaya@200,1,70",
       "inti": {"kutip": "… salah satu perang yang paling menentukan dalam sejarah umat Islam.", "hlm": 151},
       "soal": {"kutip": "… Allah utus seribu malaikat untuk membantu Nabi dan para sahabat.", "hlm": 151, "pilihan": ["8:5", "8:9", {"ayat": "8:19", "potong": "Jika kamu meminta keputusan, maka sesungguhnya keputusan telah datang kepadamu; dan jika kamu berhenti (memusuhi rasul), maka itulah yang lebih baik bagimu;", "kata": [1, 10]}], "benar": 1},
       "bacaan": [

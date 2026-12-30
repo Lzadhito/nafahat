@@ -14,7 +14,7 @@
     },
     {
       "nama": "Berakhlak mulia", "ayat": "68:4",
-      "gambar": "fajar>2:siang | 0:rumah@90 ; 1:pena@220 ; 2:lembaran@320,0.9,100",
+      "gambar": "fajar>2:siang | 0:rumah@90 ; 1:pena@185 ; 2:lembaran@308,0.95",
       "inti": {"kutip": "… tema besarnya adalah \"Berakhlak mulia\".", "hlm": 405},
       "soal": {"kutip": "Di sini Allah akan sebutkan akhlak mulia Nabi …", "hlm": 405, "pilihan": ["68:4", "67:1", "69:1"], "benar": 0},
       "bacaan": [
@@ -47,7 +47,7 @@
     },
     {
       "nama": "Maksimal berdakwah", "ayat": "71:5-9",
-      "gambar": "siang>2:badai>3:malam | 0:rumah@90 ; 0:rumah@310 ; 2:pintu@200 ; 3:pelita@200",
+      "gambar": "siang>2:badai>3:malam | 0:rumah@90 ; 0:rumah@310 ; 2:pintu@200 ; 3:pelita@146",
       "inti": {"kutip": "… Sūrah Nūh tema besarnya adalah “Maksimal berdakwah”.", "hlm": 406},
       "soal": {"kutip": "Nabi Nūh berdakwah 950 tahun.", "hlm": 406, "pilihan": ["71:5", "71:1", "72:1"], "benar": 0},
       "bacaan": [

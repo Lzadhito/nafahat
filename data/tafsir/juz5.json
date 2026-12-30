@@ -108,7 +108,7 @@
     },
     {
       "nama": "Orang munafik dan Yahudi", "ayat": "4:142-147",
-      "gambar": "siang>3:fajar | 0:cabang@200 ; 1:kabut@96,0.8,120 ; 2:jalangelap@70,0.6 ; 3:cahaya@300,0.8,140",
+      "gambar": "siang>3:fajar | 0:cabang@200 ; 1:kabut@96,0.8,120 ; 3:cahaya@300,0.8,140",
       "inti": {"kutip": "… agar kita jangan sampai mengikuti orang munafik …", "hlm": 84},
       "soal": {"kutip": "Tentang orang munafik Allah ceritakan mereka mendirikan salat dengan malas-malasan …", "hlm": 84, "pilihan": [{"ayat": "4:142", "potong": "Sesungguhnya orang munafik itu hendak menipu Allah, tetapi Allahlah yang menipu mereka. Apabila mereka berdiri untuk salat mereka lakukan dengan malas.", "kata": [1, 12]}, {"ayat": "4:51", "potong": "Tidakkah engkau memperhatikan orang-orang yang diberi bagian dari Kitab (Taurat)?", "kata": [1, 8]}, {"ayat": "4:135", "potong": "Wahai orang-orang yang beriman! Jadilah kamu penegak keadilan, menjadi saksi karena Allah, walaupun terhadap dirimu sendiri atau terhadap ibu bapak dan kaum kerabatmu.", "kata": [1, 14]}], "benar": 0},
       "bacaan": [

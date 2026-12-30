@@ -4,7 +4,7 @@
   "singgahan": [
     {
       "nama": "Kesatuan Muslimin", "ayat": "42:13",
-      "gambar": "fajar>2:siang | 0:desa@90 ; 0:desa@310 ; 1:kabah@200 ; 2:jembatan@200",
+      "gambar": "fajar>2:siang | 0:desa@90 ; 0:desa@310 ; 1:kabah@200 ; 2:jalan@200",
       "inti": {"kutip": "Tema besar dari sūrah asy-Syūrā adalah “Kesatuan Muslimin”.", "hlm": 355},
       "soal": {"kutip": "Apa wasiatnya? “Tegakkanlah agama jangan berpecah belah, jangan tercerai berai”.", "hlm": 355, "pilihan": [{"ayat": "42:13", "potong": "Dia (Allah) telah mensyariatkan kepadamu agama yang telah diwasiatkan-Nya kepada Nuh dan apa yang telah Kami wahyukan kepadamu (Muhammad) dan apa yang telah Kami wasiatkan kepada Ibrahim,", "kata": [1, 15]}, "42:38", "42:40"], "benar": 0},
       "bacaan": [

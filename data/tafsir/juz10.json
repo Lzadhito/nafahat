@@ -4,7 +4,7 @@
   "singgahan": [
     {
       "nama": "Surah terakhirnya adalah tentang taubat", "ayat": "9:25-33",
-      "gambar": "senja>3:fajar | 0:masjid@200 ; 1:lembaran@80 ; 2:pintubuka@320 ; 3:cahaya@200,1,80",
+      "gambar": "senja>3:fajar | 0:masjid@195,0.9 ; 1:lembaran@66,0.75 ; 2:pintubuka@350 ; 3:cahaya@200,1,80",
       "inti": {"kutip": "… tetapi Rasulullah justru memungkas misi beliau dengan istigfar.", "hlm": 154},
       "soal": {"kutip": "… Al-Qur’an ternyata surah terakhirnya adalah tentang taubat …", "hlm": 154, "pilihan": ["9:27", {"ayat": "9:23", "potong": "Wahai orang-orang yang beriman! Janganlah kamu jadikan bapak-bapakmu dan saudara-saudaramu sebagai pelindung, jika mereka lebih menyukai kekafiran daripada keimanan.", "kata": [1, 13]}, "9:33"], "benar": 0},
       "bacaan": [

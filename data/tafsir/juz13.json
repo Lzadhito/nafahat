@@ -4,7 +4,7 @@
   "singgahan": [
     {
       "nama": "Raja Mesir", "ayat": "12:54-57",
-      "gambar": "fajar>2:siang | 0:istana@130 ; 1:takhta@300 ; 3:pintubuka@300",
+      "gambar": "fajar>2:siang | 0:istana@130 ; 1-3:takhta@300 ; 3:pintubuka@300",
       "inti": {"kutip": "Sebagaimana Al-Malik bukan nama orang tetapi jabatan …", "hlm": 199},
       "soal": {"kutip": "… Kata Allah, Dan raja berkata: “Bawalah Yusuf kepadaku …", "hlm": 200, "pilihan": [{"ayat": "12:54", "potong": "Dan raja berkata, \"Bawalah dia (Yusuf) kepadaku, agar aku memilih dia (sebagai orang yang dekat) kepadaku.", "kata": [1, 6]}, {"ayat": "12:50", "potong": "Dan raja berkata, \"Bawalah dia kepadaku.\" Ketika utusan itu datang kepadanya, dia (Yusuf) berkata, \"Kembalilah kepada tuanmu dan tanyakan kepadanya bagaimana halnya perempuan-perempuan yang telah melukai tangannya.", "kata": [1, 18]}, "12:58"], "benar": 0},
       "bacaan": [
@@ -28,7 +28,7 @@
     },
     {
       "nama": "Aku saudaramu", "ayat": "12:69-76",
-      "gambar": "senja>3:malam | 0:istana@120 ; 1:pintu@300 ; 2:keranjang@90 ; 3:kantong@320",
+      "gambar": "senja>3:malam | 0:istana@130 ; 1:pintu@270 ; 2:keranjang@210 ; 3:kantong@345",
       "inti": {"kutip": "… diam-diam nantinya dibebaskan (demikian kata penafsir).", "hlm": 206},
       "soal": {"kutip": "“Jangan sedih atas sikap para kakak kita …", "hlm": 205, "pilihan": ["12:69", {"ayat": "12:67", "potong": "Dan dia (Yakub) berkata, \"Wahai anak-anakku! Janganlah kamu masuk dari satu pintu gerbang, dan masuklah dari pintu-pintu gerbang yang berbeda;", "kata": [1, 11]}, "12:75"], "benar": 0},
       "bacaan": [

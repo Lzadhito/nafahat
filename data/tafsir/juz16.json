@@ -4,7 +4,7 @@
   "singgahan": [
     {
       "nama": "Inilah saat perpisahan", "ayat": "18:76-78",
-      "gambar": "senja>2:malam | 0:rumah@90 ; 0:reruntuhan@300 ; 2:tembok@300 ; 3:jalan@200",
+      "gambar": "senja>2:malam | 0:rumah@90 ; -2:reruntuhan@300 ; 2:tembok@300 ; 3:jalan@200",
       "inti": {"kutip": "Sudah tiga kali Nabi Musa melanggar kontrak belajar yang sudah diteken di awal.", "hlm": 247},
       "soal": {"kutip": "Nabi Khidir dan Nabi Musa berhak diberikan jamuan karena mereka musafir …", "hlm": 246, "pilihan": [{"ayat": "18:77", "potong": "Maka keduanya berjalan; hingga ketika keduanya sampai kepada penduduk suatu negeri, mereka berdua meminta dijamu oleh penduduknya, tetapi mereka (penduduk negeri itu) tidak mau menjamu mereka.", "kata": [1, 11]}, {"ayat": "18:71", "potong": "Maka berjalanlah keduanya, hingga ketika keduanya menaiki perahu lalu dia melubanginya. Dia (Musa) berkata, \"Mengapa engkau melubangi perahu itu, apakah untuk menenggelamkan penumpangnya?", "kata": [1, 11]}, {"ayat": "18:74", "potong": "Maka berjalanlah keduanya; hingga ketika keduanya berjumpa dengan seorang anak muda, maka dia membunuhnya.", "kata": [1, 6]}], "benar": 0},
       "bacaan": [
