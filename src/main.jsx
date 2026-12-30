@@ -1,10 +1,12 @@
 import { render } from '@solidjs/web'
 import './lib/pasang.js'
+import { mulaiAnalitik } from './lib/analitik.js'
 import { muatBahasa } from './bahasa/muat.js'
 import { bukaLayar } from './lib/pembuka.js'
 import './styles.css'
 import './gerak.css'
 
+mulaiAnalitik()
 const tutupPembuka = bukaLayar()
 
 // Kamus harus siap sebelum modul aplikasi dijalankan, karena sebagian teksnya disusun saat modul dimuat.

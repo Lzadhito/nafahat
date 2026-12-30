@@ -5,6 +5,8 @@
 #   QF_CLIENT_ID, QF_CLIENT_SECRET   untuk fitur mufradat (Quran Foundation API)
 #   GOOGLE_CLIENT_ID       Client ID OAuth "Web application" untuk tombol Masuk dengan Google
 #   ISTIQAMAH_SUPABASE_URL, ISTIQAMAH_SUPABASE_ANON_KEY   untuk habit di Istiqamah (opsional)
+# Variabel repo (bukan rahasia; Settings > Secrets and variables > Actions > Variables):
+#   VITE_GA_MEASUREMENT_ID  ID pengukuran Google Analytics 4 (G-XXXXXXXXXX); kosong = statistik mati
 # Repo ini publik: log Actions terbaca siapa saja, jadi tidak ada rahasia yang dicetak.
 name: Pasang ke Cloudflare
 
@@ -68,6 +70,8 @@ jobs:
 
       - name: Build
         if: steps.cek.outputs.siap == '1'
+        env:
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
         run: pnpm build
 
       - name: Deploy Worker

@@ -97,6 +97,10 @@ Butuh akun Cloudflare (paket gratis, tanpa kartu kredit). Pemasangan berjalan ot
 4. Jalankan workflow. Ia menguji, membuat database D1 `nafahat-utama` bila belum ada, menjalankan migrasi, build, lalu deploy.
 5. Buka aplikasi lalu masuk dengan Google; akunnya dibuat otomatis.
 
+### Statistik pemakaian (Google Analytics 4, opsional)
+
+Isi **variabel** repo (bukan rahasia) `VITE_GA_MEASUREMENT_ID` dengan ID pengukuran GA4 (`G-XXXXXXXXXX`) di GitHub → Settings → Secrets and variables → Actions → Variables, lalu jalankan ulang workflow. ID dibaca saat build; tanpa ID tidak ada skrip yang dimuat. Yang dikirim hanya jalur layar, pasang aplikasi (`pwa_install`), dan buka dari layar utama (`pwa_open`); tanpa data pribadi. Mode dev dan perangkat dengan Do Not Track tidak mengirim apa pun. Untuk mengecualikan perangkatmu sendiri, buka sekali `https://nafahat.lzadhito.com/?analitik=mati` (`?analitik=hidup` menyalakannya lagi). Laporan: analytics.google.com → Reports → Realtime, Acquisition → *New vs returning* / *Retention*, dan Engagement → Events.
+
 Domain sendiri: `https://nafahat.lzadhito.com` (diatur di `routes` pada `wrangler.jsonc`). Sebelum deploy, `lzadhito.com` harus berstatus aktif di Cloudflare dan token API harus mencakup zona itu. Sesi masuk tersimpan per alamat, jadi setiap perangkat perlu masuk lagi di alamat baru. Untuk masuk dengan Google, tambahkan alamat ini ke *Authorized JavaScript origins*.
 
 Repo ini publik, jadi log Actions terbaca siapa saja: skrip pemasangan tidak pernah mencetak rahasia. `database_id` di `wrangler.jsonc` sengaja tetap `GANTI-…`; `scripts/siapkan-d1.mjs` mengisinya di salinan kerja CI berdasarkan nama database.
