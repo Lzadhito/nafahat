@@ -7,6 +7,7 @@
    "ar": "الصحيفة",
    "judul": "Piagam yang digantung di Ka’bah",
    "gambar": "kabah",
+   "benda": "gulungan",
    "adegan": [
     {
      "jenis": "k",
@@ -58,6 +59,7 @@
    "ar": "الشعب",
    "judul": "Tiga tahun kelaparan",
    "gambar": "celah",
+   "benda": "karung",
    "adegan": [
     {
      "jenis": "d",
@@ -114,7 +116,8 @@
    "nama": "Lima orang",
    "ar": "النقض",
    "judul": "Seorang mengajak seorang",
-   "gambar": "malam",
+   "gambar": "kotamalam",
+   "benda": "keranjang",
    "adegan": [
     {
      "jenis": "d",
@@ -269,7 +272,7 @@
    "nama": "Wafatnya Khadijah",
    "ar": "خديجة",
    "judul": "Kehilangan Khadijah",
-   "gambar": "malam",
+   "gambar": "kotamalam",
    "adegan": [
     {
      "jenis": "k",

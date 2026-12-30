@@ -66,6 +66,7 @@
    "ar": "الخروج",
    "judul": "Seribu, lalu tujuh ratus",
    "gambar": "yatsrib",
+   "benda": "zirah",
    "adegan": [
     {
      "jenis": "k",
@@ -130,6 +131,7 @@
    "ar": "الرماة",
    "judul": "“Jangan tinggalkan tempat kalian”",
    "gambar": "bukit",
+   "benda": "panah",
    "adegan": [
     {
      "jenis": "s",
@@ -191,6 +193,7 @@
    "ar": "الشدة",
    "judul": "Tujuh orang Anshar",
    "gambar": "gunung",
+   "benda": "perisai",
    "adegan": [
     {
      "jenis": "s",
@@ -337,6 +340,7 @@
    "ar": "حمزة",
    "judul": "Dua orang yang gugur",
    "gambar": "lembah",
+   "benda": "tombak",
    "adegan": [
     {
      "jenis": "s",

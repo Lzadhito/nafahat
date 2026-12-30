@@ -93,7 +93,7 @@ export default function Beranda() {
             <ul class="grid gap-4 sm:grid-cols-3">
               <For each={CONTOH}>{({ p, no }) => (
                 <li><a class="card h-full overflow-hidden bg-(--biru-muda)" href={`#/sirah/${p.id}`}>
-                  <div class="sirah-warna" innerHTML={pemandangan(p.id, no, p.daftar[no - 1].gambar)} />
+                  <div class="sirah-warna" innerHTML={pemandangan(p.id, no, p.daftar[no - 1].gambar, p.daftar[no - 1].benda)} />
                   <span class="p-4"><b class="text-lg">{p.judul}</b><span class="mt-1 block">{p.isi}</span></span>
                 </a></li>
               )}</For>

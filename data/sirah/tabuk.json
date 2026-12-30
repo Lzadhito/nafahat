@@ -6,7 +6,8 @@
    "nama": "Pasukan masa sulit",
    "ar": "جيش العسرة",
    "judul": "Musim panas dan panen kurma",
-   "gambar": "kebun",
+   "gambar": "kebunkurma",
+   "benda": "koin",
    "adegan": [
     {
      "jenis": "k",
@@ -195,7 +196,7 @@
    "nama": "Ka’b bin Malik",
    "ar": "كعب بن مالك",
    "judul": "“Besok saja aku bersiap”",
-   "gambar": "kebun",
+   "gambar": "kebunkurma",
    "adegan": [
     {
      "jenis": "s",
@@ -250,6 +251,7 @@
    "ar": "خمسون ليلة",
    "judul": "Bumi yang luas terasa sempit",
    "gambar": "pasar",
+   "benda": "gulungan",
    "adegan": [
     {
      "jenis": "s",

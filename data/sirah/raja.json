@@ -7,6 +7,7 @@
    "ar": "الخاتم",
    "judul": "Surat untuk para raja",
    "gambar": "surat",
+   "benda": "cincin",
    "adegan": [
     {
      "jenis": "k",
@@ -125,6 +126,7 @@
    "ar": "كسرى",
    "judul": "Raja yang sombong",
    "gambar": "istana",
+   "benda": "gulungan",
    "adegan": [
     {
      "jenis": "s",
@@ -174,6 +176,7 @@
    "ar": "المقوقس",
    "judul": "Bermacam jawaban",
    "gambar": "surat",
+   "benda": "peti",
    "adegan": [
     {
      "jenis": "k",

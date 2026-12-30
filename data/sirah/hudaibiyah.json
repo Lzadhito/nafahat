@@ -7,6 +7,7 @@
    "ar": "عمرة الحديبية",
    "judul": "Mimpi memasuki Masjidil Haram",
    "gambar": "padang",
+   "benda": "bejana",
    "adegan": [
     {
      "jenis": "q",
@@ -113,7 +114,7 @@
    "nama": "Bai’at di bawah pohon",
    "ar": "بيعة الرضوان",
    "judul": "Allah ridha kepada mereka",
-   "gambar": "kebun",
+   "gambar": "pohon",
    "adegan": [
     {
      "jenis": "d",
@@ -238,6 +239,7 @@
    "ar": "أبو جندل",
    "judul": "Ujian terberat hari itu",
    "gambar": "lembah",
+   "benda": "rantai",
    "adegan": [
     {
      "jenis": "s",

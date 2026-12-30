@@ -77,6 +77,7 @@
    "ar": "العير",
    "judul": "Kafilah dari Syam",
    "gambar": "pasar",
+   "benda": "karung",
    "adegan": [
     {
      "jenis": "k",
@@ -341,6 +342,7 @@
    "ar": "المبارزة",
    "judul": "Selendang yang terjatuh",
    "gambar": "medan",
+   "benda": "kain",
    "adegan": [
     {
      "jenis": "s",
@@ -491,6 +493,7 @@
    "ar": "القليب",
    "judul": "Dua pemuda dan sebuah sumur",
    "gambar": "sumur",
+   "benda": "pedangsarung",
    "adegan": [
     {
      "jenis": "s",
@@ -558,6 +561,7 @@
    "ar": "الأسرى",
    "judul": "Roti untuk tawanan",
    "gambar": "yatsrib",
+   "benda": "roti",
    "adegan": [
     {
      "jenis": "s",

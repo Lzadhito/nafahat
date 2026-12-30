@@ -7,6 +7,7 @@
    "ar": "هاشم",
    "judul": "Kakek yang menggali sumur",
    "gambar": "lembah",
+   "benda": "cangkul",
    "adegan": [
     {
      "jenis": "s",
@@ -275,6 +276,7 @@
    "ar": "اليتيم",
    "judul": "Tiga perpisahan",
    "gambar": "malam",
+   "benda": "tikar",
    "adegan": [
     {
      "jenis": "k",
@@ -337,6 +339,7 @@
    "ar": "الأمين",
    "judul": "Pemuda yang dipercaya",
    "gambar": "pasar",
+   "benda": "karung",
    "adegan": [
     {
      "jenis": "s",
@@ -405,6 +408,7 @@
    "ar": "الحجر",
    "judul": "Satu kain untuk semua",
    "gambar": "kabah",
+   "benda": "hajar",
    "adegan": [
     {
      "jenis": "k",

@@ -4,7 +4,7 @@
 // Kelas gerak dipasang pada <g> tersendiri karena transform CSS menimpa atribut transform.
 import { rakit } from './adegan.js'
 import { singgahan } from './perjalanan.js'
-import { awan, batu, benteng, g, gunung, kurma, P, rumah, T, tenda } from '../sirah/gambar.js'
+import { awan, batu, benteng, g, gunung, kurma, P, rumah, T, tenda } from '../gambar-dasar.js'
 
 const G = (kelas, isi, jeda = 0) => `<g class="${kelas}"${jeda ? ` style="--d:${jeda}s"` : ''}>${isi}</g>`
 const langit = (f, k = '') => `<rect class="${k}" width="400" height="190" fill="${f}"/>`

@@ -81,6 +81,9 @@
   @keyframes gambar-berdiri { from { opacity: 0; translate: 0 18px; } }
   .sirah-gambar .g-kurma { animation: g-kurma 4.5s ease-in-out infinite; }
   .sirah-gambar g:nth-of-type(even) > .g-kurma { animation-duration: 5.6s; animation-delay: -2s; }
+  .sirah-gambar .jauh .g-kurma { animation: none; } /* yang jauh diam, supaya HP tetap ringan */
+  .sirah-gambar .g-panji { transform-box: fill-box; transform-origin: 0 50%; animation: g-panji 2.8s ease-in-out infinite; }
+  @keyframes g-panji { 50% { transform: skewY(5deg) scaleX(.95); } }
   @keyframes g-kurma { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(2deg); } }
   .sirah-gambar .g-awan { animation: g-awan 14s ease-in-out infinite; }
   @keyframes g-awan { 50% { transform: translateX(34px); } }

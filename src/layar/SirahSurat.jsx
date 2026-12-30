@@ -122,7 +122,7 @@ export default function SirahSurat(props) {
       <Show when={mulai()}>
       <Show when={!ingat()} fallback={<div class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} lanjut={() => setIngat(null)} /></div></div>}>
       <div class="relative">
-        <div class="sirah-layar -mx-3 -mt-3" data-suasana={suasana()} style={{ '--z': bidik()[0], '--gx': bidik()[1] }} innerHTML={pemandangan(id, no, surat.gambar)} />
+        <div class="sirah-layar -mx-3 -mt-3" data-suasana={suasana()} style={{ '--z': bidik()[0], '--gx': bidik()[1] }} innerHTML={pemandangan(id, no, surat.gambar, surat.benda)} />
         <Show when={foto}><p class="sirah-keterangan">{foto.tempat} · {foto.oleh}{foto.tahun && `, ${foto.tahun}`}</p></Show>
       </div>
       <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" style={{ '--arah': arah() }} ref={(el) => { atas = el }}>

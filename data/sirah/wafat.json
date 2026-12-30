@@ -55,6 +55,7 @@
    "ar": "المرض",
    "judul": "Seorang hamba disuruh memilih",
    "gambar": "rumah",
+   "benda": "kantong",
    "adegan": [
     {
      "jenis": "s",
@@ -110,6 +111,7 @@
    "ar": "أبو بكر إماما",
    "judul": "“Apakah orang-orang sudah shalat?”",
    "gambar": "masjid",
+   "benda": "zirah",
    "adegan": [
     {
      "jenis": "s",

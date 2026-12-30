@@ -23,7 +23,7 @@ export default function KenalanSirah() {
     <Kenalan nama="sirah" hal={hal()} jumlah={3} pindah={setHal} lanjut={hal() < 2} lewati={hal() < 2 ? () => selesai() : null}>
       <Switch>
         <Match when={hal() === 0}>
-          <div class="overflow-hidden rounded-box" aria-hidden="true" innerHTML={pemandangan(AWAL.id, 1, AWAL.daftar[0].gambar)} />
+          <div class="overflow-hidden rounded-box" aria-hidden="true" innerHTML={pemandangan(AWAL.id, 1, AWAL.daftar[0].gambar, AWAL.daftar[0].benda)} />
           <h2 class="text-3xl text-primary">{t('Kenali Nabi ﷺ, satu kisah setiap kali')}</h2>
           <p class="text-lg">{t('Sirah adalah perjalanan hidup Nabi Muhammad ﷺ. Di sini kamu membacanya sebagai kisah-kisah pendek yang saling menyambung.')}</p>
           <p>{t('Urutannya mengikuti kitab {buku}. {n} dari {semua} perjalanan sudah bisa dibaca, berisi {kisah} kisah.', { buku: BUKU.judul, n: PERJALANAN.length, semua: BAGIAN.flatMap((b) => b.perjalanan).length, kisah: PERJALANAN.reduce((n, p) => n + p.daftar.length, 0) })}</p>
