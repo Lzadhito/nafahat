@@ -91,20 +91,29 @@ async function belajar({ p, tombol }) {
 try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
 
-  // Layar pembuka: hadisnya tampil, ketukan menutupnya, tampil lagi saat dimuat ulang, dan dilewati sesudah bahasa diganti.
+  // Layar pembuka: hadisnya tampil, ketukan melanjutkannya, tampil lagi saat dimuat ulang dan saat kembali, dan dilewati sesudah bahasa diganti.
   {
     const { ctx, p } = await perangkat('baru', { pembuka: true }), layar = p.locator('#pembuka')
     await p.goto(`${ALAMAT}/#/kata`)
     await layar.getByText('Rasulullah ﷺ bersabda:').waitFor()
-    await layar.click()
-    const tertutup = await layar.count() === 0
+    const ketuk = async () => { await layar.click(); await layar.waitFor({ state: 'detached', timeout: 4000 }) }
+    await ketuk()
     await p.reload()
     await layar.getByText('Rasulullah ﷺ bersabda:').waitFor()
-    await layar.click()
+    await ketuk()
+    // Ke latar belakang lalu kembali: sebentar tidak menampilkannya, dua menit menampilkannya.
+    const pergi = (ms) => p.evaluate((ms) => {
+      const kini = Date.now, lihat = (v) => { Object.defineProperty(document, 'visibilityState', { value: v, configurable: true }); document.dispatchEvent(new Event('visibilitychange')) }
+      lihat('hidden'); Date.now = () => kini() + ms; lihat('visible'); Date.now = kini
+      return !!document.getElementById('pembuka')
+    }, ms)
+    const kembali = [await pergi(5000), await pergi(120000)]
+    await ketuk()
+    const tertutup = kembali.join() === 'false,true'
     await p.evaluate(() => sessionStorage.setItem('nafahat-lewati-pembuka', '1')) // seperti gantiBahasa()
     await p.reload()
     await p.locator('.dock').waitFor()
-    catat(tertutup && await layar.count() === 0, 'layar pembuka: hadis tampil setiap dibuka, tertutup saat diketuk, dilewati sesudah ganti bahasa')
+    catat(tertutup && await layar.count() === 0, 'layar pembuka: hadis tampil setiap dibuka dan saat kembali, berlanjut saat diketuk, dilewati sesudah ganti bahasa')
     await ctx.close()
   }
 

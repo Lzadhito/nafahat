@@ -13,13 +13,13 @@
 .taburan { display: none; }
 .kata-terbang { position: fixed; z-index: 70; margin: 0; text-align: center; white-space: nowrap; pointer-events: none; }
 .sirah-jejak { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: #6b4735; opacity: .6; }
-.sirah-langit { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
+.sirah-langit { position: absolute; inset: 0; pointer-events: none; }
 .sirah-layar { position: relative; overflow: hidden; }
-.sirah-layar::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0; }
-[data-suasana="malam"].sirah-langit, .sirah-layar[data-suasana="malam"]::after { background: #b7c3da; }
-[data-suasana="fajar"].sirah-langit, .sirah-layar[data-suasana="fajar"]::after { background: linear-gradient(#f4c9b8, #fdf0dc); }
-[data-suasana="senja"].sirah-langit, .sirah-layar[data-suasana="senja"]::after { background: linear-gradient(#eaa878, #f8e0c0); }
-.sirah-layar[data-suasana]::after { opacity: .8; }
+.sirah-layar::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+[data-suasana="malam"].sirah-langit, .sirah-layar[data-suasana="malam"]::after { background: rgb(47 76 105 / .26); }
+[data-suasana="fajar"].sirah-langit, .sirah-layar[data-suasana="fajar"]::after { background: rgb(214 130 110 / .16); }
+[data-suasana="senja"].sirah-langit, .sirah-layar[data-suasana="senja"]::after { background: rgb(190 98 40 / .18); }
+.sirah-layar[data-suasana]::after { opacity: 1; }
 .urai-utuh { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -40,10 +40,8 @@
   :where(main.surat > * > :nth-child(3), .lembar > main > * > :nth-child(3)) { animation-delay: .12s; }
   :where(main.surat > * > :nth-child(4), .lembar > main > * > :nth-child(4)) { animation-delay: .18s; }
   :where(main.surat > * > :nth-child(n + 5), .lembar > main > * > :nth-child(n + 5)) { animation-delay: .24s; }
-  .progress { animation: bilah-isi .8s .2s cubic-bezier(.3, .7, .2, 1) backwards; }
   .progress::-webkit-progress-value { transition: inline-size .5s cubic-bezier(.3, 1.3, .5, 1); }
   .progress::-moz-progress-bar { transition: inline-size .5s cubic-bezier(.3, 1.3, .5, 1); }
-  @keyframes bilah-isi { from { clip-path: inset(0 100% 0 0 round 99px); } to { clip-path: inset(0 0 0 0 round 99px); } }
   @media (hover: hover) {
     :where(button.card, a.card) { transition: translate .18s, border-bottom-width .1s, box-shadow .18s; }
     :where(button.card, a.card):hover:not(:active, :disabled) { translate: 0 -3px; box-shadow: 0 2px 4px rgb(86 56 40 / .12), 0 8px 18px rgb(86 56 40 / .14); }
@@ -76,17 +74,11 @@
   dialog ol.grid-cols-7 > li:nth-child(6) { animation-delay: .45s; }
   dialog ol.grid-cols-7 > li:nth-child(7) { animation-delay: .51s; }
 
-  /* ---- Pemandangan sirah: berdiri satu per satu, lalu pohon, awan, kapal, bintang, dan apinya hidup ----
-     Memakai `translate`, bukan `transform`, supaya letaknya di atribut transform tetap berlaku. */
-  .sirah-gambar > :not(rect, .g-bintang) { animation: gambar-berdiri .7s cubic-bezier(.2, .9, .3, 1.1) backwards; }
-  .sirah-gambar > :nth-child(3) { animation-delay: .06s; }
-  .sirah-gambar > :nth-child(4) { animation-delay: .12s; }
-  .sirah-gambar > :nth-child(5) { animation-delay: .18s; }
-  .sirah-gambar > :nth-child(6) { animation-delay: .24s; }
-  .sirah-gambar > :nth-child(7) { animation-delay: .3s; }
-  .sirah-gambar > :nth-child(8) { animation-delay: .36s; }
-  .sirah-gambar > :nth-child(n + 9) { animation-delay: .42s; }
-  @keyframes gambar-berdiri { from { opacity: 0; translate: 0 26px; } }
+  /* ---- Pemandangan sirah: naik sebagai satu gambar, lalu pohon, awan, kapal, dan apinya hidup ----
+     Di HP, menganimasikan bagian-bagian SVG satu per satu, atau opacity dan translate di dalamnya, membuat seluruh
+     gambarnya dilukis ulang di setiap bingkai. Jadi hanya `transform` yang berulang, dan bintang serta ombak diam. */
+  .sirah-gambar { animation: gambar-berdiri .5s cubic-bezier(.2, .8, .3, 1) backwards; }
+  @keyframes gambar-berdiri { from { opacity: 0; translate: 0 18px; } }
   .sirah-gambar .g-kurma { animation: g-kurma 4.5s ease-in-out infinite; }
   .sirah-gambar g:nth-of-type(even) > .g-kurma { animation-duration: 5.6s; animation-delay: -2s; }
   @keyframes g-kurma { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(2deg); } }
@@ -94,12 +86,6 @@
   @keyframes g-awan { 50% { transform: translateX(34px); } }
   .sirah-gambar .g-kapal { animation: g-kapal 4s ease-in-out infinite; }
   @keyframes g-kapal { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: translateY(-2px) rotate(2.5deg); } }
-  .sirah-gambar .g-ombak { animation: g-ombak 3.6s ease-in-out infinite; }
-  @keyframes g-ombak { 50% { translate: 9px 0; } }
-  .sirah-gambar .g-bintang { animation: g-bintang 3s ease-in-out infinite; }
-  .sirah-gambar .g-bintang:nth-of-type(3n) { animation-duration: 4.2s; animation-delay: -1.3s; }
-  .sirah-gambar .g-bintang:nth-of-type(3n + 1) { animation-duration: 3.6s; animation-delay: -2.4s; }
-  @keyframes g-bintang { 50% { opacity: .25; } }
   .sirah-gambar .g-api { transform-box: fill-box; transform-origin: 50% 100%; animation: g-api .9s ease-in-out infinite; }
   @keyframes g-api { 0%, 100% { transform: scale(1); } 35% { transform: scale(.9, 1.12); } 70% { transform: scale(1.06, .9); } }
 
@@ -115,8 +101,8 @@
   .sirah-adegan > :nth-child(n + 4) { animation-delay: .27s; }
   .sirah-garis i { position: relative; overflow: hidden; }
   .sirah-garis i.ya { background: var(--tepi); }
-  .sirah-garis i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-error); scale: 0 1; transform-origin: left; transition: scale .4s ease-out; }
-  .sirah-garis i.ya::after { scale: 1; }
+  .sirah-garis i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-error); transform: scaleX(0); transform-origin: left; transition: transform .25s ease-out; will-change: transform; }
+  .sirah-garis i.ya::after { transform: none; }
   [data-hasil-tebakan], [data-ingat] .rounded-box { animation: letup .4s backwards; }
   /* Riak tinta sesudah segel dicapkan. */
   [data-tersegel] .cap { position: relative; }
@@ -127,10 +113,9 @@
   [data-tamat-sirah] ol > li .sirah-segel { animation: sirah-cap .5s calc(.3s + var(--i, 0) * .12s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
 
   /* Kamera dan cahaya gambar kisah berpindah halus dari satu adegan ke berikutnya. */
-  .sirah-layar > svg { transform: scale(var(--z, 1)) translateX(var(--gx, 0%)); transform-origin: 50% 80%; transition: transform 1.6s cubic-bezier(.4, 0, .2, 1); }
+  .sirah-layar > svg { transform: scale(var(--z, 1)) translateX(var(--gx, 0%)); transform-origin: 50% 80%; transition: transform .9s cubic-bezier(.4, 0, .2, 1); will-change: transform; }
   .sirah-layar::after { transition: opacity .9s; }
-  .sirah-langit { transition: background-color 1s; }
-  .sirah-jejak > ellipse { animation: muncul .4s calc(min(var(--i, 0), 40) * .03s) backwards; }
+  .sirah-jejak { transition: opacity .5s; }
 
   /* ---- Susunan kata: bagiannya berpisah dari tengah, lalu kata utuhnya terbentuk lagi ---- */
   .urai-utuh { display: block; animation: urai-utuh .8s 1.5s cubic-bezier(.3, 1.4, .5, 1) backwards; }

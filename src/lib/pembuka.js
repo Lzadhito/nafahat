@@ -1,7 +1,9 @@
 // Layar pembuka (markup di index.html): hadis tentang nafahat, lalu kata نفحات terbang dan menjadi ikon aplikasi.
-// Aplikasi dimuat di belakangnya. Ketukan atau tombol apa pun langsung menutupnya.
+// Aplikasi dimuat di belakangnya. Ketukan atau tombol apa pun melewati waktu membaca, tetapi animasinya tetap diputar;
+// ketukan kedua langsung menutupnya. Tampil lagi saat orang kembali ke aplikasi yang lama berada di latar belakang.
 const BACA = 10000 // lama hadis tampil sejak benar-benar terlihat: cukup untuk membaca Arab dan artinya
 const MAKS = 8000 // jaringan lambat: sesudah ini aplikasi tampil dengan tanda memuatnya sendiri
+const PERGI = 60000 // kembali sesudah selama ini di latar belakang dihitung sebagai membuka aplikasi lagi
 /** Letak tulisan نفحات di dalam public/ikon.svg: titik tengah dan lebarnya, sebagai bagian dari sisi ikon. */
 const TULISAN = { x: 0.5, y: 0.5, lebar: 0.859 }
 
@@ -14,20 +16,46 @@ const tidur = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
 
 /** Mulai layar pembuka. Mengembalikan fungsi yang dipanggil saat aplikasi siap ditampilkan. */
 export function bukaLayar() {
-  const akar = document.documentElement, layar = document.getElementById('pembuka')
-  if (!layar || !('pembuka' in akar.dataset)) { layar?.remove(); return () => {} }
-  const hadis = layar.querySelector('.pembuka-hadis'), kata = document.getElementById('pembuka-kata'), ikon = document.getElementById('pembuka-ikon')
-  const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const akar = document.documentElement, asli = document.getElementById('pembuka')
+  if (!asli) return () => {}
+  const salinan = asli.cloneNode(true)
   let siap
   const aplikasiSiap = new Promise((r) => { siap = r })
+  if ('pembuka' in akar.dataset) putar(asli, aplikasiSiap)
+  else asli.remove()
+
+  let sejak = null
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { sejak = Date.now(); return }
+    const lama = sejak === null ? 0 : Date.now() - sejak
+    sejak = null
+    // Dialog yang terbuka menutupi layar pembuka dan menahan ketukannya, jadi jangan ditumpuk.
+    if (lama < PERGI || document.getElementById('pembuka') || document.querySelector('dialog[open]')) return
+    const layar = salinan.cloneNode(true)
+    document.body.prepend(layar)
+    akar.dataset.pembuka = ''
+    putar(layar, aplikasiSiap)
+  })
+  return siap
+}
+
+/** Putar layar pembuka sekali: baca hadis, kata menjadi ikon, lalu tutup. */
+function putar(layar, aplikasiSiap) {
+  const akar = document.documentElement
+  const hadis = layar.querySelector('.pembuka-hadis'), kata = layar.querySelector('#pembuka-kata'), ikon = layar.querySelector('#pembuka-ikon')
+  const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let lanjut
+  const diketuk = new Promise((r) => { lanjut = r })
+  let bergerak = false
 
   const tutup = () => {
-    removeEventListener('keydown', tutup)
+    removeEventListener('keydown', ketuk)
     delete akar.dataset.pembuka
     layar.remove()
   }
-  layar.addEventListener('click', tutup)
-  addEventListener('keydown', tutup)
+  const ketuk = () => (bergerak ? tutup() : lanjut())
+  layar.addEventListener('click', ketuk)
+  addEventListener('keydown', ketuk)
 
   const gerak = (el, bingkai, o) => el.animate(bingkai, { fill: 'both', easing: 'ease-in-out', ...o }).finished
   const jadiIkon = () => {
@@ -56,13 +84,12 @@ export function bukaLayar() {
   }
 
   ;(async () => {
-    await Promise.all([terlihat().then(() => tidur(BACA)), Promise.race([aplikasiSiap, tidur(MAKS)])])
-    if (!layar.isConnected) return
+    await Promise.race([diketuk, Promise.all([terlihat().then(() => tidur(BACA)), Promise.race([aplikasiSiap, tidur(MAKS)])])])
+    bergerak = true
     await jadiIkon()
     await tidur(450)
     if (!layar.isConnected) return
     await gerak(layar, { opacity: [1, 0] }, { duration: tenang ? 0 : 300 })
-    tutup()
+    if (layar.isConnected) tutup()
   })()
-  return siap
 }
