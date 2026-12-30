@@ -2,6 +2,7 @@
 // Menambah juz: tulis data/tafsir/juz<n>.json, lalu daftarkan di juz.js.
 import { getJuzMeta } from 'quran-meta/hafs'
 import ISI from './juz.js'
+import { pecah } from '../sirah/ayat.js'
 import { acakBerbenih, kocok } from '../mufradat/pelajaran.js'
 
 export const MAKS_ULANG = 3 // soal lama sekali duduk [Asumsi]
@@ -26,8 +27,15 @@ export function juzBerikut(buka) {
   return belum(j) ? j : JUZ.find(belum) ?? null
 }
 
-/** Pilihan jawaban sebagai { s, a, potong }. */
-export const urai = (x) => { const o = typeof x === 'string' ? { ayat: x } : x, [s, a] = o.ayat.split(':').map(Number); return { s, a, potong: o.potong } }
+/** Pilihan jawaban sebagai { s, a, potong, kata }. `potong` = bagian terjemahan yang ditampilkan, `kata` = [awal, akhir] kata Arabnya. */
+export const urai = (x) => { const o = typeof x === 'string' ? { ayat: x } : x, [s, a] = o.ayat.split(':').map(Number); return { s, a, potong: o.potong, kata: o.kata } }
+
+/** Teks satu pilihan dari ayatnya ([Arab, terjemahan]): { ar, arti }. Ayat panjang hanya bagiannya, dengan … di sisi yang dipotong. */
+export function teksPilihan(p, [ar, arti]) {
+  if (!p.potong) return { ar, arti }
+  const kata = pecah(ar), [dari, sampai] = p.kata, awal = dari > 1 ? '… ' : '', akhir = sampai < kata.length ? ' …' : ''
+  return { ar: awal + kata.slice(dari - 1, sampai).join(' ') + akhir, arti: awal + p.potong + akhir }
+}
 
 /** Soal satu singgahan dengan pilihan teracak menurut benih. `jawab` pilihan = nomor aslinya di data. */
 export const soalSinggahan = (s, benih = '') => ({

@@ -371,9 +371,12 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .tilawah-amplop.buka > .segel { opacity: 0; scale: 1.4; }
 .tilawah-amplop.buka > .isi { transform: translateY(-46px); }
 .tilawah-surat { background: var(--color-base-200); border-radius: 6px; padding: 1.5rem 1.25rem; box-shadow: 0 2px 12px rgb(86 56 40 / .19); }
-.tilawah-tafsir > summary { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; cursor: pointer; font-weight: 800; color: var(--color-primary); }
-.tilawah-tafsir > summary::after { content: "+"; font-size: 1.4rem; }
-.tilawah-tafsir[open] > summary::after { content: "−"; }
+/* Tafsir pendamping: tombol kecil bertepi dengan panah, bidang sentuhnya tetap 44 px. */
+.tafsir-lipat > summary { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; width: fit-content; margin-inline: auto; cursor: pointer; list-style: none; }
+.tafsir-lipat > summary::-webkit-details-marker { display: none; }
+.tafsir-lipat > summary > span { display: inline-flex; align-items: center; gap: .5rem; padding: .15rem .7rem; font-size: .75rem; color: color-mix(in srgb, currentColor 80%, transparent); background: var(--color-base-200); border: 1px solid var(--tepi); border-bottom-width: 2px; border-radius: 999px; }
+.tafsir-lipat > summary > span::after { content: ""; flex: none; width: .4rem; height: .4rem; margin-top: -.2rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.tafsir-lipat[open] > summary > span::after { rotate: 225deg; margin-top: .2rem; }
 /*
  * Gambar tafsir (src/lib/tilawah/gambar.js): data-t = halaman bacaan yang sedang dibuka.
  * m<n> tampil sejak halaman n, h<n> hilang sejak halaman n. Hanya opacity dan transform yang bergerak.

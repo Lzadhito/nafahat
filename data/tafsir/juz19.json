@@ -6,7 +6,7 @@
       "nama": "Sebelum matamu berkedip", "ayat": "27:39-40",
       "gambar": "pagi>1:fajar | 0:istana@110 ; 1:takhta@300 ; 1:cahaya@300,1,120",
       "inti": {"kutip": "… Sebuah karamah dan keajaiban yang membuat beliau berdecak kagum.", "hlm": 285},
-      "soal": {"kutip": "… \"Memindahkan singgasana Ratu Balqis sebelum matamu berkedip.\"", "hlm": 284, "pilihan": [{"ayat": "27:40", "potong": "Seorang yang mempunyai ilmu dari Kitab berkata, \"Aku akan membawa singgasana itu kepadamu sebelum matamu berkedip."}, "27:39", "27:38"], "benar": 0},
+      "soal": {"kutip": "… \"Memindahkan singgasana Ratu Balqis sebelum matamu berkedip.\"", "hlm": 284, "pilihan": [{"ayat": "27:40", "potong": "Seorang yang mempunyai ilmu dari Kitab berkata, \"Aku akan membawa singgasana itu kepadamu sebelum matamu berkedip.", "kata": [1, 14]}, "27:39", "27:38"], "benar": 0},
       "bacaan": [
         ["27:39", "27:40", {"kutip": "… \"Aku sanggup lebih cepat dari itu!\" seru Aṣif, sekretaris Nabi Sulaiman, \"Memindahkan singgasana Ratu Balqis sebelum matamu berkedip.\" Maka benar saja, singgasana itu dalam sekejap mata langsung berada di hadapan Sang Nabi dan para pemuka kerajaan di istana beliau.", "hlm": 284}]
       ],
@@ -28,7 +28,7 @@
       "nama": "Serupa inikah singgasanamu", "ayat": "27:41-44",
       "gambar": "fajar>3:siang | 0:istana@130 ; 1:takhta@300 ; 2:sungai@200 ; 3:cahaya@200,1,90",
       "inti": {"kutip": "… Ratu Balqis pun memeluk Islam beserta kaumnya.", "hlm": 286},
-      "soal": {"kutip": "\"Sesungguhnya ia adalah istana licin terbuat dari kaca\".", "hlm": 286, "pilihan": [{"ayat": "27:44", "potong": "Dikatakan kepadanya (Balqis), \"Masuklah ke dalam istana.\" Maka ketika dia (Balqis) melihat (lantai istana) itu, dikiranya kolam air yang besar, dan disingkapkannya (penutup) kedua betisnya,"}, {"ayat": "27:42", "potong": "Maka ketika dia (Balqis) datang, ditanyakanlah (kepadanya), \"Serupa inikah singgasanamu?\" Dia (Balqis) menjawab, \"Seakan-akan itulah dia."}, "27:43"], "benar": 0},
+      "soal": {"kutip": "\"Sesungguhnya ia adalah istana licin terbuat dari kaca\".", "hlm": 286, "pilihan": [{"ayat": "27:44", "potong": "Dikatakan kepadanya (Balqis), \"Masuklah ke dalam istana.\" Maka ketika dia (Balqis) melihat (lantai istana) itu, dikiranya kolam air yang besar, dan disingkapkannya (penutup) kedua betisnya,", "kata": [1, 11]}, {"ayat": "27:42", "potong": "Maka ketika dia (Balqis) datang, ditanyakanlah (kepadanya), \"Serupa inikah singgasanamu?\" Dia (Balqis) menjawab, \"Seakan-akan itulah dia.", "kata": [1, 8]}, "27:43"], "benar": 0},
       "bacaan": [
         ["27:41", "27:42", {"kutip": "Tetapi singgasana itu telah diperintahkan untuk dimodifikasi sehingga Nabi Sulaiman bisa menguji kecerdasan Ratu Balqis. Dia berkata: \"Rubahlah baginya singgasananya; maka kita akan melihat apakah dia mengenal ataukah dia termasuk orang-orang yang tidak mengenal(nya)\". (QS An-Naml: 41) Terbukti, ia meski bisa menebak, tapi tidak dengan yakin.", "hlm": 286}],
         ["27:44", {"kutip": "… Selanjutnya Nabi Sulaiman kembali mengujinya dengan menyuruhnya mendekat ke altar. Ratu Balqis yang melihat antara dirinya dengan altar ada air, spontan menarik sedikit gaun bawahannya hingga betisnya tersingkap supaya tak basah. Barulah setelah melihat momen itu, Nabi Sulaiman menjelaskan bahwa itu bukanlah air. \"Sesungguhnya ia adalah istana licin terbuat dari kaca\".(QS An-Naml: 44) Ia hanyalah lantai yang tersusun dari kristal kaca bening.", "hlm": 286}],

@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { pecah } from '../../src/lib/sirah/ayat.js'
 import { gambarTafsir } from '../../src/lib/tilawah/gambar.js'
 import { idSah, jumlahAyat } from '../../src/lib/tilawah/isi.js'
-import { jatuhTempoTafsir, JUZ, juz, juzBerikut, jumlahSegel, soalSinggahan, surahSinggahan, urai } from '../../src/lib/tilawah/perjalanan.js'
+import { jatuhTempoTafsir, JUZ, juz, juzBerikut, jumlahSegel, soalSinggahan, surahSinggahan, teksPilihan, urai } from '../../src/lib/tilawah/perjalanan.js'
 
 const SINGGAHAN = JUZ.flatMap((j) => j.daftar)
 const SURAH = new Map([...new Set(SINGGAHAN.flatMap(surahSinggahan))].map((s) => [s, JSON.parse(readFileSync(`public/tilawah/${s}.json`, 'utf8'))]))
@@ -25,6 +26,17 @@ describe('Isi perjalanan tafsir', () => {
       expect(new Set(id).size, s.id).toBe(3)
       expect(s.bacaan.flat(), s.id).toContain(id[s.soal.benar])
       for (const x of p) { const arti = SURAH.get(x.s).ayat[x.a - 1][1]; expect(arti, s.id).toBeTruthy(); if (x.potong) expect(arti).toContain(x.potong) }
+    }
+  })
+  it('tiap pilihan tampil dengan teks Arab dan terjemahan; potongannya bertanda di sisi yang dipotong', () => {
+    for (const s of SINGGAHAN) for (const x of s.soal.pilihan.map(urai)) {
+      const ayat = SURAH.get(x.s).ayat[x.a - 1], n = pecah(ayat[0]).length, { ar, arti } = teksPilihan(x, ayat), id = `${s.id} ${x.s}:${x.a}`
+      expect(arti, id).toBeTruthy()
+      if (!x.potong) { expect(ar, id).toBe(ayat[0]); continue }
+      const [dari, sampai] = x.kata
+      expect(dari >= 1 && dari <= sampai && sampai <= n && sampai - dari + 1 < n, id).toBe(true)
+      expect(pecah(ar), id).toHaveLength(sampai - dari + 1)
+      for (const teks of [ar, arti]) expect([teks.startsWith('…'), teks.endsWith('…')], id).toEqual([dari > 1, sampai < n])
     }
   })
   it('ayat bacaan ada di mushaf dan di juznya; tiap halaman berisi', () => {

@@ -4,6 +4,7 @@ import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
 import { Arab } from '../komponen/AyatKata.jsx'
 import KutipanTafsir from '../komponen/KutipanTafsir.jsx'
+import TafsirLipat from '../komponen/TafsirLipat.jsx'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { ayatSurat, dipilih, idSurat, jalurPilihan, rentang } from '../lib/tilawah/isi.js'
 import { bukaSurat, muatSurah, muatTilawah } from '../lib/tilawah/toko.js'
@@ -37,7 +38,7 @@ export default function TilawahSurat(props) {
             <p class="leading-loose"><Arab class="text-3xl leading-loose">{v.ar}</Arab></p>
             <p class="mt-2">{v.arti}</p>
             <p class="mt-1 text-sm opacity-80">{namaSurah(v.s)} {v.n}<Show when={!dipilih(p, v.s, v.n)}> · <b>{t('ikut digabungkan')}</b></Show></p>
-            <details class="tilawah-tafsir text-start"><summary>{t('Tafsir ayat {n}', { n: v.n })}</summary><p class="whitespace-pre-line rounded-box bg-base-200 p-4">{v.tafsir}</p></details>
+            <TafsirLipat n={v.n} isi={v.tafsir} />
           </section>
         )}</For>
         <p class="text-sm opacity-80">{t('Terjemahan: Kementerian Agama RI. Tafsir tiap ayat: Al-Mukhtashar fi Tafsir V1.0.0. Keduanya dari QuranEnc.com.')}</p>

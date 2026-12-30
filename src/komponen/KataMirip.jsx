@@ -20,8 +20,8 @@ export default function KataMirip(props) {
                 </div>
               )}</For>
             </div>
-            <details class="mt-3 text-start text-sm">
-              <summary class="cursor-pointer font-bold">{t('Baca tafsir lengkapnya')}</summary>
+            <details class="tafsir-lipat mt-1 text-start text-xs">
+              <summary><span>{t('Baca tafsir lengkapnya')}</span></summary>
               <For each={p}>{(k) => <p class="mt-2"><b>QS. {namaSurah(k.surah)}: {k.a}.</b> {k.tafsir}</p>}</For>
             </details>
           </div>

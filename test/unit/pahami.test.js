@@ -22,6 +22,13 @@ describe('Pahami Surah', () => {
     expect(s.map((x) => x.jenis)).toEqual(['P1', 'P2', 'P1', 'P2', 'P1', 'P2'])
     for (const x of s.filter((y) => y.jenis === 'P2')) expect(x.pilihan).toContain(x.benar)
   })
+  it('soal tentang ayat menampilkan ayatnya: pilihan Arab berterjemahan, "menurut ayat n" membawa teks ayat n', () => {
+    for (const x of PAHAMI.flatMap((s) => susunPahami(s, 'x')).filter((y) => y.jenis === 'P2')) {
+      if (x.arab) for (const p of x.pilihan) expect(x.artiPilihan[p], x.id).toBeTruthy()
+      const n = x.judul.match(/^Menurut ayat (\d+)/)?.[1]
+      if (n) { expect(x.ayat?.a, x.id).toBe(Number(n)); expect(x.ayat.ar && x.ayat.arti).toBeTruthy() }
+    }
+  })
   it('soal jatuh tempo disisipkan: terlama lewat dulu, paling banyak tiga, id asing dilewati', () => {
     const p = { '78-1': { t: 1, j: '2027-01-03' }, '78-2': { t: 1, j: '2027-01-01' }, '78-3': { t: 2, j: '2027-01-02' }, '79-1': { t: 1, j: '2026-12-31' }, '79-2': { t: 1, j: '2027-01-02' }, hilang: { t: 1, j: '2020-01-01' } }
     expect(pahamiJatuhTempo(p, '2026-12-30')).toEqual([])
