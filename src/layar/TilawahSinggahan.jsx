@@ -7,8 +7,9 @@ import KartuKata from '../komponen/KartuKata.jsx'
 import KutipanTafsir from '../komponen/KutipanTafsir.jsx'
 import SoalTafsir from '../komponen/SoalTafsir.jsx'
 import TafsirLipat from '../komponen/TafsirLipat.jsx'
+import SuratBelajar from '../komponen/SuratBelajar.jsx'
 import { bunyikan } from '../lib/bunyi.js'
-import { namaSurah } from '../lib/mufradat/jalur.js'
+import { namaSurah, namaSurahArab } from '../lib/mufradat/jalur.js'
 import { kataAyat, tanpaWaqaf } from '../lib/sirah/ayat.js'
 import { juz, soalSinggahan, surahSinggahan, urai } from '../lib/tilawah/perjalanan.js'
 import { dibuka, juzTerbuka, muatSurahBanyak, muatTilawah, segelSinggahan, simpanTebakan, tebakan } from '../lib/tilawah/toko.js'
@@ -32,7 +33,8 @@ export default function TilawahSinggahan(props) {
   const x = props.x, peta = `/tilawah/juz/${x.juz}`, soal = soalSinggahan(x)
   const [surah, setSurah] = createSignal(null)
   const [gagal, setGagal] = createSignal(false)
-  const [lama, setLama] = createSignal(false)
+  const [lama, setLama] = createSignal(null) // null selagi belum diketahui
+  const [mulai, setMulai] = createSignal(false) // surat dan doa sebelum singgahan baru sudah dilewati
   const [hal, setHal] = createSignal(0)
   const [segel, setSegel] = createSignal(false)
   const [kata, setKata] = createSignal(null)
@@ -40,7 +42,7 @@ export default function TilawahSinggahan(props) {
   const muat = () => { setGagal(false); muatSurahBanyak(surahSinggahan(x)).then(setSurah, () => setGagal(true)) }
   onSettled(() => {
     const server = muatTilawah()
-    const buka = () => { if (!juzTerbuka(x.juz, x.no)) return pergi(peta); setLama(dibuka().includes(x.id)); muat() }
+    const buka = () => { if (!juzTerbuka(x.juz, x.no)) return pergi(peta); const dibaca = dibuka().includes(x.id); setLama(dibaca); setMulai(dibaca); muat() }
     // Tautan langsung di perangkat baru: tunggu server sebelum menilai terkunci.
     queueMicrotask(() => (juzTerbuka(x.juz, x.no) ? buka() : server.then(() => queueMicrotask(buka))))
   })
@@ -60,7 +62,11 @@ export default function TilawahSinggahan(props) {
     atas?.scrollIntoView({ block: 'start' })
   }
   return (
-    <Show when={surah()} fallback={<Muat gagal={gagal()} ulang={muat} />}>{(d) => (
+    <>
+    <Show when={lama() === false}>
+      <SuratBelajar judul={x.nama} ket={t('Juz {no} · singgahan {n} dari {jumlah}', { no: x.juz, n: x.no, jumlah: juz(x.juz).daftar.length })} segel={namaSurahArab(Number(x.ayat.split(':')[0]))} mulai={() => setMulai(true)} kembali={() => pergi('/tilawah')} />
+    </Show>
+    <Show when={mulai() && surah()} fallback={<Muat gagal={gagal()} ulang={muat} />}>{(d) => (
       <article class="scroll-mt-20 space-y-4 px-1" ref={(el) => { atas = el }}>
         <div class="tafsir-kepala">
           <GambarTafsir id={x.id} tahap={segel() ? x.bacaan.length : hal() + 1 - awal()} />
@@ -98,5 +104,6 @@ export default function TilawahSinggahan(props) {
         <Show when={kata()} keyed>{(k) => <KartuKata kata={k} tutup={() => setKata(null)} />}</Show>
       </article>
     )}</Show>
+    </>
   )
 }

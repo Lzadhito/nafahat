@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Surat dan doa sebelum belajar
-Aplikasi SHALL menampilkan surat bersegel berisi judul pelajaran, lalu doa Thaha: 114, sebelum kisah Sirah yang baru dan sebelum setiap pelajaran Bahasa Arab.
+Aplikasi SHALL menampilkan surat bersegel berisi judul pelajaran, lalu doa Thaha: 114, sebelum kisah Sirah yang baru, sebelum singgahan Tafsir yang baru, dan sebelum setiap pelajaran Bahasa Arab.
 
 #### Scenario: Mulai belajar
 - **WHEN** orang mengetuk tombol belajar, membuka suratnya, lalu mengetuk "Mulai belajar"
@@ -14,7 +14,7 @@ Aplikasi SHALL menampilkan surat bersegel berisi judul pelajaran, lalu doa Thaha
 - **THEN** tab asalnya tampil dan tidak ada progres yang tercatat
 
 #### Scenario: Bukan pelajaran baru
-- **WHEN** orang membaca ulang kisah, kembali dari Tafsir, atau ikut tes penempatan
+- **WHEN** orang membaca ulang kisah atau singgahan, kembali dari Tafsir, atau ikut tes penempatan
 - **THEN** surat MUST NOT tampil
 
 ### Requirement: Doa tidak dikhususkan
