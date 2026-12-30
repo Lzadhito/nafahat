@@ -61,7 +61,7 @@
     },
     {
       "nama": "Kulit mereka menjadi saksi", "ayat": "41:19-23",
-      "gambar": "senja>2:malam | 0:tembok@200 ; 1:lembaran@200,1,100 ; 2:gerbang@200",
+      "gambar": "senja>2:malam | -2:tembok@290 ; 1:lembaran@116 ; 2:gerbang@290",
       "inti": {"kutip": "… Mereka lantas berteriak kepada penjaga-penjaga neraka Jahanam …", "hlm": 350},
       "soal": {"kutip": "… pendengaran, penglihatan dan kulit mereka menjadi saksi …", "hlm": 350, "pilihan": ["41:20", "40:49", {"ayat": "40:5", "potong": "Sebelum mereka, kaum Nuh dan golongan-golongan yang bersekutu setelah mereka telah mendustakan (rasul) dan setiap umat telah merencanakan (tipu daya) terhadap rasul mereka untuk menawannya", "kata": [1, 12]}], "benar": 0},
       "bacaan": [

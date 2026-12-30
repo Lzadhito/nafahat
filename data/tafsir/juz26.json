@@ -59,7 +59,7 @@
     },
     {
       "nama": "Surah akhlak", "ayat": "49:1-13",
-      "gambar": "siang>3:senja | 0:desa@200 ; 1:pintubuka@320 ; 2:timbangan@90 ; 3:pohon@70",
+      "gambar": "siang>3:senja | 0:desa@200 ; 1:pintubuka@320 ; 2-3:timbangan@90 ; 3:pohon@70",
       "inti": {"kutip": "… di sinilah pentingnya agar kemenangan terus terjaga dengan menjaga akhlak …", "hlm": 365},
       "soal": {"kutip": "… kemenangan itu akan ternodai jika umat Islam mengabaikan akhlak …", "hlm": 365, "pilihan": [{"ayat": "49:2", "potong": "Wahai orang-orang yang beriman! Janganlah kamu meninggikan suaramu melebihi suara Nabi, dan janganlah kamu berkata kepadanya dengan suara keras sebagaimana kerasnya (suara) sebagian kamu terhadap yang lain,", "kata": [1, 16]}, {"ayat": "49:13", "potong": "Wahai manusia! Sungguh, Kami telah menciptakan kamu dari seorang laki-laki dan seorang perempuan, kemudian Kami jadikan kamu berbangsa-bangsa dan bersuku-suku agar kamu saling mengenal.", "kata": [1, 11]}, "48:1"], "benar": 0},
       "bacaan": [
@@ -82,7 +82,7 @@
     },
     {
       "nama": "Rezeki yang tidak disangka-sangka", "ayat": "51:22-30",
-      "gambar": "senja>2:malam | 0:kemah@120 ; 0:pohon@320 ; 1:hidangan@220 ; 2:pelita@190",
+      "gambar": "senja>2:malam | 0:kemah@74 ; 0:pohon@348 ; 1:hidangan@246 ; 2:pelita@158",
       "inti": {"kutip": "… karena akan mendapat rezeki yang tidak disangka-sangka yaitu seorang anak.", "hlm": 368},
       "soal": {"kutip": "… ada kisah para malaikat yang datang bertamu ke rumah Nabi Ibrahim …", "hlm": 368, "pilihan": ["51:28", "51:22", "50:11"], "benar": 0},
       "bacaan": [

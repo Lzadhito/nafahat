@@ -73,7 +73,7 @@
     },
     {
       "nama": "Tauhid yang pertama dan terakhir", "ayat": "7:59-85",
-      "gambar": "siang>3:malam | 0:desa@200 ; 1:kapal@90,0.8 ; 2:timbangan@200,0.9 ; 3:bulan@90 ; 3:bintang@200,1,40",
+      "gambar": "siang>3:malam | 0:laut@200 ; 0:desa@220 ; 1:kapal@70,0.8 ; 2:timbangan@200,0.9 ; 3:bulan@90 ; 3:bintang@200,1,40",
       "inti": {"kutip": "… namun tetap yang utama adalah tauhid.", "hlm": 134},
       "soal": {"kutip": "… Nabi Syu’aib mendakwahkan kepada kaumnya agar tidak curang dalam timbangan.", "hlm": 134, "pilihan": ["7:65", "7:80", {"ayat": "7:85", "potong": "Dan kepada penduduk Madyan, Kami (utus) Syu'aib, saudara mereka sendiri. Dia berkata, \"Wahai kaumku! Sembahlah Allah. Tidak ada tuhan (sembahan) bagimu selain Dia.", "kata": [1, 13]}], "benar": 2},
       "bacaan": [

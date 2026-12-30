@@ -40,7 +40,7 @@
     },
     {
       "nama": "Hukuman Berpaling Dari Allah", "ayat": "34:15-17",
-      "gambar": "pagi>2:badai>3:siang | 0:buahpohon@90 ; 0:buahpohon@310 ; 0:sungai@200 ; 2:hujan@200 ; 3:kering@90 ; 3:semak@320",
+      "gambar": "pagi>2:badai>3:siang | -3:buahpohon@90 ; -3:buahpohon@310 ; 0:sungai@200 ; 2:hujan@200 ; 3:kering@90 ; 3:semak@320",
       "inti": {"kutip": "Demikianlah Allah memberi balasan kepada mereka karena kekafiran mereka.", "hlm": 323},
       "soal": {"kutip": "Di sana terhampar dua buah kebun di sebelah kanan dan di sebelah kiri negeri Saba'.", "hlm": 323, "pilihan": [{"ayat": "34:15", "potong": "Sungguh, bagi kaum Saba` ada tanda (kebesaran Tuhan) di tempat kediaman mereka yaitu dua buah kebun di sebelah kanan dan di sebeleh kiri, (kepada mereka dikatakan), \"Makanlah olehmu dari rezeki yang (dianugerahkan) Tuhanmu dan bersyukurlah kepada-Nya.", "kata": [1, 16]}, {"ayat": "34:13", "potong": "Mereka (para jin itu) bekerja untuk Sulaiman sesuai dengan apa yang dikehendakinya, di antaranya (membuat) gedung-gedung yang tinggi, patung-patung, piring-piring yang (besarnya) seperti kolam dan periuk-periuk yang tetap (berada di atas tungku).", "kata": [1, 11]}, {"ayat": "34:18", "potong": "Dan Kami jadikan antara mereka (penduduk Saba`) dan negeri-negeri yang Kami berkahi (Syam), beberapa negeri yang berdekatan dan Kami tetapkan antara negeri-negeri itu (jarak-jarak) perjalanan.", "kata": [1, 12]}], "benar": 0},
       "bacaan": [
@@ -64,7 +64,7 @@
     },
     {
       "nama": "Rahmat Allah", "ayat": "35:1-15",
-      "gambar": "siang>2:badai>3:pagi | 0:gunung@320 ; 0:kering@90 ; 1:awan@200 ; 1:angin@90 ; 2:hujan@200 ; 3:buahpohon@90 ; 3:tunas@200",
+      "gambar": "siang>2:badai>3:pagi | 0:gunung@320 ; -3:kering@90 ; 1:awan@200 ; 1:angin@90 ; 2:hujan@200 ; 3:buahpohon@90 ; 3:tunas@200",
       "inti": {"kutip": "Semua sebagai bukti bahwa manusia amatlah fakir di hadapan Allah.", "hlm": 326},
       "soal": {"kutip": "Malaikat Jibril itu 600 sayap, berarti 300 pasang.", "hlm": 325, "pilihan": [{"ayat": "35:1", "potong": "Segala puji bagi Allah Pencipta langit dan bumi, yang menjadikan malaikat sebagai utusan-utusan (untuk mengurus berbagai macam urusan) yang mempunyai sayap, masing-masing (ada yang) dua, tiga dan empat.", "kata": [1, 13]}, "35:3", "35:9"], "benar": 0},
       "bacaan": [

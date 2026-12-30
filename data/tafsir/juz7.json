@@ -27,7 +27,7 @@
     },
     {
       "nama": "Sebuah kitab suci dalam bentuk kertas", "ayat": "6:7",
-      "gambar": "siang>3:pagi | 0:desa@320 ; 1:lembaran@200,1.6 ; 2:kabut@200,1,120 ; 3:matahari@90",
+      "gambar": "siang>3:pagi | 0:desa@320 ; 1:lembaran@170,1.15 ; 2:kabut@200,1,120 ; 3:matahari@90",
       "inti": {"kutip": "… andaipun mereka diberi bukti bahwa Allah menurunkan kitab …", "hlm": 106},
       "soal": {"kutip": "… kemudian mereka menyentuh dengan tangan mereka kalau itu nyata …", "hlm": 106, "pilihan": ["6:7", "6:8", {"ayat": "6:25", "potong": "Dan di antara mereka ada yang mendengarkan bacaanmu (Muhammad), dan Kami telah menjadikan hati mereka tertutup (sehingga mereka tidak) memahaminya, dan telinganya tersumbat.", "kata": [1, 13]}], "benar": 0},
       "bacaan": [
@@ -60,7 +60,7 @@
     },
     {
       "nama": "Khamr, judi, mengundi nasib", "ayat": "5:90-91",
-      "gambar": "siang>2:pagi | 0:anggur@90 ; 0:kurma@330 ; 1:bejana@200 ; -2:bejana@200 ; 2:mataair@200",
+      "gambar": "siang>2:pagi | 0:anggur@90 ; 0:kurma@330 ; 1-2:bejana@200 ; 2:mataair@200",
       "inti": {"kutip": "… Khamr, judi, mengundi nasib dengan panah semuanya adalah haram.", "hlm": 113},
       "soal": {"kutip": "… minuman yang memabukkan itu bukan rezeki yang baik.", "hlm": 112, "pilihan": ["5:88", {"ayat": "5:90", "potong": "Wahai orang-orang yang beriman! Sesungguhnya minuman keras, berjudi, (berkurban untuk) berhala, dan mengundi nasib dengan anak panah, adalah perbuatan keji dan termasuk perbuatan setan.", "kata": [1, 12]}, {"ayat": "5:96", "potong": "Dihalalkan bagimu hewan buruan laut dan makanan (yang berasal) dari laut sebagai makanan yang lezat bagimu, dan bagi orang-orang yang dalam perjalanan;", "kata": [1, 8]}], "benar": 1},
       "bacaan": [
@@ -107,7 +107,7 @@
     },
     {
       "nama": "Membolak balikan pendengaran dan penglihatan", "ayat": "6:109-110",
-      "gambar": "senja>2:malam | 0:jalan@200 ; 1:kabut@200,1,120 ; 2:jalangelap@90,0.6",
+      "gambar": "senja>2:malam | 0:jalan@200 ; 1:kabut@200,1,120",
       "inti": {"kutip": "… membiarkan mereka hidup di dunia dalam keadaan buta.", "hlm": 118},
       "soal": {"kutip": "… orang-orang musyrikin meminta tanda-tanda, mukjizat, dan bukti.", "hlm": 117, "pilihan": [{"ayat": "6:104", "potong": "Sungguh, bukti-bukti yang nyata telah datang dari Tuhanmu. Barang siapa melihat (kebenaran itu), maka (manfaatnya) bagi dirinya sendiri;", "kata": [1, 8]}, {"ayat": "6:109", "potong": "Dan Mereka bersumpah atas nama Allah dengan segala kesungguhan, bahwa jika datang suatu mukjizat kepada mereka, pastilah mereka akan beriman kepada-Nya.", "kata": [1, 9]}, "6:103"], "benar": 1},
       "bacaan": [
