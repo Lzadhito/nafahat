@@ -45,6 +45,15 @@ const KOSONG = { baca: [], bawa: null, tawar: null }
 export const bacaShalat = (id) => { try { return { ...KOSONG, ...JSON.parse(localStorage.getItem(`nafahat-shalat-${id}`) || '{}') } } catch { return KOSONG } }
 export const simpanShalat = (id, k) => { try { localStorage.setItem(`nafahat-shalat-${id}`, JSON.stringify(k)) } catch { /* penyimpanan ditutup: hanya selama layar terbuka */ } }
 
+/** Sesudah progres tanpa akun dipindahkan ke akun `id` (`dipakai`) atau dilepas. */
+export function lepasShalatTamu(id, dipakai) {
+  if (dipakai) {
+    const tamu = bacaShalat(''), k = bacaShalat(id)
+    simpanShalat(id, { baca: [...new Set([...k.baca, ...tamu.baca])], bawa: tamu.bawa ?? k.bawa, tawar: null })
+  }
+  try { localStorage.removeItem('nafahat-shalat-') } catch { /* tidak ada yang tersimpan */ }
+}
+
 // Pelajaran yang dimulai dari jalan shalat kembali ke sana. Dipakai sekali.
 let dariShalat = false
 export const tandaiDariShalat = () => { dariShalat = true }

@@ -30,7 +30,7 @@ export const dijawabHari = (k, hariIni, zona) => Object.values(k.ulang ?? {}).fi
 
 /** Pertanyaan wajib hanya sebelum kisah baru pertama hari itu: belum menjawab dan belum menyegel apa pun hari ini. */
 export const perluTanya = (k, hariIni, zona) =>
-  !dijawabHari(k, hariIni, zona) && !Object.values(k.waktu ?? {}).some((w) => tanggalLokal(w, zona) === hariIni)
+  !dijawabHari(k, hariIni, zona) && !Object.entries(k.waktu ?? {}).some(([id, w]) => !id.startsWith('m-') && tanggalLokal(w, zona) === hariIni)
 
 /** Catatan sesudah dijawab. Kisah yang baru disegel dianggap tingkat Kenal, jadi benar pertama berjarak 3 hari. */
 export function catatanBaru(lama, benar, hariIni) {

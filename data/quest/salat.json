@@ -1,0 +1,8 @@
+{
+  "_asal": "Surah pendek untuk \"Memahami surah salatku\". Ayat, terjemahan, dan Al-Mukhtashar dibaca dari public/tilawah. Kutipan pengantar disalin apa adanya dari Tafsīr Ijmāliyy 30 Juz (lihat data/tafsir/juz30.json). Pemilihannya dibantu AI dan belum diperiksa ahli ilmu.",
+  "surah": [1, 112, 103, 108, 113, 114],
+  "pengantar": {
+    "103": { "kutip": "Apa yang mereka sia-siakan? Waktu.", "hlm": 432 },
+    "112": { "kutip": "Maka solusinya harus mengikhlaskan (sūrah al-Ikhlāṣ) akidah, ibadah hanya kepada Allah yang ḥaq.", "hlm": 435 }
+  }
+}

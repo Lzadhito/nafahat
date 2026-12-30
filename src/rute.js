@@ -2,6 +2,8 @@
 // Aplikasi hanya untuk HP. Tiga tab untuk semua orang, satu per fitur utama: Sirah (layar awal), Bahasa Arab, dan Tafsir.
 // Sisanya lembar layar penuh (tanpa tab) untuk kerja fokus.
 import { createSignal } from 'solid-js'
+import SALAT from '../data/quest/salat.json' with { type: 'json' }
+import MOMEN from '../data/quest/momen.json' with { type: 'json' }
 import { t } from './bahasa/index.js'
 import { namaSurah } from './lib/mufradat/jalur.js'
 import { perjalanan } from './lib/sirah/isi.js'
@@ -25,10 +27,24 @@ export const pilihanJalur = (j) => { const [, tab, s, ayat] = j.split('/'); retu
 /** Peta satu juz: /tilawah/juz/<juz>. Satu singgahan: /tilawah/juz/<juz>/<nomor>. Null bila tidak ada. */
 export const juzJalur = (j) => juz(j.match(/^\/tilawah\/juz\/(\d+)$/)?.[1])
 export const singgahanJalur = (j) => { const m = j.match(/^\/tilawah\/juz\/(\d+)\/(\d+)$/); return m && singgahan(`j${m[1]}-${m[2]}`) }
+/** "Memahami surah salatku": /tilawah/salat (null), /tilawah/salat/bekal ('bekal'), /tilawah/salat/<surah> (nomor). undefined bila tidak ada. */
+export const salatJalur = (j) => {
+  if (j === '/tilawah/salat') return null
+  const x = j.match(/^\/tilawah\/salat\/([^/]+)$/)?.[1]
+  return x === 'bekal' ? x : SALAT.surah.includes(Number(x)) && String(Number(x)) === x ? Number(x) : undefined
+}
+/** "Sehari bersama sirah": /sirah/sehari (null), /sirah/sehari/<id surat momen>. undefined bila tidak ada. */
+export const momenJalur = (j) => {
+  if (j === '/sirah/sehari') return null
+  const x = j.match(/^\/sirah\/sehari\/([^/]+)$/)?.[1]
+  return MOMEN.momen.some((m) => m.id === x) ? x : undefined
+}
 export const arahkan = (j) => {
   for (const [re, ke] of ALIAS) if (re.test(j)) return j.replace(re, ke)
   // Ayat yang tidak ada di mushaf kembali ke pemilihnya.
   if (/^\/tilawah\/juz(\/|$)/.test(j)) return singgahanJalur(j) || juzJalur(j) ? j : '/tilawah'
+  if (/^\/tilawah\/salat(\/|$)/.test(j)) return salatJalur(j) === undefined ? '/tilawah/salat' : j
+  if (/^\/sirah\/sehari(\/|$)/.test(j)) return momenJalur(j) === undefined ? '/sirah/sehari' : j
   if (/^\/tilawah\/./.test(j) && !['/tilawah/sumber', '/tilawah/pilih', '/tilawah/ulang'].includes(j) && !pilihanJalur(j)) return '/tilawah/pilih'
   // Perjalanan sirah yang belum berisi atau tidak dikenal kembali ke daftarnya.
   const sirah = j.match(/^\/sirah\/([^/]+)/)?.[1]
@@ -72,6 +88,8 @@ export function lembar(j) {
   if (j === '/kata/atur') return { judul: t('Pengaturan belajar'), induk: '/kata' }
   if (j === '/kata/sumber') return { judul: t('Sumber dan atribusi'), induk: '/kata' }
   if (j === '/sirah/sumber') return { judul: t('Sumber sirah'), induk: '/sirah' }
+  if (salatJalur(j) !== undefined) return { judul: salatJalur(j) === 'bekal' ? t('Bacaan salatku') : salatJalur(j) ? namaSurah(salatJalur(j)) : t('Surah salatku'), induk: salatJalur(j) ? '/tilawah/salat' : '/tilawah' }
+  if (momenJalur(j) !== undefined) return { judul: t('Sehari bersama sirah'), induk: momenJalur(j) ? '/sirah/sehari' : '/sirah' }
   const sirah = b[0] === 'sirah' && b[1] && perjalanan(b[1])
   if (sirah) return b[2] ? { judul: t('Kisah {nomor}', { nomor: b[2] }), induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
   if (j === '/tilawah/sumber') return { judul: t('Sumber tafsir'), induk: '/tilawah' }

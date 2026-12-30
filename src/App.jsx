@@ -1,6 +1,6 @@
 import { For, Match, onSettled, Show, Switch } from 'solid-js'
 import { baruMasuk, galatMasuk, mulaiSesi, saya, setBaruMasuk, setGalatMasuk, siap } from './api.js'
-import { bagianJalur, BERANDA, jalur, juzJalur, lembar, pergi, perluMasuk, pilihanJalur, singgahanJalur, tabAktif, tabUntuk } from './rute.js'
+import { bagianJalur, BERANDA, jalur, juzJalur, lembar, momenJalur, salatJalur, pergi, perluMasuk, pilihanJalur, singgahanJalur, tabAktif, tabUntuk } from './rute.js'
 import { perluPindah } from './lib/pindah.js'
 import { kenalanTampil } from './lib/kenalan.js'
 import { t } from './bahasa/index.js'
@@ -23,6 +23,8 @@ import SirahPeta from './layar/SirahPeta.jsx'
 import SirahSumber from './layar/SirahSumber.jsx'
 import SirahSurat from './layar/SirahSurat.jsx'
 import Tilawah from './layar/Tilawah.jsx'
+import SirahSehari, { SirahMomen } from './layar/SirahSehari.jsx'
+import TilawahSalat, { TilawahBekal, TilawahPaham } from './layar/TilawahSalat.jsx'
 import TilawahJuz from './layar/TilawahJuz.jsx'
 import TilawahPilih from './layar/TilawahPilih.jsx'
 import TilawahPilihan from './layar/TilawahPilihan.jsx'
@@ -107,6 +109,11 @@ export default function App() {
                 <Match when={jalur() === '/kata/kenal'}><MufradatKenal /></Match>
                 <Match when={jalur() === '/kata/atur'}><AturMufradat selesai={() => pergi('/kata')} /></Match>
                 <Match when={jalur() === '/kata/sumber'}><MufradatSumber /></Match>
+                <Match when={momenJalur(jalur()) === null}><SirahSehari /></Match>
+                <Match when={momenJalur(jalur())} keyed>{(id) => <SirahMomen id={id} />}</Match>
+                <Match when={salatJalur(jalur()) === null}><TilawahSalat /></Match>
+                <Match when={salatJalur(jalur()) === 'bekal'}><TilawahBekal /></Match>
+                <Match when={salatJalur(jalur())} keyed>{(n) => <TilawahPaham no={n} />}</Match>
                 <Match when={jalur() === '/sirah/sumber'}><SirahSumber /></Match>
                 <Match when={bagianJalur()[0] === 'sirah' && !bagianJalur()[2] && bagianJalur()[1]} keyed>{(id) => <SirahPeta id={id} />}</Match>
                 <Match when={bagianJalur()[0] === 'sirah' && bagianJalur()[2] && jalur()} keyed>{(j) => <SirahSurat id={j.split('/')[2]} no={Number(j.split('/')[3])} hal={Number(j.split('/')[4]) || 0} />}</Match>
