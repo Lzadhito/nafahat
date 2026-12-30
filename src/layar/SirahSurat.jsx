@@ -9,6 +9,7 @@ import { gelap, pemandangan } from '../lib/sirah/gambar.js'
 import { perjalanan, rujukanPelajaran } from '../lib/sirah/isi.js'
 import Ingat, { soalWajib, Sumber } from './SirahIngat.jsx'
 import { tandai, waktu } from '../lib/sirah/orang.js'
+import { saya } from '../api.js'
 import { keadaan, muatSirah, PANJANG_CATATAN, segel, simpanCatatan, simpanTebakan, terbuka } from '../lib/sirah/toko.js'
 import LembarAyat from '../komponen/LembarAyat.jsx'
 import { catatHari } from '../lib/belajar.js'
@@ -31,6 +32,23 @@ function Adegan(props) {
       <Show when={a.catatan}><p class="border-s-4 border-base-300 ps-3 text-sm">{a.catatan}</p></Show>
       <Sumber a={a} />
     </div>
+  )
+}
+
+const AJAK_DITUTUP = 'nafahat-ajak-daftar'
+const ajakDitutup = () => { try { return Boolean(localStorage.getItem(AJAK_DITUTUP)) } catch { return false } }
+
+/** Satu baris untuk yang belum masuk, saat progresnya baru terasa sayang kalau hilang. Sekali ditutup, tidak muncul lagi. */
+function AjakDaftar() {
+  const [tutup, setTutup] = createSignal(ajakDitutup())
+  const lewati = () => { setTutup(true); try { localStorage.setItem(AJAK_DITUTUP, '1') } catch { /* penyimpanan ditutup: tersembunyi sampai layarnya ditutup */ } }
+  return (
+    <Show when={!saya() && !tutup()}>
+      <p class="flex items-center gap-1 text-sm" data-ajak-daftar>
+        <button type="button" class="link min-h-11 flex-1 text-start font-bold text-primary" onClick={() => pergi('/masuk')}>{t('Daftar supaya progres belajarmu tersimpan')}</button>
+        <button type="button" class="btn btn-ghost btn-circle btn-sm" aria-label={t('Nanti saja')} onClick={lewati}>✕</button>
+      </p>
+    </Show>
   )
 }
 
@@ -124,6 +142,7 @@ export default function SirahSurat(props) {
         <Show when={!tersegel()} fallback={
           <>
             <Tersegel surat={surat} />
+            <AjakDaftar />
             <div class="sirah-navi"><button class="btn btn-primary flex-1" onClick={() => pergi(peta)}>{t('Kembali ke peta')}</button></div>
           </>
         }>
