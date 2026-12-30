@@ -11,6 +11,7 @@ import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { PERJALANAN } from '../src/lib/sirah/isi.js'
 import { chromium } from './pw.mjs'
+import { lewatiSurat } from './surat.mjs'
 
 const { values: o } = parseArgs({ options: { gambar: { type: 'string' } } })
 const tanzil = createRequire(import.meta.url)('ar.tanzil.quran-simple.txt/content.json')
@@ -72,6 +73,7 @@ async function belajar({ p, tombol }) {
   await tombol('Lanjut', { exact: true }).click()
   const surat = PERJALANAN.find((x) => x.id === 'hijrah').daftar[0]
   await p.goto(`${ALAMAT}/#/sirah/hijrah/1`)
+  await lewatiSurat(p)
   for (const a of surat.adegan.slice(0, -1)) { await p.getByText(a.teks, { exact: true }).waitFor(); await tombol('Lanjut', { exact: true }).click() }
   if (surat.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(surat.tebak.pilihan[0]).click() }
   await tombol('Segel kisah ini').click()
@@ -181,6 +183,7 @@ try {
     const bonus = p.waitForResponse((r) => r.url().includes('/bonus') && r.request().method() === 'POST')
     await tombol('Belajar', { exact: true }).click()
     await bonus
+    await lewatiSurat(p)
     await p.locator('progress.progress-success').waitFor()
     catat(true, 'tanpa akun: pelajaran terbuka')
     await p.goto(`${ALAMAT}/#/akun`)

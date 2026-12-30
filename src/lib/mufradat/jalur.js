@@ -1,11 +1,13 @@
 // Jalur belajar mufradat: Al-Fatihah dulu, lalu Juz 30, 29, … 1 (bawaan). Metadata juz dan nama surah dari quran-meta (MIT).
 import { getJuzMeta, getSurahMeta } from 'quran-meta/hafs'
-import { getSurahName, surahNamesEn, surahNamesId } from 'quran-meta/i18n'
+import { getSurahName, surahNamesAr, surahNamesEn, surahNamesId } from 'quran-meta/i18n'
 import { bahasa, t } from '../../bahasa/index.js'
 
 const NAMA = bahasa === 'en' ? surahNamesEn : surahNamesId
 
 export const namaSurah = (n) => getSurahName(n, NAMA)[0]
+/** Nama surah dalam huruf Arab tanpa harakat. */
+export const namaSurahArab = (n) => getSurahName(n, surahNamesAr)[1]
 export const artiNamaSurah = (n) => getSurahName(n, NAMA)[1]
 export const jumlahAyat = (n) => getSurahMeta(n).ayahCount
 

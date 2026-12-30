@@ -1,5 +1,6 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
+import SuratBelajar from '../komponen/SuratBelajar.jsx'
 import { t } from '../bahasa/index.js'
 import KartuOrang from '../komponen/KartuOrang.jsx'
 import { bunyikan } from '../lib/bunyi.js'
@@ -72,6 +73,7 @@ export default function SirahSurat(props) {
   const [hal, setHal] = createSignal(surat?.adegan[props.hal - 1] ? props.hal - 1 : 0)
   const [lembar, setLembar] = createSignal(null) // ayat yang makna dan tafsirnya sedang dibuka
   const [tersegel, setTersegel] = createSignal(false)
+  const [mulai, setMulai] = createSignal(false) // surat dan doa sebelum kisah baru sudah dilewati
   const [ingat, setIngat] = createSignal(null) // kisah lama yang ditanyakan sebelum kisah baru ini
   onSettled(() => {
     const selesai = muatSirah()
@@ -79,6 +81,7 @@ export default function SirahSurat(props) {
       if (!surat || no > terbuka(id) + 1) return pergi(peta)
       const dibaca = no <= terbuka(id)
       setLama(dibaca)
+      if (dibaca || props.hal) setMulai(true)
       if (!dibaca && !props.hal) setIngat(soalWajib()) // kembali dari Tafsir: jangan ditanya di tengah kisah
       setSiap(true)
     }
@@ -105,10 +108,11 @@ export default function SirahSurat(props) {
   const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Lihat pelajaran') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel kisah ini'))
   return (
     <Show when={siap()} fallback={<span class="loading loading-dots" />}>
-      <Show when={!ingat()} fallback={<div class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} lanjut={() => setIngat(null)} /></div></div>}>
       <Show when={!lama() && !props.hal}>
-        <div class="sirah-amplop" aria-hidden="true"><div class="sirah-amp"><div class="isi">{surat.ar}</div><div class="depan" /><div class="tutup" /><span class="sirah-segel">{surat.ar}</span></div></div>
+        <SuratBelajar judul={surat.judul} ket={t('{judul} · kisah {no} dari {jumlah}', { judul: perjalanan(id).judul, no, jumlah: daftar.length })} segel={surat.ar} mulai={() => setMulai(true)} kembali={() => pergi('/sirah')} />
       </Show>
+      <Show when={mulai()}>
+      <Show when={!ingat()} fallback={<div class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} lanjut={() => setIngat(null)} /></div></div>}>
       <div class="-mx-3 -mt-3" innerHTML={pemandangan(id, no, surat.gambar)} />
       <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" ref={(el) => { atas = el }}>
         <Show when={!tersegel()} fallback={
@@ -140,6 +144,7 @@ export default function SirahSurat(props) {
       </article>
       <Show when={orang()} keyed>{(o) => <KartuOrang orang={o} kisah={surat.id} tutup={() => setOrang(null)} />}</Show>
       <Show when={lembar()} keyed>{(ayat) => <LembarAyat ayat={ayat} asal={{ id, no, hal: hal() + 1 }} tutup={() => setLembar(null)} />}</Show>
+      </Show>
       </Show>
     </Show>
   )

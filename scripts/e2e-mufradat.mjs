@@ -20,6 +20,7 @@ import { tempelUrai } from '../worker/urai.js'
 import { NADA } from '../src/lib/bunyi.js'
 import { kerangka } from '../src/lib/mufradat/kata.js'
 import { chromium } from './pw.mjs'
+import { lewatiSurat } from './surat.mjs'
 
 const { values: o } = parseArgs({ options: { gambar: { type: 'string' } } })
 const require = createRequire(import.meta.url)
@@ -99,7 +100,9 @@ const urutanRtl = (sel, p) => p.locator(sel).first().evaluate((el) => {
   return kotak.length > 1 && kotak.every((b, i) => i === 0 || (Math.abs(b.bottom - kotak[i - 1].bottom) < 24 ? b.right <= kotak[i - 1].left + 1 : b.top > kotak[i - 1].top))
 })
 const cekRtl = new Set()
-async function jalaniPelajaran({ salahSekali = false, p = halaman } = {}) {
+/** `surat`: pelajaran biasa didahului surat dan doa; tes penempatan tidak. */
+async function jalaniPelajaran({ salahSekali = false, p = halaman, surat = true } = {}) {
+  if (surat) await lewatiSurat(p)
   const foto = p === halaman ? fotoLuar : async () => {}
   const jenis = new Set()
   let sudahSalah = !salahSekali
@@ -217,6 +220,9 @@ try {
   await p.getByRole('button', { name: 'Lanjut', exact: true }).click()
   await foto('0-mulai-4')
   await p.getByRole('button', { name: /^.*Dari awal/ }).click()
+  await p.locator('[data-surat-belajar=surat]').getByRole('heading', { name: 'Al-Fatihah' }).waitFor()
+  await foto('0-surat')
+  await lewatiSurat(p)
   await p.locator('progress.progress-success').waitFor()
   await p.goto(`${ALAMAT}/#/kata`)
   catat(await p.locator('[data-kenalan]').count() === 0, 'perkenalan: "Dari awal" membuka pelajaran pertama, lalu tidak tampil lagi')
@@ -368,7 +374,7 @@ try {
   await p2.getByRole('button', { name: 'Lanjut', exact: true }).click()
   await p2.getByRole('button', { name: /Aku sudah paham arti Al-Fatihah/ }).click()
   if (o.gambar) await p2.screenshot({ path: `${o.gambar}/12-tes-penempatan.jpg`, type: 'jpeg', quality: 80 })
-  const jenisTes = await jalaniPelajaran({ p: p2 })
+  const jenisTes = await jalaniPelajaran({ p: p2, surat: false })
   catat(await p2.getByText('🎯 10/10').isVisible() && await p2.getByRole('heading', { name: 'Al-Fatihah dilewati!' }).isVisible(), 'tes penempatan 10/10: Al-Fatihah dilewati', [...jenisTes].join(', '))
   if (o.gambar) await p2.screenshot({ path: `${o.gambar}/13-hasil-penempatan.jpg`, type: 'jpeg', quality: 80 })
   await p2.getByRole('button', { name: 'Lanjut' }).click()
@@ -377,6 +383,7 @@ try {
   // Al-Fatihah yang sudah tuntas tetap bisa dipelajari per kata inti lewat Ganti.
   await p2.getByRole('button', { name: 'Ganti' }).click()
   await p2.getByRole('button', { name: /Al-Fatihah.*Pelajari lagi per kata inti/ }).click()
+  await lewatiSurat(p2)
   await p2.getByRole('heading', { name: 'Apa arti bagian yang ditandai?' }).or(p2.getByRole('heading', { name: /Imbuhan baru|Kata baru|Pilih arti kata ini/ })).first().waitFor()
   catat(true, 'Al-Fatihah yang sudah tuntas bisa dipelajari lagi per kata inti')
   await ctx2.close()
@@ -403,6 +410,8 @@ try {
   catat(true, 'sesudah pelajaran terakhir: hasil menawarkan Pahami Surah')
   await p.getByRole('button', { name: 'Tutup' }).click()
   await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+  await p.locator('[data-surat-belajar=surat]').getByRole('heading', { name: "Pahami pesan An-Nazi'at" }).waitFor()
+  await lewatiSurat(p)
   let pas = true, bacaan = 0
   for (let i = 0; i < 7; i++) {
     const kutipan = p.locator('[data-kutipan-pahami]')
