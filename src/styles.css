@@ -226,6 +226,15 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
   .pilihan-salah { background-color: var(--merah-muda); border-color: #dfa99f; border-bottom-color: var(--color-error); color: var(--merah-gelap); }
   .pilihan-padam { background-color: var(--color-base-100); border-color: var(--color-base-300); color: var(--tinta-pudar); }
   .pilihan-padam .arab-quran { opacity: .45; }
+  /* Pilihan berisi ayat: panjang seperti bacaan, jadi tepinya tegas dan kakinya memuat lingkaran pilih. */
+  .pilihan-ayat { border-width: 2px; border-bottom-width: 5px; }
+  .pilihan-ayat:not(.pilihan-aktif, .pilihan-benar, .pilihan-salah, .pilihan-padam) { border-color: var(--color-primary); }
+  .pilihan-ayat.pilihan-aktif { border-color: var(--color-primary); }
+  .pilihan-ayat:not(:disabled):active { translate: 0 3px; border-bottom-width: 2px; }
+  .tanda-pilih { display: flex; align-items: center; gap: .5rem; margin-top: .6rem; padding-top: .5rem; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); font-size: .875rem; font-weight: 800; }
+  .tanda-pilih > i { display: inline-grid; place-items: center; flex: none; width: 1.4rem; height: 1.4rem; border: 2px solid currentColor; border-radius: 50%; font-size: .8rem; font-style: normal; }
+  :is(.pilihan-aktif, .pilihan-benar, .pilihan-salah) .tanda-pilih > i:not(:empty) { background: var(--color-base-200); color: var(--color-primary); }
+  [data-soal-pahami] .pilihan:disabled .tanda-pilih:has(> i:empty) { visibility: hidden; }
   /* Kotak nomor tombol pintas di kiri pilihan. */
   .nomor-pilihan { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; border: 1.5px solid currentColor; border-radius: .5rem; font-size: .8rem; font-weight: 800; opacity: .55; }
   .pilihan-aktif .nomor-pilihan { opacity: 1; }

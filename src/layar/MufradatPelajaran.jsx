@@ -1,5 +1,6 @@
 import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js'
 import { KartuIstiqamah } from '../komponen/Istiqamah.jsx'
+import TandaPilih from '../komponen/TandaPilih.jsx'
 import { HARI_KARTU_PELAJARAN } from '../lib/istiqamah.js'
 import { saya } from '../api.js'
 import { Arab, KonteksAyat, TombolDengar } from '../komponen/AyatKata.jsx'
@@ -335,8 +336,8 @@ export default function MufradatPelajaran(props) {
                 )}</Show>
                 <div class="grid gap-2" role="radiogroup" data-soal-pahami={s.id}>
                   <For each={s.pilihan}>{(o, i) => (
-                    <button type="button" role="radio" aria-checked={jawab() === o} disabled={!!cek()} class={`btn pilihan h-auto min-h-14 py-2 ${s.arab ? '' : 'justify-start text-start'} ${kelasPilihan(jawab() === o, o === s.benar)}`} onClick={() => setJawab(o)}>
-                      <Show when={s.arab} fallback={<><span class="nomor-pilihan">{i() + 1}</span>{o}</>}><span><Arab class="block text-2xl font-normal leading-loose">{o}</Arab><span class="block text-sm">{s.artiPilihan[o]}</span></span></Show>
+                    <button type="button" role="radio" aria-checked={jawab() === o} disabled={!!cek()} class={`btn pilihan h-auto min-h-14 py-2 ${s.arab ? 'pilihan-ayat' : 'justify-start text-start'} ${kelasPilihan(jawab() === o, o === s.benar)}`} onClick={() => setJawab(o)}>
+                      <Show when={s.arab} fallback={<><span class="nomor-pilihan">{i() + 1}</span>{o}</>}><span class="w-full text-start"><Arab class="block text-2xl font-normal leading-loose">{o}</Arab><span class="block text-sm font-normal">{s.artiPilihan[o]}</span><TandaPilih aktif={jawab() === o} /></span></Show>
                     </button>
                   )}</For>
                 </div>
