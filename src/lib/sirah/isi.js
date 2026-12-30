@@ -89,6 +89,6 @@ export const jumlahUrut = (daftar, selesai) => { let n = 0; while (n < daftar.le
 /** Perjalanan yang diajak lanjut: yang terakhir disentuh bila belum tamat, atau yang belum tamat paling awal. */
 export function berikutnya(selesai) {
   const belum = (p) => p && jumlahUrut(p.daftar, selesai) < p.daftar.length
-  const akhir = perjalanan(selesai.at(-1)?.split('-')[0])
+  const akhir = perjalanan(selesai.findLast((x) => !x.startsWith('m-'))?.split('-')[0])
   return belum(akhir) ? akhir : PERJALANAN.find((p) => p.no > (akhir?.no ?? 0) && belum(p)) ?? PERJALANAN.find(belum)
 }

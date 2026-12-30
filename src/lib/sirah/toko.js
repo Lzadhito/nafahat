@@ -70,6 +70,14 @@ export function segel(p, no) {
   if (saya()) api('/api/sirah', { method: 'POST', body: { selesai: [id] } }).catch(() => {})
 }
 
+/** Tandai satu momen "Sehari bersama sirah" sebagai dipahami. Tidak membuka kisah di petanya dan tidak dihitung "cukup hari ini". */
+export function segelMomen(idSurat) {
+  const id = `m-${idSurat}`, k = baca()
+  if (k.selesai.includes(id)) return
+  simpan({ ...k, selesai: [...k.selesai, id], waktu: { ...k.waktu, [id]: new Date().toISOString() } })
+  if (saya()) api('/api/sirah', { method: 'POST', body: { selesai: [id] } }).catch(() => {})
+}
+
 /** Sudah ada kisah baru yang disegel hari ini (di perangkat ini). */
 export const cukup = () => keadaan().hariSegel === hariIni()
 

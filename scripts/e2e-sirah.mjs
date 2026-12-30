@@ -44,7 +44,7 @@ try {
   await baru.context().close()
 
   await p.goto(`${ALAMAT}/#t=tautan-dito`)
-  await tombol('Sirah').click()
+  await p.getByRole('button', { name: 'Sirah', exact: true }).click()
   await p.getByText('Seluruh sirah').waitFor()
   catat(await p.locator('.sirah-jalan li').count() === 30, 'tab Sirah: 30 perjalanan')
   catat(await p.locator('.sirah-jalan li button').count() === PERJALANAN.length, `${PERJALANAN.length} perjalanan bisa dibuka`)

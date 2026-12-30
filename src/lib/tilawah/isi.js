@@ -1,5 +1,6 @@
 // Tilawah: ayat yang dipilih pembaca → surat tafsir yang mencakupnya. Tiap surah terbagi habis menjadi surat yang bersambung
 // (public/tilawah/<surah>.json), jadi tidak ada ayat yang terlewat.
+import SALAT from '../../../data/quest/salat.json' with { type: 'json' }
 import KUANTITAS from '../../../data/quran/jumlah-ayat.json' with { type: 'json' }
 import { t } from '../../bahasa/index.js'
 import { singgahan } from './perjalanan.js'
@@ -11,6 +12,8 @@ export const idSurat = (s, surat) => `${s}:${surat.a}`
 /** Id bacaan tafsir: surat "surah:ayat pertama", singgahan juz "j<juz>-<nomor>", atau halaman mushaf "h<1-604>". Semuanya disimpan di daftar yang sama. */
 export const idSah = (id) => {
   if (singgahan(id)) return true
+  // Surah salat yang sudah dipahami: "p<nomor surah>".
+  if (SALAT.surah.some((s) => id === `p${s}`)) return true
   const h = typeof id === 'string' && id.match(/^h([1-9]\d{0,2})$/)
   if (h) return Number(h[1]) <= 604
   const m = typeof id === 'string' && id.match(/^([1-9]\d{0,2}):([1-9]\d{0,2})$/)
