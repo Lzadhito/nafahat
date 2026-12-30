@@ -67,6 +67,7 @@ const isiSurah = (s) => { const d = dataUji(s), perlu = ayatPerlu.get(s); const 
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
 const sql = [`INSERT INTO orang (id, nama) VALUES ('dito', 'Dito')`, `INSERT INTO sesi (sha256, orang_id) VALUES ('${sidik('sesi-dito')}', 'dito')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-dito')}', 'dito')`,
+  `INSERT INTO orang (id, nama) VALUES ('budi', 'Budi')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-budi')}', 'budi')`,
   `INSERT INTO orang (id, nama) VALUES ('ani', 'Ani')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-ani')}', 'ani')`]
 for (const s of ayatPerlu.keys()) sql.push(`INSERT INTO mufradat_surah (surah, data) VALUES (${s}, '${JSON.stringify(isiSurah(s)).replace(/'/g, "''")}')`)
 const berkasSql = join(mkdtempSync(join(tmpdir(), 'nafahat-')), 'isi.sql') // terlalu panjang untuk baris perintah
@@ -402,6 +403,62 @@ try {
   await p2.getByRole('heading', { name: 'Apa arti bagian yang ditandai?' }).or(p2.getByRole('heading', { name: /Imbuhan baru|Kata baru|Pilih arti kata ini/ })).first().waitFor()
   catat(true, 'Al-Fatihah yang sudah tuntas bisa dipelajari lagi per kata inti')
   await ctx2.close()
+
+  // "Memahami shalatku": belajar dari jalan shalat, membawa satu kata, lalu membaca ayat tanpa terjemahan.
+  const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1 })
+  await ctx3.addInitScript(() => { try { sessionStorage.setItem('nafahat-lewati-pembuka', '1') } catch {} })
+  await ctx3.addInitScript(() => localStorage.setItem('nafahat-bahasa', 'id'))
+  const p3 = await ctx3.newPage()
+  p3.setDefaultTimeout(10000)
+  p3.on('pageerror', (e) => { galatHalaman.push(e.message); console.log('  [pageerror]', e.message) })
+  const fotoShalat = async (nama) => { if (o.gambar) { await tidur(500); await p3.screenshot({ path: `${o.gambar}/${nama}.jpg`, type: 'jpeg', quality: 80 }) } }
+  await p3.goto(`${ALAMAT}/#t=tautan-budi`)
+  await p3.getByRole('button', { name: /Bahasa Arab/ }).waitFor()
+  await p3.goto(`${ALAMAT}/#/kata/shalat`)
+  await p3.locator('[data-mushaf="1"] .mkata').first().waitFor()
+  catat(await p3.locator('[data-mushaf]').count() === 2 && await p3.locator('[data-mushaf] .mkata-selesai').count() === 0 && await p3.getByRole('button', { name: /tanpa terjemahan/ }).count() === 0, 'jalan shalat: Al-Fatihah dan Al-Ikhlas masih redup')
+  await fotoShalat('30-jalan-shalat')
+  const belajarShalat = async () => {
+    await p3.locator('li', { has: p3.locator('[data-mushaf="1"]') }).getByRole('button', { name: /Pelajari \d+ kata berikutnya/ }).click()
+    await jalaniPelajaran({ p: p3 })
+    await p3.getByRole('button', { name: 'Lanjut' }).click()
+    await p3.locator('[data-mushaf="1"] .mkata-selesai').first().waitFor()
+  }
+  await belajarShalat()
+  const tawar = p3.locator('[data-tawar]')
+  await tawar.waitFor()
+  await fotoShalat('31-pilih-bawaan')
+  await tawar.getByRole('button').first().click()
+  catat(await p3.locator('[data-bawa]').getByText(/Dengarkan di shalatmu/).isVisible(), 'sesudah pelajaran kembali ke jalan shalat; satu kata dibawa')
+  // Besok: kata bawaan ditanyakan.
+  await p3.evaluate(() => { const k = 'nafahat-shalat-budi', x = JSON.parse(localStorage.getItem(k)); x.bawa.tanggal = '2020-01-01'; localStorage.setItem(k, JSON.stringify(x)) })
+  await p3.reload()
+  await p3.getByText('Apa artinya?').waitFor()
+  await fotoShalat('32-tanya-bawaan')
+  await p3.locator('[data-bawa] .pilihan').first().click()
+  catat(await p3.locator('[data-bawa] [role=status]').isVisible(), 'kata bawaan ditanyakan keesokan harinya')
+  await p3.locator('[data-bawa]').getByRole('button', { name: 'Lanjut' }).click()
+  for (let i = 0; i < 12 && !(await p3.getByRole('button', { name: /tanpa terjemahan/ }).count()); i++) await belajarShalat()
+  const tombolTantang = p3.getByRole('button', { name: /Baca ayat 1 tanpa terjemahan/ })
+  catat(await tombolTantang.count() === 1, 'ayat yang semua katanya menyala bisa dibaca tanpa terjemahan')
+  await tombolTantang.click()
+  const tantang = p3.locator('[data-tantangan]')
+  await tantang.waitFor()
+  catat(await tantang.getByText('terjemah uji ayat 1').count() === 0, 'terjemahan disembunyikan selama menebak')
+  const arti = dataUji(1).ayat[0].kata.map((k) => k.arti)
+  const susun = async (urut) => { for (const a of urut) await tantang.locator('[data-ubin] button:not([disabled])', { hasText: new RegExp(`^${a}$`) }).first().click() }
+  await susun([...arti].reverse())
+  await tantang.getByRole('button', { name: 'Periksa' }).click()
+  catat(await tantang.getByText('Belum tepat.').isVisible(), 'urutan salah ditandai belum tepat')
+  while (await tantang.locator('.jawaban-susun button').count()) await tantang.locator('.jawaban-susun button').first().click()
+  await susun(arti)
+  await tantang.getByRole('button', { name: 'Periksa' }).click()
+  catat(await tantang.getByText('terjemah uji ayat 1').isVisible(), 'urutan benar membuka terjemahan')
+  await fotoShalat('33-ayat-dipahami')
+  await tantang.getByRole('button', { name: 'Lanjut' }).click()
+  await p3.locator('[data-mushaf="1"] .mkata-selesai').first().waitFor()
+  catat(await p3.getByRole('button', { name: /Baca ayat 1 tanpa terjemahan/ }).count() === 0 && await p3.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'ayat yang sudah dibaca tidak ditawarkan lagi; layar pas di HP')
+  await ctx3.close()
   // Pahami Surah: mufradat An-Nazi'at tuntas → tombol Belajar membuka bacaan dan soal makna; soal yang salah muncul lagi.
   const SOAL_PAHAMI = PAHAMI.surah.flatMap((s) => s.langkah.map((l) => l.soal))
   const jawabPahami = async (benar) => {

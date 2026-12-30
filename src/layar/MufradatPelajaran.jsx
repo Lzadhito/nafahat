@@ -21,6 +21,7 @@ import { pahamiBerikut, pahamiJatuhTempo, pahamiUntuk, susunPahami } from '../li
 import { cariDikenal, hasilPerKata, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
 import { satuanSurah } from '../lib/mufradat/urai.js'
 import { tandaiBaru } from '../lib/mufradat/baru.js'
+import { asalShalat } from '../lib/mufradat/shalat.js'
 import { catatSelesai, muatBonus, muatKartu, muatMirip, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
 
 const PETUNJUK = {
@@ -137,7 +138,7 @@ function isiSurat(id, r) {
 export default function MufradatPelajaran(props) {
   // "ulang" = quiz murajaah dari Kata yang kukenal: kata lama saja, lalu kembali ke daftarnya.
   const quiz = () => props.id === 'ulang'
-  const kembali = () => pergi(quiz() ? '/kata/kenal' : '/kata')
+  const kembali = () => pergi(asalShalat() ? '/kata/shalat' : quiz() ? '/kata/kenal' : '/kata')
   const [galat, setGalat] = createSignal(null)
   const [surat, setSurat] = createSignal(null) // isi surat sebelum belajar; tes penempatan tidak memakainya
   const [mulai, setMulai] = createSignal(props.id === 'penempatan')

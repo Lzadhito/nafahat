@@ -15,6 +15,7 @@ import MufradatKenal from './layar/MufradatKenal.jsx'
 import MufradatPelajaran from './layar/MufradatPelajaran.jsx'
 import MufradatPilih from './layar/MufradatPilih.jsx'
 import MufradatSumber from './layar/MufradatSumber.jsx'
+import Shalat from './layar/Shalat.jsx'
 import Pindah from './layar/Pindah.jsx'
 import { adeganAsal } from './lib/sirah/ayat.js'
 import Sirah from './layar/Sirah.jsx'
@@ -103,6 +104,7 @@ export default function App() {
               <Switch>
                 <Match when={jalur() === '/akun'}><Akun /></Match>
                 <Match when={bagianJalur()[0] === 'kata' && bagianJalur()[1] === 'belajar'}><MufradatPelajaran id={bagianJalur()[2]} /></Match>
+                <Match when={jalur() === '/kata/shalat'}><Shalat /></Match>
                 <Match when={jalur() === '/kata/pilih'}><MufradatPilih /></Match>
                 <Match when={jalur() === '/kata/kenal'}><MufradatKenal /></Match>
                 <Match when={jalur() === '/kata/atur'}><AturMufradat selesai={() => pergi('/kata')} /></Match>
