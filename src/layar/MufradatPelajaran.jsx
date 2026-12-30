@@ -134,6 +134,9 @@ function isiSurat(id, r) {
 
 /** Lembar pelajaran: soal satu per satu, tombol Periksa, umpan balik, ringkasan akhir. */
 export default function MufradatPelajaran(props) {
+  // "ulang" = quiz murajaah dari Kata yang kukenal: kata lama saja, lalu kembali ke daftarnya.
+  const quiz = () => props.id === 'ulang'
+  const kembali = () => pergi(quiz() ? '/kata/kenal' : '/kata')
   const [galat, setGalat] = createSignal(null)
   const [surat, setSurat] = createSignal(null) // isi surat sebelum belajar; tes penempatan tidak memakainya
   const [mulai, setMulai] = createSignal(props.id === 'penempatan')
@@ -156,10 +159,10 @@ export default function MufradatPelajaran(props) {
     const target = dipilih.map((kunci) => { const { l } = r.kata[kunci], d = data.get(Number(l.split(':')[0])); return d && cariDikenal(d, l, kunci) }).filter(Boolean)
     return { target, data, soal: susunMurajaah({ kata: target, kolam, status, benih }) }
   }
-  async function sesiLamaSaja(r, status, benih) {
+  async function sesiLamaSaja(r, status, benih, pesan = true) {
     const lama = await siapkanLama(r, status, pilihLama(r.kata, r.hari_ini, ATURAN_MUFRADAT.maksMurajaah), benih)
     if (!lama.target.length) { setGalat(t('Kata yang perlu diulang belum bisa dimuat. Periksa sambungan, lalu coba lagi.')); return }
-    setSesi({ jenis: 'murajaah', ...lama, soal: [...lama.soal, ...pahamiJatuhTempo(r.pahami, r.hari_ini, benih)] })
+    setSesi({ jenis: 'murajaah', ...lama, soal: [...lama.soal, ...(pesan ? pahamiJatuhTempo(r.pahami, r.hari_ini, benih) : [])] })
   }
   /** Sesi "Pahami Surah" untuk surah yang mufradatnya sudah tuntas. */
   function mulaiPahami(surah) {
@@ -187,9 +190,10 @@ export default function MufradatPelajaran(props) {
     // Satu tombol "Belajar": pelajaran berikutnya dengan kata lama disisipkan. Bila terlalu banyak kata jatuh tempo,
     // atau semua bagian sudah tuntas, sesi berisi kata lama saja.
     const lanjut = props.id === 'lanjut'
-    if (lanjut && !r) throw new Error(t('Data belajar belum bisa dimuat. Periksa sambungan, lalu coba lagi.'))
-    if (r && (lanjut || cariBagian(props.id.split('~')[0]))) setSurat(isiSurat(props.id, r))
+    if ((lanjut || quiz()) && !r) throw new Error(t('Data belajar belum bisa dimuat. Periksa sambungan, lalu coba lagi.'))
+    if (r && (lanjut || quiz() || cariBagian(props.id.split('~')[0]))) setSurat(isiSurat(props.id, r))
     else setMulai(true)
+    if (quiz()) return sesiLamaSaja(r, status, `ulang-${r.hari_ini}-${r.xp_hari_ini}`, false)
     const benih = lanjut ? `${r.hari_ini}-${r.xp_hari_ini}` : ''
     const jatuh = lanjut ? jatuhTempoHariIni(r.kata, r.hari_ini).length : 0
     const pesan = lanjut && pahamiBerikut(r.tuntas, r.pahami)
@@ -263,10 +267,10 @@ export default function MufradatPelajaran(props) {
 
   return (
     <>
-    <Show when={surat()}>{(s) => <SuratBelajar judul={s().judul} ket={s().ket} segel={s().segel} mulai={() => setMulai(true)} kembali={() => pergi('/kata')} />}</Show>
+    <Show when={surat()}>{(s) => <SuratBelajar judul={s().judul} ket={s().ket} segel={s().segel} mulai={() => setMulai(true)} kembali={kembali} />}</Show>
     <Show when={mulai()} fallback={<span class="loading loading-dots" />}>
     <div class="mufradat pelajaran space-y-4 pb-36">
-      <Show when={galat()}><div role="alert" class="alert alert-warning text-sm">{galat()}<button class="btn btn-xs" onClick={() => pergi('/kata')}>{t('Kembali')}</button></div></Show>
+      <Show when={galat()}><div role="alert" class="alert alert-warning text-sm">{galat()}<button class="btn btn-xs" onClick={kembali}>{t('Kembali')}</button></div></Show>
       <Show when={hasil()} fallback={
         <Show when={soal()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}>
           {/* Di luar For, supaya bilahnya tidak dipasang ulang di setiap soal dan panjangnya bertambah halus. */}
@@ -410,7 +414,7 @@ export default function MufradatPelajaran(props) {
         <div class="hasil space-y-4 text-center">
           <Taburan />
           <p class="hasil-ikon text-5xl" aria-hidden="true">🎉</p>
-          <h2 class="text-2xl font-extrabold">{t('Pelajaran selesai')}</h2>
+          <h2 class="text-2xl font-extrabold">{quiz() ? t('Murajaah selesai') : t('Pelajaran selesai')}</h2>
           <div class="mx-auto max-w-40">
             <div class="kotak-stat" style={{ '--warna': 'var(--color-secondary)', '--warna-teks': 'var(--color-secondary-content)' }}><div>{t('Kata')}</div><div>📖 {h().kata.length}</div></div>
           </div>
@@ -422,7 +426,7 @@ export default function MufradatPelajaran(props) {
               </button></li>
             )}</For>
           </ul>
-          <Show when={pahamiUntuk(sesi().bagianTuntas)} fallback={<button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>{t('Lanjut')}</button>}>{(s) => (
+          <Show when={pahamiUntuk(sesi().bagianTuntas)} fallback={<button class="btn btn-primary w-full" onClick={kembali}>{t('Lanjut')}</button>}>{(s) => (
             <button class="btn btn-primary w-full" onClick={() => mulaiPahami(s())}>{t('Pahami pesan {nama}', { nama: s().nama })}</button>
           )}</Show>
           <KartuIstiqamah judul={t('Jaga terus setiap hari')} isi={t('Istiqamah otomatis mencentang hari belajarmu di Nafahat, bersama kebiasaan harianmu yang lain.')} minHari={HARI_KARTU_PELAJARAN} sinkron />
