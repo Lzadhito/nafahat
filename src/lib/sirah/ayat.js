@@ -15,7 +15,8 @@ const ARTI = { '74:5:1': t('dan berhala-berhala'), '41:13:5': t('azab'), '41:13:
 /** Kata tanpa tanda waqaf, untuk ditampilkan sendiri atau dibandingkan. */
 export const tanpaWaqaf = (x) => x.replace(/[\u06D6-\u06DC]/g, '')
 const HURUF = /[\u0621-\u064A\u0671]/
-const pecah = (ar) => ar.split(/\s+/).filter((k) => HURUF.test(k))
+/** Kata-kata satu ayat, tanpa tanda yang berdiri sendiri. */
+export const pecah = (ar) => ar.split(/\s+/).filter((k) => HURUF.test(k))
 
 /**
  * Kata-kata satu ayat, bernomor seperti data per kata: [{ ar, lokasi, arti?, dikutip }].

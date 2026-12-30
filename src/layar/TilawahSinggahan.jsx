@@ -6,6 +6,7 @@ import GambarTafsir from '../komponen/GambarTafsir.jsx'
 import KartuKata from '../komponen/KartuKata.jsx'
 import KutipanTafsir from '../komponen/KutipanTafsir.jsx'
 import SoalTafsir from '../komponen/SoalTafsir.jsx'
+import TafsirLipat from '../komponen/TafsirLipat.jsx'
 import SuratBelajar from '../komponen/SuratBelajar.jsx'
 import { bunyikan } from '../lib/bunyi.js'
 import { namaSurah, namaSurahArab } from '../lib/mufradat/jalur.js'
@@ -22,7 +23,7 @@ function Ayat(props) {
       <p class="leading-loose" lang="ar" dir="rtl"><For each={kataAyat(s, a, ar)}>{(k) => <><button type="button" class="kata-ketuk" onClick={() => props.ketuk({ ...k, ar: tanpaWaqaf(k.ar) })}><Arab class="text-3xl leading-loose">{k.ar}</Arab></button>{' '}</>}</For></p>
       <p lang="id">{arti}</p>
       <p class="text-sm opacity-80">{namaSurah(s)} {a}</p>
-      <details class="tilawah-tafsir text-start"><summary>{t('Al-Mukhtashar, ayat {n}', { n: a })}</summary><p class="whitespace-pre-line rounded-box bg-base-200 p-4" lang="id">{tafsir}</p></details>
+      <TafsirLipat n={a} isi={tafsir} />
     </section>
   )
 }

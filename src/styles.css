@@ -226,6 +226,15 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
   .pilihan-salah { background-color: var(--merah-muda); border-color: #dfa99f; border-bottom-color: var(--color-error); color: var(--merah-gelap); }
   .pilihan-padam { background-color: var(--color-base-100); border-color: var(--color-base-300); color: var(--tinta-pudar); }
   .pilihan-padam .arab-quran { opacity: .45; }
+  /* Pilihan berisi ayat: panjang seperti bacaan, jadi tepinya tegas dan kakinya memuat lingkaran pilih. */
+  .pilihan-ayat { border-width: 2px; border-bottom-width: 5px; }
+  .pilihan-ayat:not(.pilihan-aktif, .pilihan-benar, .pilihan-salah, .pilihan-padam) { border-color: var(--color-primary); }
+  .pilihan-ayat.pilihan-aktif { border-color: var(--color-primary); }
+  .pilihan-ayat:not(:disabled):active { translate: 0 3px; border-bottom-width: 2px; }
+  .tanda-pilih { display: flex; align-items: center; gap: .5rem; margin-top: .6rem; padding-top: .5rem; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); font-size: .875rem; font-weight: 800; }
+  .tanda-pilih > i { display: inline-grid; place-items: center; flex: none; width: 1.4rem; height: 1.4rem; border: 2px solid currentColor; border-radius: 50%; font-size: .8rem; font-style: normal; }
+  :is(.pilihan-aktif, .pilihan-benar, .pilihan-salah) .tanda-pilih > i:not(:empty) { background: var(--color-base-200); color: var(--color-primary); }
+  [data-soal-pahami] .pilihan:disabled .tanda-pilih:has(> i:empty) { visibility: hidden; }
   /* Kotak nomor tombol pintas di kiri pilihan. */
   .nomor-pilihan { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; border: 1.5px solid currentColor; border-radius: .5rem; font-size: .8rem; font-weight: 800; opacity: .55; }
   .pilihan-aktif .nomor-pilihan { opacity: 1; }
@@ -374,9 +383,12 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .tilawah-amplop.buka > .segel { opacity: 0; scale: 1.4; }
 .tilawah-amplop.buka > .isi { transform: translateY(-46px); }
 .tilawah-surat { background: var(--color-base-200); border-radius: 6px; padding: 1.5rem 1.25rem; box-shadow: 0 2px 12px rgb(86 56 40 / .19); }
-.tilawah-tafsir > summary { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; cursor: pointer; font-weight: 800; color: var(--color-primary); }
-.tilawah-tafsir > summary::after { content: "+"; font-size: 1.4rem; }
-.tilawah-tafsir[open] > summary::after { content: "−"; }
+/* Tafsir pendamping: tombol kecil bertepi dengan panah, bidang sentuhnya tetap 44 px. */
+.tafsir-lipat > summary { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; width: fit-content; margin-inline: auto; cursor: pointer; list-style: none; }
+.tafsir-lipat > summary::-webkit-details-marker { display: none; }
+.tafsir-lipat > summary > span { display: inline-flex; align-items: center; gap: .5rem; padding: .15rem .7rem; font-size: .75rem; color: color-mix(in srgb, currentColor 80%, transparent); background: var(--color-base-200); border: 1px solid var(--tepi); border-bottom-width: 2px; border-radius: 999px; }
+.tafsir-lipat > summary > span::after { content: ""; flex: none; width: .4rem; height: .4rem; margin-top: -.2rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.tafsir-lipat[open] > summary > span::after { rotate: 225deg; margin-top: .2rem; }
 /*
  * Gambar tafsir (src/lib/tilawah/gambar.js): data-t = halaman bacaan yang sedang dibuka.
  * m<n> tampil sejak halaman n, h<n> hilang sejak halaman n. Hanya opacity dan transform yang bergerak.

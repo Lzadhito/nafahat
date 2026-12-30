@@ -1,5 +1,6 @@
 import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js'
 import { KartuIstiqamah } from '../komponen/Istiqamah.jsx'
+import TandaPilih from '../komponen/TandaPilih.jsx'
 import { HARI_KARTU_PELAJARAN } from '../lib/istiqamah.js'
 import { saya } from '../api.js'
 import { Arab, KonteksAyat, TombolDengar } from '../komponen/AyatKata.jsx'
@@ -330,10 +331,17 @@ export default function MufradatPelajaran(props) {
               </Match>
               <Match when={s.jenis === 'P1'}><BacaanPahami soal={s} /></Match>
               <Match when={s.jenis === 'P2'}>
+                <Show when={s.ayat}>{(a) => (
+                  <div class="rounded-box bg-base-200 p-3 text-center" data-ayat-p2>
+                    <p class="leading-loose" dir="rtl" lang="ar"><Arab class="text-3xl leading-loose">{a().ar}</Arab></p>
+                    <Show when={cek()}><p class="mt-1 text-sm">{a().arti}</p></Show>
+                    <p class="mt-1 text-xs opacity-70">{t('{surah} ayat {a}', { surah: a().nama, a: a().a })}</p>
+                  </div>
+                )}</Show>
                 <div class="grid gap-2" role="radiogroup" data-soal-pahami={s.id}>
                   <For each={s.pilihan}>{(o, i) => (
-                    <button type="button" role="radio" aria-checked={jawab() === o} disabled={!!cek()} class={`btn pilihan h-auto min-h-14 py-2 ${s.arab ? '' : 'justify-start text-start'} ${kelasPilihan(jawab() === o, o === s.benar)}`} onClick={() => setJawab(o)}>
-                      <Show when={s.arab} fallback={<><span class="nomor-pilihan">{i() + 1}</span>{o}</>}><Arab class="text-2xl font-normal leading-loose">{o}</Arab></Show>
+                    <button type="button" role="radio" aria-checked={jawab() === o} disabled={!!cek()} class={`btn pilihan h-auto min-h-14 py-2 ${s.arab ? 'pilihan-ayat' : 'justify-start text-start'} ${kelasPilihan(jawab() === o, o === s.benar)}`} onClick={() => setJawab(o)}>
+                      <Show when={s.arab} fallback={<><span class="nomor-pilihan">{i() + 1}</span>{o}</>}><span class="w-full text-start"><Arab class="block text-2xl font-normal leading-loose">{o}</Arab><span class="block text-sm font-normal">{s.artiPilihan[o]}</span><span class="mt-1 block text-sm font-bold" data-qs>{t('QS. {surah}: {a}', s.qsPilihan[o])}</span><TandaPilih aktif={jawab() === o} /></span></Show>
                     </button>
                   )}</For>
                 </div>

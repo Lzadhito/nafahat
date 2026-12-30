@@ -5,7 +5,7 @@
     {
       "nama": "Perubahan kiblat", "ayat": "2:142-144",
       "inti": {"kutip": "Dari bangunan yang dibangun oleh Nabi Sulaiman … Allah ubah perintahNya menjadi menghadap Ka’bah yang dibangun oleh Nabi Ibrahim dan Nabi Ismail", "hlm": 15},
-      "soal": {"kutip": "Rasul … sering menghadapkan wajahnya ke langit seraya berharap Allah menurunkan syariat baru …", "hlm": 15, "pilihan": ["2:153", {"ayat": "2:144", "potong": "maka akan Kami palingkan engkau ke kiblat yang engkau senangi. Maka hadapkanlah wajahmu ke arah Masjidilharam."}, "2:207"], "benar": 1},
+      "soal": {"kutip": "Rasul … sering menghadapkan wajahnya ke langit seraya berharap Allah menurunkan syariat baru …", "hlm": 15, "pilihan": ["2:153", {"ayat": "2:144", "potong": "maka akan Kami palingkan engkau ke kiblat yang engkau senangi. Maka hadapkanlah wajahmu ke arah Masjidilharam.", "kata": [7, 14]}, "2:207"], "benar": 1},
       "bacaan": [
         [{"kutip": "… kisah perubahan kiblat di mana perubahan kiblat dari Baitul Maqdis menuju Ka’bah.", "hlm": 15}, {"kutip": "Tapi kondisi berubah ketika kaum muslimin hijrah ke Madinah di sana tidak lagi bisa menghadap ke dua bangunan penting ini dan harus memilih …", "hlm": 15}],
         ["2:144", {"kutip": "Rasul … sering menghadapkan wajahnya ke langit seraya berharap Allah menurunkan syariat baru yang memerintahkan mereka untuk menghadap ke Ka’bah.", "hlm": 15}],
@@ -38,7 +38,7 @@
     {
       "nama": "Raja pertama kerajaan Bani Israil", "ayat": "2:246-248",
       "inti": {"kutip": "Allah memilih Ṭālūt, karena Ṭālūt memiliki dua keunggulan yang merupakan unsur terpenting kita dalam menunjuk pemimpin …", "hlm": 20},
-      "soal": {"kutip": "Tapi para pemuka … tersebut justru memprotes, kenapa yang dipilih adalah orang dari keturunan yang tidak terpandang.", "hlm": 20, "pilihan": [{"ayat": "2:247", "potong": "Allah telah memilihnya (menjadi raja) kamu dan memberikan kelebihan ilmu dan fisik."}, "2:243", "2:180"], "benar": 0},
+      "soal": {"kutip": "Tapi para pemuka … tersebut justru memprotes, kenapa yang dipilih adalah orang dari keturunan yang tidak terpandang.", "hlm": 20, "pilihan": [{"ayat": "2:247", "potong": "Allah telah memilihnya (menjadi raja) kamu dan memberikan kelebihan ilmu dan fisik.", "kata": [27, 35]}, "2:243", "2:180"], "benar": 0},
       "bacaan": [
         ["2:246", {"kutip": "… awalnya mereka minta diwajibkan jihad, tapi ketika sudah diwajibkan jihad sebagian mereka berpaling …", "hlm": 19}],
         ["2:247", {"kutip": "Allah memilih Ṭālūt, karena Ṭālūt memiliki dua keunggulan yang merupakan unsur terpenting kita dalam menunjuk pemimpin yaitu: 1. Keunggulan dalam sisi keilmuan … 2. Keunggulan dalam sisi fisik …", "hlm": 20}],
@@ -49,7 +49,7 @@
     {
       "nama": "Diuji oleh Allah dengan sungai", "ayat": "2:249",
       "inti": {"kutip": "Betapa banyak pihak kelompok yang kecil … tetapi bisa mengalahkan kelompok yang besar … dengan izin Allah.", "hlm": 18},
-      "soal": {"kutip": "Saat itu begitu terik, sangat panas, perjalanan tidak dekat.", "hlm": 22, "pilihan": [{"ayat": "2:144", "potong": "maka akan Kami palingkan engkau ke kiblat yang engkau senangi. Maka hadapkanlah wajahmu ke arah Masjidilharam."}, "2:216", {"ayat": "2:249", "potong": "Dan barang siapa tidak meminumnya, maka dia adalah pengikutku kecuali menciduk seciduk dengan tangan."}], "benar": 2},
+      "soal": {"kutip": "Saat itu begitu terik, sangat panas, perjalanan tidak dekat.", "hlm": 22, "pilihan": [{"ayat": "2:144", "potong": "maka akan Kami palingkan engkau ke kiblat yang engkau senangi. Maka hadapkanlah wajahmu ke arah Masjidilharam.", "kata": [7, 14]}, "2:216", {"ayat": "2:249", "potong": "Dan barang siapa tidak meminumnya, maka dia adalah pengikutku kecuali menciduk seciduk dengan tangan.", "kata": [15, 24]}], "benar": 2},
       "bacaan": [
         ["2:249"],
         [{"kutip": "Kalau kalian minum banyak, maka kalian tidak bisa ikut pasukan, kalau kalian minum sedikit sebutuhnya hanya menciduk dengan tangan, maka itu tidak mengapa dan masih bisa masuk pasukan", "hlm": 22}],
@@ -60,7 +60,7 @@
     {
       "nama": "Mereka pun menang", "ayat": "2:250-251",
       "inti": {"kutip": "Mereka pun menang.", "hlm": 23},
-      "soal": {"kutip": "Kemudian mereka berdoa.", "hlm": 22, "pilihan": ["2:250", {"ayat": "2:246", "potong": "Angkatlah seorang raja untuk kami, niscaya kami berperang di jalan Allah."}, "2:153"], "benar": 0},
+      "soal": {"kutip": "Kemudian mereka berdoa.", "hlm": 22, "pilihan": ["2:250", {"ayat": "2:246", "potong": "Angkatlah seorang raja untuk kami, niscaya kami berperang di jalan Allah.", "kata": [15, 21]}, "2:153"], "benar": 0},
       "bacaan": [
         ["2:250"],
         ["2:251", {"kutip": "Mereka pun menang. Bahkan tidak hanya menang mengalahkan musuh-musuh dari kalangan Amalek tersebut, Nabi Daud (salah satu tentara Ṭālūt yang masih muda waktu itu) berhasil membunuh Jālūt …", "hlm": 23}]
@@ -70,7 +70,7 @@
     {
       "nama": "Berada di tengah-tengah", "ayat": "2:143",
       "inti": {"kutip": "Jika ada ekstrim kanan dan kiri, maka Islam selalu berada di tengah-tengah.", "hlm": 23},
-      "soal": {"kutip": "Sebuah isyarat bahwa memang demikianlah Islam berada di tengah-tengah, wasaṭiyyah (moderat) …", "hlm": 23, "pilihan": ["2:183", {"ayat": "2:143", "potong": "Kami telah menjadikan kamu (umat Islam) \"umat pertengahan\" agar kamu menjadi saksi atas (perbuatan) manusia"}, "2:204"], "benar": 1},
+      "soal": {"kutip": "Sebuah isyarat bahwa memang demikianlah Islam berada di tengah-tengah, wasaṭiyyah (moderat) …", "hlm": 23, "pilihan": ["2:183", {"ayat": "2:143", "potong": "Kami telah menjadikan kamu (umat Islam) \"umat pertengahan\" agar kamu menjadi saksi atas (perbuatan) manusia dan agar Rasul (Muhammad) menjadi saksi atas (perbuatan) kamu.", "kata": [2, 12]}, "2:204"], "benar": 1},
       "bacaan": [
         ["2:143"],
         [{"kutip": "Yang menarik, ayat 143 sebetulnya adalah setengah dari jumlah ayat sūrah al-Baqarah yang totalnya ada 286 ayat. Sebuah isyarat bahwa memang demikianlah Islam berada di tengah-tengah …", "hlm": 23}, {"kutip": "Jika ada ekstrim kanan dan kiri, maka Islam selalu berada di tengah-tengah.", "hlm": 23}]
@@ -92,7 +92,7 @@
     {
       "nama": "Boleh jadi kalian tidak menyukai", "ayat": "2:216",
       "inti": {"kutip": "… boleh jadi kalian tidak menyukai satu perintah Allah padahal itu baik untuk kalian …", "hlm": 30},
-      "soal": {"kutip": "… para sahabat pun tidak suka pertumpahan darah, tidak suka untuk berperang secara fisik, hanya saja ini merupakan perintah Allah.", "hlm": 30, "pilihan": ["2:216", "2:243", {"ayat": "2:143", "potong": "Kami telah menjadikan kamu (umat Islam) \"umat pertengahan\" agar kamu menjadi saksi atas (perbuatan) manusia"}], "benar": 0},
+      "soal": {"kutip": "… para sahabat pun tidak suka pertumpahan darah, tidak suka untuk berperang secara fisik, hanya saja ini merupakan perintah Allah.", "hlm": 30, "pilihan": ["2:216", "2:243", {"ayat": "2:143", "potong": "Kami telah menjadikan kamu (umat Islam) \"umat pertengahan\" agar kamu menjadi saksi atas (perbuatan) manusia dan agar Rasul (Muhammad) menjadi saksi atas (perbuatan) kamu.", "kata": [2, 12]}], "benar": 0},
       "bacaan": [
         ["2:216", {"kutip": "Mereka berjihad bukan karena haus darah, bukan karena ingin merampas harta orang lain dengan konsep ganimah, karena sesungguhnya para sahabat pun tidak suka pertumpahan darah, tidak suka untuk berperang secara fisik, hanya saja ini merupakan perintah Allah.", "hlm": 30}],
         [{"kutip": "… boleh jadi kalian tidak menyukai satu perintah Allah padahal itu baik untuk kalian dan bisa jadi ada satu hal yang kalian sukai padahal sebetulnya tidak baik untuk kalian", "hlm": 30}]
@@ -102,7 +102,7 @@
     {
       "nama": "Kemaslahatan seluruh umat manusia", "ayat": "2:251-252",
       "inti": {"kutip": "… seluruh ajaran Islam sebetulnya demi kemaslahatan seluruh umat manusia.", "hlm": 30},
-      "soal": {"kutip": "… akan tetapi Allah memiliki karunia yang luar biasa bagi seluruh alam semesta, tidak hanya bagi orang-orang Islam …", "hlm": 31, "pilihan": ["2:142", {"ayat": "2:248", "potong": "Sesungguhnya tanda kerajaannya ialah datangnya Tabut kepadamu, yang di dalamnya terdapat ketenangan dari Tuhanmu"}, {"ayat": "2:251", "potong": "Dan kalau Allah tidak melindungi sebagian manusia dengan sebagian yang lain, niscaya rusaklah bumi ini."}], "benar": 2},
+      "soal": {"kutip": "… akan tetapi Allah memiliki karunia yang luar biasa bagi seluruh alam semesta, tidak hanya bagi orang-orang Islam …", "hlm": 31, "pilihan": ["2:142", {"ayat": "2:248", "potong": "Sesungguhnya tanda kerajaannya ialah datangnya Tabut kepadamu, yang di dalamnya terdapat ketenangan dari Tuhanmu", "kata": [4, 13]}, {"ayat": "2:251", "potong": "Dan kalau Allah tidak melindungi sebagian manusia dengan sebagian yang lain, niscaya rusaklah bumi ini.", "kata": [14, 21]}], "benar": 2},
       "bacaan": [
         ["2:251"],
         [{"kutip": "Andai bukan penerapan aturan-aturan Allah niscaya akan rusaklah muka bumi ini, akan tetapi Allah memiliki karunia yang luar biasa bagi seluruh alam semesta, tidak hanya bagi orang-orang Islam …", "hlm": 31}],

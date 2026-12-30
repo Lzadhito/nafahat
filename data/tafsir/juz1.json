@@ -69,7 +69,7 @@
     {
       "nama": "Nama baik Nabi Sulaiman", "ayat": "2:102",
       "inti": { "kutip": "Tetapi Al-Qur’an kemudian menjernihkan nama baik Nabi Sulaiman.", "hlm": 8 },
-      "soal": { "kutip": "Dua malaikat ini Allah tugaskan untuk menjadi ujian bagi manusia …", "hlm": 9, "pilihan": ["2:30", { "ayat": "2:102", "potong": "Padahal keduanya tidak mengajarkan sesuatu kepada seseorang sebelum mengatakan, \"Sesungguhnya kami hanyalah cobaan (bagimu), sebab itu janganlah kafir!\"" }, "2:114"], "benar": 1 },
+      "soal": { "kutip": "Dua malaikat ini Allah tugaskan untuk menjadi ujian bagi manusia …", "hlm": 9, "pilihan": ["2:30", {"ayat": "2:102", "potong": "Padahal keduanya tidak mengajarkan sesuatu kepada seseorang sebelum mengatakan, \"Sesungguhnya kami hanyalah cobaan (bagimu), sebab itu janganlah kafir!\"", "kata": [24, 34]}, "2:114"], "benar": 1 },
       "bacaan": [
         [{ "kutip": "… orang-orang Yahudi menyudutkan Nabi Sulaiman, mereka menuduhnya telah berbuat kekafiran, menuduhnya telah menyembah berhala, bahkan menuduh Nabi Sulaiman mengajari sihir dan mempraktikkan sihir.", "hlm": 8 }],
         ["2:102"],

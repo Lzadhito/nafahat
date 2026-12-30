@@ -8,6 +8,7 @@ import { Muat } from '../layar/TilawahPilihan.jsx'
 import { Arab } from './AyatKata.jsx'
 import KartuKata from './KartuKata.jsx'
 import KutipanTafsir from './KutipanTafsir.jsx'
+import TafsirLipat from './TafsirLipat.jsx'
 
 /**
  * Makna dan tafsir ayat yang dikutip satu adegan sirah, sebagai lembar bawah di atas kisahnya. Ayat selalu ditampilkan utuh;
@@ -35,7 +36,7 @@ export default function LembarAyat(props) {
                 <section class="space-y-2 border-b-2 border-base-300 pb-4" data-ayat-sirah={`${r.s}:${r.a + i()}`}>
                   <p class="text-center leading-loose" lang="ar" dir="rtl"><For each={kataAyat(r.s, r.a + i(), ar, y.potongan && y.ar)}>{(k) => <><button type="button" class={`kata-ketuk ${k.dikutip ? 'dikutip' : ''}`} data-kata={k.lokasi} onClick={() => setKata({ ...k, ar: tanpaWaqaf(k.ar) })}><Arab class="text-3xl leading-loose">{k.ar}</Arab></button>{' '}</>}</For></p>
                   <Show when={bahasa === 'id'} fallback={<Show when={r.a === r.b && !y.potongan}><p class="text-center">{y.arti}</p></Show>}><p class="text-center">{arti}</p></Show>
-                  <div class="rounded-box bg-base-200 p-3"><h3 class="text-sm font-bold opacity-80">{t('Tafsir ayat {n}', { n: r.a + i() })}</h3><p class="mt-1 whitespace-pre-line" lang="id">{tafsir}</p></div>
+                  <TafsirLipat n={r.a + i()} isi={tafsir} />
                 </section>
               )}</For>
               <For each={d().x.isi.filter((k) => k.hlm)}>{(k) => <KutipanTafsir k={k} />}</For>

@@ -71,6 +71,8 @@ try {
     await lewatiSurat(p)
     const benar = i !== 1 // singgahan kedua sengaja salah tebak
     await p.locator(`[data-jawab="${benar ? x.soal.benar : (x.soal.benar + 1) % 3}"]`).click()
+    if (i === 0) catat(await p.locator('[data-jawab] .arab-quran').count() === 3, 'tiap pilihan tebakan berteks Arab')
+    if (i === 0) catat((await p.locator('[data-jawab] [data-qs]').allInnerTexts()).every((q) => /^QS\. .+: \d+$/.test(q)), 'tiap pilihan tebakan menyebut surah dan ayatnya')
     if (i === 2) await foto(`0-tebak-${no}`)
     await tombol('Buka bacaannya').click()
     const tampil = []

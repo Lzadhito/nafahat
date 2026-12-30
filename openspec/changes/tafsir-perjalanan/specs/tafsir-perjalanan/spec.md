@@ -20,6 +20,13 @@ Setiap singgahan SHALL dimulai dengan satu tebakan yang jawabannya ayat, dan aya
 - **WHEN** orang salah menebak
 - **THEN** singgahan tetap bisa dilanjutkan dan disegel, dan jawabannya tampil di akhir
 
+#### Scenario: Pilihan jawaban
+- **WHEN** sebuah tebakan atau ulangan ditampilkan
+- **THEN** tiap pilihannya memuat teks Arab beserta terjemahannya untuk bagian ayat yang sama
+
+### Requirement: Tafsīr Ijmāliyy yang utama
+Kutipan Tafsīr Ijmāliyy SHALL tampil lebih menonjol daripada tafsir lain. Al-Mukhtashar SHALL kecil dan terlipat di balik tombol yang jelas bisa diketuk.
+
 ### Requirement: Mengulang
 Soal singgahan yang tersegel SHALL ditawarkan lagi sesudah 1, 3, 7, dan 30 hari, paling banyak tiga sehari dalam satu sesi, dan kembali ke 1 hari bila dijawab salah.
 
