@@ -28,7 +28,7 @@
     },
     {
       "nama": "Al-Qur’an adalah obat", "ayat": "10:57-58",
-      "gambar": "malam>2:fajar | 0:rumah@80 ; 0:pelita@140 ; 1:mushaf@250 ; 2:cahaya@250 ; 3:madu@200",
+      "gambar": "malam>2:fajar | 0:rumah@80 ; 0:pelita@140 ; 1:mushaf@250 ; 2:cahaya@250 ; 3:madu@346",
       "inti": {"kutip": "… ketika kita bersama Al-Qur’an.", "hlm": 175},
       "soal": {"kutip": "Al-Qur’an yang merupakan syifa (obat), yang merupakan mau’iẓah (nasehat) …", "hlm": 175, "pilihan": ["10:57", {"ayat": "10:61", "potong": "Dan tidakkah engkau (Muhammad) berada dalam suatu urusan, dan tidak membaca suatu ayat Al-Qur`an serta tidak pula kamu melakukan suatu pekerjaan, melainkan Kami menjadi saksi atasmu ketika kamu melakukannya.", "kata": [1, 20]}, "10:62"], "benar": 0},
       "bacaan": [

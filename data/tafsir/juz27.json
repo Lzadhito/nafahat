@@ -38,7 +38,7 @@
     },
     {
       "nama": "Membelah bulan", "ayat": "54:1-40",
-      "gambar": "malam>2:senja | 0:gunung@200,1.2 ; 0:bulan@80 ; 1:belahbulan@80 ; 3:mushaf@320",
+      "gambar": "malam | 0:gunung@200,1.2 ; -1:bulan@80 ; 1:belahbulan@80 ; 3:mushaf@320",
       "inti": {"kutip": "Maka tema besar sūrah al-Qamar adalah “Hukuman Bagi Yang Mendustakan Mukjizat.”", "hlm": 381},
       "soal": {"kutip": "Kemudian beliau diberi mukjizat membelah bulan.", "hlm": 380, "pilihan": ["54:1", "54:17", "53:1"], "benar": 0},
       "bacaan": [

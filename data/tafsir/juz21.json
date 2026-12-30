@@ -74,7 +74,7 @@
     },
     {
       "nama": "Telah nampak kerusakan", "ayat": "30:40-42",
-      "gambar": "badai>3:fajar | 0:laut@200 ; 0:kering@320 ; 1:asap@90 ; 2:kapal@150 ; 3:kapal@150",
+      "gambar": "badai>3:fajar | 0:laut@200 ; 0:kering@320 ; 1:asap@90 ; 2:kapal@150",
       "inti": {"kutip": "… azab yang lebih buruk adalah kesudahan bagi orang-orang yang mengerjakan kejahatan.", "hlm": 309},
       "soal": {"kutip": "… maka memang telah tampak kerusakan di darat dan di laut.", "hlm": 308, "pilihan": ["30:41", {"ayat": "30:40", "potong": "Allah yang menciptakan kamu, kemudian memberimu rezeki, lalu mematikanmu, kemudian menghidupkanmu (kembali).", "kata": [1, 9]}, "30:43"], "benar": 0},
       "bacaan": [

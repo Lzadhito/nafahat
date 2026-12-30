@@ -399,7 +399,7 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .tafsir-lipat[open] > summary > span::after { rotate: 225deg; margin-top: .2rem; }
 /*
  * Gambar tafsir (src/lib/tilawah/gambar.js): data-t = halaman bacaan yang sedang dibuka.
- * m<n> tampil sejak halaman n, h<n> hilang sejak halaman n. Hanya opacity dan transform yang bergerak.
+ * m<n> tampil sejak halaman n, h<n> hilang sejak halaman n. Yang berulang hanya transform (dan opacity pada asap dan hujan).
  */
 .tafsir-gambar { overflow: hidden; border-radius: .9rem; aspect-ratio: 400 / 190; background: var(--color-secondary); }
 .tafsir-gambar.rata { border-radius: 0; }
@@ -410,14 +410,14 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .tafsir-gambar .tumbuh { transform: scale(.2); transform-box: fill-box; transform-origin: 50% 100%; }
 .tafsir-gambar .tumbuh-atas { transform: scaleY(.1); transform-box: fill-box; transform-origin: 50% 100%; }
 .tafsir-gambar:not([data-t="0"]) .m1, .tafsir-gambar:is([data-t="2"], [data-t="3"], [data-t="4"]) .m2, .tafsir-gambar:is([data-t="3"], [data-t="4"]) .m3, .tafsir-gambar[data-t="4"] .m4 { opacity: 1; transform: none; }
-.tafsir-gambar :is(.h2, .h3, .h4) { transition: opacity .9s var(--d, 0s), transform .9s var(--d, 0s); }
-.tafsir-gambar:is([data-t="2"], [data-t="3"], [data-t="4"]) .h2, .tafsir-gambar:is([data-t="3"], [data-t="4"]) .h3, .tafsir-gambar[data-t="4"] .h4 { opacity: 0; }
+.tafsir-gambar :is(.h1, .h2, .h3, .h4) { transition: opacity .9s var(--d, 0s), transform .9s var(--d, 0s); }
+.tafsir-gambar:not([data-t="0"]) .h1, .tafsir-gambar:is([data-t="2"], [data-t="3"], [data-t="4"]) .h2, .tafsir-gambar:is([data-t="3"], [data-t="4"]) .h3, .tafsir-gambar[data-t="4"] .h4 { opacity: 0; }
 .tafsir-gambar .g-surya { transition: transform 1.8s ease-in-out; transform-origin: 200px 150px; }
 .tafsir-gambar[data-t="1"] .g-surya { transform: rotate(68deg); }
 .tafsir-gambar[data-t="2"] .g-surya { transform: rotate(152deg); }
 .tafsir-gambar [class^="g-"] { transform-box: fill-box; animation-delay: var(--d, 0s); }
 .tafsir-gambar .g-surya { transform-box: view-box; }
-.tafsir-gambar .g-kedip { animation: tg-kedip 2.8s var(--d, 0s) ease-in-out infinite; }
+.tafsir-gambar .g-kedip { transform-origin: center; animation: tg-kedip 2.8s var(--d, 0s) ease-in-out infinite; }
 .tafsir-gambar .g-denyut { transform-origin: center; animation: tg-denyut 3s var(--d, 0s) ease-in-out infinite; }
 .tafsir-gambar .g-apung { animation: tg-apung 14s var(--d, 0s) ease-in-out infinite alternate; }
 .tafsir-gambar .g-ayun { transform-origin: 50% 100%; animation: tg-ayun 4s var(--d, 0s) ease-in-out infinite alternate; }
@@ -426,13 +426,13 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .tafsir-gambar .g-api { transform-origin: 50% 100%; animation: tg-api .5s ease-in-out infinite alternate; }
 .tafsir-gambar .g-asap { transform-origin: center; animation: tg-asap 3.3s var(--d, 0s) linear infinite backwards; }
 .tafsir-gambar .g-hujan { animation: tg-hujan 1.1s var(--d, 0s) linear infinite backwards; }
-@keyframes tg-kedip { 50% { opacity: .25; } }
-@keyframes tg-denyut { 50% { transform: scale(1.14); opacity: .65; } }
+@keyframes tg-kedip { 50% { transform: scale(.55); } }
+@keyframes tg-denyut { 50% { transform: scale(1.1); } }
 @keyframes tg-apung { from { transform: translateX(-18px); } to { transform: translateX(26px); } }
 @keyframes tg-ayun { from { transform: rotate(-1.6deg); } to { transform: rotate(2.2deg); } }
 @keyframes tg-ombak { from { transform: translateY(-2px); } to { transform: translateY(4px); } }
 @keyframes tg-api { from { transform: scale(1, .9) skewX(-3deg); } to { transform: scale(.94, 1.1) skewX(4deg); } }
-@keyframes tg-asap { from { transform: scale(.5); opacity: 0; } 25% { opacity: .7; } to { transform: translate(14px, -80px) scale(1.9); opacity: 0; } }
+@keyframes tg-asap { from { transform: scale(.5); opacity: 0; } 25% { opacity: .7; } to { transform: translate(12px, -52px) scale(1.9); opacity: 0; } }
 @keyframes tg-hujan { from { transform: translate(4px, -8px); opacity: 0; } 25% { opacity: 1; } to { transform: translate(-14px, 78px); opacity: 0; } }
 .tafsir-gambar.diam, .tafsir-gambar.diam * { animation: none; transition: none; }
 .tafsir-jalan li:not(.usai) .tafsir-gambar { filter: saturate(.35); }
@@ -440,7 +440,9 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .tafsir-gambar.baru { animation: tafsir-warna 1.2s .3s backwards; }
 @keyframes tafsir-warna { from { filter: grayscale(1) brightness(1.2); transform: scale(.8); } 60% { transform: scale(1.08); } }
 .tafsir-kepala { position: relative; }
-.tafsir-kepala .tafsir-gambar[data-t="0"] { aspect-ratio: 400 / 125; }
+/* Saat menebak gambarnya lebih pendek; yang terpotong langitnya, bukan alas bendanya. */
+.tafsir-kepala .tafsir-gambar[data-t="0"] { aspect-ratio: 400 / 145; }
+.tafsir-kepala .tafsir-gambar[data-t="0"] svg { height: auto; aspect-ratio: 400 / 190; margin-top: -9%; }
 .tafsir-kepala .cap { position: absolute; right: 1rem; bottom: -1.2rem; z-index: 1; }
 .tafsir-jalan > li, .tafsir-pilihan { animation: tafsir-muncul .45s calc(var(--i, 0) * 70ms) backwards; }
 .tafsir-jalan .kini .sirah-titik { animation: kata-denyut 1.8s ease-in-out infinite; }

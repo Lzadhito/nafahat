@@ -14,7 +14,7 @@
     },
     {
       "nama": "Surat kepada sang ratu", "ayat": "27:23-37",
-      "gambar": "siang | 0:istana@110 ; 1:lembaran@240 ; 2:kantong@290 ; 2:harta@340",
+      "gambar": "siang | 0:istana@110 ; 1:gulungan@240 ; 2:harta@326",
       "inti": {"kutip": "Nabi Sulaiman bergeming.", "hlm": 285},
       "soal": {"kutip": "Ratu Balqis setelah berunding awalnya mengirimkan hadiah-hadiah yang mahal.", "hlm": 285, "pilihan": ["27:35", "27:30", "27:32"], "benar": 0},
       "bacaan": [
@@ -51,7 +51,7 @@
     },
     {
       "nama": "Sekali-kali tidak", "ayat": "26:45-63",
-      "gambar": "malam>2:fajar>3:siang | 0:laut@200 ; 1:tongkat@90 ; 3:belah@200",
+      "gambar": "malam>2:fajar>3:siang | 0:laut@200 ; 1:tongkat@200 ; 3:belah@200",
       "inti": {"kutip": "\"Sekali-kali tidak! Sungguh bersamaku ada Rabbku yang akan membimbingku.\"", "hlm": 291},
       "soal": {"kutip": "Di hadapan mereka membentang luas Laut Merah.", "hlm": 291, "pilihan": ["26:63", "26:45", "26:52"], "benar": 0},
       "bacaan": [
@@ -75,7 +75,7 @@
     },
     {
       "nama": "Peranan teman yang buruk", "ayat": "25:27-38",
-      "gambar": "senja>2:badai>3:malam | 0:jalan@200 ; 2:cabang@200 ; 3:jalangelap@320,0.6",
+      "gambar": "senja>2:badai>3:malam | 0:jalan@200 ; 2:cabang@200",
       "inti": {"kutip": "… pelajarannya adalah jangan mengikuti kaum kalau kaum itu mengajak kesesatan …", "hlm": 293},
       "soal": {"kutip": "… orang yang zalim menggigit dua tangannya …", "hlm": 293, "pilihan": ["25:27", "25:38", "25:30"], "benar": 0},
       "bacaan": [

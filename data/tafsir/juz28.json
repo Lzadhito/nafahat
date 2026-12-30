@@ -29,7 +29,7 @@
     },
     {
       "nama": "Ujian Loyalitas", "ayat": "60:1-13",
-      "gambar": "pagi>2:senja | 0:desa@90 ; 0:desa@310 ; 1:tali@200 ; 3:jembatan@200",
+      "gambar": "pagi>2:senja | 0:desa@90 ; 0:desa@310 ; 1-3:tali@200 ; 3:jembatan@200",
       "inti": {"kutip": "Tema besar sūrah al-Mumtaḥanah sesuai dengan namanya yaitu “Ujian Loyalitas.”", "hlm": 394},
       "soal": {"kutip": "… Nabi di surah sebelumnya telah memberikan contoh bahwa beliau baik kepada orang Yahudi.", "hlm": 396, "pilihan": ["60:8", {"ayat": "60:1", "potong": "Wahai orang-orang yang beriman! Janganlah kamu menjadikan musuh-Ku dan musuhmu sebagai teman-teman setia sehingga kamu sampaikan kepada mereka (berita-berita Muhammad), karena rasa kasih sayang;", "kata": [1, 11]}, {"ayat": "60:13", "potong": "Wahai orang-orang yang beriman! Janganlah kamu jadikan orang-orang yang dimurkai Allah sebagai penolongmu.", "kata": [1, 9]}], "benar": 0},
       "bacaan": [
@@ -53,7 +53,7 @@
     },
     {
       "nama": "Menjaga Syiar Agama", "ayat": "62:5-10",
-      "gambar": "siang>3:senja | 0:masjid@200 ; 1:timbangan@320 ; 2:pintubuka@90",
+      "gambar": "siang>3:senja | 0:masjid@200,0.9 ; 1:timbangan@346 ; 2:pintubuka@56",
       "inti": {"kutip": "… Sūrah al-Jumu’ah (62) tema besarnya adalah: “Menjaga Syiar Agama.”", "hlm": 398},
       "soal": {"kutip": "… kalau sudah azan Jumat (khatib naik mimbar) maka tinggalkan jual beli.", "hlm": 398, "pilihan": ["62:9", {"ayat": "62:5", "potong": "Perumpamaan orang-orang yang diberi tugas membawa Taurat, kemudian mereka tidak membawanya (tidak mengamalkannya) adalah seperti keledai yang membawa kitab-kitab yang tebal.", "kata": [1, 11]}, "62:10"], "benar": 0},
       "bacaan": [

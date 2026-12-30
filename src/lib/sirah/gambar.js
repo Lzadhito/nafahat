@@ -4,10 +4,10 @@ import { acak, awan, batu, bayang, benteng, bulat, g, garis, gentong, gunung, ke
 import { barang } from './barang.js'
 
 /* ---- Tengara: gambar kecil berpusat di alasnya, kira-kira 120 lebar dan 80 tinggi. Dipakai di peta dan di kepala surat. ---- */
-const kabah = `${bayang(6, 0, 78, 5)}<g ${g}><path d="M22-46l11-8v46L22 0z" fill="var(--gelap)"/><path d="M22-46l11-8v46L22 0z" fill="var(--garis)" opacity=".25" stroke="none"/><path d="M-22-46l11-8h44l-11 8z" fill="var(--batang)"/><rect x="-22" y="-46" width="44" height="46" fill="var(--gelap)"/></g>`
+export const kabah = `${bayang(6, 0, 78, 5)}<g ${g}><path d="M22-46l11-8v46L22 0z" fill="var(--gelap)"/><path d="M22-46l11-8v46L22 0z" fill="var(--garis)" opacity=".25" stroke="none"/><path d="M-22-46l11-8h44l-11 8z" fill="var(--batang)"/><rect x="-22" y="-46" width="44" height="46" fill="var(--gelap)"/></g>`
   + garis('M-15-31q2 14 0 28M-7-31q-2 14 0 28M0-31q2 14 0 28M18-31q-2 14 0 28M27-36v30', 1.4, 'var(--batang)', 'opacity=".8"') + P('M-22-38h44v6h-44zM22-38l11-8v6l-11 8z', 'var(--emasp)', g) + garis('M-19-35h38', 1.4, 'var(--batang)', 'stroke-dasharray="3 2"')
   + `<path d="M5-6v-17h10v17z" fill="var(--emasp)" ${g}/>` + garis('M10-6v-17M5-14h10', 0.9, 'var(--batang)') + P('M-22-4h44V0h-44zM22-4l11-8v4L22 0z', 'var(--teduh)', g)
-const kapal = (x, y, s) => T(x, y, s, '<g class="g-kapal">' + garis('M0-62L-32-12M2-62L33-12', 1) + P('M3-60Q34-44 30-16H3Z', '#fffcf7', g) + P('M-3-54Q-26-40-24-16H-3Z', '#f1e2c8', g) + garis('M4-46q12 4 21 2M4-32q14 4 26 2M-4-40q-10 4-15 2M-4-28q-10 4-20 2', 1.2, '#d9bd95') + garis('M0-8V-65', 3.4, 'var(--batang)') + P('M0-66h-13l4 4-4 4H0z', 'var(--merah)', g)
+export const kapal = (x, y, s) => T(x, y, s, '<g class="g-kapal">' + garis('M0-62L-32-12M2-62L33-12', 1) + P('M3-60Q34-44 30-16H3Z', '#fffcf7', g) + P('M-3-54Q-26-40-24-16H-3Z', '#f1e2c8', g) + garis('M4-46q12 4 21 2M4-32q14 4 26 2M-4-40q-10 4-15 2M-4-28q-10 4-20 2', 1.2, '#d9bd95') + garis('M0-8V-65', 3.4, 'var(--batang)') + P('M0-66h-13l4 4-4 4H0z', 'var(--merah)', g)
   + P('M-38-14Q0-6 38-14Q30 8 14 8H-16Q-32 6-38-14Z', 'var(--batang)', g) + garis('M-34-6Q0 1 33-6M-28 1Q0 6 25 1', 1.2) + garis('M-37-12Q0-4 37-12', 1.6, 'var(--emasp)') + '</g>')
 const lengkung = (x, w, h) => `<path d="M${x - w / 2} 0v-${h}q${w / 2}-${w * 0.7} ${w} 0v${h}z" fill="var(--gelap)" ${g}/>` + P(`M${x - w / 2 + 2} 0v-${h - 1}q${w * 0.2}-${w * 0.3} ${w * 0.35}-${w * 0.33}q-3 6-3 ${h * 0.5}V0z`, 'var(--garis)', 'opacity=".6"')
 const lapak = (x, f, f2, isi) => bayang(x + 18, 0, 46, 3) + `<g ${g}><path d="M${x} 0v-34M${x + 36} 0v-34" stroke="var(--batang)" stroke-width="3"/><rect x="${x - 1}" y="-15" width="38" height="15" fill="var(--batang)"/></g>` + garis(`M${x} -9h36M${x + 12}-14v13M${x + 24}-14v13`, 1) + isi(x) + P(`M${x - 6}-33l7-13h34l7 13z`, f, g) + P(`M${x + 4}-33l4-13h7l-1 13zM${x + 22}-33l-1-13h7l4 13z`, f2) + garis(`M${x - 6}-33q4 6 8 0t8 0t8 0t8 0t8 0t8 0`, 2, 'var(--garis)')
@@ -109,12 +109,12 @@ export function petaSirah(id,surat){
 /* ---- Pemandangan di kepala surat ---- */
 let hitung = 0 // setiap gambar punya id gradasi sendiri di halaman
 const LANGIT = { siang: ['#a8c7e0', '#d5e4ec', '#f6ead2'], pagi: ['#efcb95', '#f7e0b6', '#fdf1d6'], senja: ['#d98a5f', '#eeb488', '#fadcae'], malam: ['#1d334c', '#2f4c69', '#5d6f83'] }
-const matahari = (x, y, r) => bulat(x, y, r * 2.1, '#fff3d6', 'opacity=".22"') + bulat(x, y, r * 1.5, '#fff3d6', 'opacity=".35"') + bulat(x, y, r, '#fff8e6')
+export const matahari = (x, y, r) => bulat(x, y, r * 2.1, '#fff3d6', 'opacity=".22"') + bulat(x, y, r * 1.5, '#fff3d6', 'opacity=".35"') + bulat(x, y, r, '#fff8e6')
 const BINTANG = [[40, 40], [90, 70], [130, 28], [200, 52], [250, 24], [300, 80], [60, 110], [170, 95], [345, 130], [18, 78], [112, 104], [156, 60], [224, 86], [272, 58], [368, 28], [384, 92], [70, 18], [184, 16]]
 const bintang = '<g>' + BINTANG.map(([x, y], i) => bulat(x, y, i % 3 ? 1.5 : 2.6, '#fff3d6')).join('') + '</g>'
 const bulan = (x, y) => bulat(x, y, 44, '#fff3d6', 'opacity=".09"') + bulat(x, y, 34, '#fff3d6', 'opacity=".12"') + T(x, y, 1, P('M5-23A24 24 0 1 0 23 8A20 20 0 0 1 5-23Z', '#fff3d6'))
 /** Punggung bukit di kejauhan. */
-function punggung(r, y, naik, f, o) {
+export function punggung(r, y, naik, f, o) {
   let d = `M0 ${y}`, x = 0
   while (x < 400) { const l = 34 + r() * 40, h = naik * (0.35 + r() * 0.65); d += `L${Math.round(x + l * 0.45)} ${Math.round(y - h * 0.7)}L${Math.round(x + l * 0.6)} ${Math.round(y - h)}L${Math.round(x + l)} ${Math.round(y - h * 0.35)}`; x += l }
   return P(`${d}V${y + 30}H0Z`, f, `opacity="${o}"`)

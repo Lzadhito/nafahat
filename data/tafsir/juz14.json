@@ -27,7 +27,7 @@
     },
     {
       "nama": "Kamilah yang menurunkan Al-Qur’an", "ayat": "15:9",
-      "gambar": "fajar | 0:masjid@200 ; 1:mushaf@310",
+      "gambar": "fajar | 0:masjid@120 ; 1:mushaf@310",
       "inti": {"kutip": "Al-Qur'an kata-katanya mudah, indah bisa dinikmati siapapun.", "hlm": 218},
       "soal": {"kutip": "Al-Qur'an kata-katanya mudah, indah bisa dinikmati siapapun.", "hlm": 218, "pilihan": ["15:9", "15:14", "15:16"], "benar": 0},
       "bacaan": [
@@ -37,7 +37,7 @@
     },
     {
       "nama": "Surah nikmat-nikmat", "ayat": "16:57-81",
-      "gambar": "pagi | 0:rumah@200,1.3 ; 1:pintu@320 ; 2:buahpohon@80 ; 3:bintang@200,1,40",
+      "gambar": "pagi>3:malam | 0:rumah@200,1.3 ; 1:pintu@320 ; 2:buahpohon@80 ; 3:bintang@200,1,40",
       "inti": {"kutip": "Menariknya Allah menyebutkan di antara nikmatnya yang Agung adalah memiliki anak perempuan …", "hlm": 218},
       "soal": {"kutip": "Mereka murka, nampak wajahnya menjadi hitam kelam bercampur merah padam.", "hlm": 219, "pilihan": ["16:58", {"ayat": "16:72", "potong": "Dan Allah menjadikan bagimu pasangan (suami atau istri) dari jenis kamu sendiri dan menjadikan anak dan cucu bagimu dari pasanganmu, serta memberimu rezeki dari yang baik.", "kata": [1, 15]}, {"ayat": "16:62", "potong": "Dan mereka menetapkan bagi Allah apa yang mereka sendiri membencinya, dan lidah mereka mengucapkan kebohongan, bahwa sesungguhnya (segala) yang baik-baik untuk mereka.", "kata": [1, 10]}], "benar": 0},
       "bacaan": [

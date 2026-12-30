@@ -28,7 +28,7 @@
     },
     {
       "nama": "Teguran Allah kepada Nabi", "ayat": "80:1-4",
-      "gambar": "siang>2:pagi | 0:rumah@90 ; 0:rumah@310 ; 1:lembaran@200,1,100",
+      "gambar": "siang>2:pagi | 0:rumah@90 ; 0:rumah@310 ; 1:lembaran@200,0.8",
       "inti": {"kutip": "… “Teguran Allah kepada Nabi ”.", "hlm": 416},
       "soal": {"kutip": "Allah menegur Nabi itu di Al-Qur'an setidaknya 6 kali …", "hlm": 416, "pilihan": ["80:1", "79:24", "81:19"], "benar": 0},
       "bacaan": [
@@ -70,7 +70,7 @@
     },
     {
       "nama": "Kelanjutan setelah manusia dibangkitkan", "ayat": "83:6-18",
-      "gambar": "senja>2:fajar | 0:batu@90 ; 1:gulungan@130 ; 2:gulungan@290 ; 3:timbangan@200",
+      "gambar": "senja>2:fajar | 1:gulungan@130 ; 2:gulungan@290 ; 3:timbangan@200",
       "inti": {"kutip": "… “Kelanjutan setelah manusia dibangkitkan”", "hlm": 420},
       "soal": {"kutip": "Apa gerangan sūrah al-Muṭaffifīn diselipkan di antara dua surah …", "hlm": 419, "pilihan": ["83:6", "84:7", "82:6"], "benar": 0},
       "bacaan": [
@@ -116,7 +116,7 @@
     },
     {
       "nama": "Menghimpun kisah orang-orang terdahulu", "ayat": "89:6-19",
-      "gambar": "pagi>2:senja | 0:pilar@100 ; 0:batu@310 ; 2:harta@220 ; 3:hidangan@220",
+      "gambar": "pagi>2:senja | 0:pilar@66 ; 0:batu@364 ; 2:harta@270 ; 3:hidangan@158",
       "inti": {"kutip": "… “Menghimpun kisah orang-orang terdahulu”", "hlm": 424},
       "soal": {"kutip": "… Surah ini meluruskan pola pikir manusia …", "hlm": 425, "pilihan": ["89:15", "89:6", "90:11"], "benar": 0},
       "bacaan": [
