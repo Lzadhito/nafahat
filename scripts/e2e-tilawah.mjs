@@ -56,6 +56,7 @@ try {
   await p.goto(`${ALAMAT}/#/tilawah/juz/1/5`)
   await p.waitForURL('**/#/tilawah/juz/1')
   catat(true, 'singgahan yang belum terbuka kembali ke peta')
+  const halamanDibaca = new Set()
   const jelajahi = async (daftar, no) => { for (const [i, x] of daftar.entries()) {
     await p.locator('.tafsir-navi button').click()
     if (no === 1 && i === 0) {
@@ -69,6 +70,20 @@ try {
       await p.locator('.tafsir-navi button').click()
     }
     await lewatiSurat(p)
+    // Halaman mushaf sebelum tebakan.
+    await p.locator('[data-baca-quran]').waitFor()
+    if (no === 1 && i < 2) await foto(`0-quran-${i + 1}`, true)
+    if (no === 1 && i === 0) catat(await p.locator('[data-jawab]').count() === 0 && await p.locator('.halaman-quran [data-ayat]').count() === 7, 'halaman mushaf tampil sebelum tebakan')
+    if (no === 1 && i === 1) await p.reload().then(() => lewatiSurat(p))
+    for (;;) {
+      const h = await p.locator('[data-baca-quran]').getAttribute('data-baca-quran').catch(() => null)
+      if (!h) break
+      halamanDibaca.add(h)
+      if (await p.locator('.halaman-quran').evaluate((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth)) catat(false, `halaman ${h} terpotong`)
+      await p.locator('.tafsir-navi .btn-primary').click()
+      await p.waitForFunction((x) => document.querySelector('[data-baca-quran]')?.dataset.bacaQuran !== x, h)
+      if (await p.locator('[data-baca-quran]').count() === 0) break
+    }
     const benar = i !== 1 // singgahan kedua sengaja salah tebak
     await p.locator(`[data-jawab="${benar ? x.soal.benar : (x.soal.benar + 1) % 3}"]`).click()
     if (i === 0) catat(await p.locator('[data-jawab] .arab-quran').count() === 3, 'tiap pilihan tebakan berteks Arab')
@@ -94,11 +109,13 @@ try {
     await p.locator('[data-singgahan]').first().waitFor()
   } }
   await jelajahi(JUZ1, 1)
+  catat(halamanDibaca.size === 21, 'Juz 1 selesai: semua 21 halaman mushafnya dibaca', String(halamanDibaca.size))
   catat(await p.locator('[data-tamat-juz]').count() === 1 && await p.locator('.tafsir-jalan .usai').count() === JUZ1.length, 'Juz 1 selesai: semua singgahan tersegel')
   catat(await p.locator('.tafsir-jalan [data-gambar] svg').count() === JUZ1.length, 'peta juz bergambar di setiap singgahan')
   await foto('0-juz-selesai', true)
   await p.goto(`${ALAMAT}/#/tilawah`)
   await p.getByText('Juz 2 · singgahan 1 dari 10').waitFor()
+  catat((await p.locator('[data-kemajuan-khatam]').innerText()).includes('21/604'), 'tab Tafsir menghitung halaman khatam')
   await foto('0-tab-2')
   await tombol('Mulai perjalanan').click()
   await p.waitForURL('**/#/tilawah/juz/2')

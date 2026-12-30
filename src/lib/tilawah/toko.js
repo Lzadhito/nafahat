@@ -2,7 +2,7 @@
 import { createSignal } from 'solid-js'
 import { api, saya } from '../../api.js'
 import { berikut, cocok, idSurat } from './isi.js'
-import { jatuhTempoTafsir, juz, singgahan } from './perjalanan.js'
+import { jatuhTempoTafsir, juz } from './perjalanan.js'
 import { catatHari, hariIni } from '../belajar.js'
 import { jadwalSesudah } from '../mufradat/jadwal.js'
 
@@ -41,7 +41,7 @@ export const muatSurahBanyak = (daftar) => Promise.all([...new Set(daftar)].map(
 /** Bila semua surat pada pilihan terakhir sudah dibuka, maju ke ayat sesudahnya. */
 async function majukan() {
   const { pilih, buka } = baca()
-  const [s, a] = buka.findLast((x) => !singgahan(x))?.split(':').map(Number) ?? []
+  const [s, a] = buka.findLast((x) => x.includes(':'))?.split(':').map(Number) ?? []
   const p = pilih ?? (s ? { s, a, b: a } : null) // perangkat baru: lanjut dari surat yang terakhir dibuka
   if (!p) return
   const kena = cocok((await muatSurah(p.s)).surat, p)
@@ -79,6 +79,9 @@ export function bukaSurat(id) {
   simpan({ ...k, buka: [...k.buka, id], ...(!saya() && { waktu: { ...k.waktu, [id]: new Date().toISOString() } }) })
   if (saya()) api('/api/tilawah', { method: 'POST', body: { buka: [id] } }).catch(() => {})
 }
+
+/** Catat satu halaman mushaf yang dibaca sebelum tafsir, untuk kemajuan khatam. */
+export const bacaHalaman = (no) => bukaSurat(`h${no}`)
 
 export const simpanTebakan = (id, jawab) => { const k = baca(); simpan({ ...k, tebak: { ...k.tebak, [id]: jawab } }) }
 

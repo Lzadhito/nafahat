@@ -8,9 +8,11 @@ export const jumlahAyat = (s) => KUANTITAS.jumlahAyat[s - 1]
 export const rentang = (a, b) => (a === b ? `${a}` : `${a}–${b}`)
 export const idSurat = (s, surat) => `${s}:${surat.a}`
 
-/** Id bacaan tafsir: surat "surah:ayat pertama", atau singgahan juz "j<juz>-<nomor>". Keduanya disimpan di daftar yang sama. */
+/** Id bacaan tafsir: surat "surah:ayat pertama", singgahan juz "j<juz>-<nomor>", atau halaman mushaf "h<1-604>". Semuanya disimpan di daftar yang sama. */
 export const idSah = (id) => {
   if (singgahan(id)) return true
+  const h = typeof id === 'string' && id.match(/^h([1-9]\d{0,2})$/)
+  if (h) return Number(h[1]) <= 604
   const m = typeof id === 'string' && id.match(/^([1-9]\d{0,2}):([1-9]\d{0,2})$/)
   return Boolean(m) && Number(m[2]) <= (jumlahAyat(Number(m[1])) ?? 0)
 }

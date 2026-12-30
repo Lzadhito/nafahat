@@ -24,6 +24,17 @@ Setiap singgahan SHALL dimulai dengan satu tebakan yang jawabannya ayat, dan aya
 - **WHEN** sebuah tebakan atau ulangan ditampilkan
 - **THEN** tiap pilihannya memuat teks Arab beserta terjemahannya untuk bagian ayat yang sama
 
+### Requirement: Baca Al-Qur'an sebelum tafsir
+Sesudah surat dan doa, setiap singgahan baru SHALL menampilkan halaman mushaf yang memuat ayat bacaannya sebelum tebakan. Halaman semua singgahan MUST mencakup 604 halaman mushaf.
+
+#### Scenario: Khatam
+- **WHEN** sebuah halaman ditandai sudah dibaca
+- **THEN** halaman itu tersimpan dan kemajuan khatam di tab Tafsir bertambah
+
+#### Scenario: Dilewati
+- **WHEN** orang memilih langsung ke tafsir
+- **THEN** halamannya tidak dihitung dan ditawarkan lagi saat singgahan itu dibuka ulang
+
 ### Requirement: Tafsīr Ijmāliyy yang utama
 Kutipan Tafsīr Ijmāliyy SHALL tampil lebih menonjol daripada tafsir lain. Al-Mukhtashar SHALL kecil dan terlipat di balik tombol yang jelas bisa diketuk.
 
