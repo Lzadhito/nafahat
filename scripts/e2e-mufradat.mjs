@@ -109,7 +109,7 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman, surat = true 
   let sudahSalah = !salahSekali
   await p.locator('progress.progress-success').waitFor()
   for (let langkah = 0; langkah < 60; langkah++) {
-    if (await p.getByText(/Pelajaran selesai|^Al-Fatihah dilewati!$|^Kita mulai dari Al-Fatihah$/).isVisible()) return jenis
+    if (await p.getByText(/Pelajaran selesai|Murajaah selesai|^Al-Fatihah dilewati!$|^Kita mulai dari Al-Fatihah$/).isVisible()) return jenis
     const judul = (await p.locator('h2').first().innerText()).replace(/^Ulangi: /, '')
     jenis.add(judul)
     const arabBesar = async () => (await p.locator('.arab-quran.text-5xl').first().innerText()).trim()
@@ -341,6 +341,13 @@ try {
   const tingkat = (await p.getByRole('tab').allInnerTexts()).map((t) => parseInt(t, 10))
   catat(tingkat.length === 4 && tingkat.reduce((a, b) => a + b, 0) === 14, 'kata yang kukenal tersusun menurut tingkat', tingkat.join(' | '))
   await foto('14-kata-kukenal')
+  // Quiz murajaah dari halaman ini: kata lama saja, lalu kembali ke daftarnya.
+  await p.getByRole('button', { name: 'Quiz murajaah' }).click()
+  const jenisQuiz = await jalaniPelajaran()
+  catat(!jenisQuiz.has('Kata baru') && await p.getByText('Murajaah selesai').isVisible() && await p.locator('ul > li .arab-quran').count() === 12, 'quiz murajaah: 12 kata lama, tanpa kata baru')
+  await p.getByRole('button', { name: 'Lanjut' }).click()
+  await p.locator('[data-kata] .arab-quran').first().waitFor()
+  catat(await p.getByRole('button', { name: 'Quiz murajaah' }).isVisible(), 'sesudah quiz kembali ke Kata yang kukenal')
   await p.getByRole('button', { name: 'Tutup' }).click()
 
   // Pilih surah lain, lalu surah tanpa data (tanpa kunci QF: pesan jelas).
