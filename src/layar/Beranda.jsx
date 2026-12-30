@@ -5,6 +5,7 @@ import { bahasa, gantiBahasa, PILIHAN_BAHASA, t } from '../bahasa/index.js'
 import { Arab, TombolDengar } from '../komponen/AyatKata.jsx'
 import AyatPerKata from '../komponen/AyatPerKata.jsx'
 import { ALAMAT_ISTIQAMAH } from '../lib/istiqamah.js'
+import { munculSaatTerlihat } from '../lib/gerak.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { pemandangan } from '../lib/sirah/gambar.js'
 import { BUKU, PERJALANAN, perjalanan } from '../lib/sirah/isi.js'
@@ -58,6 +59,8 @@ const Teks = (p) => <div class="space-y-3"><h2 class="text-3xl text-primary sm:t
 /** Halaman depan untuk yang baru pertama kali datang; selalu bisa dibuka di #/tentang. */
 export default function Beranda() {
   onSettled(() => { document.documentElement.classList.add('beranda-latar'); return () => document.documentElement.classList.remove('beranda-latar') })
+  let isi
+  onSettled(() => munculSaatTerlihat(isi.querySelectorAll('.beranda-bagian .space-y-3, .beranda-bagian li, .beranda-bagian .beranda-ayat, .beranda-bagian [data-contoh-soal], .beranda-bagian dl > div, .beranda-tutup .tutup-amplop > *')))
   const lain = PILIHAN_BAHASA.find((b) => b.k !== bahasa)
   const SUMBER = [
     { n: BUKU.judul, t: t('urutan dan kisah sirah, dengan nomor halamannya') },
@@ -66,7 +69,7 @@ export default function Beranda() {
     { n: bahasa === 'id' ? t('Kementerian Agama RI') : 'Saheeh International', t: t('terjemahan ayat di pelajaran bahasa Arab') },
   ]
   return (
-    <div class="overflow-x-clip" data-beranda>
+    <div class="overflow-x-clip" data-beranda ref={(el) => { isi = el }}>
       <div class="di-biru pb-7">
         <header class="beranda-lebar flex items-center gap-2 pt-[max(.75rem,env(safe-area-inset-top))]">
           <img src="/nafahat-arab.svg" alt="Nafahat" class="mr-auto h-[42px]" />

@@ -8,6 +8,7 @@ import KartuKata from '../komponen/KartuKata.jsx'
 import { BacaanPahami, HasilPahami } from '../komponen/PahamiSurah.jsx'
 import SuratBelajar from '../komponen/SuratBelajar.jsx'
 import SoalMirip from '../komponen/SoalMirip.jsx'
+import Taburan from '../komponen/Taburan.jsx'
 import UraiKata from '../komponen/UraiKata.jsx'
 import { pergi } from '../rute.js'
 import { t, tj } from '../bahasa/index.js'
@@ -18,6 +19,7 @@ import { susunMirip } from '../lib/mufradat/mirip.js'
 import { pahamiBerikut, pahamiJatuhTempo, pahamiUntuk, susunPahami } from '../lib/mufradat/pahami.js'
 import { cariDikenal, hasilPerKata, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
 import { satuanSurah } from '../lib/mufradat/urai.js'
+import { tandaiBaru } from '../lib/mufradat/baru.js'
 import { catatSelesai, muatBonus, muatKartu, muatMirip, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
 
 const PETUNJUK = {
@@ -49,7 +51,7 @@ function SoalPasangan(props) {
     } else { salah.add(k); bunyikan('salah'); setKedip(kunci); setTimeout(() => setKedip(null), 400) }
   }
   return (
-    <div class="grid grid-cols-2 gap-3">
+    <div class="pasangan grid grid-cols-2 gap-3">
       <div class="grid gap-2">
         <For each={props.soal.pasangan}>{(k) => (
           <button type="button" class={`btn pilihan h-auto min-h-14 ${cocok().has(k.kunci) ? 'pilihan-padam' : kiri() === k.kunci ? 'pilihan-aktif' : ''}`} disabled={cocok().has(k.kunci)} aria-pressed={kiri() === k.kunci} onClick={() => setKiri(k.kunci)}><Arab class="text-3xl">{k.ar}</Arab></button>
@@ -69,8 +71,9 @@ function HasilPenempatan(props) {
   const benar = () => props.h.kata.filter((k) => k.benar).length
   const berikut = () => bagianAktif(ringkasan()?.tuntas ?? [], null)
   return (
-    <div class="space-y-4 text-center">
-      <p class="text-5xl" aria-hidden="true">{props.h.lulus ? '🏆' : '🌱'}</p>
+    <div class="hasil space-y-4 text-center">
+      <Show when={props.h.lulus}><Taburan /></Show>
+      <p class="hasil-ikon text-5xl" aria-hidden="true">{props.h.lulus ? '🏆' : '🌱'}</p>
       <h2 class="text-2xl font-black">{props.h.lulus ? t('Al-Fatihah dilewati!') : t('Kita mulai dari Al-Fatihah')}</h2>
       <div class="mx-auto max-w-40">
         <div class="kotak-stat" style={{ '--warna': props.h.lulus ? 'var(--color-success)' : 'var(--color-primary)' }}><div>{t('Skor')}</div><div>🎯 {benar()}/{props.h.kata.length}</div></div>
@@ -82,8 +85,8 @@ function HasilPenempatan(props) {
         <Show when={berikut()}>{(b) => <p class="font-black text-primary">{t('Berikutnya: {judul} (Juz {juz})', { judul: b().judul, juz: b().juz })}</p>}</Show>
       </Show>
       <ul class="space-y-2 text-start">
-        <For each={props.h.kata}>{(k) => (
-          <li class={`pilihan flex items-center gap-3 rounded-2xl p-3 ${k.benar ? 'pilihan-benar' : 'pilihan-salah'}`}>
+        <For each={props.h.kata}>{(k, i) => (
+          <li style={{ '--i': i() }} class={`pilihan flex items-center gap-3 rounded-2xl p-3 ${k.benar ? 'pilihan-benar' : 'pilihan-salah'}`}>
             <Arab class="text-3xl">{k.ar}</Arab><span class="flex-1 font-bold">{k.arti}</span>
             <span class="lencana-umpan !h-8 !w-8 !text-base" aria-label={k.benar ? t('benar') : t('belum tepat')}>{k.benar ? '✓' : '✕'}</span>
           </li>
@@ -249,6 +252,7 @@ export default function MufradatPelajaran(props) {
     bunyikan('selesai')
     const per = hasilPerKata(catatan)
     const kata = sesi().target.map((k) => ({ kunci: k.kunci, lokasi: k.lokasi, benar: per[k.kunci] ?? true }))
+    tandaiBaru(kata.filter((k) => !ringkasan()?.kata[k.kunci]).map((k) => k.kunci))
     catatSelesai({ jenis: sesi().jenis === 'pahami' ? 'murajaah' : sesi().jenis, pahami: catatanPahami, pelajaran: sesi().pelajaran, bagian_tuntas: sesi().bagianTuntas, kata }, saya()?.zona)
     setHasil({ salahPahami: catatanPahami.filter((x) => !x.benar).length, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })), lulus: sesi().jenis === 'penempatan' && lulusPenempatan(kata) })
   }
@@ -261,12 +265,14 @@ export default function MufradatPelajaran(props) {
     <>
     <Show when={surat()}>{(s) => <SuratBelajar judul={s().judul} ket={s().ket} segel={s().segel} mulai={() => setMulai(true)} kembali={() => pergi('/kata')} />}</Show>
     <Show when={mulai()} fallback={<span class="loading loading-dots" />}>
-    <div class="mufradat space-y-4 pb-36">
+    <div class="mufradat pelajaran space-y-4 pb-36">
       <Show when={galat()}><div role="alert" class="alert alert-warning text-sm">{galat()}<button class="btn btn-xs" onClick={() => pergi('/kata')}>{t('Kembali')}</button></div></Show>
       <Show when={hasil()} fallback={
-        <Show when={soal()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}><For each={[soal()]}>{(s) => (
+        <Show when={soal()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}>
+          {/* Di luar For, supaya bilahnya tidak dipasang ulang di setiap soal dan panjangnya bertambah halus. */}
+          <progress class="progress progress-success h-4 w-full" value={no()} max={sesi().soal.length} aria-label={t('Latihan {no} dari {jumlah}', { no: no() + 1, jumlah: sesi().soal.length })} />
+          <For each={[soal()]}>{(s) => (
           <>
-            <progress class="progress progress-success h-4 w-full" value={no()} max={sesi().soal.length} aria-label={t('Latihan {no} dari {jumlah}', { no: no() + 1, jumlah: sesi().soal.length })} />
             <h2 class="text-xl font-extrabold">{s.ulang ? t('Ulangi: ') : ''}{s.jenis === 'E1' && s.kata.seakar ? t('Kata seakar baru') : s.jenis === 'E1' && s.kata.imbuhan ? t('Imbuhan baru') : s.jenis === 'E9' && s.perkenalan ? t('Kenali bedanya') : s.judul ?? PETUNJUK[s.jenis]}</h2>
             <Switch>
               <Match when={s.jenis === 'E1'}>
@@ -354,7 +360,7 @@ export default function MufradatPelajaran(props) {
               </Match>
               <Match when={s.jenis === 'E7'}>
                 <p class="text-center leading-loose" dir="rtl" lang="ar"><For each={s.potongan}>{(k) => <><Arab class="text-3xl">{k.ar}</Arab>{' '}</>}</For></p>
-                <div class="flex min-h-28 flex-wrap content-start gap-2 bg-[linear-gradient(transparent_calc(3.5rem-2px),var(--color-base-300)_calc(3.5rem-2px))] bg-[length:100%_3.5rem] py-2" aria-label={t('Jawabanmu')}>
+                <div class="jawaban-susun flex min-h-28 flex-wrap content-start gap-2 bg-[linear-gradient(transparent_calc(3.5rem-2px),var(--color-base-300)_calc(3.5rem-2px))] bg-[length:100%_3.5rem] py-2" aria-label={t('Jawabanmu')}>
                   <For each={susun()}>{(x, i) => <button type="button" class="ubin" disabled={!!cek()} onClick={() => setSusun(susun().filter((_, j) => j !== i()))}>{s.ubin[x]}</button>}</For>
                 </div>
                 <div class="flex flex-wrap justify-center gap-2">
@@ -401,15 +407,16 @@ export default function MufradatPelajaran(props) {
         )}</For></Show>
       }>{(h) => (
         <Show when={sesi().jenis === 'pahami'} fallback={<Show when={sesi().jenis === 'penempatan'} fallback={
-        <div class="space-y-4 text-center">
-          <p class="text-5xl" aria-hidden="true">🎉</p>
+        <div class="hasil space-y-4 text-center">
+          <Taburan />
+          <p class="hasil-ikon text-5xl" aria-hidden="true">🎉</p>
           <h2 class="text-2xl font-extrabold">{t('Pelajaran selesai')}</h2>
           <div class="mx-auto max-w-40">
             <div class="kotak-stat" style={{ '--warna': 'var(--color-secondary)', '--warna-teks': 'var(--color-secondary-content)' }}><div>{t('Kata')}</div><div>📖 {h().kata.length}</div></div>
           </div>
           <ul class="space-y-2 text-start">
-            <For each={h().kata}>{(k) => (
-              <li class="card bg-base-100"><button type="button" class="card-body flex-row items-center gap-3 p-3 text-start" disabled={k.imbuhan} aria-label={k.imbuhan ? undefined : t('Buka kartu kata {ar}, {arti}', { ar: k.ar, arti: k.arti })} onClick={() => setKartu(k)}>
+            <For each={h().kata}>{(k, i) => (
+              <li style={{ '--i': i() }} class="card bg-base-100"><button type="button" class="card-body flex-row items-center gap-3 p-3 text-start" disabled={k.imbuhan} aria-label={k.imbuhan ? undefined : t('Buka kartu kata {ar}, {arti}', { ar: k.ar, arti: k.arti })} onClick={() => setKartu(k)}>
                 <GambarKata kunci={k.kunci} kecil /><Arab class="text-3xl">{k.ar}</Arab><span class="flex-1">{k.arti}<Show when={k.seakar}><span class="block text-xs opacity-70">{t('kata seakar baru')}</span></Show><Show when={k.imbuhan}><span class="block text-xs opacity-70">{t('imbuhan')}</span></Show></span>
                 <span class={`badge ${k.benar ? 'badge-success' : 'badge-warning'}`}>{k.benar ? TINGKAT[Math.min(4, (ringkasan()?.kata[k.kunci]?.t ?? 1))] : t('diulang besok')}</span>
               </button></li>

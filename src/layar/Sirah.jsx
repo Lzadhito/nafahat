@@ -7,6 +7,7 @@ import { perluKenalan } from '../lib/kenalan.js'
 import KenalanSirah from './KenalanSirah.jsx'
 import { cukup, keadaan, muatSirah, terbuka } from '../lib/sirah/toko.js'
 import { SirahCukup } from './SirahCukup.jsx'
+import { munculSaatTerlihat } from '../lib/gerak.js'
 import { catatHari } from '../lib/belajar.js'
 import Ingat, { soalWajib } from './SirahIngat.jsx'
 
@@ -19,11 +20,13 @@ export default function Sirah() {
 function DaftarSirah() {
   const [ingat, setIngat] = createSignal(null) // sesudah semua kisah dibaca, "Ingat lagi" ada di sini
   onSettled(() => { muatSirah().then(() => { if (!berikutnya(keadaan().selesai)) setIngat(soalWajib()) }) })
+  let isi
+  onSettled(() => munculSaatTerlihat(isi.querySelectorAll('.sirah-jalan > li')))
   const kini = () => berikutnya(keadaan().selesai)
   const jumlah = (id) => perjalanan(id).daftar.length
   const rupa = (id) => (!id ? '' : terbuka(id) === jumlah(id) ? 'usai' : id === kini()?.id ? 'kini' : 'buka')
   return (
-    <div class="space-y-5">
+    <div class="space-y-5" ref={(el) => { isi = el }}>
       <Show when={kini()} fallback={
         <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7"><h2 class="text-2xl">{t('Semua kisah selesai')}</h2><p>{t('Semua kisah sudah kamu buka. Kamu bisa membacanya lagi kapan saja.')}</p></div></div>
       }>{(p) => (

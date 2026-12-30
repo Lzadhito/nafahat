@@ -3,6 +3,7 @@ import './lib/pasang.js'
 import { muatBahasa } from './bahasa/muat.js'
 import { bukaLayar } from './lib/pembuka.js'
 import './styles.css'
+import './gerak.css'
 
 const tutupPembuka = bukaLayar()
 

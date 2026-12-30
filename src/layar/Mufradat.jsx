@@ -5,6 +5,8 @@ import { t } from '../bahasa/index.js'
 import KenalanArab from './KenalanArab.jsx'
 import { bunyikan, bunyiNyala, setBunyi } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
+import { terbangkanKata } from '../lib/gerak.js'
+import { ambilBaru } from '../lib/mufradat/baru.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
 import { fotoSurah } from '../lib/mufradat/gambar.js'
 import { keadaanBagian } from '../lib/mufradat/pelajaran.js'
@@ -75,11 +77,16 @@ function MushafBercahaya(props) {
   }
   const [kartu, setKartu] = createSignal(null) // kata yang Kartu Kata-nya terbuka
   let wadah
+  const baru = ambilBaru() // kata dari pelajaran yang baru selesai
+  const isBaru = (ay, k) => baru.size > 0 && [kunciKata(k), ...satuanKata(props.pl.bagian.surah, ay.a, k).map((s) => s.kunci)].some((x) => baru.has(x))
+  onSettled(() => terbangkanKata(wadah, wadah.querySelectorAll('.mkata-selesai[data-baru]')))
   // Gulirkan halaman mushaf agar kata berikutnya terlihat.
   createEffect(() => keadaan().berikut?.id, (id) => {
     const el = id && wadah?.querySelector('.mkata-berikut')
     if (el && el.offsetTop + el.offsetHeight > wadah.clientHeight) wadah.scrollTo({ top: Math.max(0, el.offsetTop - wadah.clientHeight / 3) })
   })
+  /** Urutan menyala kata yang sudah dipahami, dibatasi supaya surah panjang tidak lama menunggu. */
+  const giliran = (a, p) => Math.min(props.pl.data.ayat.filter((x) => x.a >= props.pl.bagian.dari && x.a < a).reduce((n, x) => n + x.kata.length, 0) + p - 1, 30)
   return (
     <div class="space-y-3">
       <Show when={fotoSurah(props.pl.bagian.surah, props.kata)}>{(f) => <div class="foto-surah" data-foto-surah aria-hidden="true"><For each={f()}>{(x) => <span class={x.kenal ? 'kenal' : ''}><Show when={x.kenal}><img src={x.src} alt="" /></Show></span>}</For></div>}</Show>
@@ -96,6 +103,8 @@ function MushafBercahaya(props) {
                       <button
                         type="button"
                         class={`mkata mkata-${st()}`}
+                        style={{ '--i': giliran(ay.a, k.p) }}
+                        data-baru={isBaru(ay, k) ? '' : undefined}
                         title={st() === 'selesai' ? k.arti : undefined}
                         aria-label={st() === 'selesai' ? t('{ar}: sudah dipahami, artinya {arti}', { ar: k.ar, arti: k.arti }) : t('{ar}: pelajaran berikutnya', { ar: k.ar })}
                         onClick={() => (st() === 'selesai' ? setKartu(kartuUntuk(ay, k)) : pergi('/kata/belajar/lanjut'))}

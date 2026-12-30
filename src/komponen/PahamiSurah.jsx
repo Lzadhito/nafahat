@@ -22,10 +22,10 @@ export function BacaanPahami(props) {
 /** Penutup sesi: pesan surah dan pengulangan berjaraknya. */
 export function HasilPahami(props) {
   return (
-    <div class="space-y-4">
+    <div class="hasil space-y-4">
       <div class="rounded-box bg-primary p-6 text-center text-primary-content"><h2 class="text-3xl font-black">{t('Pesan {nama}', { nama: props.surah.nama })}</h2></div>
       <ul class="space-y-3">
-        <For each={props.surah.pesan}>{(x) => <li class="border-b-2 border-base-300 pb-3"><b>{x.ayat}.</b> {x.isi}</li>}</For>
+        <For each={props.surah.pesan}>{(x, i) => <li style={{ '--i': i() }} class="border-b-2 border-base-300 pb-3"><b>{x.ayat}.</b> {x.isi}</li>}</For>
       </ul>
       <p><Show when={props.salah} fallback={<b>{t('Semua soal langsung tepat.')}</b>}><b>{t('{n} soal belum tepat', { n: props.salah })}</b> {t('dan akan lebih sering muncul.')}</Show> {t('Soal ini muncul lagi sendiri di antara latihan bahasa Arab, makin jarang bila kamu makin ingat.')}</p>
       <p class="text-xs opacity-70">{t('Soal dan rangkuman disusun dengan bantuan AI. Kutipan tafsir disalin apa adanya dari bukunya.')}</p>
