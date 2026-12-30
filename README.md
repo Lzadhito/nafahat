@@ -73,7 +73,7 @@ Semua animasi aplikasi ada di `src/gerak.css`, di dalam `prefers-reduced-motion:
 
 ## Surat sebelum belajar
 
-Kisah Sirah yang baru dan setiap pelajaran Bahasa Arab didahului surat bersegel yang dibuka sendiri, lalu kertasnya membesar menjadi doa dari Thaha: 114 (`src/komponen/SuratBelajar.jsx`). Tampil setiap kali mulai belajar; tidak tampil saat membaca ulang kisah, kembali dari Tafsir, atau ikut tes penempatan. Ayatnya doa umum meminta ilmu, jadi layarnya tidak menyebutnya doa khusus sebelum belajar. Teks dan terjemahannya sama dengan `public/tilawah/20.json` (dijaga `test/unit/suratBelajar.test.js`). Spesifikasi: `openspec/changes/surat-belajar/`.
+Kisah Sirah yang baru, singgahan Tafsir yang baru, dan setiap pelajaran Bahasa Arab didahului surat bersegel yang dibuka sendiri, lalu kertasnya membesar menjadi doa dari Thaha: 114 (`src/komponen/SuratBelajar.jsx`). Tampil setiap kali mulai belajar; tidak tampil saat membaca ulang, kembali dari Tafsir, atau ikut tes penempatan. Ayatnya doa umum meminta ilmu, jadi layarnya tidak menyebutnya doa khusus sebelum belajar. Teks dan terjemahannya sama dengan `public/tilawah/20.json` (dijaga `test/unit/suratBelajar.test.js`). Spesifikasi: `openspec/changes/surat-belajar/`.
 
 ## Tilawah
 

@@ -323,14 +323,15 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 /*
  * Sebelum belajar (SuratBelajar.jsx): surat bersegel, lalu segelnya lepas, tutupnya terbuka, dan kertasnya naik lalu
  * membesar memenuhi layar dengan doa. Tanpa gerakan: doanya langsung tampil.
+ * Supaya ringan di HP, yang dianimasikan hanya transform dan opacity: tanpa filter, clip-path, atau z-index di dalam keyframe gerak.
  */
 .surat-belajar { position: fixed; inset: 0; z-index: 900; max-width: 36rem; margin-inline: auto; overflow: hidden; background: var(--color-secondary) var(--serat); color: var(--color-secondary-content); text-align: center; }
 .surat-belajar.usai { opacity: 0; pointer-events: none; transition: opacity .3s; }
 .surat-belajar :is(.muka, .doa) { position: absolute; inset: 0; overflow-y: auto; display: grid; padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom)); }
 .surat-belajar .muka { align-content: center; justify-items: center; gap: .5rem; }
-.surat-belajar .doa { color: var(--color-base-content); animation: surat-kertas .55s 1s cubic-bezier(.4, 0, .2, 1) both; }
-.surat-belajar .isi-doa { margin: auto; width: 100%; display: grid; gap: 1rem; animation: surat-muncul .5s 1.45s both; }
-.amplop-surat { position: relative; width: min(300px, 80vw); height: 200px; margin-block: 1.5rem; perspective: 900px; filter: drop-shadow(0 5px 8px rgb(86 56 40 / .3)); }
+.surat-belajar .doa { color: var(--color-base-content); animation: surat-kertas .5s .9s cubic-bezier(.4, 0, .2, 1) both; will-change: transform, opacity; }
+.surat-belajar .isi-doa { margin: auto; width: 100%; display: grid; gap: 1rem; animation: surat-muncul .4s 1.4s both; }
+.amplop-surat { position: relative; width: min(300px, 80vw); height: 200px; margin-block: 1.5rem; perspective: 900px; border-radius: 12px; box-shadow: 0 5px 14px rgb(86 56 40 / .3); }
 .amplop-surat > div { position: absolute; border-radius: 12px; }
 .amplop-surat > .isi { inset: 12px 16px; background: var(--color-base-100) var(--serat); }
 .amplop-surat > .depan { inset: 0; background: var(--color-base-200); }
@@ -339,14 +340,16 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .amplop-surat > .sirah-segel.panjang { font-size: 15px; }
 .terbuka .amplop-surat { background: var(--color-base-300); border-radius: 12px; }
 .terbuka .amplop-surat > .depan { clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 100%, 0 100%); }
+.terbuka .amplop-surat > :is(.sirah-segel, .tutup, .isi) { will-change: transform; }
 .terbuka .amplop-surat > .sirah-segel { animation: surat-segel .3s both; }
-.terbuka .amplop-surat > .tutup { animation: surat-tutup .5s .2s ease-in both; }
-.terbuka .amplop-surat > .isi { animation: surat-naik .5s .6s ease-out both; }
+.terbuka .amplop-surat > .tutup { animation: surat-tutup .45s .15s ease-in both, surat-tutup-belakang 1ms .45s forwards; }
+.terbuka .amplop-surat > .isi { animation: surat-naik .45s .5s ease-out both; }
 @media (max-height: 36rem) { .amplop-surat { zoom: .75; margin-block: .5rem; } }
 @keyframes surat-segel { to { transform: scale(1.3); opacity: 0; } }
-@keyframes surat-tutup { 60% { z-index: 0; } to { transform: rotateX(180deg); z-index: -1; } }
+@keyframes surat-tutup { to { transform: rotateX(180deg); } }
+@keyframes surat-tutup-belakang { to { z-index: -1; } }
 @keyframes surat-naik { to { transform: translateY(-90px); } }
-@keyframes surat-kertas { from { clip-path: inset(28% 18% 52% round 12px); opacity: 0; } 25% { opacity: 1; } to { clip-path: inset(0 round 0); opacity: 1; } }
+@keyframes surat-kertas { from { transform: translateY(-12%) scale(.64, .2); opacity: 0; } 25% { opacity: 1; } }
 @keyframes surat-muncul { from { opacity: 0; transform: translateY(8px); } }
 /* Daftar 30 perjalanan: satu jalan dengan titik henti. */
 .sirah-jalan { display: grid; gap: .4rem; }
