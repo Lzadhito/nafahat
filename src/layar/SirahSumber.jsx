@@ -1,6 +1,6 @@
 import { For } from 'solid-js'
 import { t } from '../bahasa/index.js'
-import { daftarLukisan } from '../lib/sirah/lukisan.js'
+import { daftarFoto } from '../lib/sirah/foto.js'
 import { BUKU, JENIS, KITAB } from '../lib/sirah/isi.js'
 
 export const ARTI = {
@@ -41,11 +41,10 @@ export default function SirahSumber() {
         <h2 class="text-lg font-bold">{t('Kartu nama')}</h2>
         <p>{t('Ketuk nama bergaris titik-titik untuk tahu siapa dia. Isinya dari Sahih al-Bukhari, Sahih Muslim, Siyar A’lam An-Nubala, Zad Al-Ma’ad, dan Ar-Rahiq, dengan tautan di setiap kartu.')}</p>
       </div>
-      <details class="card bg-base-100" data-kredit-lukisan><summary class="cursor-pointer p-4 text-lg font-bold">{t('Lukisan kisah')}</summary>
+      <details class="card bg-base-100" data-kredit-foto><summary class="cursor-pointer p-4 text-lg font-bold">{t('Foto tempat')}</summary>
         <div class="space-y-2 p-4 pt-0">
-          <p>{t('Lukisan di awal kisah dibuat pada abad ke-19 dan awal abad ke-20, sebagian besar saat pelukisnya berkunjung ke Palestina, Yordania, Suriah, dan Lebanon. Semuanya sudah bebas hak cipta (CC0), dari Smithsonian dan The Metropolitan Museum of Art. Gambarnya dipotong, dan sebagian digelapkan untuk kisah malam.')}</p>
-          <p>{t('Lukisan ini menggambarkan negeri di sekitarnya, bukan tempat kejadian kisahnya. Lukisan langit dan laut lepas berasal dari tempat lain, misalnya Amerika dan Kanada. Kisah tentang Ka’bah, masjid, dan surat tetap memakai gambar buatan sendiri.')}</p>
-          <ul class="space-y-2 text-sm"><For each={daftarLukisan()}>{(l) => <li class="flex items-center gap-2"><img src={l.src} alt="" loading="lazy" class="h-10 w-14 flex-none rounded object-cover" /><span class="min-w-0 break-words"><a class="link" href={l.url} target="_blank" rel="noreferrer">{l.judul}</a> · {l.oleh}{l.tahun && `, ${l.tahun}`}</span></li>}</For></ul>
+          <p>{t('Beberapa kisah dibuka dengan foto tempat aslinya. Tempatnya asli, tetapi bangunan dan keadaannya sudah berbeda dari zaman Nabi ﷺ, jadi keterangannya menyebut tahun foto bila diketahui. Semuanya bebas hak cipta (domain publik atau CC0), dari Wikimedia Commons, dan dipotong.')}</p>
+          <ul class="space-y-2 text-sm"><For each={daftarFoto()}>{(f) => <li class="flex items-center gap-2"><img src={f.src} alt="" loading="lazy" class="h-10 w-14 flex-none rounded object-cover" /><span class="min-w-0 break-words"><a class="link" href={f.url} target="_blank" rel="noreferrer">{f.tempat}</a> · {f.oleh}{f.tahun && `, ${f.tahun}`} · {f.lisensi === 'CC0' ? 'CC0' : t('Domain publik')}</span></li>}</For></ul>
         </div>
       </details>
       <p>{t('Peta dan gambar hanya memuat tempat dan benda, sebagai ilustrasi dan bukan bentuk aslinya. Hanya peta Hijrah yang mengikuti letak sebenarnya, dengan Jalur pesisir sebagai perkiraan dan jarak di sekitar Makkah diperbesar. Jalan di perjalanan lain menunjukkan urutan peristiwa, bukan letaknya.')}</p>

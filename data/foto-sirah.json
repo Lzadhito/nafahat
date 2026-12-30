@@ -1,0 +1,34 @@
+{
+ "foto": {
+  "hira": {
+   "tempat": "Gua Hira, Jabal Nur",
+   "oleh": "foto: Nazli",
+   "tahun": "",
+   "lisensi": "PD",
+   "url": "https://commons.wikimedia.org/wiki/File:Cave_Hira.jpg"
+  },
+  "uhud": {
+   "tempat": "Gunung Uhud, Madinah",
+   "oleh": "foto: Adiput",
+   "tahun": "2009",
+   "lisensi": "PD",
+   "url": "https://commons.wikimedia.org/wiki/File:Mount_Uhud.JPG"
+  },
+  "madinah": {
+   "tempat": "Kota Madinah",
+   "oleh": "foto: Bernhard Moritz",
+   "tahun": "1913",
+   "lisensi": "PD",
+   "url": "https://commons.wikimedia.org/wiki/File:Medina_1916.jpg"
+  }
+ },
+ "kisah": {
+  "wahyu-1": "hira",
+  "masyarakat-1": "madinah",
+  "masyarakat-6": "madinah",
+  "uhud-3": "uhud",
+  "uhud-5": "uhud",
+  "uhud-7": "uhud",
+  "khandaq-1": "madinah"
+ }
+}
