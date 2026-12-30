@@ -285,7 +285,7 @@ export default function MufradatPelajaran(props) {
                 <div class="grid grid-cols-2 gap-3" role="radiogroup">
                   <For each={s.pilihan}>{(o, i) => (
                     <button type="button" role="radio" aria-checked={jawab() === o} aria-label={t('Gambar {n}', { n: i() + 1 })} disabled={!!cek()} class={`btn pilihan h-auto p-2 ${kelasPilihan(jawab() === o, o === s.benar)}`} onClick={() => setJawab(o)}>
-                      <GambarKata kunci={o} class="gambar-pilihan" />
+                      <GambarKata kunci={o} pilihan />
                     </button>
                   )}</For>
                 </div>

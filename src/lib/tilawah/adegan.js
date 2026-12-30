@@ -24,11 +24,6 @@ const LATAR = {
   badai: () => latarDasar('#5b6b7b', '', '#8a7462'),
   hijau: () => latarDasar('#cfdfec', awanDua, '#b9bd84'),
   laut: () => kotak(0, 0, 400, 190, '#cfdfec', '') + awanDua + P('M0 116H400V190H0Z', 'var(--laut)') + G('g-ombak', [[30, 136], [120, 164], [230, 142], [330, 170], [70, 182], [290, 130]].map(([x, y]) => garis(`M${x} ${y}q9-8 18 0t18 0`, 3, 'var(--ombak)')).join('')),
-  // Tanpa gunung jauh: untuk gambar kata, supaya hanya benda yang dimaksud yang menonjol.
-  datarsiang: () => latarDasar('#cfdfec', awanDua, 'var(--pasir2)', false),
-  datarpagi: () => latarDasar('#f6e2bd', '', 'var(--pasir)', false),
-  datarhijau: () => latarDasar('#cfdfec', awanDua, '#b9bd84', false),
-  datarmalam: () => latarDasar('#2f4c69', bintang, '#58463f', false),
   dalam: () => kotak(0, 0, 400, 190, '#e9d3ac', '') + [34, 366].map((x) => kotak(x - 9, 34, 18, 122, 'var(--rumah)') + kotak(x - 15, 26, 30, 9, 'var(--teduh)') + kotak(x - 15, 154, 30, 9, 'var(--teduh)')).join('') + P('M0 0H400V18Q350 38 300 18T200 18T100 18T0 18Z', '#a94236', g) + P('M0 158H400V190H0Z', '#a98f70'),
 }
 
@@ -115,13 +110,6 @@ const BENDA = {
   sarang: [garis('M0-40L0 40M-40 0H40M-28-28L28 28M28-28L-28 28M0-30L21-21L30 0L21 21L0 30L-21 21L-30 0L-21-21ZM0-17L12-12L17 0L12 12L0 17L-12 12L-17 0L-12-12Z', 1.6, '#fffcf7'), 74],
   jampasir: [`<g ${g}><path d="M-22-64h44v6q-2 18-18 26q16 8 18 26v6h-44v-6q2-18 18-26q-16-8-18-26z" fill="#fbf1de"/><path d="M-28-70h56v7h-56zM-28 0h56v-7h-56z" fill="var(--batang)"/></g>` + P('M-12-48h24L0-34zM-16-8q16-22 32 0z', '#d9a95b'), 170, 'naik'],
   batas: [garis('M0-95V40', 3, '#fffcf7', 'stroke-dasharray="2 10"'), 100],
-  pasak: [`<g ${g}><path d="M-6-34L6-34L3 0L0 6L-3 0Z" fill="#b98760"/><path d="M-10-34h20v-8h-20z" fill="var(--batang)"/></g>` + garis('M0-26q-10 4-8 10', 2.5, '#fbf1de'), 174],
-  baju: [`<g ${g}><path d="M-22-72L-58-54L-48-30L-32-36V0H32V-36L48-30L58-54L22-72Q0-56-22-72Z" fill="#fffcf7"/><path d="M-10-66Q0-58 10-66M0-61V-34" fill="none"/><path d="M-32-8H32V0H-32Z" fill="#bfd2e5"/></g>`, 172, 'naik'],
-  biji: [[[-34, 0], [-17, 0], [0, 0], [17, 0], [34, 0], [-25, -9], [-8, -9], [9, -9], [26, -9], [-16, -18], [1, -18], [17, -18], [-7, -27], [9, -27], [1, -35]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="6" transform="rotate(${(i * 37) % 50 - 25} ${x} ${y})" fill="${i % 3 ? '#d9a95b' : '#e6c07a'}" ${g}/>`).join(''), 172, 'tumbuh'],
-  gundukan: [P('M-62 4Q-40-10-24-32Q-6-48 12-34Q34-8 62 4Z', '#a9825c', g) + [[-30, -6], [-8, -22], [14, -12], [34, -3], [2, -4], [-16, -14]].map(([x, y]) => oval(x, y, 3.5, 2.2, '#6b4735')).join('') + [[-54, 8], [48, 9], [70, 6]].map(([x, y]) => oval(x, y, 5, 3, '#a9825c', g)).join(''), 172],
-  jalanjauh: [P('M-9-52H9Q16-34-4-22Q-34-4 78 0H-70Q-62-16-24-28Q-4-36-9-52Z', '#a98f70') + garis('M0-48Q4-34-16-24Q-40-10 0-2', 2.5, '#fffcf7', 'stroke-dasharray="5 7"'), 190],
-  tetes: [[52, 34].map((r) => `<ellipse cx="0" cy="0" rx="${r}" ry="${r * 0.24}" fill="${r > 40 ? '#bfd2e5' : '#7d9ab5'}" ${g}/>`).join('') + G('g-timbul', P('M0-92Q-30-52-30-36A30 30 0 0 0 30-36Q30-52 0-92Z', '#7d9ab5', g) + garis('M-17-36q1 14 13 17', 4, '#fffcf7')), 172],
-  buku: [`<g ${g}><path d="M-40-4L-28-72H40L28-4Z" fill="#a94236"/><path d="M-40-4q-8 10 4 12H30L28-4Z" fill="#fbf1de"/><path d="M30 8L42-62L40-72L28-4Z" fill="#8a3329"/></g>` + garis('M-16-58H24M-19-44H12', 4, '#d9a95b') + garis('M-36 2H27', 1.5), 168, 'naik'],
   tanya: [[[-60, 0, 30], [-12, -22, 44], [42, 0, 36]].map(([x, y, s], i) => G('g-timbul', `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="800" fill="#78513d">?</text>`, i * 0.35)).join(''), 84],
 }
 export const NAMA_BENDA = Object.keys(BENDA)

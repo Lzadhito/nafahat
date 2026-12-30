@@ -6,7 +6,7 @@ import KenalanArab from './KenalanArab.jsx'
 import { bunyikan, bunyiNyala, setBunyi } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
-import { gambarSurah } from '../lib/mufradat/gambar.js'
+import { fotoSurah } from '../lib/mufradat/gambar.js'
 import { keadaanBagian } from '../lib/mufradat/pelajaran.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
 import { satuanKata } from '../lib/mufradat/urai.js'
@@ -82,7 +82,7 @@ function MushafBercahaya(props) {
   })
   return (
     <div class="space-y-3">
-      <Show when={gambarSurah(props.pl.bagian.surah, props.kata)}>{(g) => <div class="tafsir-gambar" data-gambar-surah={`${g().tampil}/${g().jumlah}`} innerHTML={g().svg} />}</Show>
+      <Show when={fotoSurah(props.pl.bagian.surah, props.kata)}>{(f) => <div class="foto-surah" data-foto-surah aria-hidden="true"><For each={f()}>{(x) => <span class={x.kenal ? 'kenal' : ''}><Show when={x.kenal}><img src={x.src} alt="" /></Show></span>}</For></div>}</Show>
       <p class="text-sm opacity-70">{t('{dikenal} dari {jumlah} kata sudah kamu pahami', { dikenal: keadaan().dikenal.length, jumlah: keadaan().jumlah })}</p>
       <div ref={wadah} class="mushaf" aria-label={t('Ayat {judul}', { judul: props.pl.bagian.judul })}>
         <p class="arab-quran mushaf-teks">

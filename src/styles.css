@@ -381,7 +381,6 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .tafsir-gambar { overflow: hidden; border-radius: .9rem; aspect-ratio: 400 / 190; background: var(--color-secondary); }
 .tafsir-gambar.rata { border-radius: 0; }
 .tafsir-gambar.kecil { flex: none; width: 4.6rem; aspect-ratio: 1; border-radius: .7rem; }
-.tafsir-gambar.gambar-pilihan { width: 100%; aspect-ratio: 1.25; }
 .tafsir-gambar svg { display: block; width: 100%; height: 100%; }
 .tafsir-gambar :is(.m1, .m2, .m3, .m4) { opacity: 0; transition: opacity .9s var(--d, 0s), transform .9s var(--d, 0s) cubic-bezier(.3, 1.3, .5, 1); }
 .tafsir-gambar .naik { transform: translateY(26px); }
@@ -464,3 +463,13 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 
 /* Nama orang di adegan sirah: garis titik-titik menandakan bisa diketuk. */
 .sirah-nama { display: inline; cursor: pointer; font-weight: 800; text-decoration: underline dotted var(--color-error) 2px; text-underline-offset: 5px; }
+
+/* Foto kata di pelajaran bahasa Arab, dan susunan fotonya di atas mushaf. */
+.foto-kata img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .9rem; }
+.foto-kata figcaption { margin-top: .25rem; font-size: .7rem; opacity: .65; text-align: end; }
+.foto-kata.kecil { flex: none; width: 4.2rem; }
+.foto-kata.kecil img { aspect-ratio: 1; border-radius: .7rem; }
+.foto-surah { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; }
+.foto-surah > span { aspect-ratio: 1; border-radius: .6rem; overflow: hidden; border: 2px dashed var(--color-base-300); }
+.foto-surah > .kenal { border: 0; }
+.foto-surah img { width: 100%; height: 100%; object-fit: cover; }
