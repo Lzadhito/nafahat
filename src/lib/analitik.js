@@ -1,11 +1,13 @@
-// Statistik pemakaian (Google Analytics 4): apakah orang lain memakai aplikasi, dan apakah masih kembali.
-// Hanya jalan di build produksi dan bila ID pengukuran diisi (VITE_GA_MEASUREMENT_ID). Tanpa ID, tidak ada yang dimuat atau dikirim.
+// Statistik pemakaian (Umami Cloud): apakah orang lain memakai aplikasi, dan apakah masih kembali.
+// Ringan: skrip ~2 KB tanpa cookie, dimuat async hanya sesudah halaman selesai dan peramban menganggur, jadi tidak menyentuh waktu mulai.
+// Hanya jalan di build produksi dan bila VITE_UMAMI_WEBSITE_ID diisi. Tanpa ID, tidak ada yang dimuat atau dikirim.
 // Yang dikirim: jalur layar (mis. /sirah), peristiwa pasang, dan mode tampilan. Tanpa nama, email, isi catatan, atau progres belajar.
-const ID = import.meta.env?.VITE_GA_MEASUREMENT_ID
+const ID = import.meta.env?.VITE_UMAMI_WEBSITE_ID
+const SKRIP = import.meta.env?.VITE_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js'
 const MATI = 'analitik-mati' // sengaja tanpa awalan "nafahat-" supaya tidak dihitung sebagai catatan pengunjung lama (lihat rute.js)
 
-/** Sah bila bentuknya ID pengukuran GA4, mis. G-ABC123XYZ. */
-export const idSah = (id) => typeof id === 'string' && /^G-[A-Z0-9]{4,}$/.test(id)
+/** Sah bila bentuknya UUID, seperti ID situs di Umami. */
+export const idSah = (id) => typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
 
 /** Pemilik mematikannya di perangkat sendiri: buka alamat dengan ?analitik=mati (hidup lagi dengan ?analitik=hidup). */
 export function terapkanPilihan(search, simpan) {
@@ -28,46 +30,57 @@ export const jalurDariHash = (hash) => (hash || '').replace(/^#/, '').split('?')
 const standalone = () => !!(window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone)
 
 let aktif = false
+let antre = [] // peristiwa sebelum skrip selesai dimuat
 let terakhir = null
 
+function kirim(f) {
+  if (window.umami) f(window.umami)
+  else antre.push(f)
+}
+
 /** Kirim peristiwa. Aman dipanggil kapan saja; tidak melakukan apa-apa bila statistik mati. */
-export function catat(nama, params = {}) {
-  if (aktif) window.gtag('event', nama, params)
+export function catat(nama, data) {
+  if (aktif) kirim((u) => u.track(nama, data))
 }
 
 function layar() {
   const j = jalurDariHash(location.hash)
   if (j === terakhir) return
   terakhir = j
-  // Layar baru diarahkan ulang (alias) lewat replaceState tanpa hashchange; tunggu itu selesai dulu.
-  setTimeout(() => catat('page_view', { page_path: jalurDariHash(location.hash), page_location: location.origin + '/', page_title: document.title }), 0)
+  // Layar baru bisa diarahkan ulang (alias) lewat replaceState tanpa hashchange; tunggu itu selesai dulu.
+  setTimeout(() => {
+    const url = jalurDariHash(location.hash)
+    kirim((u) => u.track((p) => ({ ...p, url, title: document.title })))
+  }, 0)
+}
+
+function muatSkrip() {
+  const s = document.createElement('script')
+  s.async = true
+  s.defer = true
+  s.src = SKRIP
+  s.dataset.websiteId = ID
+  s.dataset.autoTrack = 'false' // routernya berbasis hash; layar dikirim sendiri
+  s.dataset.doNotTrack = 'true'
+  s.onload = () => { const a = antre; antre = []; a.forEach(kirim) }
+  document.head.appendChild(s)
 }
 
 export function mulaiAnalitik() {
   if (typeof window === 'undefined') return
-  try { terapkanPilihan(location.search, localStorage) } catch { /* abaikan */ }
   let simpan
-  try { simpan = localStorage } catch { simpan = { getItem: () => null } }
+  try { simpan = localStorage; terapkanPilihan(location.search, simpan) } catch { simpan = { getItem: () => null } }
   if (!boleh({ id: ID, prod: import.meta.env?.PROD, simpan, dnt: navigator.doNotTrack })) return
   aktif = true
-  window.dataLayer = window.dataLayer || []
-  window.gtag = function () { window.dataLayer.push(arguments) }
-  window.gtag('js', new Date())
-  window.gtag('config', ID, {
-    send_page_view: false, // dikirim sendiri per layar, karena routernya berbasis hash
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-    page_location: location.origin + '/',
-    display_mode: standalone() ? 'standalone' : 'browser',
-  })
-  const s = document.createElement('script')
-  s.async = true
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`
-  document.head.appendChild(s)
 
   layar()
   window.addEventListener('hashchange', layar)
   window.addEventListener('appinstalled', () => catat('pwa_install'))
   // iOS tidak punya appinstalled; dibuka dari layar utama menunjukkan aplikasi terpasang dan dipakai.
   if (standalone()) catat('pwa_open')
+
+  // Skrip baru diminta sesudah halaman selesai dan peramban menganggur.
+  const tunda = () => ('requestIdleCallback' in window ? requestIdleCallback(muatSkrip, { timeout: 5000 }) : setTimeout(muatSkrip, 2000))
+  if (document.readyState === 'complete') tunda()
+  else window.addEventListener('load', tunda, { once: true })
 }
