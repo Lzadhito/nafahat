@@ -9,7 +9,9 @@ Radhiyya meminta Nafahat penuh animasi.
 - Isi tab dan lembar naik bergiliran saat dibuka, dan penanda tab bawah bergeser ke tab yang dipilih.
 - Pemandangan kisah sirah berdiri seperti buku timbul, lalu pohon, awan, kapal, ombak, bintang, dan apinya bergerak pelan.
 - Soal bahasa Arab bergeser masuk, jawabannya memberi umpan balik bergerak, dan pelajaran yang selesai dirayakan serpihan kertas.
-- Kata yang sudah dipahami menyala satu per satu di mushaf.
+- Kata yang sudah dipahami menyala satu per satu di mushaf, dan kata yang baru dipelajari terbang ke tempatnya.
+- Susunan kata berpisah menjadi imbuhan dan kata inti, lalu utuh lagi.
+- Kamera dan cahaya gambar kisah mengikuti adegan, dan peta menampilkan jejak kaki serta langit sesuai waktunya.
 - Halaman depan, perkenalan, dan layar pembuka muncul bertahap.
 
 ## Out of scope

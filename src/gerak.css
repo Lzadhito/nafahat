@@ -8,9 +8,19 @@
  * - Pemilih umum ditulis dengan :where() supaya gerakan khusus sebuah komponen selalu menang.
  * - Gerakan yang berulang tidak dipasang pada tombolnya sendiri, hanya pada gambar di dalamnya.
  * - Serpihan kertas tidak dipakai di Sirah dan Pahami Surah: sebagian isinya tentang wafat, perang, atau peringatan.
- * - Teks Al-Qur'an dan hadis hanya memudar masuk atau menyala; tidak digoyang.
+ * - Teks Al-Qur'an dan hadis tidak digoyang: hanya memudar masuk, menyala, atau (di mushaf dan susunan kata) berpindah ke tempatnya.
  */
 .taburan { display: none; }
+.kata-terbang { position: fixed; z-index: 70; margin: 0; text-align: center; white-space: nowrap; pointer-events: none; }
+.sirah-jejak { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: #6b4735; opacity: .6; }
+.sirah-langit { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
+.sirah-layar { position: relative; overflow: hidden; }
+.sirah-layar::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0; }
+[data-suasana="malam"].sirah-langit, .sirah-layar[data-suasana="malam"]::after { background: #8fa3c4; }
+[data-suasana="fajar"].sirah-langit, .sirah-layar[data-suasana="fajar"]::after { background: linear-gradient(#f4c9b8, #fdf0dc); }
+[data-suasana="senja"].sirah-langit, .sirah-layar[data-suasana="senja"]::after { background: linear-gradient(#eaa878, #f8e0c0); }
+.sirah-layar[data-suasana]::after { opacity: .8; }
+.urai-utuh { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Selama layar pembuka menutupi aplikasi, gerakannya menunggu. */
@@ -116,6 +126,18 @@
   /* Peta yang baru tamat: segel-segel di ringkasannya dicapkan bergiliran. */
   [data-tamat-sirah] ol > li { animation: naik .45s calc(.2s + var(--i, 0) * .12s) backwards; }
   [data-tamat-sirah] ol > li .sirah-segel { animation: sirah-cap .5s calc(.3s + var(--i, 0) * .12s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+
+  /* Kamera dan cahaya gambar kisah berpindah halus dari satu adegan ke berikutnya. */
+  .sirah-layar > svg { transform: scale(var(--z, 1)) translateX(var(--gx, 0%)); transform-origin: 50% 80%; transition: transform 1.6s cubic-bezier(.4, 0, .2, 1); }
+  .sirah-layar::after { transition: opacity .9s; }
+  .sirah-langit { transition: background-color 1s; }
+  .sirah-jejak > ellipse { animation: muncul .4s calc(min(var(--i, 0), 40) * .03s) backwards; }
+
+  /* ---- Susunan kata: bagiannya berpisah dari tengah, lalu kata utuhnya terbentuk lagi ---- */
+  .urai-utuh { display: block; animation: urai-utuh .8s 1.5s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+  .urai-bagian > * { animation: urai-pisah .8s .45s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+  @keyframes urai-pisah { from { transform: translateX(calc(var(--ke, 0) * 100%)); } }
+  @keyframes urai-utuh { from { opacity: 0; transform: scale(1.35); } }
 
   /* ---- Perkenalan: setiap langkah bergeser masuk, garis langkah dan tombolnya diam ---- */
   :where([data-kenalan]) > :not(:first-child, :last-child) { animation: geser .42s .05s cubic-bezier(.2, .8, .3, 1) backwards; }

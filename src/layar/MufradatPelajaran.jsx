@@ -17,6 +17,7 @@ import { susunMirip } from '../lib/mufradat/mirip.js'
 import { pahamiBerikut, pahamiJatuhTempo, pahamiUntuk, susunPahami } from '../lib/mufradat/pahami.js'
 import { cariDikenal, hasilPerKata, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
 import { satuanSurah } from '../lib/mufradat/urai.js'
+import { tandaiBaru } from '../lib/mufradat/baru.js'
 import { catatSelesai, muatBonus, muatKartu, muatMirip, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
 
 const PETUNJUK = {
@@ -233,6 +234,7 @@ export default function MufradatPelajaran(props) {
     bunyikan('selesai')
     const per = hasilPerKata(catatan)
     const kata = sesi().target.map((k) => ({ kunci: k.kunci, lokasi: k.lokasi, benar: per[k.kunci] ?? true }))
+    tandaiBaru(kata.filter((k) => !ringkasan()?.kata[k.kunci]).map((k) => k.kunci))
     catatSelesai({ jenis: sesi().jenis === 'pahami' ? 'murajaah' : sesi().jenis, pahami: catatanPahami, pelajaran: sesi().pelajaran, bagian_tuntas: sesi().bagianTuntas, kata }, saya()?.zona)
     setHasil({ salahPahami: catatanPahami.filter((x) => !x.benar).length, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })), lulus: sesi().jenis === 'penempatan' && lulusPenempatan(kata) })
   }

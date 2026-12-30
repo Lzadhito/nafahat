@@ -65,7 +65,7 @@ Sumber: ath-Thabrani, al-Mu'jam al-Kabir 720, dari Anas bin Malik ([Turath](http
 
 ## Gerak
 
-Semua animasi aplikasi ada di `src/gerak.css`, di dalam `prefers-reduced-motion: no-preference`; aturannya ditulis di kepala berkas itu. `munculSaatTerlihat` (`src/lib/gerak.js`) memunculkan elemen saat tergulir ke layar, dan `komponen/Taburan.jsx` menaburkan serpihan kertas sesudah pelajaran bahasa Arab (tidak dipakai di Sirah). Bagian gambar sirah yang bergerak diberi kelas `g-…` di `src/lib/sirah/gambar.js`: pohon, awan, kapal, ombak, bintang, dan api.
+Semua animasi aplikasi ada di `src/gerak.css`, di dalam `prefers-reduced-motion: no-preference`; aturannya ditulis di kepala berkas itu. `munculSaatTerlihat` (`src/lib/gerak.js`) memunculkan elemen saat tergulir ke layar, dan `komponen/Taburan.jsx` menaburkan serpihan kertas sesudah pelajaran bahasa Arab (tidak dipakai di Sirah). Di kisah sirah, kamera dan cahaya gambar mengikuti adegan (waktunya dibaca dari teks, `src/lib/sirah/suasana.js`), dan peta menampilkan jejak kaki di jalan yang sudah ditempuh. Sesudah pelajaran, kata baru terbang ke tempatnya di mushaf. Bagian gambar sirah yang bergerak diberi kelas `g-…` di `src/lib/sirah/gambar.js`: pohon, awan, kapal, ombak, bintang, dan api.
 
 ## Tilawah
 

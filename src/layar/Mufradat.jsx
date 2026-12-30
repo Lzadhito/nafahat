@@ -5,6 +5,8 @@ import { t } from '../bahasa/index.js'
 import KenalanArab from './KenalanArab.jsx'
 import { bunyikan, bunyiNyala, setBunyi } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
+import { terbangkanKata } from '../lib/gerak.js'
+import { ambilBaru } from '../lib/mufradat/baru.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
 import { keadaanBagian } from '../lib/mufradat/pelajaran.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
@@ -74,6 +76,9 @@ function MushafBercahaya(props) {
   }
   const [kartu, setKartu] = createSignal(null) // kata yang Kartu Kata-nya terbuka
   let wadah
+  const baru = ambilBaru() // kata dari pelajaran yang baru selesai
+  const isBaru = (ay, k) => baru.size > 0 && [kunciKata(k), ...satuanKata(props.pl.bagian.surah, ay.a, k).map((s) => s.kunci)].some((x) => baru.has(x))
+  onSettled(() => terbangkanKata(wadah, wadah.querySelectorAll('.mkata-selesai[data-baru]')))
   // Gulirkan halaman mushaf agar kata berikutnya terlihat.
   createEffect(() => keadaan().berikut?.id, (id) => {
     const el = id && wadah?.querySelector('.mkata-berikut')
@@ -97,6 +102,7 @@ function MushafBercahaya(props) {
                         type="button"
                         class={`mkata mkata-${st()}`}
                         style={{ '--i': giliran(ay.a, k.p) }}
+                        data-baru={isBaru(ay, k) ? '' : undefined}
                         title={st() === 'selesai' ? k.arti : undefined}
                         aria-label={st() === 'selesai' ? t('{ar}: sudah dipahami, artinya {arti}', { ar: k.ar, arti: k.arti }) : t('{ar}: pelajaran berikutnya', { ar: k.ar })}
                         onClick={() => (st() === 'selesai' ? setKartu(kartuUntuk(ay, k)) : pergi('/kata/belajar/lanjut'))}

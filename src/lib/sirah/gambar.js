@@ -105,6 +105,8 @@ export function petaSirah(id,surat){
 
 const LANGIT_SIANG=['#cfdfec','#eab98a','#f6e2bd'];
 const GELAP=new Set(['malam','gua','langit','aqsa']);
+/** Apakah gambar kepala surat itu sudah berlangit malam. */
+export const gelap=(id,no,kunci)=>id==='hijrah'?no>=3&&no<=6:GELAP.has(kunci);
 /** Gambar kepala satu surat: tengaranya diperbesar, siang atau malam. */
 export function pemandangan(id,no,kunci){
   if(id==='hijrah')return PEMANDANGAN[no-1]();
