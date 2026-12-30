@@ -12,6 +12,7 @@ import { fotoBagian } from '../lib/mufradat/gambar.js'
 import { keadaanBagian } from '../lib/mufradat/pelajaran.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
 import { satuanKata } from '../lib/mufradat/urai.js'
+import { lupakanDariShalat } from '../lib/mufradat/shalat.js'
 import { kirimTertunda, muatRingkasan, muatSurah, ringkasan, simpanProfil } from '../lib/mufradat/toko.js'
 
 const PILIHAN_TARGET = [
@@ -143,6 +144,7 @@ export default function Mufradat() {
     try { const data = await muatSurah(b.surah); setPelajaran({ bagian: b, data }) } catch (e) { setGalatData(e.message); bagianDimuat = null }
   }
   onSettled(() => {
+    lupakanDariShalat()
     kirimTertunda().then(muatRingkasan).then(muatBagian).catch((e) => { if (ringkasan()) muatBagian(ringkasan()); else setGalat(e.message) })
   })
   return (
@@ -177,6 +179,9 @@ export default function Mufradat() {
               <Show when={bagianSesudah(b().id, r().tuntas)}>{(n) => <p class="text-center text-xs opacity-60">{t('Sesudah ini: {judul} (Juz {juz})', { judul: n().judul, juz: n().juz })}</p>}</Show>
             </div>
           )}</Show>
+          <button class="card w-full bg-base-100 text-start" data-kartu-shalat onClick={() => pergi('/kata/shalat')}>
+            <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">🤲</span><div class="flex-1"><b>{t('Memahami shalatku')}</b><p class="text-sm opacity-70">{t('Pahami Al-Fatihah dan Al-Ikhlas yang kamu baca saat shalat.')}</p></div><span class="text-2xl opacity-70" aria-hidden="true">›</span></div>
+          </button>
           <div class="flex justify-center gap-2 pt-2 text-sm">
             <button class="btn btn-ghost btn-sm" onClick={() => pergi('/kata/atur')}>{t('Pengaturan belajar')}</button>
             <button class="btn btn-ghost btn-sm" onClick={() => pergi('/kata/sumber')}>{t('Sumber')}</button>

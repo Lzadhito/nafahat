@@ -267,6 +267,8 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .mkata { display: inline-block; line-height: 1.9; vertical-align: middle; border-radius: .75rem; padding: 0 .3rem; font: inherit; border: 2px solid transparent; transition: background-color .3s, color .3s, translate .1s; }
 .mkata-selesai { background: var(--color-base-300); border-color: var(--tepi); border-bottom-width: 3px; color: var(--color-primary); cursor: pointer; }
 .mkata-berikut { background: var(--color-secondary); border-color: var(--biru-tepi); border-bottom: 3px solid var(--biru-tepi); color: var(--color-secondary-content); cursor: pointer; animation: kata-denyut 1.6s ease-in-out infinite; }
+.mkata-redup { background: var(--color-base-200); border-style: dashed; border-color: var(--color-accent); }
+.shalat-jalan .mushaf { max-height: none; }
 .mkata-terkunci, .mkata-tanpa { color: var(--tinta-pudar); }
 .mkata:is(button):active { translate: 0 1.5px; border-bottom-width: 1.5px; animation: none; }
 @keyframes kata-denyut { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-secondary) 55%, transparent); } }

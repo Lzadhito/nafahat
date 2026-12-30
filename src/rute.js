@@ -66,6 +66,7 @@ export function lembar(j) {
   if (j === '/akun') return { judul: t('Akun'), induk: '/sirah' }
   if (j === '/kata/belajar/ulang') return { judul: t('Quiz murajaah'), induk: '/kata/kenal' }
   if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? t('Belajar') : b[2] === 'penempatan' ? t('Tes penempatan') : t('Pelajaran'), induk: '/kata' }
+  if (j === '/kata/shalat') return { judul: t('Memahami shalatku'), induk: '/kata' }
   if (j === '/kata/pilih') return { judul: t('Pilih surah atau juz'), induk: '/kata' }
   if (j === '/kata/kenal') return { judul: t('Kata yang kukenal'), induk: '/kata' }
   if (j === '/kata/atur') return { judul: t('Pengaturan belajar'), induk: '/kata' }
