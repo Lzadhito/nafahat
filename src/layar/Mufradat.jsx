@@ -8,7 +8,7 @@ import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { terbangkanKata } from '../lib/gerak.js'
 import { ambilBaru } from '../lib/mufradat/baru.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
-import { fotoSurah } from '../lib/mufradat/gambar.js'
+import { fotoBagian } from '../lib/mufradat/gambar.js'
 import { keadaanBagian } from '../lib/mufradat/pelajaran.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
 import { satuanKata } from '../lib/mufradat/urai.js'
@@ -69,6 +69,7 @@ const angkaArab = (n) => n.toLocaleString('ar-EG')
  */
 function MushafBercahaya(props) {
   const keadaan = createMemo(() => keadaanBagian(props.pl.data, props.pl.bagian, props.kata))
+  const foto = createMemo(() => fotoBagian(props.pl.data, props.pl.bagian, props.kata, keadaan().statusKata))
   const ayat = () => props.pl.data.ayat.filter((ay) => ay.a >= props.pl.bagian.dari && ay.a <= props.pl.bagian.sampai)
   const kartuUntuk = (ay, k) => {
     const satuan = satuanKata(props.pl.bagian.surah, ay.a, k)
@@ -89,7 +90,7 @@ function MushafBercahaya(props) {
   const giliran = (a, p) => Math.min(props.pl.data.ayat.filter((x) => x.a >= props.pl.bagian.dari && x.a < a).reduce((n, x) => n + x.kata.length, 0) + p - 1, 30)
   return (
     <div class="space-y-3">
-      <Show when={fotoSurah(props.pl.bagian.surah, props.kata)}>{(f) => <div class="foto-surah" data-foto-surah aria-hidden="true"><For each={f()}>{(x) => <span class={x.kenal ? 'kenal' : ''}><Show when={x.kenal}><img src={x.src} alt="" /></Show></span>}</For></div>}</Show>
+      <Show when={foto().length}><div class="foto-surah" data-foto-surah aria-hidden="true"><For each={foto()}>{(x) => <span class={x.kenal ? 'kenal' : ''}><Show when={x.kenal}><img src={x.src} alt="" loading="lazy" /></Show></span>}</For></div></Show>
       <p class="text-sm opacity-70">{t('{dikenal} dari {jumlah} kata sudah kamu pahami', { dikenal: keadaan().dikenal.length, jumlah: keadaan().jumlah })}</p>
       <div ref={wadah} class="mushaf" aria-label={t('Ayat {judul}', { judul: props.pl.bagian.judul })}>
         <p class="arab-quran mushaf-teks">
