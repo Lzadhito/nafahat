@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { pecah } from '../../src/lib/sirah/ayat.js'
 import { gambarTafsir } from '../../src/lib/tilawah/gambar.js'
 import { idSah, jumlahAyat } from '../../src/lib/tilawah/isi.js'
+import { ayatHalaman, halamanAyat, halamanSinggahan, jumlahDibaca, MAKS_HALAMAN } from '../../src/lib/tilawah/mushaf.js'
 import { jatuhTempoTafsir, JUZ, juz, juzBerikut, jumlahSegel, soalSinggahan, surahSinggahan, teksPilihan, urai } from '../../src/lib/tilawah/perjalanan.js'
 
 const SINGGAHAN = JUZ.flatMap((j) => j.daftar)
@@ -57,6 +58,31 @@ describe('Isi perjalanan tafsir', () => {
   })
   it('hanya singgahan terakhir tanpa kalimat penyambung', () => {
     for (const j of JUZ) expect(j.daftar.map((s) => !s.sambung)).toEqual(j.daftar.map((_, i) => i === j.daftar.length - 1))
+  })
+})
+
+describe('Halaman mushaf sebelum tafsir', () => {
+  it('menyelesaikan semua singgahan berarti membaca 604 halaman, paling banyak empat sekali duduk', () => {
+    const semua = new Set()
+    for (const s of SINGGAHAN) { const h = halamanSinggahan(s); expect(h.length, s.id).toBeGreaterThan(0); expect(h.length, s.id).toBeLessThanOrEqual(MAKS_HALAMAN); expect(new Set(h).size, s.id).toBe(h.length); h.forEach((x) => semua.add(x)) }
+    expect(semua.size).toBe(604)
+  })
+  it('tiap singgahan membuka halaman yang memuat ayat bacaannya', () => {
+    for (const s of SINGGAHAN) {
+      const ayat = s.bacaan.flat().filter((x) => typeof x === 'string').map((x) => { const { s: su, a } = urai(x); return halamanAyat(su, a) })
+      expect(halamanSinggahan(s).some((h) => ayat.includes(h)), s.id).toBe(true)
+    }
+  })
+  it('604 halaman memuat setiap ayat tepat sekali', () => {
+    const ayat = Array.from({ length: 604 }, (_, i) => ayatHalaman(i + 1)).flat()
+    expect(ayat).toHaveLength(6236)
+    expect(new Set(ayat.map(String)).size).toBe(6236)
+    expect([halamanAyat(1, 7), halamanAyat(2, 255), halamanAyat(114, 6)]).toEqual([1, 42, 604])
+  })
+  it('id halaman tersimpan bersama bacaan tafsir', () => {
+    expect(['h1', 'h604'].every(idSah)).toBe(true)
+    expect(['h0', 'h605', 'h', 'h1x'].some(idSah)).toBe(false)
+    expect(jumlahDibaca(['1:1', 'h1', 'j1-1', 'h604'])).toBe(2)
   })
 })
 

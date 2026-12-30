@@ -360,6 +360,14 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 @keyframes surat-naik { to { transform: translateY(-90px); } }
 @keyframes surat-kertas { from { transform: translateY(-12%) scale(.64, .2); opacity: 0; } 25% { opacity: 1; } }
 @keyframes surat-muncul { from { opacity: 0; transform: translateY(8px); } }
+/* Halaman mushaf sebelum tafsir (BacaQuran.jsx): teks mengalir mengikuti lebar layar, isinya sama dengan halaman mushaf Madinah. */
+.halaman-quran { padding: .75rem 1rem; background: var(--color-base-200); border: 1.5px solid var(--tepi); border-radius: .75rem; outline: 1px solid var(--tepi); outline-offset: -6px; box-shadow: var(--bayang-kertas); }
+.halaman-quran > header { display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; opacity: .8; }
+.halaman-quran > footer { text-align: center; font-size: .8rem; font-weight: 700; opacity: .8; }
+.halaman-quran > h3 { margin-block: .75rem .25rem; padding: .1rem 1rem; text-align: center; font-size: 1.5rem; font-weight: 400; line-height: 1.8; background: var(--color-secondary); color: var(--color-secondary-content); border-radius: .5rem; }
+.halaman-quran > .basmalah { text-align: center; font-size: 1.45rem; line-height: 2; }
+.halaman-quran > .teks { text-align: justify; text-align-last: center; font-size: 1.6rem; line-height: 2.05; }
+.halaman-quran .nomor { color: var(--color-primary); }
 /* Daftar 30 perjalanan: satu jalan dengan titik henti. */
 .sirah-jalan { display: grid; gap: .4rem; }
 .sirah-jalan li { position: relative; display: grid; grid-template-columns: 2.4rem 1fr; gap: .7rem; align-items: center; }

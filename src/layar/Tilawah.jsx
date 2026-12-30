@@ -4,6 +4,7 @@ import { pergi } from '../rute.js'
 import { bahasa, t } from '../bahasa/index.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { JUZ, jumlahSegel, juzBerikut } from '../lib/tilawah/perjalanan.js'
+import { JUMLAH_HALAMAN, jumlahDibaca } from '../lib/tilawah/mushaf.js'
 import { dibuka, muatTilawah, perluUlang } from '../lib/tilawah/toko.js'
 
 export const ayatJuz = (j) => `${namaSurah(j.dari[0])} ${j.dari[1]} – ${namaSurah(j.sampai[0])} ${j.sampai[1]}`
@@ -34,6 +35,11 @@ export default function Tilawah() {
           </div></div>
         )
       }}</Show>
+      <div class="card bg-base-100 p-3" data-kemajuan-khatam>
+        <p class="flex justify-between gap-2"><b>{t('Khatam Al-Qur\'an')}</b><b>{jumlahDibaca(dibuka())}/{JUMLAH_HALAMAN}</b></p>
+        <progress class="progress progress-primary my-1 w-full" value={jumlahDibaca(dibuka())} max={JUMLAH_HALAMAN} aria-label={t('Khatam: {n} dari {jumlah} halaman sudah dibaca', { n: jumlahDibaca(dibuka()), jumlah: JUMLAH_HALAMAN })} />
+        <p class="text-sm">{jumlahDibaca(dibuka()) === JUMLAH_HALAMAN ? t('Alhamdulillah, semua halaman sudah kamu baca.') : t('Sebelum tiap tafsir, kamu bisa membaca halaman mushafnya dulu.')}</p>
+      </div>
       <Show when={perluUlang().length}>
         <button class="card w-full flex-row items-center justify-between gap-3 bg-base-100 p-3 text-start" data-ulang onClick={() => pergi('/tilawah/ulang')}>
           <span><b>{t('Ingat lagi')}</b><span class="block text-sm">{t('{n} soal dari singgahan yang sudah kamu lewati', { n: perluUlang().length })}</span></span><b aria-hidden="true">›</b>

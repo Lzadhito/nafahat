@@ -2,6 +2,7 @@ import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
 import { Arab } from '../komponen/AyatKata.jsx'
+import BacaQuran from '../komponen/BacaQuran.jsx'
 import GambarTafsir from '../komponen/GambarTafsir.jsx'
 import KartuKata from '../komponen/KartuKata.jsx'
 import KutipanTafsir from '../komponen/KutipanTafsir.jsx'
@@ -11,6 +12,7 @@ import SuratBelajar from '../komponen/SuratBelajar.jsx'
 import { bunyikan } from '../lib/bunyi.js'
 import { namaSurah, namaSurahArab } from '../lib/mufradat/jalur.js'
 import { kataAyat, tanpaWaqaf } from '../lib/sirah/ayat.js'
+import { halamanSinggahan, idHalaman, surahHalaman } from '../lib/tilawah/mushaf.js'
 import { juz, soalSinggahan, surahSinggahan, urai } from '../lib/tilawah/perjalanan.js'
 import { dibuka, juzTerbuka, muatSurahBanyak, muatTilawah, segelSinggahan, simpanTebakan, tebakan } from '../lib/tilawah/toko.js'
 import { Muat } from './TilawahPilihan.jsx'
@@ -28,21 +30,25 @@ function Ayat(props) {
   )
 }
 
-/** Satu singgahan: tebak, baca beberapa halaman pendek, lalu segel. Dibaca ulang tanpa tebakan. */
+/**
+ * Satu singgahan: surat dan doa, halaman mushafnya, tebak, baca beberapa halaman pendek, lalu segel. Dibaca ulang tanpa surat
+ * dan tebakan. Halaman mushafnya bisa dilewati, dan saat dibaca ulang ditawarkan selama masih ada yang belum dibaca.
+ */
 export default function TilawahSinggahan(props) {
-  const x = props.x, peta = `/tilawah/juz/${x.juz}`, soal = soalSinggahan(x)
+  const x = props.x, peta = `/tilawah/juz/${x.juz}`, soal = soalSinggahan(x), halaman = halamanSinggahan(x)
   const [surah, setSurah] = createSignal(null)
   const [gagal, setGagal] = createSignal(false)
   const [lama, setLama] = createSignal(null) // null selagi belum diketahui
   const [mulai, setMulai] = createSignal(false) // surat dan doa sebelum singgahan baru sudah dilewati
+  const [quran, setQuran] = createSignal(false) // halaman mushafnya sudah dilewati
   const [hal, setHal] = createSignal(0)
   const [segel, setSegel] = createSignal(false)
   const [kata, setKata] = createSignal(null)
   let atas
-  const muat = () => { setGagal(false); muatSurahBanyak(surahSinggahan(x)).then(setSurah, () => setGagal(true)) }
+  const muat = () => { setGagal(false); muatSurahBanyak([...surahSinggahan(x), ...surahHalaman(halaman)]).then(setSurah, () => setGagal(true)) }
   onSettled(() => {
     const server = muatTilawah()
-    const buka = () => { if (!juzTerbuka(x.juz, x.no)) return pergi(peta); const dibaca = dibuka().includes(x.id); setLama(dibaca); setMulai(dibaca); muat() }
+    const buka = () => { if (!juzTerbuka(x.juz, x.no)) return pergi(peta); const dibaca = dibuka().includes(x.id); setLama(dibaca); setMulai(dibaca); setQuran(dibaca); muat() }
     // Tautan langsung di perangkat baru: tunggu server sebelum menilai terkunci.
     queueMicrotask(() => (juzTerbuka(x.juz, x.no) ? buka() : server.then(() => queueMicrotask(buka))))
   })
@@ -67,6 +73,7 @@ export default function TilawahSinggahan(props) {
       <SuratBelajar judul={x.nama} ket={t('Juz {no} · singgahan {n} dari {jumlah}', { no: x.juz, n: x.no, jumlah: juz(x.juz).daftar.length })} segel={namaSurahArab(Number(x.ayat.split(':')[0]))} mulai={() => setMulai(true)} kembali={() => pergi('/tilawah')} />
     </Show>
     <Show when={mulai() && surah()} fallback={<Muat gagal={gagal()} ulang={muat} />}>{(d) => (
+      <Show when={quran()} fallback={<BacaQuran juz={x.juz} halaman={halaman} surah={d()} selesai={() => { setQuran(true); requestAnimationFrame(() => atas?.scrollIntoView({ block: 'start' })) }} />}>
       <article class="scroll-mt-20 space-y-4 px-1" ref={(el) => { atas = el }}>
         <div class="tafsir-kepala">
           <GambarTafsir id={x.id} tahap={segel() ? x.bacaan.length : hal() + 1 - awal()} />
@@ -84,6 +91,9 @@ export default function TilawahSinggahan(props) {
         }>
           <h2 class="text-3xl text-primary" lang="id">{x.nama}</h2>
           <div class="sirah-garis" role="img" aria-label={t('Halaman {hal} dari {jumlah}', { hal: hal() + 1, jumlah: jumlah() })}><For each={Array.from({ length: jumlah() }, (_, i) => i)}>{(i) => <i class={i <= hal() ? 'ya' : ''} />}</For></div>
+          <Show when={lama() && hal() === 0 && halaman.some((h) => !dibuka().includes(idHalaman(h)))}>
+            <button type="button" class="btn w-full" onClick={() => setQuran(false)}>{t('Baca halaman Al-Qur\'annya')}</button>
+          </Show>
           <Show when={diTebak()} fallback={
             <Show when={x.bacaan[hal() - awal()]} keyed>{(isi) => (
               <div class="sirah-adegan space-y-6" data-bacaan>
@@ -103,6 +113,7 @@ export default function TilawahSinggahan(props) {
         </Show>
         <Show when={kata()} keyed>{(k) => <KartuKata kata={k} tutup={() => setKata(null)} />}</Show>
       </article>
+      </Show>
     )}</Show>
     </>
   )
