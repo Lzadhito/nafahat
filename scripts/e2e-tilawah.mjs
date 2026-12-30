@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { chromium } from './pw.mjs'
+import { lewatiSurat } from './surat.mjs'
 
 const { values: o } = parseArgs({ options: { gambar: { type: 'string' } } })
 const hasil = []
@@ -57,6 +58,17 @@ try {
   catat(true, 'singgahan yang belum terbuka kembali ke peta')
   const jelajahi = async (daftar, no) => { for (const [i, x] of daftar.entries()) {
     await p.locator('.tafsir-navi button').click()
+    if (no === 1 && i === 0) {
+      await p.locator('[data-surat-belajar=surat]').getByRole('heading', { name: x.nama }).waitFor()
+      catat(await p.locator('[data-jawab]').count() === 0, 'singgahan baru didahului surat')
+      await foto('0-surat')
+      await tombol('Ke menu').click()
+      await p.locator('[data-kemajuan-tafsir]').waitFor()
+      catat(true, 'surat: "Ke menu" kembali ke tab Tafsir')
+      await tombol('Mulai perjalanan').click()
+      await p.locator('.tafsir-navi button').click()
+    }
+    await lewatiSurat(p)
     const benar = i !== 1 // singgahan kedua sengaja salah tebak
     await p.locator(`[data-jawab="${benar ? x.soal.benar : (x.soal.benar + 1) % 3}"]`).click()
     if (i === 2) await foto(`0-tebak-${no}`)
