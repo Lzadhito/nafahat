@@ -13,4 +13,4 @@ Radhiyya merasa ada yang kurang sebelum mulai belajar: tidak ada saat untuk bers
 
 ## Out of scope
 
-- Tab Tafsir, tes penempatan, dan membaca ulang kisah.
+- "Baru selesai tilawah?" (sudah punya amplopnya sendiri), tes penempatan, dan membaca ulang.
