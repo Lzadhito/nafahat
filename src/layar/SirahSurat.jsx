@@ -4,7 +4,8 @@ import SuratBelajar from '../komponen/SuratBelajar.jsx'
 import { t } from '../bahasa/index.js'
 import KartuOrang from '../komponen/KartuOrang.jsx'
 import { bunyikan } from '../lib/bunyi.js'
-import { pemandangan } from '../lib/sirah/gambar.js'
+import { waktuAdegan } from '../lib/sirah/suasana.js'
+import { gelap, pemandangan } from '../lib/sirah/gambar.js'
 import { perjalanan, rujukanPelajaran } from '../lib/sirah/isi.js'
 import Ingat, { soalWajib, Sumber } from './SirahIngat.jsx'
 import { tandai, waktu } from '../lib/sirah/orang.js'
@@ -96,8 +97,13 @@ export default function SirahSurat(props) {
   const pilihan = () => keadaan().tebak[surat.id]
   const [orang, setOrang] = createSignal(null) // kartu nama yang sedang terbuka
   const keterangan = () => waktu(surat.id, Math.min(hal(), surat.adegan.length - 1) + 1)
+  // Kamera bergerak mengikuti adegan, dan cahayanya mengikuti waktu yang disebut teksnya.
+  const BIDIK = [[1, '0%'], [1.16, '-4%'], [1.1, '4%'], [1.24, '0%']]
+  const bidik = () => (tersegel() || diTebak() ? BIDIK[0] : BIDIK[hal() % BIDIK.length])
+  const suasana = () => (tersegel() || diTebak() || gelap(id, no, surat.gambar) ? undefined : waktuAdegan(surat.adegan[hal()]?.teks) ?? undefined)
   let atas
-  const pindah = (n) => { setHal(n); atas?.scrollIntoView({ block: 'nearest' }) }
+  const [arah, setArah] = createSignal(1) // -1 saat mundur, supaya adegannya masuk dari kiri
+  const pindah = (n) => { setArah(n < hal() ? -1 : 1); setHal(n); atas?.scrollIntoView({ block: 'nearest' }) }
   function lanjut() {
     if (hal() < jumlah() - 1) return pindah(hal() + 1)
     if (!lama()) { segel(id, no); bunyikan('selesai') }
@@ -113,8 +119,8 @@ export default function SirahSurat(props) {
       </Show>
       <Show when={mulai()}>
       <Show when={!ingat()} fallback={<div class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} lanjut={() => setIngat(null)} /></div></div>}>
-      <div class="-mx-3 -mt-3" innerHTML={pemandangan(id, no, surat.gambar)} />
-      <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" ref={(el) => { atas = el }}>
+      <div class="sirah-layar -mx-3 -mt-3" data-suasana={suasana()} style={{ '--z': bidik()[0], '--gx': bidik()[1] }} innerHTML={pemandangan(id, no, surat.gambar)} />
+      <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" style={{ '--arah': arah() }} ref={(el) => { atas = el }}>
         <Show when={!tersegel()} fallback={
           <>
             <Tersegel surat={surat} />

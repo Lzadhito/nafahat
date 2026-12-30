@@ -7,9 +7,9 @@ import { ALAMAT_ISTIQAMAH, bolehKartu, pekan, terhubung } from '../lib/istiqamah
 import { selisihHari } from '../lib/waktu.js'
 
 const Matahari = (p) => (
-  <svg viewBox="0 0 24 24" class={p.class} aria-hidden="true">
-    <g stroke="#F4A52A" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M12 5V3M6.6 7.4 5.2 6M17.4 7.4 18.8 6M3.9 13H2M22 13h-1.9" /></g>
-    <path d="M5.5 18a6.5 6.5 0 0 1 13 0Z" fill="#FFD04A" />
+  <svg viewBox="0 0 24 24" class={`matahari ${p.class}`} aria-hidden="true">
+    <g class="sinar" stroke="#F4A52A" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M12 5V3M6.6 7.4 5.2 6M17.4 7.4 18.8 6M3.9 13H2M22 13h-1.9" /></g>
+    <path class="terbit" d="M5.5 18a6.5 6.5 0 0 1 13 0Z" fill="#FFD04A" />
     <path d="M2.5 20.5h19" stroke="#8FD3A0" stroke-width="2.6" stroke-linecap="round" />
   </svg>
 )
