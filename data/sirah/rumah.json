@@ -58,6 +58,7 @@
    "ar": "في بيته",
    "judul": "Menambal sandal, membantu keluarga",
    "gambar": "masjid",
+   "benda": "sandal",
    "adegan": [
     {
      "jenis": "s",
@@ -116,7 +117,8 @@
    "nama": "Rumah tanpa api",
    "ar": "الأسودان",
    "judul": "Kurma dan air",
-   "gambar": "malam",
+   "gambar": "kotagelap",
+   "benda": "kurma",
    "adegan": [
     {
      "jenis": "s",
@@ -173,7 +175,7 @@
    "nama": "Ibrahim kecil",
    "ar": "إبراهيم",
    "judul": "Mata menangis, hati bersedih",
-   "gambar": "kebun",
+   "gambar": "kebunkurma",
    "adegan": [
     {
      "jenis": "s",

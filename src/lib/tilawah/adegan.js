@@ -2,7 +2,7 @@
 // tanpa makhluk bernyawa, dan tidak menggambarkan perkara gaib.
 //   "latar>2:latar2 | 1:benda@x ; -3:benda@x,skala"
 // Angka di depan benda = halaman bacaan saat ia muncul (0 = sejak awal), "-n" = hilang sejak halaman n. "@x,skala,y" boleh dihilangkan.
-import { awan, batu, benteng, g, gunung, kurma, P, rumah, T, tenda } from '../sirah/gambar.js'
+import { awan, batu, benteng, g, gunung, kurma, P, rumah, T, tenda } from '../gambar-dasar.js'
 
 export const G = (kelas, isi, jeda = 0) => `<g class="${kelas}"${jeda ? ` style="--d:${jeda}s"` : ''}>${isi}</g>`
 const garis = (d, w = 3, f = 'var(--garis)', s = '') => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${s}/>`

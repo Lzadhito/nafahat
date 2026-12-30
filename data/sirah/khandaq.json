@@ -68,6 +68,7 @@
    "ar": "طعام جابر",
    "judul": "Sedikit yang mencukupi seribu orang",
    "gambar": "parit",
+   "benda": "periuk",
    "adegan": [
     {
      "jenis": "s",
@@ -387,6 +388,7 @@
    "ar": "سعد بن معاذ",
    "judul": "’Arsy bergetar",
    "gambar": "tenda",
+   "benda": "kain",
    "adegan": [
     {
      "jenis": "s",

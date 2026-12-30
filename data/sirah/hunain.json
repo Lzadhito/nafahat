@@ -7,6 +7,7 @@
    "ar": "حنين",
    "judul": "“Kita tidak akan kalah hari ini”",
    "gambar": "lembah",
+   "benda": "panah",
    "adegan": [
     {
      "jenis": "k",
@@ -139,6 +140,7 @@
    "ar": "الطائف",
    "judul": "Kota yang dulu melemparinya",
    "gambar": "hisn",
+   "benda": "timba",
    "adegan": [
     {
      "jenis": "k",
@@ -191,6 +193,7 @@
    "ar": "الغنائم",
    "judul": "Pemberian yang melunakkan hati",
    "gambar": "padang",
+   "benda": "kain",
    "adegan": [
     {
      "jenis": "s",
@@ -305,6 +308,7 @@
    "ar": "عدي بن حاتم",
    "judul": "Tiga hal yang akan ia lihat",
    "gambar": "padang",
+   "benda": "koin",
    "adegan": [
     {
      "jenis": "k",

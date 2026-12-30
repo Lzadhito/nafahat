@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { pemandangan, petaSirah } from '../../src/lib/sirah/gambar.js'
+import { BARANG } from '../../src/lib/sirah/barang.js'
+import { pemandangan, petaSirah, TENGARA } from '../../src/lib/sirah/gambar.js'
 import { adeganAsal, jalurTafsir, kataAyat, rentangAyat, suratAyat } from '../../src/lib/sirah/ayat.js'
 import { cocok } from '../../src/lib/tilawah/isi.js'
 import { BAGIAN, berikutnya, halamanTurath, JENIS, jumlahUrut, KITAB, PERJALANAN, rujukan, rujukanPelajaran } from '../../src/lib/sirah/isi.js'
@@ -41,6 +42,15 @@ describe('Isi Sirah', () => {
       expect(titik.at(-1).y).toBeLessThan(tinggi)
     })
   }
+  it('gambar dan barang setiap kisah ada, dan gambarnya selalu sama untuk kisah yang sama', () => {
+    for (const p of PERJALANAN) p.daftar.forEach((s, i) => {
+      if (p.id !== 'hijrah') expect(TENGARA, s.id).toHaveProperty(s.gambar)
+      if (s.benda) expect(BARANG, s.id).toHaveProperty(s.benda)
+      const rupa = () => pemandangan(p.id, i + 1, s.gambar, s.benda).replace(/langit\d+/g, '')
+      expect(rupa(), s.id).toBe(rupa())
+      expect(rupa(), s.id).not.toMatch(/undefined|NaN/)
+    })
+  })
   it('setiap kisah punya satu pelajaran dengan halaman kitab atau nomor hadis', () => {
     for (const s of PERJALANAN.flatMap((p) => p.daftar)) {
       expect(s.pelajaran.teks.length, s.id).toBeLessThanOrEqual(140)

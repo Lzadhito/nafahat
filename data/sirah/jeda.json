@@ -69,6 +69,7 @@
    "ar": "عمير",
    "judul": "Rahasia dua orang",
    "gambar": "kabah",
+   "benda": "pedang",
    "adegan": [
     {
      "jenis": "d",
@@ -128,6 +129,7 @@
    "ar": "بنو قينقاع",
    "judul": "Pasar para perajin",
    "gambar": "pasar",
+   "benda": "landasan",
    "adegan": [
     {
      "jenis": "k",

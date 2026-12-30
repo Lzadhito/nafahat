@@ -69,6 +69,7 @@
    "ar": "زمزم",
    "judul": "Seorang ibu di lembah tanpa air",
    "gambar": "lembah",
+   "benda": "kantong",
    "adegan": [
     {
      "jenis": "s",
@@ -138,6 +139,7 @@
    "ar": "قصي",
    "judul": "Yang memegang kunci Ka’bah",
    "gambar": "kabah",
+   "benda": "kunci",
    "adegan": [
     {
      "jenis": "k",

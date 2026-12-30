@@ -59,6 +59,7 @@
    "ar": "وفد عبد القيس",
    "judul": "“Selamat datang, tanpa malu dan tanpa sesal”",
    "gambar": "padang",
+   "benda": "kain",
    "adegan": [
     {
      "jenis": "s",
@@ -194,7 +195,8 @@
    "nama": "Sepotong pelepah kurma",
    "ar": "مسيلمة",
    "judul": "Orang yang meminta kekuasaan",
-   "gambar": "kebun",
+   "gambar": "kebunkurma",
+   "benda": "pelepah",
    "adegan": [
     {
      "jenis": "s",

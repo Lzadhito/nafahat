@@ -7,6 +7,7 @@
    "ar": "ذو قرد",
    "judul": "Seorang diri dengan busur",
    "gambar": "celah",
+   "benda": "panah",
    "adegan": [
     {
      "jenis": "s",
@@ -57,6 +58,7 @@
    "ar": "إلى خيبر",
    "judul": "Syair di malam hari",
    "gambar": "padang",
+   "benda": "cangkul",
    "adegan": [
     {
      "jenis": "k",
@@ -109,6 +111,7 @@
    "ar": "راية علي",
    "judul": "Mata yang sembuh seketika",
    "gambar": "hisn",
+   "benda": "bendera",
    "adegan": [
     {
      "jenis": "s",
@@ -164,7 +167,8 @@
    "nama": "Kebun kurma Khaibar",
    "ar": "نخل خيبر",
    "judul": "Setengah untuk penggarapnya",
-   "gambar": "kebun",
+   "gambar": "kebunkurma",
+   "benda": "periuk",
    "adegan": [
     {
      "jenis": "k",
@@ -215,6 +219,7 @@
    "ar": "صفية",
    "judul": "Lutut Nabi ﷺ sebagai pijakan",
    "gambar": "tenda",
+   "benda": "kurma",
    "adegan": [
     {
      "jenis": "s",
