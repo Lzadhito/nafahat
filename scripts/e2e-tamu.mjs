@@ -78,6 +78,12 @@ async function belajar({ p, tombol }) {
   if (surat.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(surat.tebak.pilihan[0]).click() }
   await tombol('Segel kisah ini').click()
   await p.getByText(surat.pelajaran.teks, { exact: true }).waitFor()
+  // Ajakan daftar: hanya untuk yang belum masuk, dan sekali ditutup tidak muncul lagi.
+  const ajak = p.locator('[data-ajak-daftar]')
+  await ajak.waitFor()
+  await foto('ajak-daftar')
+  await ajak.getByRole('button', { name: 'Nanti saja' }).click()
+  catat(await ajak.count() === 0 && await p.evaluate(() => localStorage.getItem('nafahat-ajak-daftar')) === '1', 'ajakan daftar tampil sesudah kisah disegel dan bisa dilewati')
   await tombol('+ Apa yang ingin kamu amalkan?').click()
   await p.getByRole('textbox').fill(`Catatan ${surat.id}`)
   await tombol('Kembali ke peta').click()
