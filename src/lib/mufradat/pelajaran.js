@@ -1,6 +1,7 @@
 // Penyusun pelajaran: membagi satu bagian menjadi pelajaran pendek dan menyusun latihannya.
 // Murni dan deterministik (benih dari id pelajaran) supaya mudah diuji. Tanpa latihan berbicara.
 import { kunciKata, rapiArti, kerangka, maknaKata } from './kata.js'
+import { calonPengecohGambar } from './gambar.js'
 import { ATURAN_MUFRADAT } from './jadwal.js'
 import { pengecohMirip } from './pengecoh.js'
 import { satuanKata, satuanSurah } from './urai.js'
@@ -117,6 +118,12 @@ function soalE8(t, kolam, acak) {
   const sisa = pengecoh(t, kolam.filter((k) => !maknaKata(k).some((m) => makna.has(m))), 3 - mirip.length, acak)
   return { jenis: 'E8', kata: t, pilihan: kocok([t, ...mirip, ...sisa], acak).map(({ ar, arti }) => ({ ar, arti })), benar: t.arti, kunci: [t.kunci] }
 }
+/** Pilih gambar untuk kata Arab ini, tanpa lewat arti Indonesianya. Null bila katanya tidak bergambar. */
+function soalE12(t, acak) {
+  const lain = kocok(calonPengecohGambar(t.kunci), acak).slice(0, 3)
+  if (lain.length < 3) return null
+  return { jenis: 'E12', kata: t, pilihan: kocok([t.kunci, ...lain], acak), benar: t.kunci, kunci: [t.kunci] }
+}
 function soalE5(daftar, acak) {
   const unik = []
   const artiAda = new Set(), arAda = new Set()
@@ -208,7 +215,7 @@ export function susunLatihan({ pelajaran, data, status = {}, kolam, dengar = fal
   const hasil = []
   for (const [i, t] of T.entries()) {
     if (!status[t.kunci]) hasil.push({ jenis: 'E1', kata: t, kunci: [t.kunci], tanpaNilai: true })
-    hasil.push(soalE2(t, kol, acak))
+    hasil.push(soalE12(t, acak) ?? soalE2(t, kol, acak))
     if (i === iDengar) hasil.push(soalE2(diAyat(t), utuh, acak, 'E4'))
   }
   const e5 = soalE5(T, acak)

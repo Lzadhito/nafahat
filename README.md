@@ -63,6 +63,10 @@ Saat aplikasi dibuka atau dimuat ulang (kecuali sesudah mengganti bahasa), layar
 
 Sumber: ath-Thabrani, al-Mu'jam al-Kabir 720, dari Anas bin Malik ([Turath](https://app.turath.io/book/1733?page=841)). Dinilai hasan oleh al-Albani dalam as-Silsilah ash-Shahihah 1890 karena syawahidnya, meski sanad ini sendiri beliau nilai lemah ([Turath](https://app.turath.io/book/9442?page=2705)). Lafal yang mirip, "Uthlubul khaira dahrakum kullah…", beliau nilai lemah di Dha'if al-Jami' 902. Terjemahannya disusun dengan bantuan AI.
 
+## Foto kata
+
+Kata yang bendanya bisa dilihat punya foto di pelajaran Bahasa Arab (`data/mufradat/foto.json`, berkasnya di `public/kata/`, logikanya di `src/lib/mufradat/gambar.js`). Baru untuk Al-Fatihah dan Juz 30. Semua foto CC BY 2.0 dari Flickr lewat Open Images; tanpa manusia dan hewan, dan tidak ada foto untuk perkara gaib. Menambah foto: satu baris di `foto.json` (lema, berkas 720×450, pemotret, tautan) dan, bila mirip foto lain, masukkan ke `KELOMPOK` supaya tidak menjadi pengecoh.
+
 ## Gerak
 
 Semua animasi aplikasi ada di `src/gerak.css`, di dalam `prefers-reduced-motion: no-preference`; aturannya ditulis di kepala berkas itu. `munculSaatTerlihat` (`src/lib/gerak.js`) memunculkan elemen saat tergulir ke layar, dan `komponen/Taburan.jsx` menaburkan serpihan kertas sesudah pelajaran bahasa Arab (tidak dipakai di Sirah). Di kisah sirah, kamera dan cahaya gambar mengikuti adegan (waktunya dibaca dari teks, `src/lib/sirah/suasana.js`), dan peta menampilkan jejak kaki di jalan yang sudah ditempuh. Sesudah pelajaran, kata baru terbang ke tempatnya di mushaf. Bagian gambar sirah yang bergerak diberi kelas `g-…` di `src/lib/sirah/gambar.js`: pohon, awan, kapal, ombak, bintang, dan api.

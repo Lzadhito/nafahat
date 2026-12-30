@@ -18,6 +18,7 @@ import PAHAMI from '../data/mufradat/pahami.json' with { type: 'json' }
 import { bagianKata, satuanSurah } from '../src/lib/mufradat/urai.js'
 import { tempelUrai } from '../worker/urai.js'
 import { NADA } from '../src/lib/bunyi.js'
+import FOTO from '../data/mufradat/foto.json' with { type: 'json' }
 import { kerangka } from '../src/lib/mufradat/kata.js'
 import { chromium } from './pw.mjs'
 import { lewatiSurat } from './surat.mjs'
@@ -178,6 +179,13 @@ async function jalaniPelajaran({ salahSekali = false, p = halaman, surat = true 
       await foto('7-jangan-tertukar')
       await p.getByRole('button', { name: 'Periksa' }).click()
       await foto('7-jangan-tertukar-benar')
+    } else if (judul === 'Pilih gambar untuk kata ini') {
+      const ar = await arabBesar()
+      const kunci = [1, 112, 79].flatMap((s) => satuanSurah(tempelUrai(dataUji(s)))).find((x) => x.ar === ar && FOTO[x.kunci.slice(5)]).kunci
+      await p.getByRole('radio').filter({ has: p.locator(`[data-gambar-kata="${kunci}"]`) }).click()
+      if (!cekRtl.has('E12')) { cekRtl.add('E12'); catat(await p.getByRole('radio').locator('img').evaluateAll((g) => g.length === 4 && new Set(g.map((x) => x.src)).size === 4 && g.every((x) => x.complete && x.naturalWidth > 0)), 'soal gambar: empat foto berbeda, semuanya termuat') }
+      await foto('21-pilih-gambar')
+      await p.getByRole('button', { name: 'Periksa' }).click()
     } else if (judul === 'Kenali bedanya') { await foto('16-kenali-beda'); await p.getByRole('button', { name: 'Lanjut' }).click(); continue
     } else if (judul === 'Kata mana yang dimaksud tafsir ini?') {
       const kutipan = (await p.locator('[data-kutipan-e9]').innerText()).replace(/[“”]/g, '')
