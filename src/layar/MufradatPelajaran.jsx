@@ -3,6 +3,7 @@ import { KartuIstiqamah } from '../komponen/Istiqamah.jsx'
 import { HARI_KARTU_PELAJARAN } from '../lib/istiqamah.js'
 import { saya } from '../api.js'
 import { Arab, KonteksAyat, TombolDengar } from '../komponen/AyatKata.jsx'
+import GambarKata from '../komponen/GambarKata.jsx'
 import KartuKata from '../komponen/KartuKata.jsx'
 import { BacaanPahami, HasilPahami } from '../komponen/PahamiSurah.jsx'
 import SuratBelajar from '../komponen/SuratBelajar.jsx'
@@ -24,6 +25,7 @@ const PETUNJUK = {
   E5: t('Pasangkan kata dengan artinya'), E6: t('Lengkapi ayat ini'), E7: t('Susun arti potongan ayat ini'), E8: t('Jangan tertukar: apa arti kata ini?'),
   E9: t('Kata mana yang dimaksud tafsir ini?'),
   E10: t('Di ayat lain, apa arti kata yang ditandai?'),
+  E12: t('Pilih gambar untuk kata ini'),
   E11: t('Apa arti bagian yang ditandai?'),
 }
 // Nama tingkat dari lib (Baru, Kenal, …) ditulis sebagai kunci tetap supaya bisa diterjemahkan.
@@ -269,12 +271,23 @@ export default function MufradatPelajaran(props) {
             <Switch>
               <Match when={s.jenis === 'E1'}>
                 <div class="space-y-3 text-center">
+                  <GambarKata kunci={s.kata.kunci} />
                   <div class="flex items-center justify-center gap-3"><Arab class="text-5xl leading-relaxed">{s.kata.ar}</Arab><Show when={!s.kata.satuan}><TombolDengar lokasi={s.kata.lokasi} /></Show></div>
                   <p class="text-2xl font-bold">{s.kata.arti}</p>
                   <Show when={s.kata.seakar}><p class="text-sm opacity-70">{tj('Kata seakar dengan {ar}', { ar: <Arab class="text-xl">{s.kata.seakar}</Arab> })}</p></Show>
                   <UraiKata kata={kataDiAyat(s.kata)} tampilUtuh={s.kata.satuan} lokasi={s.kata.lokasi} />
                   <KonteksAyat ayat={dataUntuk(s.kata)?.ayat.find((a) => a.a === s.kata.a)} p={s.kata.p} namaSurah={nama(s.kata)} />
                   <p class="text-xs opacity-60">{t(s.kata.satuan ? 'Terjemahan: Kemenag RI' : 'Arti per kata: Quran Foundation · Terjemahan: Kemenag RI')}</p>
+                </div>
+              </Match>
+              <Match when={s.jenis === 'E12'}>
+                <div class="flex justify-center py-4"><Arab class="text-5xl leading-relaxed">{s.kata.ar}</Arab></div>
+                <div class="grid grid-cols-2 gap-3" role="radiogroup">
+                  <For each={s.pilihan}>{(o, i) => (
+                    <button type="button" role="radio" aria-checked={jawab() === o} aria-label={t('Gambar {n}', { n: i() + 1 })} disabled={!!cek()} class={`btn pilihan h-auto p-2 ${kelasPilihan(jawab() === o, o === s.benar)}`} onClick={() => setJawab(o)}>
+                      <GambarKata kunci={o} class="gambar-pilihan" />
+                    </button>
+                  )}</For>
                 </div>
               </Match>
               <Match when={s.jenis === 'E2' || s.jenis === 'E4'}>
@@ -397,7 +410,7 @@ export default function MufradatPelajaran(props) {
           <ul class="space-y-2 text-start">
             <For each={h().kata}>{(k) => (
               <li class="card bg-base-100"><button type="button" class="card-body flex-row items-center gap-3 p-3 text-start" disabled={k.imbuhan} aria-label={k.imbuhan ? undefined : t('Buka kartu kata {ar}, {arti}', { ar: k.ar, arti: k.arti })} onClick={() => setKartu(k)}>
-                <Arab class="text-3xl">{k.ar}</Arab><span class="flex-1">{k.arti}<Show when={k.seakar}><span class="block text-xs opacity-70">{t('kata seakar baru')}</span></Show><Show when={k.imbuhan}><span class="block text-xs opacity-70">{t('imbuhan')}</span></Show></span>
+                <GambarKata kunci={k.kunci} kecil /><Arab class="text-3xl">{k.ar}</Arab><span class="flex-1">{k.arti}<Show when={k.seakar}><span class="block text-xs opacity-70">{t('kata seakar baru')}</span></Show><Show when={k.imbuhan}><span class="block text-xs opacity-70">{t('imbuhan')}</span></Show></span>
                 <span class={`badge ${k.benar ? 'badge-success' : 'badge-warning'}`}>{k.benar ? TINGKAT[Math.min(4, (ringkasan()?.kata[k.kunci]?.t ?? 1))] : t('diulang besok')}</span>
               </button></li>
             )}</For>

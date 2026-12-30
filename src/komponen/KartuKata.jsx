@@ -3,6 +3,7 @@ import { TINGKAT } from '../lib/mufradat/jadwal.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
 import { muatKartu, ringkasan } from '../lib/mufradat/toko.js'
+import GambarKata from './GambarKata.jsx'
 import KataMirip from './KataMirip.jsx'
 import UraiKata from './UraiKata.jsx'
 import { Arab, KonteksAyat, TombolDengar } from './AyatKata.jsx'
@@ -27,6 +28,7 @@ export default function KartuKata(props) {
     <dialog ref={dialog} class="modal modal-bottom" aria-label={t('Kartu kata {arti}', { arti: arti() ?? props.kata.ar })} onClose={() => props.tutup()} onClick={(e) => { if (e.target === dialog) dialog.close() }}>
       <div class="modal-box mx-auto max-h-[88dvh] max-w-xl space-y-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
         <button type="button" class="btn btn-ghost btn-circle btn-sm absolute end-3 top-3" aria-label={t('Tutup kartu kata')} onClick={() => dialog.close()}>✕</button>
+        <GambarKata kunci={kunci()} />
         <div class="flex items-center justify-center gap-3"><Arab class="text-5xl leading-relaxed">{props.kata.ar}</Arab><TombolDengar lokasi={props.kata.lokasi} /></div>
         <Show when={arti()}><p class="text-2xl font-bold" data-arti-kata>{arti()}</p></Show>
         <Show when={dariAyat && props.kata.arti}><p class="text-sm opacity-80">{t('Arti di ayat ini mengikuti tafsirnya, Al-Mukhtashar.')}</p></Show>
