@@ -45,20 +45,17 @@ export default function SirahPeta(props) {
     let jumlah = 0
     const letak = [0, ...SEGMEN.map((d) => { ukur.setAttribute('d', d); return (jumlah += ukur.getTotalLength()) })]
     // Jejak kaki di kiri dan kanan jalan yang sudah ditempuh.
-    const tapak = (ke, sampai = Infinity, mulai = 0) => {
+    const tapak = (ke) => {
       ukur.setAttribute('d', SEGMEN[ke])
       const panjang = ukur.getTotalLength()
-      let l = mulai || 22
-      for (; l < Math.min(panjang - 18, sampai); l += 17) {
+      for (let l = 22; l < panjang - 18; l += 17) {
         const q = ukur.getPointAtLength(l), r = ukur.getPointAtLength(l + 2)
         const sudut = Math.atan2(r.y - q.y, r.x - q.x), sisi = Math.round(l / 17) % 2 ? 5.5 : -5.5
         const x = q.x - Math.sin(sudut) * sisi, y = q.y + Math.cos(sudut) * sisi
         const e = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse')
         for (const [n, v] of Object.entries({ cx: x, cy: y, rx: 3.6, ry: 2, transform: `rotate(${(sudut * 180) / Math.PI} ${x} ${y})` })) e.setAttribute(n, v)
-        e.style.setProperty('--i', jejak.childElementCount)
         jejak.append(e)
       }
-      return l
     }
     const jejakSampai = (n) => { jejak.replaceChildren(); for (let i = 0; i < n; i++) tapak(i) }
     const lukis = () => {
@@ -73,7 +70,6 @@ export default function SirahPeta(props) {
       const gulir = penggulir(), skala = peta.offsetWidth / 400
       gulir(titik[ke - 1].y); setMenuju(ke)
       jejakSampai(ke - 1)
-      let tapakBerikut = 0
       ukur.setAttribute('d', SEGMEN[ke - 1])
       const bercak = []
       // Tinta ruas ini goresan sendiri di atas kanvas, karena kanvasnya baru dilukis ulang sesudah pena berhenti.
@@ -97,11 +93,11 @@ export default function SirahPeta(props) {
         mulai ??= waktu
         const u = Math.min((waktu - mulai) / lama, 1), e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2
         const l = (b - a) * e, q = ukur.getPointAtLength(l)
-        tapakBerikut = tapak(ke - 1, l, tapakBerikut); ukur.setAttribute('d', SEGMEN[ke - 1])
         gores(l); pena.style.transform = `translate(${q.x * skala}px, ${q.y * skala}px)`; pena.style.opacity = 1; gulir(q.y)
         while (bercak[0] && bercak[0].l - 40 <= l) bercak.shift().k.classList.add('tampak')
         if (u < 1) { bingkai = requestAnimationFrame(langkah); return }
         pena.style.opacity = 0; setMenuju(null)
+        tapak(ke - 1) // sesudah pena berhenti, supaya peta tidak dilukis ulang selama berjalan
         // Sesudah semua bercak muncul penuh, kanvas utama mengambil alih dan bercaknya memudar.
         jeda = setTimeout(() => { lapis?.warnai(b); bercakan.classList.add('usai'); jeda = setTimeout(() => { bercakan.replaceChildren(); tinta.removeAttribute('d') }, 500) }, 600)
       }

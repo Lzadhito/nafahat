@@ -57,6 +57,7 @@ export default function MufradatKenal() {
             <button class="btn btn-primary w-full" onClick={() => pergi('/kata')}>{t('Mulai belajar')}</button>
           </div></div>
         }>
+          <button type="button" class="btn btn-primary w-full" onClick={() => pergi('/kata/belajar/ulang')}>{t('Quiz murajaah')}</button>
           <div class="grid grid-cols-4 gap-2" role="tablist" aria-label={t('Tingkat')}>
             <For each={TINGKAT_KENAL}>{(tk) => (
               <button type="button" role="tab" aria-selected={aktif() === tk ? 'true' : 'false'} class={`btn pilihan h-auto min-h-16 flex-col gap-0 px-1 ${aktif() === tk ? 'pilihan-aktif' : ''}`} onClick={() => setDipilih(tk)}>
