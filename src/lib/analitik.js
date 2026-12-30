@@ -11,12 +11,12 @@ const MATI = 'analitik-mati' // sengaja tanpa awalan "nafahat-" supaya tidak dih
 /** Sah bila bentuknya kunci proyek PostHog, mis. phc_AbC123. */
 export const idSah = (id) => typeof id === 'string' && /^phc_[A-Za-z0-9]{8,}$/.test(id)
 
-/** Pemilik mematikannya di perangkat sendiri: buka alamat dengan ?analitik=mati (hidup lagi dengan ?analitik=hidup). */
+/** Pemilik mematikannya di perangkat sendiri: buka alamat dengan ?analytics=off (hidup lagi dengan ?analytics=on; sama di semua aplikasi). */
 export function terapkanPilihan(search, simpan) {
-  const p = new URLSearchParams(search).get('analitik')
+  const p = new URLSearchParams(search).get('analytics')
   try {
-    if (p === 'mati') simpan.setItem(MATI, '1')
-    else if (p === 'hidup') simpan.removeItem(MATI)
+    if (p === 'off') simpan.setItem(MATI, '1')
+    else if (p === 'on') simpan.removeItem(MATI)
   } catch { /* penyimpanan dikunci */ }
 }
 
@@ -90,8 +90,8 @@ export function mulaiAnalitik() {
   layar()
   window.addEventListener('hashchange', layar)
   window.addEventListener('appinstalled', () => catat('pwa_install'))
-  // iOS tidak punya appinstalled; dibuka dari layar utama menunjukkan aplikasi terpasang dan dipakai.
-  if (standalone()) catat('pwa_open')
+  // Nama peristiwa sama di ketiga aplikasi: app_open (display_mode: standalone = dibuka dari layar utama, termasuk iOS) dan pwa_install.
+  catat('app_open', { display_mode: standalone() ? 'standalone' : 'browser' })
 
   // posthog-js baru diminta sesudah halaman selesai dan peramban menganggur.
   const tunda = () => ('requestIdleCallback' in window ? requestIdleCallback(muatPostHog, { timeout: 5000 }) : setTimeout(muatPostHog, 2000))

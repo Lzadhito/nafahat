@@ -7,7 +7,7 @@
 #   ISTIQAMAH_SUPABASE_URL, ISTIQAMAH_SUPABASE_ANON_KEY   untuk habit di Istiqamah (opsional)
 # Variabel repo (bukan rahasia; Settings > Secrets and variables > Actions > Variables):
 #   VITE_POSTHOG_KEY   kunci proyek PostHog (phc_...); kosong = statistik mati
-#   VITE_POSTHOG_HOST  opsional; bawaannya https://us.i.posthog.com (pakai https://eu.i.posthog.com untuk region EU)
+#   VITE_POSTHOG_HOST  opsional; bawaannya https://us.i.posthog.com (US Cloud), biasanya tidak perlu diisi
 # Repo ini publik: log Actions terbaca siapa saja, jadi tidak ada rahasia yang dicetak.
 name: Pasang ke Cloudflare
 

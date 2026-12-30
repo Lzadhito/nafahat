@@ -22,11 +22,11 @@ describe('analitik', () => {
   it('pemilik bisa mematikan dan menghidupkan di perangkatnya', () => {
     const simpan = simpanan()
     const kondisi = { id: ID, prod: true, simpan, dnt: null }
-    terapkanPilihan('?analitik=mati', simpan)
+    terapkanPilihan('?analytics=off', simpan)
     expect(boleh(kondisi)).toBe(false)
     terapkanPilihan('', simpan)
     expect(boleh(kondisi)).toBe(false)
-    terapkanPilihan('?analitik=hidup', simpan)
+    terapkanPilihan('?analytics=on', simpan)
     expect(boleh(kondisi)).toBe(true)
   })
   it('jalur layar tanpa query', () => {
