@@ -24,7 +24,7 @@ describe('Pahami Surah', () => {
   })
   it('soal tentang ayat menampilkan ayatnya: pilihan Arab berterjemahan, "menurut ayat n" membawa teks ayat n', () => {
     for (const x of PAHAMI.flatMap((s) => susunPahami(s, 'x')).filter((y) => y.jenis === 'P2')) {
-      if (x.arab) for (const p of x.pilihan) expect(x.artiPilihan[p], x.id).toBeTruthy()
+      if (x.arab) for (const p of x.pilihan) { expect(x.artiPilihan[p], x.id).toBeTruthy(); expect(x.qsPilihan[p].surah && x.qsPilihan[p].a, x.id).toBeTruthy() }
       const n = x.judul.match(/^Menurut ayat (\d+)/)?.[1]
       if (n) { expect(x.ayat?.a, x.id).toBe(Number(n)); expect(x.ayat.ar && x.ayat.arti).toBeTruthy() }
     }

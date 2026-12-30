@@ -8,6 +8,7 @@ export const MAKS_PAHAMI = 3 // soal makna jatuh tempo yang disisipkan dalam sat
 
 export const PAHAMI = terjemahkan(DATA.surah)
 const SOAL = new Map(PAHAMI.flatMap((s) => s.langkah.map((l) => [l.soal.id, l.soal])))
+const NAMA = new Map(PAHAMI.flatMap((s) => s.langkah.map((l) => [l.soal.id, s.nama])))
 const AYAT = new Map(PAHAMI.flatMap((s) => s.langkah.map((l) => { const a = l.ayat.find((x) => x.a === l.soal.ayat); return [l.soal.id, a && { ...a, nama: s.nama }] })))
 export const soalPahamiAda = (id) => SOAL.has(id)
 export const pahamiUntuk = (bagian) => PAHAMI.find((s) => s.bagian === bagian) ?? null
@@ -20,7 +21,7 @@ export function pahamiBerikut(tuntas, pahami = {}) {
 /** `artiPilihan`: terjemahan tiap pilihan yang berupa ayat. `ayat`: ayat yang ditanyakan; terjemahannya memuat jawaban, jadi baru tampil sesudah diperiksa. */
 function soalP2(soal, benih) {
   const pilihan = kocok([...soal.pilihan], acakBerbenih(`${benih}-${soal.id}`))
-  return { jenis: 'P2', id: soal.id, judul: soal.tanya, arab: !!soal.arab, artiPilihan: soal.arti && Object.fromEntries(soal.pilihan.map((x, i) => [x, soal.arti[i]])), ayat: AYAT.get(soal.id), pilihan, benar: soal.pilihan[soal.benar], alasan: soal.alasan, kunci: [] }
+  return { jenis: 'P2', id: soal.id, judul: soal.tanya, arab: !!soal.arab, artiPilihan: soal.arti && Object.fromEntries(soal.pilihan.map((x, i) => [x, soal.arti[i]])), qsPilihan: soal.nomor && Object.fromEntries(soal.pilihan.map((x, i) => [x, { surah: NAMA.get(soal.id), a: soal.nomor[i] }])), ayat: AYAT.get(soal.id), pilihan, benar: soal.pilihan[soal.benar], alasan: soal.alasan, kunci: [] }
 }
 
 /** Satu sesi: tiap bacaan (P1) langsung diikuti soalnya (P2). */

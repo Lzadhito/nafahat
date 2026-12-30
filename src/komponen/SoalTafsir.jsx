@@ -21,7 +21,7 @@ export default function SoalTafsir(props) {
       <h2 class="text-xl">{t('Ayat mana yang dibicarakan kalimat ini?')}</h2>
       <For each={props.soal.pilihan}>{(p, i) => { const x = teksPilihan(p, props.surah.get(p.s).ayat[p.a - 1]); return (
         <button type="button" style={{ '--i': i() }} class={`btn pilihan pilihan-ayat tafsir-pilihan h-auto min-h-14 w-full justify-start py-3 text-start font-semibold leading-snug ${rupa(p)}`} data-jawab={p.jawab} aria-pressed={props.pilih === p.jawab} disabled={props.nilai && props.pilih != null} onClick={() => props.jawab(p.jawab)}>
-          <span class="w-full"><span class="mb-1 block font-normal" lang="ar" dir="rtl"><Arab class="text-2xl leading-[1.8]">{x.ar}</Arab></span><span class="block text-sm font-normal leading-normal" lang="id">{x.arti}</span><TandaPilih aktif={props.pilih === p.jawab} teks={props.nilai && props.pilih != null ? `${namaSurah(p.s)} ${p.a}` : undefined} /></span>
+          <span class="w-full"><span class="mb-1 block font-normal" lang="ar" dir="rtl"><Arab class="text-2xl leading-[1.8]">{x.ar}</Arab></span><span class="block text-sm font-normal leading-normal" lang="id">{x.arti}</span><span class="mt-1 block text-sm font-bold" data-qs>{t('QS. {surah}: {a}', { surah: namaSurah(p.s), a: p.a })}</span><TandaPilih aktif={props.pilih === p.jawab} teks={props.nilai && props.pilih != null && p.jawab === props.soal.benar ? t('Jawaban yang benar') : undefined} /></span>
         </button>
       ) }}</For>
     </div>
