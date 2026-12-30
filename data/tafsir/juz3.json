@@ -1,0 +1,119 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 32-44. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 3,
+  "singgahan": [
+    {
+      "nama": "Masing-masing nabi ada kelebihan", "ayat": "2:253-255",
+      "gambar": "malam>2:fajar | 1:tangga@200 ; 1:bintang@120,1,50 ; 1:bintang@280,1,38 ; 2:cahaya@200",
+      "inti": {"kutip": "… Masing-masing nabi ada kelebihan. Kata Allah di ayat pertama pada juz 3 ada nabi yang Allah ajak bicara langsung, ada nabi yang Allah tinggikan derajatnya …", "hlm": 33},
+      "soal": {"kutip": "… Masing-masing nabi ada kelebihan. Kata Allah di ayat pertama pada juz 3 ada nabi yang Allah ajak bicara langsung, ada nabi yang Allah tinggikan derajatnya, ada Nabi Isa yang mukjizatnya begitu luar biasa; bisa menghidupkan orang mati, menyembuhkan sakit yang tidak bisa disembuhkan pada zaman tersebut dan seterusnya yang kelak Allah ceritakan …", "hlm": 33, "pilihan": [{"ayat": "2:255", "potong": "Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus (makhluk-Nya), tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi."}, {"ayat": "2:253", "potong": "Rasul-rasul itu Kami lebihkan sebagian mereka dari sebagian yang lain. Di antara mereka ada yang (langsung) Allah berfirman dengannya dan sebagian lagi ada yang ditinggikan-Nya beberapa derajat."}, {"ayat": "2:260", "potong": "Dan (ingatlah) ketika Ibrahim berkata, \"Ya Tuhanku, perlihatkanlah kepadaku bagaimana Engkau menghidupkan orang mati.\" Allah berfirman, \"Belum percayakah engkau?"}], "benar": 1},
+      "bacaan": [
+        ["2:253", {"kutip": "… Masing-masing nabi ada kelebihan. Kata Allah di ayat pertama pada juz 3 ada nabi yang Allah ajak bicara langsung, ada nabi yang Allah tinggikan derajatnya, ada Nabi Isa yang mukjizatnya begitu luar biasa; bisa menghidupkan orang mati, menyembuhkan sakit yang tidak bisa disembuhkan pada zaman tersebut dan seterusnya yang kelak Allah ceritakan di bagian setengah kedua dari juz 3.", "hlm": 33}],
+        ["2:255", {"kutip": "… muncul dua kali di juz 3 yaitu pada sūrah al-Baqarah: 255 (āyat kursi) dan sūrah Āli ‘Imrān: 2.", "hlm": 43}]
+      ],
+      "sambung": {"kutip": "Contoh ṭāgūt yang Allah tunjukkan kepada kita adalah Namrūd, salah seorang raja Babilonia.", "hlm": 34}
+    },
+    {
+      "nama": "Raja Babilonia", "ayat": "2:256-258",
+      "gambar": "siang>3:fajar | 0:istana@120 ; 1:takhta@308,0.8 ; 3:matahari@318,1,52",
+      "inti": {"kutip": "Siapapun mengetahui bahwa bukan itu yang dimaksud oleh Nabi Ibrahim, tapi demikianlah orang-orang yang tidak beriman saat kehabisan ide dan argumen …", "hlm": 35},
+      "soal": {"kutip": "Ketika Nabi Ibrahim mengatakan: “Tuhanku bisa menghidupkan dan bisa mematikan, jika kau mengaku sebagai tuhan apakah kau bisa menghidupkan dan mematikan?”, dan semua orang yang hadir di majelis tersebut (di istana Namrūd) pun paham bahwa Namrūd tidak bisa melakukannya.", "hlm": 34, "pilihan": [{"ayat": "2:258", "potong": "Tidakkah kamu memperhatikan orang yang mendebat Ibrahim mengenai Tuhannya, karena Allah telah memberinya kerajaan (kekuasaan)."}, {"ayat": "2:257", "potong": "Allah pelindung orang yang beriman. Dia mengeluarkan mereka dari kegelapan kepada cahaya (iman)."}, {"ayat": "2:249", "potong": "Maka ketika Talut membawa bala tentaranya, dia berkata, \"Allah akan menguji kamu dengan satu sungai. Maka barang siapa meminum (airnya), dia bukanlah pengikutku."}], "benar": 0},
+      "bacaan": [
+        ["2:257", {"kutip": "Contoh ṭāgūt yang Allah tunjukkan kepada kita adalah Namrūd, salah seorang raja Babilonia.", "hlm": 34}],
+        ["2:258", {"kutip": "… kemudian membawakan argumen yang sangat rapuh yang membuat orang yang mendengarnya tertawa walau dalam hati.", "hlm": 34}],
+        [{"kutip": "Kemudian Allah mengungkapkan bahwa Nabi Ibrahim diam tidak mengomentari argumen lemah dan menggelikan tersebut, langsung saja beliau beralih kepada argumen berikutnya: “Tuhanku menerbitkan matahari dari timur, wahai Namrūd jika kau mengaku sebagai tuhan terbitkanlah matahari dari barat”.", "hlm": 35}]
+      ],
+      "sambung": {"kutip": "Kemudian Allah memberikan contoh orang-orang yang wali mereka adalah Allah, Allah mengeluarkan mereka dari kegelapan menuju kepada cahaya.", "hlm": 35}
+    },
+    {
+      "nama": "Allah menghidupkan kotanya lagi", "ayat": "2:259",
+      "gambar": "senja>3:siang | 0:reruntuhan@130 ; -3:kering@300 ; 3:desa@140 ; 2:keranjang@262 ; 3:kurma@332 ; 3:kurma@44",
+      "inti": {"kutip": "Ketika sudah jelas hal itu kepadanya maka berkatalah dia: “Sungguh aku makin yakin Allah Mahakuasa atas segala sesuatu”", "hlm": 36},
+      "soal": {"kutip": "Di saat Yerussalem sudah rata dengan tanah, sepi dan kosong tidak ada satupun penghuni, Nabi ‘Uzair pulang ke Yerussalem dan berkata: “Bagaimana Allah akan menghidupkan ini?”", "hlm": 36, "pilihan": [{"ayat": "2:259", "potong": "Atau seperti orang yang melewati suatu negeri yang (bangunan-bangunannya) telah runtuh hingga menutupi (puing-puing) atap-atapnya, dia berkata, \"Bagaimana Allah menghidupkan kembali"}, {"ayat": "2:243", "potong": "Tidakkah kamu memperhatikan orang-orang yang keluar dari kampung halamannya, sedang jumlahnya ribuan karena takut mati? Lalu Allah berfirman kepada mereka, \"Matilah kamu!"}, {"ayat": "2:253", "potong": "Rasul-rasul itu Kami lebihkan sebagian mereka dari sebagian yang lain. Di antara mereka ada yang (langsung) Allah berfirman dengannya dan sebagian lagi ada yang ditinggikan-Nya beberapa derajat."}], "benar": 0},
+      "bacaan": [
+        ["2:259", {"kutip": "… saat beliau sedang pergi ke Mesir ternyata Nebukadnezar II telah menghancurkan Baitul Maqdis …", "hlm": 36, "rinci": "‘Uzair"}],
+        [{"kutip": "Setelah seratus tahun ‘Uzair dibangkitkan kemudian melihat keluar, Allah tunjukkan tanda-tanda kekuasaan-Nya bahwa makanan yang dia bawa masih utuh tapi keledai yang dia tunggangi sudah menjadi debu.", "hlm": 36}],
+        [{"kutip": "Allah menghidupkan kotanya lagi karena Bani Israil sudah dipulangkan kembali dengan bantuan Raja Sirus II dari Persia yang memberikan kebebasan lagi kepada orang-orang Bani Israil.", "hlm": 36}]
+      ],
+      "sambung": {"kutip": "Yaitu kisah Namrūd (yang salah memahami konsep “menghidupkan dan mematikan”), kisah Nabi ‘Uzair (yang Allah mematikannya kemudian menghidupkannya lagi) dan satu lagi kisah Nabi Ibrahim yang ingin meminta kekuatan iman …", "hlm": 37}
+    },
+    {
+      "nama": "Meminta kekuatan iman", "ayat": "2:260",
+      "gambar": "pagi>2:fajar | 0:bukit@60,0.6,152 ; 0:bukit@155,0.75,146 ; 0:bukit@250,0.7,148 ; 0:bukit@340,0.65,154 ; 2:cahaya@200",
+      "inti": {"kutip": "Kisah yang seolah menjadi penguat bagi para sahabat yang baru diperintahkan jihad sebagai puncaknya Islam (jihad dengan fisik).", "hlm": 37},
+      "soal": {"kutip": "… kisah Nabi Ibrahim yang ingin meminta kekuatan iman (al-Baqarah ayat 260): “Tunjukkanlah Ya Allah, bagaimana Engkau menghidupkan yang mati”.", "hlm": 37, "pilihan": ["2:250", {"ayat": "2:260", "potong": "Dan (ingatlah) ketika Ibrahim berkata, \"Ya Tuhanku, perlihatkanlah kepadaku bagaimana Engkau menghidupkan orang mati.\" Allah berfirman, \"Belum percayakah engkau?"}, {"ayat": "2:246", "potong": "Tidakkah kamu perhatikan para pemuka Bani Israil setelah Musa wafat ketika mereka berkata kepada seorang nabi mereka, \"Angkatlah seorang raja untuk kami, niscaya kami berperang di jalan Allah."}], "benar": 1},
+      "bacaan": [
+        ["2:260", {"kutip": "Maka Allah perintahkan Nabi Ibrahim untuk mengambil empat ekor burung kemudian dipotong-potong dan diletakkan bagian masing-masing burung itu di atas bukit yang berbeda, empat burung tersebut dipencar dan dicampur.", "hlm": 37}],
+        [{"kutip": "Kemudian Allah perintahkan Nabi Ibrahim untuk memanggil burung-burung tersebut maka datanglah burung-burung tersebut dalam keadaan hidup seperti semula.", "hlm": 37}]
+      ],
+      "sambung": {"kutip": "Kemudian di dalam sūrah Āli ‘Imrān Allah bawakan sedikit kisah Raja Firaun (Āli ‘Imrān ayat 11), Allah bawakan sedikit kisah Perang Badar (Āli ‘Imrān ayat 13) sepintas lalu …", "hlm": 37}
+    },
+    {
+      "nama": "Mengasuh Maryam", "ayat": "3:33-37",
+      "gambar": "siang | 2:sungai@200 ; 0:masjid@96,0.9 ; 3:keranjang@290 ; 3:buahpohon@350 ; 3:cahaya@290,0.7,150",
+      "inti": {"kutip": "Maka yakinlah mereka semua bahwa Nabi Zakaria yang berhak mengasuh Maryam.", "hlm": 38},
+      "soal": {"kutip": "Nabi Zakaria mendapati Maryam memiliki buah-buahan musim panas ketika sedang musim dingin dan memiliki buah-buahan musim dingin ketika sedang musim panas.", "hlm": 38, "pilihan": ["3:33", {"ayat": "3:37", "potong": "Maka Dia (Allah) menerimanya dengan penerimaan yang baik, membesarkannya dengan pertumbuhan yang baik dan menyerahkan pemeliharaannya kepada Zakaria."}, {"ayat": "2:259", "potong": "Atau seperti orang yang melewati suatu negeri yang (bangunan-bangunannya) telah runtuh hingga menutupi (puing-puing) atap-atapnya, dia berkata, \"Bagaimana Allah menghidupkan kembali"}], "benar": 1},
+      "bacaan": [
+        ["3:33", {"kutip": "… istri ‘Imrān mengalami kemandulan kemudian ‘Imrān bernazar seandainya memiliki anak (ia berharap anak laki-laki) akan ia jadikan sebagai pengabdi Baitul Maqdis …", "hlm": 38}],
+        [{"kutip": "Maka mereka mengundi dengan melemparkan anak panah-anak panah dan pulpen-pulpen mereka ke sungai Yordania untuk menentukan siapa yang berhak mengasuh Maryam.", "hlm": 38}],
+        ["3:37", {"kutip": "Nabi Zakaria mendapati Maryam memiliki buah-buahan musim panas ketika sedang musim dingin dan memiliki buah-buahan musim dingin ketika sedang musim panas. Beliau bertanya, “Dari mana ini?” Maryam menjawab, “Itu dari Allah”.", "hlm": 38}]
+      ],
+      "sambung": {"kutip": "Nabi Zakaria semakin yakin ketika Allah mampu memberikan buah-buahan musim panas saat musim dingin dan memberikan buah-buahan musim dingin saat musim panas maka Allah juga akan lebih mampu lagi memberinya keturunan …", "hlm": 38}
+    },
+    {
+      "nama": "Zakaria berdoa", "ayat": "3:38-41",
+      "gambar": "malam>2:fajar | 0:masjid@200 ; 1:pelita@70 ; 2:tunas@320,1.6 ; 2:cahaya@320,0.7,150",
+      "inti": {"kutip": "… Allah karuniakan kepadanya seorang putra yaitu Nabi Yahya yang kelak menjadi pendamping dakwahnya Nabi Isa …", "hlm": 39},
+      "soal": {"kutip": "… memberinya keturunan di usianya yang sudah tua renta (lebih dari 90 tahun).", "hlm": 38, "pilihan": ["3:38", "3:33", {"ayat": "2:255", "potong": "Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus (makhluk-Nya), tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi."}], "benar": 0},
+      "bacaan": [
+        [{"kutip": "Nabi Zakaria semakin yakin ketika Allah mampu memberikan buah-buahan musim panas saat musim dingin dan memberikan buah-buahan musim dingin saat musim panas maka Allah juga akan lebih mampu lagi memberinya keturunan …", "hlm": 38}, "3:38"],
+        [{"kutip": "… Allah karuniakan kepadanya seorang putra yaitu Nabi Yahya yang kelak menjadi pendamping dakwahnya Nabi Isa …", "hlm": 39}]
+      ],
+      "sambung": {"kutip": "Kemudian Maryam Allah berikan keturunan meskipun tanpa suami (berupa karamah), lahirlah Nabi Isa …", "hlm": 39}
+    },
+    {
+      "nama": "Kisah Nabi Isa", "ayat": "3:45-59",
+      "gambar": "hijau | 1:pohon@70,1.2 ; 1:tunas@120 ; 2:awan@200 ; 3:matahari@320 ; 3:gunung@200,0.7",
+      "inti": {"kutip": "Kalau kalian tidak menuhankan Nabi Adam kenapa menuhankan Nabi Isa?", "hlm": 40},
+      "soal": {"kutip": "… Kalau memang Nabi Isa istimewa karena lahir tanpa ayah kemudian dianggap sebagai Tuhan, lantas kenapa tidak menuhankan Nabi Adam? Padahal beliau juga tercipta tanpa ayah bahkan lebih istimewa karena tercipta tanpa ibu, langsung Allah yang menciptakan.", "hlm": 40, "pilihan": ["3:59", "3:38", {"ayat": "2:253", "potong": "Rasul-rasul itu Kami lebihkan sebagian mereka dari sebagian yang lain. Di antara mereka ada yang (langsung) Allah berfirman dengannya dan sebagian lagi ada yang ditinggikan-Nya beberapa derajat."}], "benar": 0},
+      "bacaan": [
+        ["3:45", {"kutip": "Nabi Isa dan Nabi Yahya berdakwah bersama. Nabi Isa dibekali sejumlah mukjizat yang Allah ceritakan dengan lengkap.", "hlm": 39}],
+        ["3:55", {"kutip": "Dan ketika para tentara Romawi memburu Nabi Isa kemudian Allah mengangkat beliau.", "hlm": 39}],
+        ["3:59", {"kutip": "… sebagaimana jangan pula menyangka Nabi ‘Uzair sebagai putra Tuhan. … Janganlah menjadikan mereka sebagai Tuhan!", "hlm": 39}]
+      ],
+      "sambung": {"kutip": "Maka kemudian Allah paparkan kisah terakhir, kisah rombongan Najran sekitar 70 orang dari Selatan Arab Saudi (sebelah Utara Yaman) yang mereka beragama Nasrani datang sebagai utusan ke kota Madinah …", "hlm": 40}
+    },
+    {
+      "nama": "Kalimatin sawā'", "ayat": "3:61-64",
+      "gambar": "siang | 0:kemah@80 ; 0:masjid@300 ; 2:jalan@196 ; 2:cahaya@200,0.8,140",
+      "inti": {"kutip": "Jangan sembah kecuali Allah! Janganlah kita berbuat kemusyrikan! Ini disepakati di dalam konsep. Harus bertauhid, tidak boleh musyrik.", "hlm": 42},
+      "soal": {"kutip": "Di juz ini Allah bawakan ayat “ kalimatin sawā' ” (titik temu), kalimat yang sama-sama kita sepakati, apa itu? Jangan sembah kecuali Allah!", "hlm": 42, "pilihan": [{"ayat": "3:61", "potong": "Siapa yang membantahmu dalam hal ini setelah engkau memperoleh ilmu, katakanlah (Muhammad), \"Marilah kita panggil anak-anak kami dan anak-anak kamu, istri-istri kami dan istri-istrimu, kami"}, {"ayat": "3:64", "potong": "Katakanlah (Muhammad), \"Wahai Ahli Kitab! Marilah (kita) menuju kepada satu kalimat (pegangan) yang sama antara kami dan kamu, bahwa kita tidak menyembah selain Allah dan kita tidak"}, "3:59"], "benar": 1},
+      "bacaan": [
+        [{"kutip": "Di sana kemudian orang-orang Najran ini berdebat terutama para pendetanya, mereka mendebat konsep tauhidnya Islam.", "hlm": 40}, "3:61"],
+        ["3:64", {"kutip": "Di juz ini Allah bawakan ayat “ kalimatin sawā' ” (titik temu), kalimat yang sama-sama kita sepakati, apa itu? Jangan sembah kecuali Allah! Janganlah kita berbuat kemusyrikan! Ini disepakati di dalam konsep.", "hlm": 42}]
+      ],
+      "sambung": {"kutip": "… Juz 3 sangat istimewa diantaranya karena ada ayat termulia …", "hlm": 42}
+    },
+    {
+      "nama": "Benteng akidah", "ayat": "2:256",
+      "gambar": "senja>2:malam | 1:benteng@200,1.2 ; 1:tembok@90 ; 1:tembok@310 ; 2:lentera@200,1,110",
+      "inti": {"kutip": "Demikianlah juz 3 menjadi benteng akidah luar biasa, di dalamnya Allah paparkan bagaimana konsep dialog antar pemeluk agama.", "hlm": 44},
+      "soal": {"kutip": "Bahwa etikanya dialog itu harus dilakukan dengan sikap yang terbuka, dengan menanamkan terlebih dahulu akidah yang kokoh di dalam diri kaum muslimin serta dengan mendahulukan akhlak mulia.", "hlm": 44, "pilihan": [{"ayat": "3:19", "potong": "Sesungguhnya agama di sisi Allah ialah Islam. Tidaklah berselisih orang-orang yang telah diberi Kitab kecuali setelah mereka memperoleh ilmu, karena kedengkian di antara mereka."}, {"ayat": "2:256", "potong": "Tidak ada paksaan dalam (menganut) agama (Islam), sesungguhnya telah jelas (perbedaan) antara jalan yang benar dengan jalan yang sesat."}, "3:85"], "benar": 1},
+      "bacaan": [
+        ["2:256", {"kutip": "… Di juz 3 juga ada ayat yang paling terakhir turun (menurut pendapat yang benar dari pendapat para ulama) yaitu firman Allah dalam sūrah al-Baqarah: 281.", "hlm": 42}],
+        ["3:19", "3:85", {"kutip": "Walaupun ada batas-batas toleransi, tetapi ketika mereka mengajak kepada trinitas maka Nabi menolak dengan tegas bahkan Allah perintahkan untuk bermubāhalah.", "hlm": 44}]
+      ],
+      "sambung": {"kutip": "Di akhir juz 3 ini Allah menyebutkan orang-orang yang kafir kemudian beriman, kemudian mereka kafir lagi, kemudian beriman lagi, kemudian kafir lagi …", "hlm": 44}
+    },
+    {
+      "nama": "Yang terbaiknya kepada Allah", "ayat": "3:92",
+      "gambar": "pagi>2:hijau | 1:kantong@110 ; 1:harta@160 ; 2:buahpohon@270,1.2 ; 2:gandum@340 ; 2:matahari@300",
+      "inti": {"kutip": "… Tidak perlu khawatir Allah tak mencatatnya, tidak perlu khawatir Allah mengabaikan pengorbanan kalian karena Allah Maha Mengetahui setiap amalan kalian.", "hlm": 44},
+      "soal": {"kutip": "Bagaimana mungkin kebaikan akan tercapai dari orang yang tidak menyerahkan yang terbaiknya kepada Allah?", "hlm": 44, "pilihan": ["3:92", {"ayat": "3:64", "potong": "Katakanlah (Muhammad), \"Wahai Ahli Kitab! Marilah (kita) menuju kepada satu kalimat (pegangan) yang sama antara kami dan kamu, bahwa kita tidak menyembah selain Allah dan kita tidak"}, {"ayat": "2:261", "potong": "Perumpamaan orang yang menginfakkan hartanya di jalan Allah seperti sebutir biji yang menumbuhkan tujuh tangkai, pada setiap tangkai ada seratus biji."}], "benar": 0},
+      "bacaan": [
+        [{"kutip": "Karena kebaikan pun ada standarnya. Bagaimana mungkin kebaikan diterima dari orang yang jelas salah memilih agama?", "hlm": 44}],
+        ["3:92", {"kutip": "… Tidak perlu khawatir Allah tak mencatatnya, tidak perlu khawatir Allah mengabaikan pengorbanan kalian karena Allah Maha Mengetahui setiap amalan kalian.", "hlm": 44}]
+      ]
+    }
+  ]
+}

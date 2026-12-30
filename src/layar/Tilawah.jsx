@@ -19,7 +19,7 @@ export default function Tilawah() {
   return (
     <div class="space-y-5">
       <Show when={kini()} fallback={
-        <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7"><h2 class="text-2xl">{t('Semua juz yang tersedia selesai')}</h2><p>{t('Juz berikutnya segera hadir. Kamu bisa membaca lagi singgahan mana pun.')}</p></div></div>
+        <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7"><h2 class="text-2xl">{t('Tiga puluh juz selesai dijelajahi')}</h2><p>{t('Kamu bisa membaca lagi singgahan mana pun.')}</p></div></div>
       }>{(j) => {
         const berikut = () => j().daftar[segel(j())]
         return (

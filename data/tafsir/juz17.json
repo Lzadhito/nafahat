@@ -1,0 +1,101 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 260-268. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 17,
+  "singgahan": [
+    {
+      "nama": "Persatuan misi para nabi", "ayat": "21:59-92",
+      "gambar": "malam>2:fajar | 0:gunung@320,0.8 ; 0:kota@90 ; 1:pintubuka@300 ; 2:cahaya@200,1,100",
+      "inti": {"kutip": "… Sūrah al-Anbiyā' surah yang pesan besarnya adalah persatuan misi para nabi terutama tauhid.", "hlm": 261},
+      "soal": {"kutip": "… ada nilai dimensi Tauhid aṣ-Ṣufuf (menyatukan barisan-barisan) …", "hlm": 261, "pilihan": ["21:92", "21:52", "21:89"], "benar": 0},
+      "bacaan": [
+        ["21:92", {"kutip": "… Sūrah al-Anbiyā' surah yang pesan besarnya adalah persatuan misi para nabi terutama tauhid. Sesungguhnya (agama Tauhid) ini adalah agama kamu semua; agama yang satu dan Aku adalah Tuhanmu, maka sembahlah Aku. (QS Al-Anbiyā': 92) Nabi Ibrahim mendakwakan tauhid begitupun para nabi dan tauhid itu berasal dari kata … -\" … Menyatukan\" tidak hanya menyatukan ibadah hanya kepada Allah tapi juga ada nilai dimensi Tauhid aṣ-Ṣufuf (menyatukan barisan-barisan), Tauhid al-Ummah (menyatukan umat).", "hlm": 261}],
+        ["21:59", "21:60", {"kutip": "Di sana beliau hancurkan berhala-berhala yang ada kecuali satu buah saja, yang paling besar. Beranglah kaumnya ketika kembali ke rumah sembahyang tadi. Dipanggillah Ibrahim muda. Disidang di hadapan seluruh rakyat. Mereka bertanya-tanya siapa yang menghancurkan berhala-berhala itu dan mereka berkata \"Ada anak muda yang suka menyinggung tentang berhala-berhala\" kala itu Nabi Ibrahim sudah berdakwah dengan lisan.", "hlm": 260}]
+      ],
+      "sambung": {"kutip": "Disidang di hadapan seluruh rakyat.", "hlm": 260}
+    },
+    {
+      "nama": "Patung yang besar itulah", "ayat": "21:63-70",
+      "gambar": "siang>2:senja | 0:batu@90,1.6 ; 0:kota@320,0.8 ; 3:api@200,1.3",
+      "inti": {"kutip": "Terbungkamlah mulut mereka. Tertunduklah kepala mereka.", "hlm": 262},
+      "soal": {"kutip": "… \"Yang melakukan adalah patung terbesar. Silakan saja tanya andai berhala mampu bicara,\"", "hlm": 261, "pilihan": ["21:63", "21:58", "21:66"], "benar": 0},
+      "bacaan": [
+        ["21:63", {"kutip": "Maka Nabi Ibrahim hanya mengatakan …", "hlm": 261}, {"kutip": "… \"Yang melakukan adalah patung terbesar. Silakan saja tanya andai berhala mampu bicara,\" jawab Ibrahim ketika diinterogasi.", "hlm": 261}],
+        [{"kutip": "Sebagian orang bertanya \"Kalau begitu Nabi Ibrahim di sini bohong?\" Bukan tauriyah bukan pura-pura atau semi bohong tapi betul berbohong? Tidak! Nabi Ibrahim di sini bertrik andai berhala mampu bicara maka yang melakukannya adalah patung yang besar tapi jika tidak bisa berarti bukan patung terbesar.", "hlm": 261}],
+        ["21:65", "21:68", {"kutip": "Terbungkamlah mulut mereka. Tertunduklah kepala mereka. Tersadarlah mereka sebenarnya. kemudian kepala mereka jadi tertunduk (lalu berkata): \"Sesungguhnya kamu (hai Ibrahim) telah mengetahui bahwa berhala-berhala itu tidak dapat berbicara\".(QS Al-Anbiyā': 65) Sayang mereka kedepankan ego sehingga Nabi Ibrahim dilemparkan ke kobaran api.", "hlm": 262}]
+      ],
+      "sambung": {"kutip": "Besi dilunakkan oleh Allah bagi Nabi Daud.", "hlm": 262}
+    },
+    {
+      "nama": "Daud dan Sulaiman", "ayat": "21:78-82",
+      "gambar": "pagi | 0:ladang@200 ; 0:rumah@320 ; 1:semak@90 ; 2:perisai@70 ; 3:susu@320",
+      "inti": {"kutip": "… tauhid yang murni membuahkan keadilan melahirkan kesejahteraan.", "hlm": 263},
+      "soal": {"kutip": "… kambing miliknya boleh dimanfaatkan susu perahannya oleh pemilik ladang.", "hlm": 263, "pilihan": ["21:78", "21:81", "21:80"], "benar": 0},
+      "bacaan": [
+        ["21:80", "21:82", {"kutip": "… Di antara keturunan beliau dan juga mendakwakan tauhid, menyatukan umat, mempersembahkan ibadah yang esa hanya kepada Allah yang teguh berdakwah meski dunia dalam genggaman ialah Nabi Daud dan Nabi Sulaiman. Besi dilunakkan oleh Allah bagi Nabi Daud. Jin ditundukkan bagi Nabi Sulaiman.", "hlm": 262}],
+        ["21:78", {"kutip": "… Tetapi amanah tetap mereka jaga agar tidak berbuat lalim. Suatu ketika datanglah seseorang dari Bani Israil mengadukan kambing tetangganya yang malam hari merusak ladangnya.", "hlm": 263}],
+        [{"kutip": "… Nabi Daud memutuskan kambing tersebut diserahkan pada pemilik ladang sebagai denda. Nabi Sulaiman putuskan bahwa si pemilik kambing dihukum bekerja di ladang sampai kembali sebagaimana sedia kala. Selama masa itu, kambing miliknya boleh dimanfaatkan susu perahannya oleh pemilik ladang. Setelah ladang sudah kembali seperti semula, kambing tadi dikembalikan pada pemiliknya.", "hlm": 263}]
+      ],
+      "sambung": {"kutip": "Maka Allah kisahkan di sūrah al-Anbiyā' doa-doa para nabi.", "hlm": 263}
+    },
+    {
+      "nama": "Doa-doa para nabi", "ayat": "21:76-90",
+      "gambar": "malam>3:badai>4:fajar | 0:kemah@90 ; 1:pelita@160 ; 2:mataair@320 ; 3:laut@200 ; 4:cahaya@200,1,90",
+      "inti": {"kutip": "… karena mereka selalu bersegera dalam kebaikan.", "hlm": 266},
+      "soal": {"kutip": "… \"Wahai Rabb, aku ditimpa oleh setan dengan penyakit dan kepayahan.\"", "hlm": 265, "pilihan": ["21:83", {"ayat": "21:87", "potong": "Dan (ingatlah kisah) Żun Nūn (Yunus), ketika dia pergi dalam keadaan marah, lalu dia menyangka bahwa Kami tidak akan menyulitkannya, maka dia berdoa dalam keadaan yang sangat gelap, \"Tidak"}, "21:89"], "benar": 0},
+      "bacaan": [
+        ["21:76", {"kutip": "Sehebat-hebatnya seorang nabi, ia tetaplah sangat khusyuk merendah di hadapan Allah, terlebih saat berdoa. Ada keluhuran teladan pada doa mereka. Maka Allah kisahkan di sūrah al-Anbiyā' doa-doa para nabi. Pada doa Nabi Nuh kala mengadukan ketakberdayaan, \"Aku telah kalah, ya Rabb, maka menangkanlah aku.\"", "hlm": 263}],
+        ["21:83", {"kutip": "Pada doa Nabi Ayyub yang penuh etika atas takdir hingga tak tegas minta kesembuhan, \"Wahai Rabb, aku ditimpa oleh setan dengan penyakit dan kepayahan.\"", "hlm": 265}],
+        ["21:87", {"kutip": "… Pada doa Nabi Yunus yang menggema di angkasa, \"Laa Ilaaha illaa Anta. Sungguh diriku termasuk hamba yang zalim.\"", "hlm": 265}],
+        ["21:89", "21:90", {"kutip": "… Tetapi kekuatan terdahsyat doa para nabi bukan melulu soal keelokan sajak maupun keindahan diksi, tetapi karena mereka selalu bersegera dalam kebaikan. Karena mereka khusyuk berdoa dengan penuh harap dan cemas.", "hlm": 266}]
+      ],
+      "sambung": {"kutip": "Ya'jūj dan Ma'jūj yang dibahas pada juz sebelumnya kembali diulas di sini.", "hlm": 266}
+    },
+    {
+      "nama": "Ya'jūj dan Ma'jūj", "ayat": "21:96-97",
+      "gambar": "senja>2:badai | 0:gunung@70,1.3 ; 0:gunung@330,1.3 ; 0:benteng@200 ; -2:benteng@200 ; 2:reruntuhan@200",
+      "inti": {"kutip": "Atas doa Nabi Isa, Allah lantas kirimkan ulat yang membunuhi Ya'jūj dan Ma'jūj.", "hlm": 266},
+      "soal": {"kutip": "… tembok tersebut akan sanggup dilubangi dan diloncati setelah runtuh.", "hlm": 266, "pilihan": ["21:96", "21:95", "21:98"], "benar": 0},
+      "bacaan": [
+        [{"kutip": "Ya'jūj dan Ma'jūj yang dibahas pada juz sebelumnya kembali diulas di sini. Sesuai janji Żulqarnain …", "hlm": 266}],
+        ["21:96", {"kutip": "… Maka apabila janji Tuhanku sudah datang. Dia akan menghancurluluhkannya. Benarlah, tembok tersebut akan sanggup dilubangi dan diloncati setelah runtuh. Allah juga isyaratkan bahwa tembok itu ada di pegunungan: \"Hingga apabila tembok Ya’jūj dan Ma’jūj dibukakan dan mereka turun dengan cepat dari seluruh tempat yang tinggi.\" Maka di waktu itu Allah akan biarkan Ya'jūj dan Ma'jūj berbaur antara satu dengan yang lain. Menghancurkan. Menjarah. Membantai.", "hlm": 266}],
+        [{"kutip": "Aksi mereka memang hanya terbatas pada Timur Tengah saja, berbeda dengan Dajjal yang keliling dunia. Tetapi jumlah mereka yang sangat banyak merepotkan kaum muslimin yang masih dipimpin Nabi Isa pasca tumbangnya Dajjal. Atas doa Nabi Isa, Allah lantas kirimkan ulat yang membunuhi Ya'jūj dan Ma'jūj.", "hlm": 266}]
+      ],
+      "sambung": {"kutip": "Sesungguhnya segala yang kamu seru selain Allah tidak dapat menciptakan seekor lalat …", "hlm": 266}
+    },
+    {
+      "nama": "Seekor lalat pun", "ayat": "22:31-73",
+      "gambar": "senja>3:badai | 0:gunung@200 ; 1:kabah@90,0.8 ; 3:angin@200 ; 3:angin@110,0.8",
+      "inti": {"kutip": "Sama lemahnya yang menyembah dan yang disembah.", "hlm": 267},
+      "soal": {"kutip": "Sama lemahnya yang menyembah dan yang disembah.", "hlm": 267, "pilihan": [{"ayat": "22:73", "potong": "Wahai manusia! Telah dibuat suatu perumpamaan. Maka dengarkanlah!"}, "22:71", "22:62"], "benar": 0},
+      "bacaan": [
+        ["21:22", {"kutip": "Maka setelah menyaksikan diijabahnya doa para nabi kepada Allah. Setelah menginsyafi kemahakuasaan Allah mewujudkan permohonan mereka. Kini, apakah kalian wahai musyrikin, masih akan berdoa dan memberikan sesajian pada para berhala? Seandainya ada tuhan-tuhan lain selain Allah, tentu semesta telah hancur karena tiap tuhan pastilah memiliki kehendak masing-masing.", "hlm": 266}],
+        ["22:73", {"kutip": "… Dan jika lalat itu merampas sesuatu dari mereka, mereka tidak akan dapat merebutnya kembali dari lalat itu. Sama lemahnya yang menyembah dan yang disembah.", "hlm": 267}],
+        ["22:31", {"kutip": "Barang siapa mempersekutukan Allah, maka seakan-akan dia jatuh dari langit lalu disambar oleh burung, atau diterbangkan angin ke tempat yang jauh.", "hlm": 267}]
+      ],
+      "sambung": {"kutip": "Kini, apakah kalian wahai musyrikin masih mengingkari kehidupan akhirat?", "hlm": 267}
+    },
+    {
+      "nama": "Bumi yang kering", "ayat": "22:5-6",
+      "gambar": "siang>2:badai>3:pagi | 0:kering@200 ; -2:kering@200 ; 2:awan@200 ; 2:hujan@200 ; 3:ladang@200 ; 3:tunas@90",
+      "inti": {"kutip": "Padahal Allah mampu menghidupkan bumi yang kering.", "hlm": 267},
+      "soal": {"kutip": "Dia ciptakan Nabi Adam dari tanah, kemudian Dia ciptakan keturunan beliau …", "hlm": 267, "pilihan": [{"ayat": "22:5", "potong": "Wahai manusia! Jika kamu meragukan (hari) kebangkitan, maka sesungguhnya Kami telah menjadikan kamu dari tanah, kemudian dari setetes mani, kemudian dari segumpal darah, kemudian dari"}, {"ayat": "22:11", "potong": "Dan di antara manusia ada yang menyembah Allah hanya di tepi, maka jika dia memperoleh kebajikan, dia merasa puas, dan jika dia ditimpa suatu cobaan, dia berbalik ke belakang."}, "22:8"], "benar": 0},
+      "bacaan": [
+        ["22:5", {"kutip": "Kini, apakah kalian wahai musyrikin masih mengingkari kehidupan akhirat? Mengapa kalian meragukan kuasa Allah membangkitkan yang mati? Padahal Allah mampu menciptakan manusia dari benda mati. Dia ciptakan Nabi Adam dari tanah, kemudian Dia ciptakan keturunan beliau dari setetes mani, kemudian dari segumpal darah, kemudian dari segumpal daging, kemudian Allah keluarkan kalian sebagai bayi, kemudian dengan berangsur-angsur kalian mencapai usia dewasa.", "hlm": 267}],
+        [{"kutip": "Padahal Allah mampu menghidupkan bumi yang kering. Apabila telah Allah turunkan air hujan di atasnya, hiduplah bumi itu dan menjadi subur dan menumbuhkan berbagai jenis pasangan tetumbuhan yang indah. Sayangnya, hati kalian telah terbutakan. Sementara buta sejati bukanlah buta pandangan mata kepala, melainkan buta mata hati.", "hlm": 267}],
+        ["22:8", "22:11", {"kutip": "Di antara kalian ada yang hanya mengikuti para setan yang sangat jahat. Di antara kalian juga ada yang berbantahan tentang Allah tanpa ilmu, tanpa petunjuk dan tanpa kitab (wahyu) yang memberi penerangan. Di antara kalian pun ada yang menyembah Allah hanya di tepi. Jika dia memperoleh kebajikan, dia merasa puas, dan jika dia ditimpa suatu cobaan, dia berbalik ke belakang.", "hlm": "267–268"}]
+      ],
+      "sambung": {"kutip": "Telah diizinkan berjihad karena kaum beriman dizalimi.", "hlm": 268}
+    },
+    {
+      "nama": "Telah diizinkan berjihad", "ayat": "22:39-40",
+      "gambar": "senja>3:fajar | 0:masjid@200 ; 0:rumah@70 ; 1:barisan@320 ; 2:panji@90 ; 3:cahaya@200,1,80",
+      "inti": {"kutip": "Allah pasti akan menolong orang yang menolong agama-Nya.", "hlm": 268},
+      "soal": {"kutip": "Telah diizinkan berjihad karena kaum beriman dizalimi.", "hlm": 268, "pilihan": ["22:39", "22:41", {"ayat": "22:78", "potong": "Dan berjihadlah kamu di jalan Allah dengan jihad yang sebenar-benarnya. Dia telah memilih kamu, dan Dia tidak menjadikan kesukaran untukmu dalam agama. (Ikutilah) agama nenek moyangmu Ibrahim."}], "benar": 0},
+      "bacaan": [
+        [{"kutip": "Sementara itu para malaikat, makhluk yang lebih kuat dan lebih besar daripada kalian, justru merendah di hadapan-Nya. Mereka bertasbih tidak henti-hentinya malam dan siang. Mereka tidak berbicara mendahului-Nya dan mereka mengerjakan perintah-perintah-Nya. Mereka tidak memberi syafaat melainkan kepada orang yang Allah ridai. Mereka selalu berhati-hati karena takut kepada-Nya.", "hlm": 268}],
+        ["22:39", "22:40", {"kutip": "Sementara kalian, wahai kaum mukminin, teladanilah para nabi dan para malaikat yang menaati perintah Allah. Dia telah perintahkan kalian berjuang di jalan-Nya dengan jihad yang sebenar-benarnya. Telah diizinkan berjihad karena kaum beriman dizalimi. Andai bukan karena jihad, tentu telah dirobohkan biara-biara Nasrani, gereja-gereja, rumah-rumah ibadah orang Yahudi dan masjid-masjid, yang di dalamnya banyak disebut nama Allah.", "hlm": 268}],
+        [{"kutip": "Perjuangan kaum muslimin merupakan rahmat kasih sayang-Nya bagi semesta. Allah pasti akan menolong orang yang menolong agama-Nya. Lihatlah pertolongan Allah pada Ali bin Abi Ṭālib, Hamzah bin 'Abdilmuṭṭalib, dan 'Ubaidah ibnul Hariṡ hingga memenangkan mubarazah, berduel pedang melawan Al-Walid bin 'Utbah beserta sang ayahnya, 'Utbah bin Rabi'ah, dan pamannya, Syaibah bin Rabi'ah di awal Perang Badar. Dialah sebaik-baik pelindung dan sebaik-baik penolong.", "hlm": 268}]
+      ]
+    }
+  ]
+}

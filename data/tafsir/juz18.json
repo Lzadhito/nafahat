@@ -1,0 +1,111 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 269-283. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 18,
+  "singgahan": [
+    {
+      "nama": "Ini pasti tuduhan yang besar", "ayat": "24:11-22",
+      "gambar": "badai>3:fajar | 0:desa@200 ; 1:kemah@80 ; 1:angin@200 ; 3:cahaya@200,1,100",
+      "inti": {"kutip": "Hingga akhirnya Allah turunkan sūrah an-Nūr ayat 11-20 menjelaskan kesucian nama baik Aisyah.", "hlm": 269},
+      "soal": {"kutip": "… hingga ia bersumpah akan menghentikan subsidi pangan bulanannya …", "hlm": 270, "pilihan": [{"ayat": "24:22", "potong": "Dan janganlah orang-orang yang mempunyai kelebihan dan kelapangan di antara kamu bersumpah bahwa mereka (tidak) akan memberi (bantuan) kepada kerabat(nya), orang-orang miskin dan"}, "24:14", {"ayat": "24:19", "potong": "Sesungguhnya orang-orang yang ingin agar perbuatan yang sangat keji itu (berita bohong) tersiar di kalangan orang-orang yang beriman, mereka mendapat azab yang pedih di dunia dan di akhirat."}], "benar": 0},
+      "bacaan": [
+        ["24:11", {"kutip": "Aisyah tertinggal rombongan yang sempat singgah dekat Madinah di perjalanan pulang dari Perang Muraysi’ tahun 6 H. Beliau pun diantar pulang oleh Shafwan ibnul Mu’aṭṭal tanpa ada percakapan sepatah kata pun. Abdullah bin Ubay bin Salul, pimpinan munafikin, yang melihat mereka berdua memasuki kota Madinah segera ‘membroadcast’ berita hoax mengenai afair mereka.", "hlm": 269}],
+        ["24:14", {"kutip": "Hingga akhirnya Allah turunkan sūrah an-Nūr ayat 11-20 menjelaskan kesucian nama baik Aisyah. Allah juga jelaskan di awal surah mengenai hukuman penuduh zina yang tak mampu menghadirkan 4 saksi laki-laki. Dideralah ketiga Sahabat tadi 80 kali cambukan.", "hlm": 269}],
+        ["24:22", {"kutip": "Abu Bakr sempat kecewa atas Misṭah, kerabatnya tersebut, hingga ia bersumpah akan menghentikan subsidi pangan bulanannya kepada Misṭah. Namun Allah menegurnya agar jangan bersumpah yang menghalangi dari kebaikan.", "hlm": 270}, {"kutip": "Maafkanlah. Bukankah kalian …", "hlm": 270}]
+      ],
+      "sambung": {"kutip": "Sedemikian ketat Allah lindungi nama baik manusia …", "hlm": 270}
+    },
+    {
+      "nama": "Allah (pemberi) cahaya", "ayat": "24:2-35",
+      "gambar": "malam>2:malam | 0:rumah@200,1.3 ; 1:pintu@320 ; 3:pelita@200,1.2 ; 3:zaitun@80 ; 3:cahaya@200,1,100",
+      "inti": {"kutip": "… barang siapa komitmen menjalankannya, ia akan diterangi cahaya Allah.", "hlm": 271},
+      "soal": {"kutip": "Perintah menjaga kehormatan di masa lajang, perintah menikah, larangan membuka aurat …", "hlm": 271, "pilihan": [{"ayat": "24:31", "potong": "Dan katakanlah kepada para perempuan yang beriman, agar mereka menjaga pandangannya, dan memelihara kemaluannya, dan janganlah menampakkan perhiasannya (auratnya), kecuali yang (biasa) terlihat."}, {"ayat": "24:35", "potong": "Allah (pemberi) cahaya (kepada) langit dan bumi. Perumpamaan cahaya-Nya, seperti sebuah lubang yang tidak tembus, yang di dalamnya ada pelita besar."}, {"ayat": "24:2", "potong": "Pezina perempuan dan pezina laki-laki, deralah masing-masing dari keduanya seratus kali, dan janganlah rasa belas kasihan kepada keduanya mencegah kamu untuk (menjalankan) agama (hukum)"}], "benar": 0},
+      "bacaan": [
+        ["24:2", {"kutip": "Jika mereka belum muhṣan (muslim, balig, merdeka, sah menikah), maka hukumannya cambuk seratus kali. Jika ia sudah muhṣan, maka rajam dengan batu hingga wafatlah hukuman pidananya. Janganlah rasa belas kasihan kepada pelaku mencegah kalian, wahai kaum muslimin, untuk menjalankan agama Allah, jika kamu beriman kepada Allah dan hari kemudian. Hendaknya juga pelaksanaan hukuman mereka disaksikan oleh sebagian orang-orang yang beriman.", "hlm": 270}],
+        ["24:31", {"kutip": "Tidak hanya hukuman yang bijaksana, Islam pun sudah mengajarkan etika dan aturan sebagai langkah preventif kemungkaran. Perintah menjaga kehormatan di masa lajang, perintah menikah, larangan membuka aurat, larangan masuk/menengok ke rumah/ruangan orang lain tanpa izin, larangan memandang yang diharamkan, dan konsep mahram. Sungguh, barang siapa komitmen menjalankannya, ia akan diterangi cahaya Allah.", "hlm": 271}],
+        ["24:35"]
+      ],
+      "sambung": {"kutip": "… yang menjauhkan diri dari perbuatan dan perkataan yang tidak berguna …", "hlm": "271–272"}
+    },
+    {
+      "nama": "Deskripsi Mukmin", "ayat": "23:1-61",
+      "gambar": "fajar>2:siang | 0:masjid@200 ; 1:pelita@90 ; 2:jalan@200 ; 3:pohon@70 ; 3:sungai@200",
+      "inti": {"kutip": "Beruntunglah tersebab merekalah orang-orang yang bersegera dalam banyak kebaikan.", "hlm": 272},
+      "soal": {"kutip": "… yang memelihara amanat dan janjinya, yang memelihara salatnya …", "hlm": 272, "pilihan": ["23:8", "23:60", "23:57"], "benar": 0},
+      "bacaan": [
+        ["23:1", "23:8", {"kutip": "Maka sungguh beruntunglah mereka yang khusyuk dalam salatnya, yang menjauhkan diri dari perbuatan dan perkataan yang tidak berguna, yang menunaikan zakat, yang memelihara kemaluannya, yang memelihara amanat dan janjinya, yang memelihara salatnya, yang tidak dilalaikan pekerjaannya (ini masuk lagi sūrah an-Nūr) dari menjalankan kewajiban agama dan mengingat Allah.", "hlm": "271–272"}],
+        ["23:59", "23:60", {"kutip": "… yang tidak mempersekutukan Tuhannya. (QS Al-Mu'minūn: 59). Yang tidak mempersekutukan Tuhannya, yang memberikan apa yang mereka berikan sedekah dengan hati penuh rasa takut tak diterima. Beruntunglah tersebab merekalah orang-orang yang bersegera dalam banyak kebaikan.", "hlm": 272}],
+        ["23:61", {"kutip": "Dan mereka pula yang akan mewarisi surga Firdaus.", "hlm": 273}]
+      ],
+      "sambung": {"kutip": "Itulah jalannya para rasul yang sekalipun berbeda generasi …", "hlm": 273}
+    },
+    {
+      "nama": "Satu umat", "ayat": "23:44-53",
+      "gambar": "pagi | 0:jalan@200 ; 1:kemah@80 ; 1:kemah@320 ; 3:kabut@200,1,120",
+      "inti": {"kutip": "Alangkah meruginya orang yang memecah belah agama …", "hlm": 273},
+      "soal": {"kutip": "Itulah jalannya para rasul yang sekalipun berbeda generasi tetapi sejatinya satu umat.", "hlm": 273, "pilihan": ["23:52", {"ayat": "23:44", "potong": "Kemudian, Kami utus rasul-rasul Kami berturut-turut. Setiap kali seorang rasul datang kepada suatu umat, mereka mendustakannya, maka Kami silihgantikan sebagian mereka dengan sebagian yang"}, "23:53"], "benar": 0},
+      "bacaan": [
+        ["23:44", "23:45", {"kutip": "Kemudian, Kami utus rasul-rasul Kami berturut-turut. Setiap kali seorang rasul datang kepada suatu umat, mereka mendustakannya, maka Kami silihgantikan sebagian mereka dengan sebagian yang lain (dalam kebinasaan). Dan Kami jadikan mereka bahan cerita (bagi manusia). Maka kebinasaanlah bagi kaum yang tidak beriman.", "hlm": 281}],
+        ["23:52", {"kutip": "Itulah jalannya para rasul yang sekalipun berbeda generasi tetapi sejatinya satu umat.", "hlm": 273}],
+        ["23:53", {"kutip": "Alangkah meruginya orang yang memecah belah agama serta memisahkan diri dari jalan mereka.", "hlm": 273}]
+      ],
+      "sambung": {"kutip": "Amal perbuatan mereka laksana fatamorgana …", "hlm": 274}
+    },
+    {
+      "nama": "Fatamorgana di padang luas", "ayat": "24:39-40",
+      "gambar": "siang>2:malam | 0:batu@90 ; 0:sungai@250 ; -2:sungai@250 ; 2:laut@200 ; 2:awan@200 ; 2:gelap@200",
+      "inti": {"kutip": "Barangsiapa tidak diberi cahaya (petunjuk) oleh Allah, maka dia tidak mempunyai cahaya sedikit pun.", "hlm": 274},
+      "soal": {"kutip": "Disangka air oleh orang-orang yang haus.", "hlm": 274, "pilihan": [{"ayat": "24:39", "potong": "Dan orang-orang yang kafir, perbuatan mereka seperti fatamorgana di tanah yang datar, yang disangka air oleh orang-orang yang dahaga, tetapi apabila didatangi tidak ada apa pun."}, {"ayat": "24:40", "potong": "atau (keadaan orang-orang kafir) seperti gelap gulita di lautan yang dalam, yang diliputi oleh gelombang demi gelombang, di atasnya ada (lagi) awan gelap. Itulah gelap gulita yang berlapis-lapis."}, {"ayat": "24:35", "potong": "Allah (pemberi) cahaya (kepada) langit dan bumi. Perumpamaan cahaya-Nya, seperti sebuah lubang yang tidak tembus, yang di dalamnya ada pelita besar."}], "benar": 0},
+      "bacaan": [
+        ["24:39", {"kutip": "Amal perbuatan mereka laksana fatamorgana di padang luas yang datar. Dan orang-orang yang kafir, amal perbuatan mereka seperti fatamorgana di tanah yang datar, yang disangka air oleh orang-orang yang dahaga, tetapi apabila (air) itu didatangi tidak ada apa pun.", "hlm": 274}],
+        ["24:40", {"kutip": "Jalan hidup mereka gelap gulita seperti kegelapan lautan yang dalam. Atau (keadaan orang-orang kafir) seperti gelap gulita di lautan yang dalam, yang diliputi oleh gelombang demi gelombang, di atasnya ada (lagi) awan gelap. Itulah gelap gulita yang berlapis-lapis. Apabila dia mengeluarkan tangannya hampir tidak dapat melihatnya.", "hlm": 274}]
+      ],
+      "sambung": {"kutip": "Sayangnya kaum musyrikin sepanjang sejarah selalu mencemooh para rasul.", "hlm": 275}
+    },
+    {
+      "nama": "Manusia seperti kalian", "ayat": "23:24-84",
+      "gambar": "senja | 0:kota@200 ; 1:hidangan@90 ; 2:matahari@200,0.9 ; 3:bulan@320",
+      "inti": {"kutip": "Tetapi mereka enggan menaati para rasul. Mereka tak mempercayai hari berbangkit.", "hlm": 276},
+      "soal": {"kutip": "“Orang ini tidak lain hanyalah manusia seperti kalian juga, dia makan apa yang kalian makan …", "hlm": 276, "pilihan": [{"ayat": "23:33", "potong": "Dan berkatalah para pemuka orang kafir dari kaumnya dan yang mendustakan pertemuan hari akhirat serta mereka yang telah Kami beri kemewahan dan kesenangan dalam kehidupan di dunia, \"(Orang)"}, "23:25", "23:84"], "benar": 0},
+      "bacaan": [
+        ["23:24", "23:25", {"kutip": "Sayangnya kaum musyrikin sepanjang sejarah selalu mencemooh para rasul. Mereka berseloroh, “Orang ini tidak lain hanyalah manusia seperti kalian, yang ingin menjadi orang yang lebih mulia daripada kalian, dan seandainya Allah menghendaki, tentu Dia mengutus malaikat.” Mereka mengolok.", "hlm": 275}],
+        ["23:33", {"kutip": "“Orang ini tidak lain hanyalah manusia seperti kalian juga, dia makan apa yang kalian makan, dan dia minum apa yang kalian minum.” Tanyakan kepada mereka, wahai Nabi Muhammad, “Milik siapakah bumi, dan semua yang ada di dalamnya, jika kalian berilmu?”", "hlm": 276}],
+        ["23:71", {"kutip": "Tetapi mereka enggan menaati para rasul. Mereka tak mempercayai hari berbangkit. Mereka tak meyakini tauhid. Padahal bagaimana mungkin ada lebih dari satu tuhan? Tuhan-tuhan tersebut pastilah akan saling bersaing dan saling mengalahkan sebab sifat tuhan sejati ialah kemahatunggalan dalam segala kehebatan.", "hlm": 276}]
+      ],
+      "sambung": {"kutip": "Di antara mereka ada juga yang pura-pura mendaku iman …", "hlm": 277}
+    },
+    {
+      "nama": "Kami mendengar, dan kami taat", "ayat": "24:47-55",
+      "gambar": "senja>3:fajar | 0:rumah@80 ; 1:timbangan@200 ; 3:masjid@200 ; 3:cahaya@200,1,90",
+      "inti": {"kutip": "Ya, ini dengan tauhid.", "hlm": 278},
+      "soal": {"kutip": "… “Sami’nā wa Aṭa’nā. Kami mendengar, dan kami taat.”", "hlm": 278, "pilihan": [{"ayat": "24:51", "potong": "Hanya ucapan orang-orang mukmin, yang apabila mereka diajak kepada Allah dan Rasul-Nya agar Rasul memutuskan (perkara) di antara mereka, mereka berkata, \"Kami mendengar, dan kami taat."}, "24:47", {"ayat": "24:50", "potong": "Apakah (ketidakhadiran mereka karena) dalam hati mereka ada penyakit, atau (karena) mereka ragu-ragu ataukah (karena) takut kalau-kalau Allah dan Rasul-Nya berlaku zalim kepada mereka?"}], "benar": 0},
+      "bacaan": [
+        ["24:47", "24:50", {"kutip": "Di antara mereka ada juga yang pura-pura mendaku iman dan taat rasul. Tetapi apabila mereka diajak kepada Allah dan Rasul-Nya, agar Rasul memutuskan perkara di antara mereka, tiba-tiba sebagian dari mereka menolak untuk datang.", "hlm": 277}],
+        ["24:51", {"kutip": "Mereka itu bukanlah orang-orang beriman. Maka komitmenlah, wahai kaum muslimin, dalam ketaatan pada Rasul-Nya. Jangan berpaling. Sesungguhnya jawaban oran-orang mukmin, bila mereka dipanggil kepada Allah dan rasul-Nya agar rasul menghukum (mengadili) di antara mereka ialah ucapan. “Kami mendengar, dan kami patuh”. Dan mereka itulah orang-orang yang beruntung. (QS An-Nūr: 51). Ucapan mukmin sejati yang taat Rasul hanyalah, “Sami’nā wa Aṭa’nā. Kami mendengar, dan kami taat.”", "hlm": "277–278"}],
+        ["24:55", {"kutip": "Akan Allah jadikan berkuasa di bumi, sebagaimana Dia telah menjadikan orang-orang sebelum mereka berkuasa. Dan sungguh, Dia akan meneguhkan bagi mereka dengan agama yang telah Dia ridai. Dan Dia benar-benar mengubah (keadaan) mereka, setelah berada dalam ketakutan menjadi aman sentosa. Ya, ini dengan tauhid.", "hlm": 278}]
+      ],
+      "sambung": {"kutip": "Jangan memanggil rasul seperti orang biasa.", "hlm": 279}
+    },
+    {
+      "nama": "Jangan memanggil rasul seperti orang biasa", "ayat": "24:63",
+      "gambar": "pagi | 0:masjid@200 ; 1:kurma@70 ; 2:kantong@320",
+      "inti": {"kutip": "Jangan memanggil rasul seperti orang biasa. Tetapi beliau mulia dengan wahyu.", "hlm": 279},
+      "soal": {"kutip": "Hormatilah nabi lebih dari siapapun manusia …", "hlm": 278, "pilihan": [{"ayat": "24:63", "potong": "Janganlah kamu jadikan panggilan Rasul (Muhammad) di antara kamu seperti panggilan sebagian kamu kepada sebagian (yang lain)."}, "25:7", {"ayat": "25:20", "potong": "Dan Kami tidak mengutus rasul-rasul sebelummu (Muhammad), melainkan mereka pasti memakan makanan dan berjalan di pasar-pasar. Dan Kami jadikan sebagian kamu sebagai cobaan bagi sebagian yang lain."}], "benar": 0},
+      "bacaan": [
+        ["25:7", {"kutip": "Hormatilah nabi lebih dari siapapun manusia meski para nabi pun makan makanan dan berjalan di pasar-pasar.", "hlm": 278}],
+        ["24:63", {"kutip": "Jangan memanggil rasul seperti orang biasa. Tetapi beliau mulia dengan wahyu.", "hlm": 279}],
+        ["25:20", {"kutip": "Kami jadikan sebagian kalian sebagai cobaan bagi sebagian yang lain. Maukah kalian bersabar? Dan Tuhanmu Maha Melihat.", "hlm": 279}]
+      ],
+      "sambung": {"kutip": "Karakter pelaku kebatilan yakni mereka musyrik …", "hlm": 283}
+    },
+    {
+      "nama": "Pembedaan Hak dan Batil", "ayat": "25:1-20",
+      "gambar": "malam>2:fajar | 0:cabang@200 ; 1:gelap@60 ; 2:cahaya@320,1,120",
+      "inti": {"kutip": "… bagaimana hak dan batil itu berduel untuk membedakan.", "hlm": 281},
+      "soal": {"kutip": "… Allah menutup dengan karakter pribadi Ibadurrahman …", "hlm": 281, "pilihan": ["25:1", {"ayat": "25:3", "potong": "Namun mereka mengambil tuhan-tuhan selain Dia (untuk disembah), padahal mereka (tuhan-tuhan itu) tidak menciptakan apa pun, bahkan mereka sendiri diciptakan, dan tidak kuasa untuk (menolak)"}, "25:5"], "benar": 0},
+      "bacaan": [
+        ["25:1", {"kutip": "Kemudian tema besar sūrah al-Furqān: “Pembedaan Hak dan Batil.” Sesuai dengan namanya, hanya saja mungkin karena ini sedikit saja dari sūrah al-Furqān yang kita singgung, tidak terlalu terlihat nanti, tapi tetap Allah memulai sūrah al-Furqān dengan karakter orang kafir, orang aḥlul baṭil dan Allah menutup dengan karakter pribadi Ibadurrahman, Abdul Ḥaq. Dan di tengah-tengahnya Allah paparkan bagaimana berkelindan antara hak dan batil, bagaimana hak dan batil itu berduel untuk membedakan.", "hlm": 281}],
+        ["25:3", {"kutip": "Karakter pelaku kebatilan yakni mereka musyrik, mereka meremehkan rasul, mereka mempertanyakan sesuatu yang tidak seharusnya ditanyakan, mereka tidak memahami konsep kerasulan, mereka menyesal di akhirat, dan seterusnya.", "hlm": 283}]
+      ]
+    }
+  ]
+}

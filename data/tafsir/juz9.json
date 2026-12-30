@@ -1,0 +1,111 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 137-151. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 9,
+  "singgahan": [
+    {
+      "nama": "Konsep Meraih Kemenangan", "ayat": "7:128-8:10",
+      "gambar": "senja>2:fajar | 0:gunung@200 ; 0:kemah@80 ; 1:panji@90 ; 1:panjigelap@320 ; 2:cahaya@200,1,90",
+      "inti": {"kutip": "Di situlah sūrah al-Anfāl menjelaskan.", "hlm": 137},
+      "soal": {"kutip": "… bagaimana meraih kemenangan? Bagaimana konsepnya?", "hlm": 137, "pilihan": [{"ayat": "7:128", "potong": "Musa berkata kepada kaumnya, \"Mohonlah pertolongan kepada Allah dan bersabarlah. Sesungguhnya bumi (ini) milik Allah; diwariskan-Nya kepada siapa saja yang Dia kehendaki di antara hamba-hamba-Nya."}, {"ayat": "7:156", "potong": "Dan tetapkanlah untuk kami kebaikan di dunia ini dan di akhirat. Sungguh, kami kembali (bertobat) kepada Engkau."}, {"ayat": "7:180", "potong": "Dan Allah memiliki Asmāul Ḥusnā (nama-nama yang terbaik), maka bermohonlah kepada-Nya dengan menyebut Asmāul Ḥusnā itu dan tinggalkanlah orang-orang yang menyalahartikan nama-nama-Nya"}], "benar": 0},
+      "bacaan": [
+        ["7:128", {"kutip": "Tema besar sūrah al-Anfāl dan tema besar sūrah al-A’rāf terkait dari sisi bahwa Allah menunjukkan bahwasanya orang-orang muslimin berhadapan dengan orang musyrikin di sūrah al-A’rāf, mulai dari para nabi. Nabi Nuh berhadapan dengan musyrikin …", "hlm": 137}],
+        [{"kutip": "Maka akan muncul pertanyaan bagaimana meraih kemenangan? Bagaimana konsepnya? Di situlah sūrah al-Anfāl menjelaskan.", "hlm": 137}]
+      ],
+      "sambung": {"kutip": "Ciri Nabi Muhammad dalam Taurat …", "hlm": 138}
+    },
+    {
+      "nama": "Ciri Nabi Muhammad dalam Taurat", "ayat": "7:157",
+      "gambar": "malam>3:senja | 0:kota@200 ; 1:gulungan@80 ; 2:pintu@320 ; 2:bintang@200,1,40",
+      "inti": {"kutip": "Itulah lima ciri Nabi Muhammad …", "hlm": 139},
+      "soal": {"kutip": "… Melakukan amar makruf.", "hlm": 138, "pilihan": [{"ayat": "7:157", "potong": "(Yaitu) orang-orang yang mengikuti Rasul, Nabi yang ummi (tidak bisa baca tulis) yang (namanya) mereka dapati tertulis di dalam Taurat dan Injil yang ada pada mereka, yang menyuruh mereka"}, {"ayat": "7:144", "potong": "(Allah) berfirman, \"Wahai Musa! Sesungguhnya Aku memilih (melebihkan) engkau dari manusia yang lain (pada masamu) untuk membawa risalah-Ku dan firman-Ku, sebab itu berpegangteguhlah kepada"}, "7:170"], "benar": 0},
+      "bacaan": [
+        ["7:157", {"kutip": "… di antaranya ayat tentang ciri Nabi Muhammad …", "hlm": 138}],
+        [{"kutip": "Karenanya konsep berfikir orang Islam bahwa Nabi Muhammad tidak mungkin mendiamkan kemungkaran …", "hlm": 138}],
+        [{"kutip": "Tapi ketika sudah jelas tanda-tanda bahwa bahwa memang ini adalah Nabi Muhammad yang mereka tunggu-tunggu tapi tetap saja kelak di Madinah orang-orang Yahudi tidak mau beriman kepada Nabi Muhammad kecuali sedikit sekali.", "hlm": 139}]
+      ],
+      "sambung": {"kutip": "… konsep alam alast di zaman Azali …", "hlm": 139}
+    },
+    {
+      "nama": "Alastu Birabbikum", "ayat": "7:172",
+      "gambar": "malam | 0:gunung@70 ; 0:bulan@320 ; 1:bintang@200,1,50 ; 1:cahaya@200,1,90",
+      "inti": {"kutip": "… semua manusia mengakui bahwa Allah adalah Tuhan mereka.", "hlm": 139},
+      "soal": {"kutip": "… konsep alam alast di zaman Azali …", "hlm": 139, "pilihan": [{"ayat": "7:172", "potong": "Dan (ingatlah) ketika Tuhanmu mengeluarkan dari sulbi (tulang belakang) anak cucu Adam keturunan mereka dan Allah mengambil kesaksian terhadap roh mereka (seraya berfirman), \"Bukanlah Aku ini Tuhanmu?"}, {"ayat": "7:189", "potong": "Dialah yang menciptakan kamu dari jiwa yang satu (Adam) dan darinya Dia menciptakan pasangannya, agar dia merasa senang kepadanya."}, {"ayat": "7:158", "potong": "Katakanlah (Muhammad), \"Wahai manusia! Sesungguhnya aku ini utusan Allah bagi kamu semua, Yang memiliki kerajaan langit dan bumi;"}], "benar": 0},
+      "bacaan": [
+        ["7:172", {"kutip": "… konsep alam alast di zaman Azali, yaitu Allah mengambil perjanjian dari kita saat kita masih di sumsumnya Nabi Adam …", "hlm": 139}],
+        [{"kutip": "Siapapun mereka saat itu mengakui, semua manusia mengakui bahwa Allah adalah Tuhan mereka. Kalian bersaksi supaya nanti tidak ada alasan kalau kalian lalai.", "hlm": 139}]
+      ],
+      "sambung": {"kutip": "Tidak hanya memerintahkan kita berdoa dengan Asmā’ul Ḥusnā …", "hlm": 140}
+    },
+    {
+      "nama": "Asma'ul Husna", "ayat": "7:180",
+      "gambar": "fajar | 0:masjid@200 ; 1:pelita@80 ; 2:mushaf@320",
+      "inti": {"kutip": "Kita beramal sesuai dengan konsekuensi nama-nama yang ḥusna tersebut.", "hlm": 140},
+      "soal": {"kutip": "… tinggalkanlah orang-orang yang menyalahartikan nama-nama-Nya.", "hlm": 140, "pilihan": [{"ayat": "7:180", "potong": "Dan Allah memiliki Asmāul Ḥusnā (nama-nama yang terbaik), maka bermohonlah kepada-Nya dengan menyebut Asmāul Ḥusnā itu dan tinggalkanlah orang-orang yang menyalahartikan nama-nama-Nya"}, "7:199", "7:205"], "benar": 0},
+      "bacaan": [
+        ["7:180", {"kutip": "Tidak hanya memerintahkan kita berdoa dengan Asmā’ul Ḥusnā, di sini berdoa maksudnya ibadah dan doa mas’alah. Kita minta kepada Allah “Yā Allāh”, kalau meminta rezeki berarti “ Yā Razzāq”, kalau meminta ampunan “Yā Gaffār”, dan seterusnya. Kemudian doa ibadah yakni amalan saleh kita secara umum sebetulnya doa …", "hlm": 140}],
+        [{"kutip": "Kalau memang Allah Al-‘Alim maka kita minta tambahan ilmu kepada Allah lalu kita rajin belajar, mengamalkan konsekuensinya karena Allah Maha Mengetahui, berarti ilmu adalah suatu kebaikan, ilmu adalah sifat sempurna, maka manusia ingin mencapai lebih baik dari kondisi sebelumnya mencari ilmu. Kalau Allah Ar-Raḥman, Ar-Raḥim maka kitapun beramal penuh kasih sayang.", "hlm": 140}],
+        [{"kutip": "… menyelewengkan nama-nama dan sifat-sifat Allah.Entah dengan melakukan taḥrif atau menyelewengkan tafsiran dari nama-nama dan sifat-sifat Allah. Tidak juga ta’ṭil atau menolak nama-nama dan sifat-sifat Allah. Tidak juga takyif. Kemudian membayangkan, memfisikkan Allah. Tidak juga tamṡil, menyerupakan nama-nama dan sifat-sifat Allah dengan nama dan sifat makhluk.", "hlm": 141}]
+      ],
+      "sambung": {"kutip": "Adab menyimak Al-Qur’an (7: 204) …", "hlm": 141}
+    },
+    {
+      "nama": "Adab menyimak Al-Qur’an", "ayat": "7:204",
+      "gambar": "malam>2:fajar | 0:rumah@90 ; 0:pelita@140 ; 1:mushaf@250",
+      "inti": {"kutip": "Dan ini menunjukkan pentingnya adab …", "hlm": 141},
+      "soal": {"kutip": "Banyak ulama menulis buku khusus untuk adab yang terkait dengan Al-Qur'an.", "hlm": 141, "pilihan": ["7:204", {"ayat": "7:203", "potong": "Dan apabila engkau (Muhammad) tidak membacakan suatu ayat kepada mereka, mereka berkata, \"Mengapa tidak engkau buat sendiri ayat itu?"}, "7:206"], "benar": 0},
+      "bacaan": [
+        ["7:204", {"kutip": "… Praktis di bagian sūrah al-A’rāf yang terkait dengan syariat dan terkait dengan fikih adalah adab menyimak Al-Qur’an. Dan ini menunjukkan pentingnya adab, terlebih lagi karena terkait dengan Kitābullāh, luar biasa.", "hlm": 141}],
+        [{"kutip": "Banyak ulama menulis buku khusus untuk adab yang terkait dengan Al-Qur'an. Ada At-Tibyan Fī Adabi Hamalatil Qur’ān karya An-Nawawi, ada Akhlaq Hamalatil Qur'ān karya Al-Ajurri. Karya Al-Gazali Ihya ‘Ulumuddīn juga membahas adab-adab membaca dan mendengarkan Al-Qur'an dan seterusnya.", "hlm": 141}]
+      ],
+      "sambung": {"kutip": "… Sepulang dari Madyan, Nabi Musa …", "hlm": 144}
+    },
+    {
+      "nama": "Nabi Musa, Firaun & Para penyihir", "ayat": "7:104-137",
+      "gambar": "siang>2:badai | 0:istana@110 ; 1:tongkat@300 ; 2:awan@200 ; 3:hujan@200 ; 4:laut@200",
+      "inti": {"kutip": "Nanti bangsa Koptik merebut kembali kekuasaannya dari bangsa Hyksos …", "hlm": 145},
+      "soal": {"kutip": "… Bani Israil yang tadinya datang terhormat kemudian diperbudak oleh bangsa Koptik.", "hlm": 144, "pilihan": ["7:117", {"ayat": "7:137", "potong": "Dan Kami wariskan kepada kaum yang tertindas itu, bumi bagian timur dan bagian baratnya yang telah Kami berkahi."}, {"ayat": "7:127", "potong": "Dan para pemuka dari kaum Fir'aun berkata, \"Apakah engkau akan membiarkan Musa dan kaumnya untuk berbuat kerusakan di negeri ini (Mesir) dan meninggalkanmu dan tuhan-tuhanmu?"}], "benar": 1},
+      "bacaan": [
+        ["7:104", "7:117", {"kutip": "… Sepulang dari Madyan, Nabi Musa …", "hlm": 144}],
+        [{"kutip": "Empat generasi berlalu, Bani Israil yang tadinya datang terhormat kemudian diperbudak oleh bangsa Koptik. Dan memang pada akhirnya harus kita akui bahwa rezim yang bersama Nabi Yusuf ketika Bani Israil datang itu bukan rezimnya bangsa Koptik yang ada setelahnya. Jadi memang ada perebutan kekuasaan.", "hlm": 144, "rinci": "Hyksos"}],
+        [{"kutip": "Orang-orang Hyksos itu bukan orang-orang Mesir pribumi, orang-orang Hyksos itu pendatang dari Asia. Makanya di sūrah Yūsuf, Allah tidak menyebut penguasa Mesir dengan Firaun, Allah hanya menyebut raja karena memang waktu itu yang berkuasa bukan bangsa Koptik tapi bangsa Hyksos.", "hlm": 145, "rinci": "Hyksos"}],
+        ["7:137", {"kutip": "Nabi Musa pun berdoa agar azab dihilangkan dan azab itupun hilang, namun kemudian mereka kembali durhaka, kembali musyrik.", "hlm": 146}]
+      ],
+      "sambung": {"kutip": "… Jadi, kemusyrikan baru terjadi di hari ke-31 …", "hlm": 148}
+    },
+    {
+      "nama": "Bani Israil Menyembah Berhala", "ayat": "7:142-156",
+      "gambar": "fajar>2:senja | 0:gunung@110,1.2 ; 1:kemah@300 ; 2:asap@320,1,180",
+      "inti": {"kutip": "Akhirnya Bani Israil menyembah berhala.", "hlm": 148},
+      "soal": {"kutip": "Hari ke-1 sampai ke-30 selama Nabi Musa pergi, Bani Israil tetap bertauhid …", "hlm": 148, "pilihan": [{"ayat": "7:142", "potong": "Dan Kami telah menjanjikan kepada Musa (memberikan Taurat) tiga puluh malam, dan Kami sempurnakan jumlah malam itu dengan sepuluh (malam lagi), maka sempurnalah waktu yang telah ditentukan"}, {"ayat": "7:145", "potong": "Dan telah Kami tuliskan untuk Musa pada lauh-lauh (Taurat) segala sesuatu sebagai pelajaran dan penjelasan untuk segala hal;"}, {"ayat": "7:160", "potong": "Dan Kami membagi mereka menjadi dua belas suku yang masing-masing berjumlah besar, dan Kami wahyukan kepada Musa ketika kaumnya meminta air kepadanya, \"Pukullah batu itu dengan tongkatmu!"}], "benar": 0},
+      "bacaan": [
+        ["7:142", {"kutip": "… Jadi, kemusyrikan baru terjadi di hari ke-31 sampai seterusnya. Hari ke-1 sampai ke-30 selama Nabi Musa pergi, Bani Israil tetap bertauhid, apalagi dijaga oleh Nabi Harun …", "hlm": 148}],
+        ["7:148", "7:150", {"kutip": "Tapi 10 hari berikutnya Nabi Harun tidak mampu, tidak kuat, karena Bani Israil banyak dan Nabi Harun tidak sekuat karakter Nabi Musa, tidak sekuat posisi politiknya dan posisi keagamaan Nabi Musa di hadapan Bani Israil walaupun beliau adalah nabi juga. Akhirnya Bani Israil menyembah berhala.", "hlm": 148}]
+      ],
+      "sambung": {"kutip": "mereka kehausan kemudian Nabi Musa memukulkan tongkat …", "hlm": 148}
+    },
+    {
+      "nama": "Aṣḥābus Sabt", "ayat": "7:160-166",
+      "gambar": "siang>4:badai | 0:laut@200 ; 1:kapal@110 ; 2:kota@320,0.7 ; 3:jala@200",
+      "inti": {"kutip": "… bahkan dobel haramnya karena ada unsur rekayasa.", "hlm": 149},
+      "soal": {"kutip": "Ketika hari Sabtu (saat mereka dilarang bekerja) itu ikannya banyak …", "hlm": 149, "pilihan": [{"ayat": "7:160", "potong": "Dan Kami membagi mereka menjadi dua belas suku yang masing-masing berjumlah besar, dan Kami wahyukan kepada Musa ketika kaumnya meminta air kepadanya, \"Pukullah batu itu dengan tongkatmu!"}, {"ayat": "7:163", "potong": "Dan tanyakanlah kepada Bani Israil tentang negeri yang terletak di dekat laut ketika mereka melanggar aturan pada hari Sabtu, (yaitu) ketika datang kepada mereka ikan-ikan (yang berada di"}, {"ayat": "7:171", "potong": "Dan (ingatlah) ketika Kami mengangkat gunung ke atas mereka, seakan-akan (gunung) itu naungan awan dan mereka yakin bahwa (gunung) itu akan jatuh menimpa mereka."}], "benar": 1},
+      "bacaan": [
+        ["7:160", {"kutip": "mereka kehausan kemudian Nabi Musa memukulkan tongkat, kemudian muncullah mata air yang berjumlah 12 sesuai dengan jumlah kabilah mereka. Kemudian ada manna dan salwa (makanan dan minuman).", "hlm": 148}],
+        ["7:163", {"kutip": "Mereka di kota Ailah, di tepian laut Mediterania, mereka bekerja sebagai nelayan. Ketika hari Sabtu (saat mereka dilarang bekerja) itu ikannya banyak, tapi selain hari Sabtu ikannya sedikit. Ini godaan besar bagi mereka, ujian kesabaran. Karena hari Sabtu mereka tidak boleh berlayar, tidak boleh bekerja, harus ibadah saja. Mereka tidak boleh bekerja padahal ikannya banyak. Tetapi di selain hari Sabtu ikannya sedikit padahal itu harinya mereka untuk bekerja.", "hlm": 149}],
+        [{"kutip": "Akhirnya kemudian mereka membuat siasat, “Kita taruh jala di hari Jum’at sore kemudian kita ambil jala kita di hari Ahad pagi sehingga hari Sabtu meskipun kita tidak bekerja, tidak berlayar jadi nelayan tapi sebetulnya kita kerjakan.” Paham rekayasanya? Inilah yang tidak syar’iyyah, mengakali yang haram jadi kelihatan seolah-olah halal padahal itu tetap haram, bahkan dobel haramnya karena ada unsur rekayasa.", "hlm": 149}],
+        ["7:165", {"kutip": "… mereka terbagi menjadi tiga kelompok: 1. Kelompok yang berdosa. 2. Kelompok yang tidak ikut berbuat dosa namun tidak mau melarang. 3. Kelompok yang tidak ikut berbuat dosa dan melarang.", "hlm": 149}]
+      ],
+      "sambung": {"kutip": "Rasulullah membagi pasukan Islam menjadi dua …", "hlm": 150}
+    },
+    {
+      "nama": "Perang Badar", "ayat": "8:5-19",
+      "gambar": "pagi>3:fajar | 0:sumur@70 ; 0:kemah@130 ; 1:barisan@310 ; 2:hujan@200 ; 3:cahaya@200,1,70",
+      "inti": {"kutip": "… salah satu perang yang paling menentukan dalam sejarah umat Islam.", "hlm": 151},
+      "soal": {"kutip": "… Allah utus seribu malaikat untuk membantu Nabi dan para sahabat.", "hlm": 151, "pilihan": ["8:5", "8:9", {"ayat": "8:19", "potong": "Jika kamu meminta keputusan, maka sesungguhnya keputusan telah datang kepadamu; dan jika kamu berhenti (memusuhi rasul), maka itulah yang lebih baik bagimu;"}], "benar": 1},
+      "bacaan": [
+        ["8:7", {"kutip": "Rasulullah membagi pasukan Islam menjadi dua, yang pertama untuk menghadapi Abu Sufyan yang merupakan kafilah dagang dan yang kedua untuk menghadapi Abu Jahal yang merupakan pasukan perang. Para sahabat lebih suka menghadapi Abu Sufyan, karena selain Abu Sufyan membawa harta banyak juga karena dia tidak membawa senjata yang berarti. Sementara Abu Jahal tidak membawa harta banyak tetapi membawa senjata banyak.", "hlm": 150}],
+        ["8:9", {"kutip": "Ketika kalian istigasah, meminta kepada Allah, Allah kabulkan doa kalian maka Allah utus seribu malaikat untuk membantu Nabi dan para sahabat.", "hlm": 151}],
+        [{"kutip": "Kemudian di Perang Badar Allah turunkan juga sūrah al-Anfāl dan ini menunjukkan betapa pentingnya Perang Badar sebagai salah satu perang yang paling menentukan dalam sejarah umat Islam.", "hlm": 151}]
+      ]
+    }
+  ]
+}
