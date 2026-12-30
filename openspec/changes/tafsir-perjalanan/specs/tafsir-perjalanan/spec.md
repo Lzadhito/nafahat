@@ -25,7 +25,7 @@ Setiap singgahan SHALL dimulai dengan satu tebakan yang jawabannya ayat, dan aya
 - **THEN** tiap pilihannya memuat teks Arab beserta terjemahannya untuk bagian ayat yang sama
 
 ### Requirement: Baca Al-Qur'an sebelum tafsir
-Sesudah surat dan doa, setiap singgahan baru SHALL menampilkan halaman mushaf yang memuat ayat bacaannya sebelum tebakan. Halaman semua singgahan MUST mencakup 604 halaman mushaf.
+Sesudah surat dan doa, setiap singgahan baru SHALL menawarkan halaman mushaf yang memuat ayat bacaannya sebelum tebakan. Membacanya pilihan. Halaman semua singgahan MUST mencakup 604 halaman mushaf.
 
 #### Scenario: Khatam
 - **WHEN** sebuah halaman ditandai sudah dibaca

@@ -38,7 +38,7 @@ export default function Tilawah() {
       <div class="card bg-base-100 p-3" data-kemajuan-khatam>
         <p class="flex justify-between gap-2"><b>{t('Khatam Al-Qur\'an')}</b><b>{jumlahDibaca(dibuka())}/{JUMLAH_HALAMAN}</b></p>
         <progress class="progress progress-primary my-1 w-full" value={jumlahDibaca(dibuka())} max={JUMLAH_HALAMAN} aria-label={t('Khatam: {n} dari {jumlah} halaman sudah dibaca', { n: jumlahDibaca(dibuka()), jumlah: JUMLAH_HALAMAN })} />
-        <p class="text-sm">{jumlahDibaca(dibuka()) === JUMLAH_HALAMAN ? t('Alhamdulillah, semua halaman sudah kamu baca.') : t('Tiap singgahan dimulai dengan membaca halaman mushafnya.')}</p>
+        <p class="text-sm">{jumlahDibaca(dibuka()) === JUMLAH_HALAMAN ? t('Alhamdulillah, semua halaman sudah kamu baca.') : t('Sebelum tiap tafsir, kamu bisa membaca halaman mushafnya dulu.')}</p>
       </div>
       <Show when={perluUlang().length}>
         <button class="card w-full flex-row items-center justify-between gap-3 bg-base-100 p-3 text-start" data-ulang onClick={() => pergi('/tilawah/ulang')}>

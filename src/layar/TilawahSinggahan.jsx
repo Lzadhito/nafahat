@@ -32,7 +32,7 @@ function Ayat(props) {
 
 /**
  * Satu singgahan: surat dan doa, halaman mushafnya, tebak, baca beberapa halaman pendek, lalu segel. Dibaca ulang tanpa surat
- * dan tebakan; halaman mushafnya hanya tampil bila masih ada yang belum dibaca.
+ * dan tebakan. Halaman mushafnya pilihan: ditawarkan di layar doa, dan saat dibaca ulang selama masih ada yang belum dibaca.
  */
 export default function TilawahSinggahan(props) {
   const x = props.x, peta = `/tilawah/juz/${x.juz}`, soal = soalSinggahan(x), halaman = halamanSinggahan(x)
@@ -40,7 +40,7 @@ export default function TilawahSinggahan(props) {
   const [gagal, setGagal] = createSignal(false)
   const [lama, setLama] = createSignal(null) // null selagi belum diketahui
   const [mulai, setMulai] = createSignal(false) // surat dan doa sebelum singgahan baru sudah dilewati
-  const [quran, setQuran] = createSignal(false) // halaman mushafnya sudah dilewati
+  const [quran, setQuran] = createSignal(true) // false selagi halaman mushafnya dibaca
   const [hal, setHal] = createSignal(0)
   const [segel, setSegel] = createSignal(false)
   const [kata, setKata] = createSignal(null)
@@ -48,7 +48,7 @@ export default function TilawahSinggahan(props) {
   const muat = () => { setGagal(false); muatSurahBanyak([...surahSinggahan(x), ...surahHalaman(halaman)]).then(setSurah, () => setGagal(true)) }
   onSettled(() => {
     const server = muatTilawah()
-    const buka = () => { if (!juzTerbuka(x.juz, x.no)) return pergi(peta); const dibaca = dibuka().includes(x.id); setLama(dibaca); setMulai(dibaca); setQuran(dibaca && halaman.every((h) => dibuka().includes(idHalaman(h)))); muat() }
+    const buka = () => { if (!juzTerbuka(x.juz, x.no)) return pergi(peta); const dibaca = dibuka().includes(x.id); setLama(dibaca); setMulai(dibaca); muat() }
     // Tautan langsung di perangkat baru: tunggu server sebelum menilai terkunci.
     queueMicrotask(() => (juzTerbuka(x.juz, x.no) ? buka() : server.then(() => queueMicrotask(buka))))
   })
@@ -70,7 +70,7 @@ export default function TilawahSinggahan(props) {
   return (
     <>
     <Show when={lama() === false}>
-      <SuratBelajar judul={x.nama} ket={t('Juz {no} · singgahan {n} dari {jumlah}', { no: x.juz, n: x.no, jumlah: juz(x.juz).daftar.length })} segel={namaSurahArab(Number(x.ayat.split(':')[0]))} mulai={() => setMulai(true)} kembali={() => pergi('/tilawah')} />
+      <SuratBelajar judul={x.nama} ket={t('Juz {no} · singgahan {n} dari {jumlah}', { no: x.juz, n: x.no, jumlah: juz(x.juz).daftar.length })} segel={namaSurahArab(Number(x.ayat.split(':')[0]))} halaman={halaman.length} mulai={(baca) => { setQuran(!baca); setMulai(true) }} kembali={() => pergi('/tilawah')} />
     </Show>
     <Show when={mulai() && surah()} fallback={<Muat gagal={gagal()} ulang={muat} />}>{(d) => (
       <Show when={quran()} fallback={<BacaQuran juz={x.juz} halaman={halaman} surah={d()} selesai={() => { setQuran(true); requestAnimationFrame(() => atas?.scrollIntoView({ block: 'start' })) }} />}>
@@ -91,6 +91,9 @@ export default function TilawahSinggahan(props) {
         }>
           <h2 class="text-3xl text-primary" lang="id">{x.nama}</h2>
           <div class="sirah-garis" role="img" aria-label={t('Halaman {hal} dari {jumlah}', { hal: hal() + 1, jumlah: jumlah() })}><For each={Array.from({ length: jumlah() }, (_, i) => i)}>{(i) => <i class={i <= hal() ? 'ya' : ''} />}</For></div>
+          <Show when={lama() && hal() === 0 && halaman.some((h) => !dibuka().includes(idHalaman(h)))}>
+            <button type="button" class="btn w-full" onClick={() => setQuran(false)}>{t('Baca halaman Al-Qur\'annya')}</button>
+          </Show>
           <Show when={diTebak()} fallback={
             <Show when={x.bacaan[hal() - awal()]} keyed>{(isi) => (
               <div class="sirah-adegan space-y-6" data-bacaan>

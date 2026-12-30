@@ -69,15 +69,17 @@ try {
       await tombol('Mulai perjalanan').click()
       await p.locator('.tafsir-navi button').click()
     }
-    await lewatiSurat(p)
+    // Juz 1 membaca mushafnya dulu; juz 2 langsung ke tafsir.
+    await lewatiSurat(p, no === 1 ? /Baca Al-Qur'an dulu/ : 'Langsung ke tafsir')
     // Halaman mushaf sebelum tebakan.
-    await p.locator('[data-baca-quran]').waitFor()
+    await p.locator(no === 1 ? '[data-baca-quran]' : '[data-jawab]').first().waitFor()
+    if (no === 2 && i === 0) catat(await p.locator('[data-baca-quran]').count() === 0, 'membaca mushaf bisa dilewati')
     if (no === 1 && i < 2) await foto(`0-quran-${i + 1}`, true)
     if (no === 1 && i === 0) catat(await p.locator('[data-jawab]').count() === 0 && await p.locator('.halaman-quran [data-ayat]').count() === 7, 'halaman mushaf tampil sebelum tebakan')
-    if (no === 1 && i === 1) await p.reload().then(() => lewatiSurat(p))
+    if (no === 1 && i === 1) await p.reload().then(() => lewatiSurat(p, /Baca Al-Qur'an dulu/))
     for (;;) {
-      const h = await p.locator('[data-baca-quran]').getAttribute('data-baca-quran').catch(() => null)
-      if (!h) break
+      if (no === 2) break
+      const h = await p.locator('[data-baca-quran]').getAttribute('data-baca-quran')
       halamanDibaca.add(h)
       if (await p.locator('.halaman-quran').evaluate((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth)) catat(false, `halaman ${h} terpotong`)
       await p.locator('.tafsir-navi .btn-primary').click()
@@ -120,6 +122,12 @@ try {
   await tombol('Mulai perjalanan').click()
   await p.waitForURL('**/#/tilawah/juz/2')
   await jelajahi(JUZ2, 2)
+  await p.goto(`${ALAMAT}/#/tilawah/juz/2/1`)
+  await tombol("Baca halaman Al-Qur'annya").click()
+  await p.locator('[data-baca-quran="22"]').waitFor()
+  catat(true, 'halaman yang dilewati bisa dibaca saat singgahannya dibuka lagi')
+  await p.goto(`${ALAMAT}/#/tilawah/juz/2`)
+  await p.locator('[data-singgahan]').first().waitFor()
   catat(await p.locator('[data-tamat-juz]').count() === 1 && await p.locator('.tafsir-jalan .usai').count() === JUZ2.length, 'Juz 2 selesai: semua singgahan tersegel')
   await tidur(1500)
   await foto('0-juz-selesai-2', true)
