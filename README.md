@@ -67,6 +67,10 @@ Sumber: ath-Thabrani, al-Mu'jam al-Kabir 720, dari Anas bin Malik ([Turath](http
 
 Semua animasi aplikasi ada di `src/gerak.css`, di dalam `prefers-reduced-motion: no-preference`; aturannya ditulis di kepala berkas itu. `munculSaatTerlihat` (`src/lib/gerak.js`) memunculkan elemen saat tergulir ke layar, dan `komponen/Taburan.jsx` menaburkan serpihan kertas sesudah pelajaran bahasa Arab (tidak dipakai di Sirah). Di kisah sirah, kamera dan cahaya gambar mengikuti adegan (waktunya dibaca dari teks, `src/lib/sirah/suasana.js`), dan peta menampilkan jejak kaki di jalan yang sudah ditempuh. Sesudah pelajaran, kata baru terbang ke tempatnya di mushaf. Bagian gambar sirah yang bergerak diberi kelas `g-…` di `src/lib/sirah/gambar.js`: pohon, awan, kapal, ombak, bintang, dan api.
 
+## Surat sebelum belajar
+
+Kisah Sirah yang baru dan setiap pelajaran Bahasa Arab didahului surat bersegel yang dibuka sendiri, lalu kertasnya membesar menjadi doa dari Thaha: 114 (`src/komponen/SuratBelajar.jsx`). Tampil setiap kali mulai belajar; tidak tampil saat membaca ulang kisah, kembali dari Tafsir, atau ikut tes penempatan. Ayatnya doa umum meminta ilmu, jadi layarnya tidak menyebutnya doa khusus sebelum belajar. Teks dan terjemahannya sama dengan `public/tilawah/20.json` (dijaga `test/unit/suratBelajar.test.js`). Spesifikasi: `openspec/changes/surat-belajar/`.
+
 ## Tilawah
 
 Tab ini berlabel "Tafsir" di aplikasi (jalurnya tetap `/tilawah`), dan tab `/kata` (mufradat) berlabel "Bahasa Arab" / "Arabic".

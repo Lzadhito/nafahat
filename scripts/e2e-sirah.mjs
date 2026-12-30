@@ -8,6 +8,7 @@ import { parseArgs } from 'node:util'
 import { PERJALANAN } from '../src/lib/sirah/isi.js'
 import { SOAL } from '../src/lib/sirah/ulang.js'
 import { chromium } from './pw.mjs'
+import { lewatiSurat } from './surat.mjs'
 
 const { values: o } = parseArgs({ options: { gambar: { type: 'string' } } })
 const SURAT = PERJALANAN.find((p) => p.id === 'hijrah').daftar
@@ -49,6 +50,9 @@ try {
   catat(await p.locator('.sirah-jalan li button').count() === PERJALANAN.length, `${PERJALANAN.length} perjalanan bisa dibuka`)
   await foto('1-sirah')
   await tombol('Mulai perjalanan').click()
+  await p.locator('[data-surat-belajar=surat]').getByRole('heading', { name: PERJALANAN[0].daftar[0].judul }).waitFor()
+  catat(true, 'tab Sirah: tombol belajar langsung membuka surat kisah berikutnya')
+  await p.goto(`${ALAMAT}/#/sirah/${PERJALANAN[0].id}`)
   await tombol(`Buka kisah: ${PERJALANAN[0].daftar[0].nama}`).waitFor()
   await p.goto(`${ALAMAT}/#/sirah/tidak-ada`)
   await p.getByText('Seluruh sirah').waitFor()
@@ -78,8 +82,28 @@ try {
       await tombol(/^Hijrah/).click()
     }
     await buka(s.nama)
+    if (i === 0) {
+      await p.locator('[data-surat-belajar=surat]').getByRole('heading', { name: s.judul }).waitFor()
+      catat(await p.getByText(s.adegan[0].teks, { exact: true }).count() === 0, 'kisah baru didahului surat; kisahnya belum tampil')
+      await foto('2b-surat')
+      for (const [w, h] of [[320, 568], [390, 844]]) {
+        await p.setViewportSize({ width: w, height: h })
+        const m = await p.locator('.surat-belajar .muka').evaluate((x) => [x.scrollWidth <= x.clientWidth, x.scrollHeight <= x.clientHeight])
+        catat(m.every(Boolean), `surat muat di ${w}×${h}`)
+      }
+      await tombol('Ke menu').click()
+      await p.getByText('Seluruh sirah').waitFor()
+      catat(true, 'surat: "Ke menu" kembali ke tab Sirah')
+      await tombol(/^Hijrah/).click()
+      await buka(s.nama)
+      await tombol('Bismillah, buka suratnya').click()
+      await p.getByText('QS. Thaha: 114').waitFor()
+      await tidur(2100)
+      await foto('2c-doa')
+      await tombol('Mulai belajar').click()
+      await p.locator('[data-surat-belajar]').waitFor({ state: 'detached' })
+    } else await lewatiSurat(p)
     await p.locator('h2', { hasText: s.judul }).waitFor()
-    if (i === 0) await p.locator('.sirah-amplop').waitFor({ state: 'hidden' })
     if (i > 0 && !(await p.locator('[data-hasil-tebakan]').isVisible())) catat(false, `hasil tebakan tidak tampil di surat ${i + 1}`)
     for (const [j, a] of s.adegan.entries()) {
       await p.getByText(a.teks, { exact: true }).waitFor()
@@ -163,6 +187,7 @@ try {
   await p.goto(`${ALAMAT}/#/sirah/${satu.id}`)
   for (const s of satu.daftar) {
     await buka(s.nama)
+    await lewatiSurat(p)
     for (const a of s.adegan) { await p.getByText(a.teks, { exact: true }).waitFor(); if (a !== s.adegan.at(-1)) await tombol(/^Lanjut$/).click() }
     if (s.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(s.tebak.pilihan[s.tebak.benar]).click() }
     await tombol('Segel kisah ini').click()
@@ -185,6 +210,7 @@ try {
   await tidur(800) // waktu segel dan jadwal diambil dari server
   const baruBuka = `${ALAMAT}/#/sirah/${PERJALANAN[4].id}/1`
   await p.goto(baruBuka)
+  await lewatiSurat(p)
   const ingat = p.locator('[data-ingat]')
   await ingat.waitFor()
   const id = await ingat.getAttribute('data-ingat')
@@ -197,6 +223,7 @@ try {
   await tombol(/^Lanjut$/).click()
   await p.getByText(PERJALANAN[4].daftar[0].adegan[0].teks, { exact: true }).waitFor()
   await p.reload()
+  await lewatiSurat(p)
   await p.getByText(PERJALANAN[4].daftar[0].adegan[0].teks, { exact: true }).waitFor()
   catat(!await ingat.count(), 'hanya satu pertanyaan wajib sehari')
 

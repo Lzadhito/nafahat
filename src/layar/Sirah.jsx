@@ -36,7 +36,7 @@ function DaftarSirah() {
           <div class="flex items-center gap-3" role="img" aria-label={t('{dibuka} dari {jumlah} kisah selesai', { dibuka: terbuka(p().id), jumlah: p().daftar.length })} data-kemajuan-sirah>
             <progress class="progress progress-primary flex-1" value={terbuka(p().id)} max={p().daftar.length} /><b>{terbuka(p().id)}/{p().daftar.length}</b>
           </div>
-          <Show when={cukup()} fallback={<button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${p().id}`)}>{terbuka(p().id) ? t('Lanjut: {nama}', { nama: p().daftar[terbuka(p().id)].nama }) : t('Mulai perjalanan')}</button>}>
+          <Show when={cukup()} fallback={<button class="btn btn-primary w-full" onClick={() => pergi(`/sirah/${p().id}/${terbuka(p().id) + 1}`)}>{terbuka(p().id) ? t('Lanjut: {nama}', { nama: p().daftar[terbuka(p().id)].nama }) : t('Mulai perjalanan')}</button>}>
             <SirahCukup beranda nama={p().daftar[terbuka(p().id)].nama} lanjut={() => pergi(`/sirah/${p().id}/${terbuka(p().id) + 1}`)} />
           </Show>
         </div></div>

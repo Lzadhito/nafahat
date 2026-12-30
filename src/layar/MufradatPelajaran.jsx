@@ -5,6 +5,7 @@ import { saya } from '../api.js'
 import { Arab, KonteksAyat, TombolDengar } from '../komponen/AyatKata.jsx'
 import KartuKata from '../komponen/KartuKata.jsx'
 import { BacaanPahami, HasilPahami } from '../komponen/PahamiSurah.jsx'
+import SuratBelajar from '../komponen/SuratBelajar.jsx'
 import SoalMirip from '../komponen/SoalMirip.jsx'
 import Taburan from '../komponen/Taburan.jsx'
 import UraiKata from '../komponen/UraiKata.jsx'
@@ -12,7 +13,7 @@ import { pergi } from '../rute.js'
 import { t, tj } from '../bahasa/index.js'
 import { bunyikan } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT, jatuhTempoHariIni, jumlahSisipan, lulusPenempatan, pilihLama, TINGKAT } from '../lib/mufradat/jadwal.js'
-import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah } from '../lib/mufradat/jalur.js'
+import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah, namaSurahArab } from '../lib/mufradat/jalur.js'
 import { susunMirip } from '../lib/mufradat/mirip.js'
 import { pahamiBerikut, pahamiJatuhTempo, pahamiUntuk, susunPahami } from '../lib/mufradat/pahami.js'
 import { cariDikenal, hasilPerKata, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
@@ -119,9 +120,21 @@ async function bahanSeakar(semua) {
   return { contoh, seakar, data }
 }
 
+/** Isi surat sebelum belajar, mengikuti urutan pilihan sesi di `siapkan`: pesan surah, kata lama saja, atau pelajaran berikutnya. */
+function isiSurat(id, r) {
+  const lanjut = id === 'lanjut'
+  const pesan = lanjut && pahamiBerikut(r.tuntas, r.pahami)
+  if (pesan) return { judul: t('Pahami pesan {nama}', { nama: pesan.nama }), ket: t('Bahasa Arab'), segel: namaSurahArab(pesan.surah) }
+  const b = lanjut ? bagianAktif(r.tuntas, r.profil?.pilihan) : cariBagian(id.split('~')[0])
+  if (!b || (lanjut && jatuhTempoHariIni(r.kata, r.hari_ini).length >= ATURAN_MUFRADAT.maksMurajaah)) return { judul: t('Mengingat kata lama'), ket: t('Bahasa Arab'), segel: 'القرآن' }
+  return { judul: b.judul, ket: [t('Juz {juz}', { juz: b.juz }), b.rentang].filter(Boolean).join(' · '), segel: namaSurahArab(b.surah) }
+}
+
 /** Lembar pelajaran: soal satu per satu, tombol Periksa, umpan balik, ringkasan akhir. */
 export default function MufradatPelajaran(props) {
   const [galat, setGalat] = createSignal(null)
+  const [surat, setSurat] = createSignal(null) // isi surat sebelum belajar; tes penempatan tidak memakainya
+  const [mulai, setMulai] = createSignal(props.id === 'penempatan')
   const [sesi, setSesi] = createSignal(null) // { soal: [], target: [], data: Map, jenis, pelajaran, bagianTuntas }
   const [no, setNo] = createSignal(0)
   const [jawab, setJawab] = createSignal(null)
@@ -173,6 +186,8 @@ export default function MufradatPelajaran(props) {
     // atau semua bagian sudah tuntas, sesi berisi kata lama saja.
     const lanjut = props.id === 'lanjut'
     if (lanjut && !r) throw new Error(t('Data belajar belum bisa dimuat. Periksa sambungan, lalu coba lagi.'))
+    if (r && (lanjut || cariBagian(props.id.split('~')[0]))) setSurat(isiSurat(props.id, r))
+    else setMulai(true)
     const benih = lanjut ? `${r.hari_ini}-${r.xp_hari_ini}` : ''
     const jatuh = lanjut ? jatuhTempoHariIni(r.kata, r.hari_ini).length : 0
     const pesan = lanjut && pahamiBerikut(r.tuntas, r.pahami)
@@ -204,7 +219,8 @@ export default function MufradatPelajaran(props) {
     const soalMirip = susunMirip({ pasangan: await muatMirip(s.target.filter((k) => !k.imbuhan)), baru, benih: `${r?.hari_ini}-${r?.xp_hari_ini}` })
     if (soalMirip.length && !hasil()) setSesi({ ...sesi(), soal: [...sesi().soal, ...soalMirip] })
   }
-  onSettled(() => { siapkan().then(() => { tambahMirip().catch(() => {}) }, (e) => setGalat(e.message)) })
+  // Pelajarannya disiapkan selagi surat dan doanya dibaca.
+  onSettled(() => { siapkan().then(() => { tambahMirip().catch(() => {}) }, (e) => { setGalat(e.message); if (!surat()) setMulai(true) }) })
 
   const soal = () => sesi()?.soal[no()]
   const dataUntuk = (k) => sesi()?.data.get(Number(k.lokasi.split(':')[0]))
@@ -244,6 +260,9 @@ export default function MufradatPelajaran(props) {
   const jawabanBenar = (s) => (s.jenis === 'P2' ? (s.arab ? <Arab>{s.benar}</Arab> : s.benar) : ['E3', 'E6'].includes(s.jenis) ? <Arab>{s.kata.ar}</Arab> : s.jenis === 'E7' ? s.benar.join(' · ') : s.jenis === 'E9' ? <Arab>{s.pilihan.find((o) => o.lokasi === s.benar).ar}</Arab> : s.kata.arti)
 
   return (
+    <>
+    <Show when={surat()}>{(s) => <SuratBelajar judul={s().judul} ket={s().ket} segel={s().segel} mulai={() => setMulai(true)} kembali={() => pergi('/kata')} />}</Show>
+    <Show when={mulai()} fallback={<span class="loading loading-dots" />}>
     <div class="mufradat pelajaran space-y-4 pb-36">
       <Show when={galat()}><div role="alert" class="alert alert-warning text-sm">{galat()}<button class="btn btn-xs" onClick={() => pergi('/kata')}>{t('Kembali')}</button></div></Show>
       <Show when={hasil()} fallback={
@@ -399,5 +418,7 @@ export default function MufradatPelajaran(props) {
         }><HasilPenempatan h={h()} /></Show>}><HasilPahami surah={sesi().surah} salah={h().salahPahami} lanjut={() => pergi('/kata')} /></Show>
       )}</Show>
     </div>
+    </Show>
+    </>
   )
 }
