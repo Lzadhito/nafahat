@@ -1,0 +1,12 @@
+{
+  "_asal": "Momen \"Sehari bersama sirah\". Kisah, pelajaran, dan sumbernya dibaca dari data/sirah; `adegan` memilih sebagian adegannya, `lain` adalah momen yang pelajarannya menjadi pengecoh. Pencocokan momen dengan pelajaran dibantu AI dan belum diperiksa ahli ilmu.",
+  "momen": [
+    { "id": "masyarakat-3", "waktu": "Subuh", "momen": "Mendengar azan", "sit": "Azan terdengar dari masjid dekat rumahmu.", "adegan": [0, 2, 3], "lain": ["musthaliq-4", "hijrah-6"] },
+    { "id": "isra-3", "waktu": "Subuh", "momen": "Berdiri untuk salat", "sit": "Kamu bersiap untuk salat wajib.", "adegan": [0, 1, 2, 3], "lain": ["akhlak-3", "musthaliq-4"] },
+    { "id": "akhlak-1", "waktu": "Pagi", "momen": "Bertemu orang", "sit": "Kamu berpapasan dengan tetangga di depan rumah.", "adegan": [0, 3], "lain": ["isra-3", "akhlak-3"] },
+    { "id": "musthaliq-4", "waktu": "Siang", "momen": "Mendengar kabar tentang orang", "sit": "Grup chat ramai membicarakan seseorang.", "adegan": [0, 2, 3], "lain": ["masyarakat-3", "hijrah-6"] },
+    { "id": "akhlak-3", "waktu": "Siang", "momen": "Ada yang berbuat salah", "sit": "Rekan baru keliru karena memang belum tahu.", "adegan": [1, 2], "lain": ["isra-3", "masyarakat-3"] },
+    { "id": "hijrah-6", "waktu": "Sore", "momen": "Hati sedang cemas", "sit": "Urusanmu sedang sulit dan hatimu cemas.", "adegan": [1, 5, 6], "lain": ["akhlak-1", "masyarakat-3"] },
+    { "id": "khaibar-5", "waktu": "Malam", "momen": "Di rumah bersama pasangan", "sit": "Pasanganmu sedang butuh bantuan kecil.", "adegan": [2, 3], "lain": ["akhlak-3", "masyarakat-3"] }
+  ]
+}

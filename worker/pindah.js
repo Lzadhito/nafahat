@@ -8,7 +8,7 @@ import { pratinjau } from '../src/lib/tamu.js'
 import { idSah } from '../src/lib/tilawah/isi.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
 import { KUNCI_SAH, LOKASI_SAH, PELAJARAN_SAH, ringkasanMufradat } from './mufradat.js'
-import { SURAT, ulangSah } from './sirah.js'
+import { SELESAI_SAH, ulangSah } from './sirah.js'
 import { bacaJson, galat, json, sekarang } from './util.js'
 
 const POTONG = 2000 // baris per pernyataan: satu nilai D1 dibatasi 2 MB, dan paket gratis 50 pernyataan per permintaan
@@ -32,7 +32,7 @@ function bersihkan(b, zona) {
       .slice(-MAKS).map((r) => { const w = iso(r.waktu); return { k: r.kunci, w, d: tanggalLokal(w, zona), j: r.jenis, p: r.jenis === 'pelajaran' ? r.pelajaran : null, x: r.xp, b: r.benar, n: r.jumlah } }),
     tuntas: Object.entries(objek(m.tuntas)).filter(([id]) => cariBagian(id)).map(([k, w]) => ({ k, w: iso(w) })),
     pahami: Object.entries(objek(m.pahami)).filter(([id, v]) => soalPahamiAda(id) && jadwalSah(v)).map(([k, v]) => ({ k, t: v.t, j: v.j, w: iso(v.w) })),
-    sirah: surat(b.sirah?.selesai, b.sirah?.waktu, (s) => SURAT.has(s)),
+    sirah: surat(b.sirah?.selesai, b.sirah?.waktu, SELESAI_SAH),
     ulang: Object.entries(objek(b.sirah?.ulang)).map(([surat, v]) => ({ ...objek(v), surat })).filter(ulangSah).map((x) => ({ k: x.surat, t: x.t, j: x.j, w: iso(x.w) })),
     tilawah: surat(b.tilawah?.buka, b.tilawah?.waktu, idSah),
   }

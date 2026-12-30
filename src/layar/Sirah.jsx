@@ -41,6 +41,9 @@ function DaftarSirah() {
           </Show>
         </div></div>
       )}</Show>
+      <button class="card w-full flex-row items-center justify-between gap-3 bg-base-100 p-3 text-start" data-quest-sirah onClick={() => pergi('/sirah/sehari')}>
+        <span><b>{t('Sehari bersama sirah')}</b><span class="block text-sm">{t('Kisah untuk saat-saat yang kamu alami hari ini')}</span></span><b aria-hidden="true">›</b>
+      </button>
       <Show when={ingat()}>
         <div class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} dijawab={() => catatHari('sirah')} lanjut={() => setIngat(null)} /></div></div>
       </Show>

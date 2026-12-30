@@ -6,6 +6,7 @@ import { kirimTertunda, lepasMufradatTamu, mufradatTamu } from './mufradat/toko.
 import { lepasSirahTamu, sirahTamu } from './sirah/toko.js'
 import { lepasTilawahTamu, tilawahTamu } from './tilawah/toko.js'
 import { pratinjau, ringkasanTamu } from './tamu.js'
+import { lepasQuestTamu } from './quest/toko.js'
 import { lepasBelajarTamu } from './belajar.js'
 import { selesaiKenalan } from './kenalan.js'
 
@@ -39,6 +40,7 @@ export function lepas(dipakai = false) {
   lepasSirahTamu(dipakai)
   lepasTilawahTamu(dipakai)
   lepasBelajarTamu(dipakai)
+  lepasQuestTamu(dipakai)
   setDitunda(null)
   setBeres((n) => n + 1)
 }

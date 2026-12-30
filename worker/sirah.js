@@ -1,4 +1,5 @@
 // Sirah: kemajuan membaca surat per orang. Isi suratnya ikut di aplikasi (data/sirah), bukan dari server.
+import MOMEN from '../data/quest/momen.json' with { type: 'json' }
 import KERANGKA from '../data/sirah/perjalanan.json' with { type: 'json' }
 import { bacaJson, galat, json, sekarang } from './util.js'
 
@@ -17,6 +18,11 @@ const selesai = async (env, orang) => {
   }
 }
 
+const MOMEN_SAH = new Set(MOMEN.momen.map((m) => `m-${m.id}`))
+
+/** Id yang boleh disimpan sebagai selesai: surat perjalanan, atau momen "Sehari bersama sirah" ("m-<id surat>"). */
+export const SELESAI_SAH = (s) => SURAT.has(s) || MOMEN_SAH.has(s)
+
 /** Jawaban "Ingat lagi" yang sah: { surat, t, j, w }. */
 export const ulangSah = (x) => SURAT.has(x?.surat) && Number.isInteger(x.t) && x.t >= 1 && x.t <= 4 &&
   typeof x.j === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.j) && !Number.isNaN(Date.parse(x.j)) && !Number.isNaN(Date.parse(x.w))
@@ -28,7 +34,7 @@ export async function ruteSirah(request, env, p, orang) {
     const b = await bacaJson(request)
     const daftar = Array.isArray(b?.selesai) ? [...new Set(b.selesai)] : []
     const ulang = Array.isArray(b?.ulang) ? b.ulang.slice(0, SURAT.size) : []
-    if (!(daftar.length || ulang.length) || !daftar.every((s) => SURAT.has(s)) || !ulang.every(ulangSah)) return galat(400, 'Surat tidak dikenal')
+    if (!(daftar.length || ulang.length) || !daftar.every(SELESAI_SAH) || !ulang.every(ulangSah)) return galat(400, 'Surat tidak dikenal')
     const waktu = sekarang()
     await env.UTAMA.batch([
       ...daftar.map((s) => env.UTAMA.prepare('INSERT OR IGNORE INTO sirah_surat (orang_id, surat, waktu) VALUES (?, ?, ?)').bind(orang.id, s, waktu)),

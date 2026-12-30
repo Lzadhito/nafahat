@@ -83,6 +83,17 @@ Berandanya perjalanan 30 juz: tiap juz berupa peta singgahan, dan tiap singgahan
 
 Lewat "Baru selesai tilawah?" (`/tilawah/pilih`), pembaca memilih surah dan rentang ayat, lalu membuka surat tafsir pendek yang mencakupnya. Isinya satu berkas statis per surah di `public/tilawah/<surah>.json`: `surat` (ayat `a`–`b`, kutipan `isi` dengan `hlm` buku atau nomor `ayat` tafsir, opsional ayat surah lain `kait`) dan `ayat` (`[Arab, terjemahan, tafsir]`). Kutipan ber-`hlm` dari Tafsīr Ijmāliyy 30 Juz (Nur Fajri Romadhon, nonkomersial); tafsir per ayat dari Al-Mukhtashar V1.0.0 dan terjemahan Kemenag V1.0.1, keduanya lewat QuranEnc.com. Surat satu surah wajib bersambung tanpa celah, dan kutipan Al-Mukhtashar wajib persis (dijaga `test/unit/tilawah.test.js`). Aplikasi tidak punya pengajar, jadi isinya bersandar pada sumber terbitan: tidak ada judul, pertanyaan, atau kalimat penghubung buatan. Pilihan kutipan dan pengelompokan ayat masih disusun dengan bantuan AI, belum diperiksa ahli ilmu, dan ditandai di layarnya. Tabnya tampil untuk semua orang. Uji alurnya: `pnpm build && pnpm test:tilawah`. Spesifikasi: `openspec/changes/tilawah/`.
 
+## Quest: surah salat dan sehari bersama sirah
+
+Dua quest tanpa skor: yang dipahami dibawa satu ke hari itu, ditanyakan lagi besoknya, dan meredup sampai disegarkan (1, 3, 7, 30 hari). Tidak ada yang terkunci, dan aplikasi tidak pernah menanyakan ibadahnya, hanya apa yang diingat.
+
+- "Memahami surah salatku" (`/tilawah/salat`, `data/quest/salat.json`): Al-Fatihah dan lima surah pendek, ayatnya menyala saat dipahami, dengan bekal dua rakaat sebelum salat.
+- "Sehari bersama sirah" (`/sirah/sehari`, `data/quest/momen.json`): tujuh momen dalam sehari, masing-masing dengan kisah dan pelajaran yang sudah ada di `data/sirah`.
+
+Yang dipahami disimpan sebagai `p<surah>` di `tilawah_surat` dan `m-<kisah>` di `sirah_surat`, jadi ikut akun tanpa migrasi; momen tidak menyegel kisah di petanya. Yang dibawa dan jadwalnya hanya di perangkat (`src/lib/quest/toko.js`). Pencocokan momen dengan pelajaran dan pemilihan kutipannya dibantu AI dan belum diperiksa ustadz, dan ditandai di layarnya. Uji alurnya: `pnpm build && pnpm test:quest`. Spesifikasi: `openspec/changes/quest-salat-sehari/`.
+
+Huruf ﷺ digambar dari subset Amiri (`src/fonts/Amiri-shalawat.woff2`) supaya sama di semua perangkat.
+
 ## Memasang ke Cloudflare (workers.dev, gratis)
 
 Butuh akun Cloudflare (paket gratis, tanpa kartu kredit). Pemasangan berjalan otomatis lewat GitHub Actions (`.github/workflows/pasang.yml`) setiap kali `master` berubah, atau manual dari tab **Actions → Pasang ke Cloudflare → Run workflow**. Semuanya bisa disiapkan dari browser HP.
