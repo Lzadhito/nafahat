@@ -1,0 +1,105 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 167-183. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 11,
+  "singgahan": [
+    {
+      "nama": "Ayat Kauniyyah", "ayat": "10:5",
+      "gambar": "malam>3:fajar | 0:gunung@70 ; 0:bulan@90 ; 1:bintang@200,1,40 ; 3:matahari@320",
+      "inti": {"kutip": "Dia hanya sebagian dalil (bukti) penguat ide yang sedang Al-Qur’an sampaikan …", "hlm": 169},
+      "soal": {"kutip": "… ḍiyā' adalah sumber cahaya yang primer yang memiliki unsur panas …", "hlm": 170, "pilihan": [{"ayat": "10:5", "potong": "Dialah yang menjadikan matahari bersinar dan bulan bercahaya, dan Dialah yang menetapkan tempat-tempat orbitnya, agar kamu mengetahui bilangan tahun, dan perhitungan (waktu)."}, "10:6", {"ayat": "10:3", "potong": "Sesungguhnya Tuhan kamu adalah Allah yang menciptakan langit dan bumi dalam enam masa, kemudian Dia bersemayam di atas Arasy (singgasana) untuk mengatur segala urusan."}], "benar": 0},
+      "bacaan": [
+        [{"kutip": "Dan sūrah Yūnus sama seperti surah Makkiyyah pada umumnya menyinggung tentang ayat kauniyyah yang begitu banyak dari awal surah …", "hlm": 168}],
+        [{"kutip": "… Adanya fakta ilmiah dalam Al-Qur’an itu tidak menjadi tujuan utama dari Al-Qur’an. Dia hanya sebagian dalil (bukti) penguat ide yang sedang Al-Qur’an sampaikan, memperkuat gagasan yang Allah sedang paparkan.", "hlm": 169}],
+        ["10:5", {"kutip": "Perbedaan antara ḍiyā' dan nūr, para ulama penafsir sebutkan bahwa ḍiyā' adalah sumber cahaya yang primer yang memiliki unsur panas, sementara nūr ini cahaya, dia bercahaya tapi tidak harus sumber asli cahayanya.", "hlm": 170}]
+      ],
+      "sambung": {"kutip": "… berhala tidak mencipta (Allah yang mencipta) …", "hlm": 171}
+    },
+    {
+      "nama": "Pengakuan Rububiyah", "ayat": "10:18-31",
+      "gambar": "siang>3:senja | 0:kota@200 ; 1:awan@120 ; 2:hujan@200 ; 3:gandum@320 ; 3:mataair@80",
+      "inti": {"kutip": "… orang musyrikin mengakui bahwa Tuhan terbesar itu Allah …", "hlm": 171},
+      "soal": {"kutip": "Siapa yang memberi kalian rezeki di langit dan di bumi?", "hlm": 172, "pilihan": [{"ayat": "10:31", "potong": "Katakanlah (Muhammad), \"Siapakah yang memberi rezeki kepadamu dari langit dan bumi, atau siapakah yang kuasa (menciptakan) pendengaran dan penglihatan, dan siapakah yang mengeluarkan yang"}, {"ayat": "10:22", "potong": "Dialah Tuhan yang menjadikan kamu dapat berjalan di daratan, dan (berlayar) di lautan."}, {"ayat": "10:24", "potong": "Sesungguhnya perumpamaan kehidupan duniawi itu hanya seperti air (hujan) yang Kami turunkan dari langit, lalu tumbuhlah tanaman-tanaman bumi dengan subur (karena air itu), di antaranya ada"}], "benar": 0},
+      "bacaan": [
+        ["10:18", {"kutip": "… Mereka mengatakan bahwa mereka sadar berhala yang mereka sembah itu bukan tuhan yang sebenarnya, berhala tidak mencipta (Allah yang mencipta), tidak memberikan manfaat dan mudarat (hanya Allah yang bisa). Tapi mereka meyakini bahwa berhala-berhala ini kelak akan memberikan syafaat di sisi Allah. Ini poin penting, orang musyrikin mengakui bahwa Tuhan terbesar itu Allah, makanya mereka ingin dengan menyembah berhala ini, berhalanya akan menjadi pembela mereka di hadapan Allah.", "hlm": 171}],
+        [{"kutip": "Allah sudah menyebutkan bahwa Allah Pencipta langit, Pencipta matahari dan yang lainnya mereka yakin, percaya. Tapi ketika disuruh menyembah hanya kepada Allah mereka enggan. Mereka ingin menyembah Allah tapi juga menyembah yang lain, agar sembahan-sembahan selain Allah ini memberikan syafaat kepada mereka di sisi Allah, menjadi perantara antara mereka dengan Allah.", "hlm": 171}],
+        ["10:31", {"kutip": "… Nabi bertanya kepada mereka: Siapa yang memberi kalian rezeki di langit dan di bumi? Siapa yang menguasai pendengaran dan penglihatan? Siapa gerangan yang mengeluarkan yang hidup dari yang mati, mengeluarkan yang mati dari yang hidup? Siapa pula yang mengurus semua urusan? Maka kata Allah mereka akan menjawab, “Semua itu yang melakukan adalah Allah.” Katakan pada mereka, mengapa mereka tidak bertakwa dan malah musyrik?", "hlm": 172}]
+      ],
+      "sambung": {"kutip": "… Dengan karunia Allah dan rahmat-Nya itulah hendaknya mereka berbahagia …", "hlm": 175}
+    },
+    {
+      "nama": "Al-Qur’an adalah obat", "ayat": "10:57-58",
+      "gambar": "malam>2:fajar | 0:rumah@80 ; 0:pelita@140 ; 1:mushaf@250 ; 2:cahaya@250 ; 3:madu@200",
+      "inti": {"kutip": "… ketika kita bersama Al-Qur’an.", "hlm": 175},
+      "soal": {"kutip": "Al-Qur’an yang merupakan syifa (obat), yang merupakan mau’iẓah (nasehat) …", "hlm": 175, "pilihan": ["10:57", {"ayat": "10:61", "potong": "Dan tidakkah engkau (Muhammad) berada dalam suatu urusan, dan tidak membaca suatu ayat Al-Qur`an serta tidak pula kamu melakukan suatu pekerjaan, melainkan Kami menjadi saksi atasmu ketika"}, "10:62"], "benar": 0},
+      "bacaan": [
+        ["10:57", "10:58", {"kutip": "… Dengan karunia Allah dan rahmat-Nya itulah hendaknya mereka berbahagia, senang dengan Al-Qur’an, itu lebih baik daripada apa yang mereka kumpulkan.", "hlm": 175}],
+        [{"kutip": "Apa yang mereka kumpulkan? Jabatan, gelar, harta, popularitas, followers, prestise dan seterusnya.", "hlm": 175}],
+        [{"kutip": "Al-Qur’an yang merupakan syifa (obat), yang merupakan mau’iẓah (nasehat), yang merupakan hudan (petunjuk), yang merupakan rahmat kasih sayang Allah, itu lebih baik dari apa yang mereka kumpulkan. Kalau kita bahagia saat mendapatkan gelar, mendapatkan tambahan followers, mendapatkan harta, maka harus lebih senang lagi ketika kita bersama Al-Qur’an. Itu pesannya. Ini penguatan akidah, penguatan konsep berpikir, pelurusan worldview dari para sahabat (kaum muslimin) pada masa-masa awal di Makkah.", "hlm": 175}]
+      ],
+      "sambung": {"kutip": "Di antara isu syariat yang dibahas adalah tentang penarikan zakat …", "hlm": 176}
+    },
+    {
+      "nama": "Penarikan zakat", "ayat": "9:103",
+      "gambar": "siang | 0:desa@200 ; 1:gandum@320 ; 2:kantong@90",
+      "inti": {"kutip": "… ada konsep zakat di mana pemerintah datang untuk menariknya …", "hlm": 176},
+      "soal": {"kutip": "… Allah menyuruh Nabi berdoa untuk orang yang berzakat …", "hlm": 176, "pilihan": ["9:103", "9:104", {"ayat": "9:99", "potong": "Dan di antara orang-orang Arab Badui itu ada yang beriman kepada Allah dan hari kemudian, dan memandang apa yang diinfakkannya (di jalan Allah) sebagai jalan mendekatkan diri kepada Allah"}], "benar": 0},
+      "bacaan": [
+        ["9:103", {"kutip": "… Wahai Nabi, ambillah zakat dari harta mereka.", "hlm": 176}],
+        [{"kutip": "Dari sini penting diketahui bahwa ada konsep zakat di mana pemerintah datang untuk menariknya, terutama zakat-zakat besar seperti zakat pertanian, zakat peternakan dan zakat harta. Kemudian juga di sini Allah menyuruh Nabi berdoa untuk orang yang berzakat (para muzaki) dan menjadikan doa Nabi adalah ketenangan.", "hlm": 176}]
+      ],
+      "sambung": {"kutip": "Selanjutnya adalah ayat tentang masjid Ḍirār.", "hlm": 176}
+    },
+    {
+      "nama": "Masjid Ḍirār", "ayat": "9:107-110",
+      "gambar": "senja>2:fajar | 0:desa@90 ; 0:masjid@260,0.9 ; 1:kabut@260,1,140 ; 2:masjid@90,0.6",
+      "inti": {"kutip": "… mendirikan masjid untuk menimbulkan kemudharatan …", "hlm": 177},
+      "soal": {"kutip": "… untuk kekafiran dan untuk memecah belah antara orang-orang mukmin …", "hlm": 177, "pilihan": [{"ayat": "9:107", "potong": "Dan (di antara orang-orang munafik itu) ada yang mendirikan masjid untuk menimbulkan bencana (pada orang-orang yang beriman), untuk kekafiran dan untuk memecah belah di antara orang-orang"}, {"ayat": "9:108", "potong": "Janganlah engkau melaksanakan salat dalam masjid itu selama-lamanya. Sungguh, masjid yang didirikan atas dasar takwa, sejak hari pertama adalah lebih pantas engkau melaksanakan salat di dalamnya."}, {"ayat": "9:105", "potong": "Dan katakanlah, \"Bekerjalah kamu, maka Allah akan melihat pekerjaanmu, begitu juga Rasul-Nya dan orang-orang mukmin, dan kamu akan dikembalikan kepada (Allah) Yang Mengetahui yang gaib dan"}], "benar": 0},
+      "bacaan": [
+        ["9:107", {"kutip": "Selanjutnya adalah ayat tentang masjid Ḍirār.", "hlm": 176}],
+        ["9:108", "9:109"]
+      ],
+      "sambung": {"kutip": "… Allah tidaklah mewajibkan atas orang-orang Islam semuanya pergi berjihad …", "hlm": 178}
+    },
+    {
+      "nama": "Menuntut ilmu", "ayat": "9:122",
+      "gambar": "malam>1:fajar | 0:kemah@80 ; 1:pelita@200 ; 1:lembaran@260 ; 1:pena@310",
+      "inti": {"kutip": "… menuntut ilmu dalam kondisi seperti ini tidak kalah pahalanya daripada berjihad.", "hlm": 178},
+      "soal": {"kutip": "Hendaklah sebagian yang ada tetap belajar.", "hlm": 178, "pilihan": [{"ayat": "9:122", "potong": "Dan tidak sepatutnya orang-orang mukmin itu semuanya pergi (ke medan perang)."}, {"ayat": "9:120", "potong": "Tidak pantas bagi penduduk Madinah dan orang-orang Arab Badui yang berdiam di sekitar mereka, tidak turut menyertai Rasulullah (pergi berperang) dan tidak pantas (pula) bagi mereka lebih"}, {"ayat": "9:111", "potong": "Sesungguhnya Allah membeli dari orang-orang mukmin, baik diri maupun harta mereka dengan memberikan surga untuk mereka. Mereka berperang di jalan Allah;"}], "benar": 0},
+      "bacaan": [
+        ["9:122", {"kutip": "… Allah tidaklah mewajibkan atas orang-orang Islam semuanya pergi berjihad, tidak. Hendaklah sebagian yang ada tetap belajar. Seolah-olah Allah katakan bahwa menuntut ilmu dalam kondisi seperti ini tidak kalah pahalanya daripada berjihad.", "hlm": 178}]
+      ],
+      "sambung": {"kutip": "Kisah tentang tiga sahabat yang saleh …", "hlm": 179}
+    },
+    {
+      "nama": "Boikot Tiga Sahabat", "ayat": "9:118",
+      "gambar": "badai>2:fajar | 0:kota@200 ; 1:pintu@90 ; 2:kabut@200,1,130 ; 2:pintubuka@90",
+      "inti": {"kutip": "… tidak berangkat karena godaan setan.", "hlm": 179},
+      "soal": {"kutip": "Kisah tentang tiga sahabat yang saleh yang tidak ikut berperang …", "hlm": 179, "pilihan": [{"ayat": "9:118", "potong": "dan terhadap tiga orang yang ditinggalkan. Hingga ketika bumi terasa sempit bagi mereka, padahal bumi itu luas dan jiwa mereka pun telah (pula terasa) sempit bagi mereka, serta mereka telah"}, {"ayat": "9:117", "potong": "Sungguh, Allah telah menerima tobat Nabi, orang-orang Muhajirin dan orang-orang Ansar, yang mengikuti Nabi pada masa-masa sulit, setelah hati segolongan dari mereka hampir berpaling,"}, {"ayat": "9:120", "potong": "Tidak pantas bagi penduduk Madinah dan orang-orang Arab Badui yang berdiam di sekitar mereka, tidak turut menyertai Rasulullah (pergi berperang) dan tidak pantas (pula) bagi mereka lebih"}], "benar": 0},
+      "bacaan": [
+        ["9:118", {"kutip": "Kisah tentang tiga sahabat yang saleh yang tidak ikut berperang padahal mereka tidak punya alasan yang syar’i untuk tidak ikut perang Tabūk. Apalagi Ka’ab bin Malik pasukannya semua lengkap tapi tidak berangkat karena godaan setan.", "hlm": 179}],
+        [{"kutip": "Murarah, Ka’ab dan Hilal, ketiganya diboikot oleh Nabi karena mereka tidak punya …", "hlm": 179}]
+      ],
+      "sambung": {"kutip": "… Tidak ada suatu kota yang Allah ceritakan …", "hlm": 183}
+    },
+    {
+      "nama": "Kisah Nabi Yunus", "ayat": "10:98",
+      "gambar": "badai>1:pagi | 0:laut@200 ; 0:kota@320,0.8 ; 1:awan@200 ; 1:matahari@90",
+      "inti": {"kutip": "… termasuk nabi yang kisahnya jarang terjadi (happy ending) …", "hlm": 183},
+      "soal": {"kutip": "… kaumnya mendapatkan kebaikan dengan iman selain kaumnya Nabi Yunus …", "hlm": 183, "pilihan": [{"ayat": "10:98", "potong": "Maka mengapa tidak ada (penduduk) suatu negeri pun yang beriman, lalu imannya itu bermanfaat baginya selain kaum Yunus."}, "10:92", {"ayat": "10:88", "potong": "Dan Musa berkata, \"Ya Tuhan kami, Engkau telah memberi kepada Fir'aun dan para pemuka kaumnya perhiasan dan harta kekayaan dalam kehidupan dunia."}], "benar": 0},
+      "bacaan": [
+        ["10:98", {"kutip": "… Tidak ada suatu kota yang Allah ceritakan dalam Al-Qur’an yang kemudian kaumnya mendapatkan kebaikan dengan iman selain kaumnya Nabi Yunus, ini jarang. Nabi Yunus termasuk nabi yang kisahnya jarang terjadi (happy ending), malah kaumnya 100.000 lebih yang masuk Islam, MāsyāAllāh.", "hlm": 183}]
+      ],
+      "sambung": {"kutip": "Dan pada akhir juz 11 ditutup dengan awal sūrah Hūd …", "hlm": 183}
+    },
+    {
+      "nama": "Keseimbangan ajaran Al-Qur’an", "ayat": "11:1-5",
+      "gambar": "senja>2:fajar | 0:gunung@200 ; 1:timbangan@200 ; 2:mushaf@90 ; 2:cahaya@200,1,110",
+      "inti": {"kutip": "… kitab yang Allah perjelas, kokohkan, dan perinci hukum-hukumnya …", "hlm": 183},
+      "soal": {"kutip": "… tidak ada salah, tidak ada cacat, dari sisi Allah …", "hlm": 183, "pilihan": ["11:1", {"ayat": "11:3", "potong": "dan hendaklah kamu memohon ampunan kepada Tuhanmu dan bertobat kepada-Nya, niscaya Dia akan memberi kenikmatan yang baik kepadamu sampai waktu yang telah ditentukan."}, {"ayat": "11:5", "potong": "Ingatlah, sesungguhnya mereka (orang-orang munafik) memalingkan dada untuk menyembunyikan diri dari dia (Muhammad)."}], "benar": 0},
+      "bacaan": [
+        [{"kutip": "Adapun sūrah Hūd maka berbicara tentang “Keseimbangan ajaran Al-Qur’an.” Mungkin untuk sūrah Hūd tidak terlalu detail dibahas karena hanya 5 ayat yang termasuk dalam juz 11.", "hlm": 167}],
+        ["11:1", {"kutip": "… Al-Qur’an adalah kitab yang Allah perjelas, kokohkan, dan perinci hukum-hukumnya setelah sebelumnya dimatangkan, kokoh, tidak ada salah, tidak ada cacat, dari sisi Allah yang Mahabijaksana lagi Mahateliti.", "hlm": 183}]
+      ]
+    }
+  ]
+}

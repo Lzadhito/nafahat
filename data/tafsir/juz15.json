@@ -1,0 +1,103 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 228-245. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 15,
+  "singgahan": [
+    {
+      "nama": "Urgensi Al-Qur’an", "ayat": "17:9-82",
+      "gambar": "malam>2:fajar | 0:gunung@320 ; 0:kota@90,0.7 ; 1:mushaf@200 ; 2:cahaya@200,1,130",
+      "inti": {"kutip": "Sūrah al-Isrā’ adalah surah yang paling banyak bicara tentang Al-Qur’an.", "hlm": 228},
+      "soal": {"kutip": "Sūrah al-Isrā’ tema besarnya adalah “Urgensi Al-Qur’an”.", "hlm": 228, "pilihan": [{"ayat": "17:23", "potong": "Dan Tuhanmu telah memerintahkan agar kamu jangan menyembah selain Dia dan hendaklah berbuat baik kepada ibu bapak."}, "17:9", "17:31"], "benar": 1},
+      "bacaan": [
+        ["17:9", {"kutip": "Sūrah al-Isrā’ tema besarnya adalah “Urgensi Al-Qur’an”. Sūrah al-Isrā’ adalah surah yang paling banyak bicara tentang Al-Qur’an.", "hlm": 228}],
+        ["17:82", {"kutip": "Di sūrah al-Isrā’ ini banyak sekali tentang konsep-konsep tentang Al-Qur’an.", "hlm": 239}],
+        ["17:45"]
+      ],
+      "sambung": {"kutip": "… Hamba terbaik itu di-Isra-kan oleh Allah.", "hlm": 229}
+    },
+    {
+      "nama": "Isra Mikraj", "ayat": "17:1-60",
+      "gambar": "malam | 0:kabah@90,0.8 ; 0:masjid@310 ; 1:jalan@200 ; 2:bulan@200 ; 2:bintang@90,1,40 ; 3:bintang@310,1,30",
+      "inti": {"kutip": "Mengimami salat para nabi di Masjidil Aqṣa nan terberkahi sekelilingnya.", "hlm": 230},
+      "soal": {"kutip": "Dan perlu diingat bahwa ayat 1 tidak bicara Mikraj …", "hlm": 230, "pilihan": [{"ayat": "17:1", "potong": "Mahasuci (Allah), yang telah memperjalankan hamba-Nya (Muhammad) pada malam hari dari Masjidil Haram ke Masjidil Aqsa yang telah Kami berkahi sekelilingnya agar Kami perlihatkan kepadanya"}, "17:4", {"ayat": "17:12", "potong": "Dan Kami jadikan malam dan siang sebagai dua tanda (kebesaran Kami), kemudian Kami hapuskan tanda malam dan Kami jadikan tanda siang itu terang benderang, agar kamu (dapat) mencari karunia"}], "benar": 0},
+      "bacaan": [
+        ["17:1", {"kutip": "Itu belum ada bangunan Masjidilharam dan belum ada bangunan Masjidil Aqṣa. Ini poin penting yang harus dicamkan.", "hlm": 229}],
+        [{"kutip": "Tidak Allah sebut sebagai Rasul walaupun beliau Rasul. Tapi itu mencerminkan pada kita bahwa sejatinya Ubudiyyah-lah peran terbesar, kedudukan tertinggi seorang hamba.", "hlm": 229}],
+        ["17:60", {"kutip": "Mengimami salat para nabi di Masjidil Aqṣa nan terberkahi sekelilingnya. Sebakdanya, Allah Mikrajkan beliau melintasi langit demi langit. Dan perlu diingat bahwa ayat 1 tidak bicara Mikraj, yang bicara Mikraj adalah ayat 60.", "hlm": 230}]
+      ],
+      "sambung": {"kutip": "Untuk poin pertama maka Allah hukum mereka dua kali.", "hlm": 231}
+    },
+    {
+      "nama": "Allah hukum mereka dua kali", "ayat": "17:4-8",
+      "gambar": "senja>2:badai>3:fajar | 0:masjid@200 ; -2:masjid@200 ; 2:reruntuhan@200 ; 3:masjid@200",
+      "inti": {"kutip": "Di abad ke-20 Bani Israil kembali berulah menista Masjidil Aqṣa …", "hlm": 233},
+      "soal": {"kutip": "”Wa in ‘udtum, ‘udnā (Jika kalian mengulang kembali pengrusakan …", "hlm": 233, "pilihan": ["17:8", "17:6", "17:11"], "benar": 0},
+      "bacaan": [
+        ["17:4", "17:5", {"kutip": "Untuk poin pertama maka Allah hukum mereka dua kali. Untuk hukuman pertama, Allah kuasakan Kerajaan Babilonia (sebagaimana sudah disinggung di juz pertama) atas mereka sebagai hasil Perang Carcemish tahun 605 SM. Tentara perkasa yang dipimpin Nebukanedzar II itu merajalela di perkampungan Bani Israil. Sekali lagi Bani Israil diperbudak. Bahkan mereka diangkut pergi ke Irak setelah banyak puluhan ulama mereka dibantai, seluruh naskah Taurat dibakar, dan Baitul Maqdis (yang dibangun Nabi Sulaiman) diluluhlantakkan.", "hlm": 231, "rinci": "Nebukanedzar"}],
+        ["17:7", {"kutip": "Itu yang al-Faqīr ikuti adalah bahwa: Allah hukum mereka kali kedua dengan penghancuran yang dilakukan Romawi di bawah rezim Kaisar Vespasian pada September 70 M. Sekali lagi Baitul Maqdis diratakan dengan tanah bahkan dijadikan tempat sampah.", "hlm": 233, "rinci": "Vespasian"}],
+        ["17:8", {"kutip": "Di abad ke-20 Bani Israil kembali berulah menista Masjidil Aqṣa dan penduduk sekitarnya. Maka kita tinggal bilang ke Bani Israil: ”Wa in ‘udtum, ‘udnā (Jika kalian mengulang kembali pengrusakan, maka Kami akan kembali menghukum).”", "hlm": 233}]
+      ],
+      "sambung": {"kutip": "Setelah bangun, mereka yang lapar …", "hlm": 234}
+    },
+    {
+      "nama": "Para pemuda yang disebut Aṣḥābul Kahfi", "ayat": "18:13-26",
+      "gambar": "senja>2:malam>3:pagi | 0:gua@200,1.2 ; 1:batu@90 ; 3:kota@330,0.7 ; 4:cahaya@200,0.8,120",
+      "inti": {"kutip": "Demikianlah penjagaan Allah terhadap siapapun yang turut menjaga kemurnian tauhid.", "hlm": 235},
+      "soal": {"kutip": "… ke dalam gua demi menyelamatkan tauhid.", "hlm": 234, "pilihan": [{"ayat": "18:16", "potong": "Dan apabila kamu meninggalkan mereka dan apa yang mereka sembah selain Allah, maka carilah tempat berlindung ke dalam gua itu, niscaya Tuhanmu akan melimpahkan sebagian rahmat-Nya kepadamu"}, "18:9", "18:23"], "benar": 0},
+      "bacaan": [
+        ["18:16", {"kutip": "Di antaranya adalah para pemuda yang disebut Aṣḥābul Kahfi (Seven Sleepers). Mereka bertujuh lari dari kejaran polisi Romawi ke dalam gua demi menyelamatkan tauhid. Kenapa begitu? Kenapa mereka lari? Karena …", "hlm": 234}, {"kutip": "Di permulaan tahun 250, Kaisar Decius membangun berhala di kota Efesus lalu memaksa warga kota untuk melakukan kemusyrikan dengan menyembelih bagi berhala lalu melumuri tubuh dengan darah hewan yang dikorbankan. Hukuman mati pun diumumkan bagi yang tidak bersedia melaksanakan.", "hlm": 234, "rinci": "Decius"}],
+        ["18:25", {"kutip": "Di dalam gua, mereka ditidurkan Allah selama 300 tahun Masehi atau 309 tahun Hijriah.", "hlm": 234}],
+        ["18:19", {"kutip": "Setelah bangun, mereka yang lapar mengutus Jamblichus untuk membeli makanan dengan uang perak (dirham) yang mereka miliki. Ingat, Romawi pakai dirham, yang bergambar Kaisar Decius karena orang Romawi mencetak koin dengan gambar kaisarnya. Alangkah kagetnya penjual di pasar karena koin perak yang dibawa Jamblichus berlukiskan gambar Decius, kaisar yang meninggal dunia tiga abad silam.", "hlm": 234, "rinci": "Jamblichus"}],
+        ["18:21", {"kutip": "Berita mengenai koin Jambichus menyebar begitu cepat hingga masyarakat Efesus pun gempar. Mereka meminta Jamblichus menunjukkan gua tempat mereka tidur panjang. Namun sesampainya di pintu gua, ketujuh pemuda ini Allah wafatkan. Demikianlah penjagaan Allah terhadap siapapun yang turut menjaga kemurnian tauhid.", "hlm": 235, "rinci": "Jambichus"}]
+      ],
+      "sambung": {"kutip": "Ujian yang kedua Allah sebutkan adalah ujian harta.", "hlm": 235}
+    },
+    {
+      "nama": "Ujian harta", "ayat": "18:32-44",
+      "gambar": "pagi>3:badai | 0:anggur@90 ; 0:anggur@310 ; 0:sungai@200 ; 0:kurma@50 ; -2:buahpohon@360 ; 3:angin@200 ; 3:angin@100,0.8 ; 3:tumbang@360",
+      "inti": {"kutip": "Sayangnya si kaya tidak mensyukuri nikmat luhur tersebut.", "hlm": 235},
+      "soal": {"kutip": "… “Hartaku lebih banyak daripada hartamu dan pengikutku lebih kuat.”", "hlm": 236, "pilihan": ["18:34", "18:46", {"ayat": "18:39", "potong": "Dan mengapa ketika engkau memasuki kebunmu tidak mengucapkan \"Māsyā Allāh, lā quwwata illā billāh\" (Sungguh, atas kehendak Allah, semua ini terwujud, tidak ada kekuatan kecuali dengan"}], "benar": 0},
+      "bacaan": [
+        ["18:32", {"kutip": "Salah satunya sangat kaya tetapi tidak beriman. Sementara kawannya adalah muslim dengan kehidupan biasa. Si kaya memiliki sepasang kebun anggur yang lebat lagi dikelilingi pepohonan kurma. Kedua kebun itu diselingi tetanaman lainnya dengan sungai mengalir indah di melintasi dalamnya. Bebuahan di kedua kebun pun tak pernah berhenti tumbuh. Sayangnya si kaya tidak mensyukuri nikmat luhur tersebut.", "hlm": 235}],
+        ["18:34", {"kutip": "Ia bahkan pongahnya berseloroh, “Hartaku lebih melimpah darimu serta anak buahku lebih banyak.”", "hlm": 235}],
+        ["18:42", {"kutip": "Ia juga memustahilkan hari akhir karena begitu tertipu dengan harta kekayaannya. Allah hukum ia dengan memorak-porandakan kedua kebunnya dengan angin puting beliung, maka menyesallah ia sejadi-jadinya setelah penyesalan tak lagi berfaidah.", "hlm": 236}]
+      ],
+      "sambung": {"kutip": "Kemudian kita berpindah ke ujian lain yaitu kisah Nabi Adam dan Iblis.", "hlm": 236}
+    },
+    {
+      "nama": "Ujian kedengkian", "ayat": "18:50",
+      "gambar": "senja>2:badai>3:fajar | 0:jalan@200 ; 1:jalangelap@320,0.6 ; 3:benteng@70,0.8 ; 3:cahaya@200,1,90",
+      "inti": {"kutip": "… menolak sujud pada Adam tersebab kedengkian.", "hlm": 236},
+      "soal": {"kutip": "Betapa Iblis yang awalnya berkedudukan mulia langsung terpuruk …", "hlm": 236, "pilihan": [{"ayat": "18:50", "potong": "Dan (ingatlah) ketika Kami berfirman kepada para malaikat, \"Sujudlah kamu kepada Adam!\" Maka mereka pun sujud kecuali iblis. Dia adalah dari (golongan) jin, maka dia mendurhakai perintah Tuhannya."}, "18:47", "18:54"], "benar": 0},
+      "bacaan": [
+        ["18:50", {"kutip": "Kemudian kita berpindah ke ujian lain yaitu kisah Nabi Adam dan Iblis. Kedengkian juga amat merusak keimanan, sebagaimana harta. Yang pertama ujian tiran, yang kedua ujian harta, yang ketiga ujian kedengkian, ujian setan juga bisa, tapi al-Faqīr lebih suka menyebutnya ujian kedengkian. Betapa Iblis yang awalnya berkedudukan mulia langsung terpuruk ke lembah kedurjanaan karena menolak sujud pada Adam tersebab kedengkian.", "hlm": 236}],
+        [{"kutip": "Ironis, banyak keturunan Nabi Adam malah menjadikan Iblis dan para jin yang merupakan keturunannya sebagai pimpinan dan sahabat padahal mereka semua adalah musuh manusia.", "hlm": 236}],
+        [{"kutip": "… Manusia yang Allah telah muliakan malah menghinakan dirinya menjadi pengikut Iblis yang menggoda untuk menyembah selain Allah, untuk durhaka pada orangtua (Ini saya isyaratkan di sūrah al-Isrā’ ayat 23 dan seterusnya), untuk membunuh jiwa, untuk mendekati zina, untuk menyalahgunakan harta anak yatim, dan untuk melakukan kemungkaran yang manusia tak ketahui akibat buruknya. Maka di antara benteng penjagaan iman manusia dari godaan Iblis ialah berdoa mohon perlindungan Allah yang memiliki nama-nama termulia …", "hlm": 236}]
+      ],
+      "sambung": {"kutip": "Fitnah yang keempat, ujian ilmu.", "hlm": 238}
+    },
+    {
+      "nama": "Ujian ilmu", "ayat": "18:60-74",
+      "gambar": "siang>4:senja | 0:laut@200 ; 1:matahari@320 ; 2:batu@70 ; 4:kapal@230",
+      "inti": {"kutip": "Ilmu pengetahuan juga berpotensi menjadi godaan.", "hlm": 238},
+      "soal": {"kutip": "“Muridku, engkau takkan sanggup sabar bersamaku.", "hlm": 239, "pilihan": ["18:67", "18:60", "18:65"], "benar": 0},
+      "bacaan": [
+        ["18:60", {"kutip": "Ilmu pengetahuan juga berpotensi menjadi godaan. Allah pernah menegur Nabi Musa yang mengaku sebagai orang paling berilmu. Hanya sedikit ilmu yang diketahui manusia …", "hlm": 238}],
+        ["18:65", {"kutip": "Allah kemudian memerintahkan beliau pergi berguru kepada Nabi Khidir (atau bahasa arabnya Nabi Khadir). Maka berangkatlah Nabi Musa ditemani murid utamanya, Yusya’ (Nabi Joshua), melintasi Laut Mediterania.", "hlm": 238}],
+        ["18:67", {"kutip": "Nabi Khidir mempersilakan dengan syarat jangan protes atas hal yang dirasa ganjil. “Muridku, engkau takkan sanggup sabar bersamaku. Bagaimana mungkin kau sabar atas hal yang tak kau ketahui hakikatnya?”", "hlm": 239}],
+        ["18:71", "18:74", {"kutip": "Tetapi Nabi Musa beberapa kali tak sabar protes saat sang guru membocorkan perahu dan merenggut nyawa.", "hlm": 239}]
+      ],
+      "sambung": {"kutip": "… Allah perintahkan kita untuk birul wālidain.", "hlm": 240}
+    },
+    {
+      "nama": "Birul wālidain", "ayat": "17:23-37",
+      "gambar": "fajar | 0:rumah@200,1.3 ; 0:pintu@310 ; 1:pelita@90 ; 2:timbangan@320 ; 3:cahaya@200,1,80",
+      "inti": {"kutip": "… Allah perintahkan kita untuk birul wālidain.", "hlm": 240},
+      "soal": {"kutip": "… Etika kalau kita tidak bisa memberi saat orang lain butuh.", "hlm": 241, "pilihan": ["17:28", "17:26", "17:35"], "benar": 0},
+      "bacaan": [
+        ["17:23", {"kutip": "… Allah perintahkan kita untuk birul wālidain.", "hlm": 240}],
+        ["17:28", {"kutip": "Perkataan yang maisūr itu tafsirnya adalah perkataannya begini, “InsyāAllāh Mudah-mudahan Allah kalau sudah memberi rezeki, InsyāAllāh Mudah-mudahan nanti bisa membantu, sekarang mohon maaf sedang susah, sedang tidak bisa membantu.” Disuruh seperti itu, diberi optimistis mereka supaya bahwasanya tidak memberi bukan berarti karena kikir tapi memang karena sedang tidak dapat kemudahan, sedang tidak lapang. Seperti itu tafsirannya para sahabat.", "hlm": 241}],
+        ["17:31", "17:32", "17:35", {"kutip": "… Larangan taklid buta.", "hlm": 243}]
+      ]
+    }
+  ]
+}

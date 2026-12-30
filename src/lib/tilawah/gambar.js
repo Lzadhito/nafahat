@@ -2,6 +2,8 @@
 // Satu gambar berubah mengikuti halaman yang dibaca. Kelas di dalamnya (diatur di styles.css, "Gambar tafsir"):
 //   m1–m4 = tampil sejak halaman bacaan ke-n; h1–h4 = hilang sejak halaman ke-n; naik/tumbuh = cara tampilnya; g-* = gerakan yang berulang.
 // Kelas gerak dipasang pada <g> tersendiri karena transform CSS menimpa atribut transform.
+import { rakit } from './adegan.js'
+import { singgahan } from './perjalanan.js'
 import { awan, batu, benteng, g, gunung, kurma, P, rumah, T, tenda } from '../sirah/gambar.js'
 
 const G = (kelas, isi, jeda = 0) => `<g class="${kelas}"${jeda ? ` style="--d:${jeda}s"` : ''}>${isi}</g>`
@@ -110,5 +112,8 @@ const ADEGAN = {
     + [[36, 156, 40, 34], [104, 148, 34, 28], [262, 150, 38, 32], [326, 158, 44, 38]].map(([x, y, w, h], i) => G('m2 tumbuh', rumah(x, y, w, h), i * 0.2)).join('') + [[24, 178, 1], [170, 158, 0.9], [240, 162, 0.9], [388, 176, 1.1]].map(([x, y, s], i) => G('m2 tumbuh', ayun(kurma(x, y, s), i * 0.3), 0.3 + i * 0.15)).join('') + G('m3', G('g-denyut', '<ellipse cx="204" cy="160" rx="70" ry="36" fill="#fff3d6" opacity=".75"/>')) + G('m3 naik', mushaf(204, 166, 0.72)),
 }
 
-/** SVG singgahan `id`, atau null bila singgahannya belum bergambar. Tahapnya dipilih lewat atribut data-t di pembungkusnya (GambarTafsir.jsx). */
-export const gambarTafsir = (id) => { const f = ADEGAN[id]; return f ? `<svg class="sirah-warna" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${f()}</svg>` : null }
+/** SVG singgahan `id`, atau null bila singgahannya belum bergambar. Juz 1 dan 2 digambar tangan di atas; sisanya dari baris `gambar` di datanya. Tahapnya dipilih lewat atribut data-t di pembungkusnya (GambarTafsir.jsx). */
+export const gambarTafsir = (id) => {
+  const spek = singgahan(id)?.gambar, isi = ADEGAN[id]?.() ?? (spek && rakit(spek))
+  return isi ? `<svg class="sirah-warna" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${isi}</svg>` : null
+}

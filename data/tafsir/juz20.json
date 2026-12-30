@@ -1,0 +1,109 @@
+{
+  "_asal": "Nur Fajri Romadhon, Tafsīr Ijmāliyy 30 Juz (Sepurnama Bersama Al-Qur'an), hlm. 294-301. Bukunya boleh diperbanyak selama bukan untuk tujuan komersial, jadi isi berkas ini TIDAK termasuk lisensi GPL repo. Semua kalimat disalin apa adanya; tanda … berarti ada bagian yang dilewati (termasuk potongan Arab di tengah kalimat). Urutan singgahan mengikuti urutan pembahasan buku. Nama singgahan memakai kata-kata bukunya. Teks ayat, terjemahan, dan Al-Mukhtashar diambil dari public/tilawah. Pemilihan kutipan, pembagian singgahan, dan pilihan jawaban dibantu AI dan belum diperiksa ahli ilmu.",
+  "juz": 20,
+  "singgahan": [
+    {
+      "nama": "Berikanlah putramu ASI", "ayat": "28:7-11",
+      "gambar": "malam>3:fajar | 0:rumah@90 ; 1:pelita@160 ; 3:sungai@250 ; 3:peti@260 ; 4:cahaya@200,1,80",
+      "inti": {"kutip": "Allah juga menenangkan sang ibu serta menjanjikan akan mengembalikan si bayi ke pangkuan sang ibu.", "hlm": 295},
+      "soal": {"kutip": "… maka silakan masukkan ia ke dalam peti.", "hlm": 295, "pilihan": [{"ayat": "28:7", "potong": "Dan Kami ilhamkan kepada ibu Musa, \"Susuilah dia (Musa), dan apabila engkau khawatir terhadapnya maka hanyutkanlah dia ke sungai (Nil)."}, "28:8", {"ayat": "28:12", "potong": "dan Kami cegah dia (Musa) menyusu kepada perempuan-perempuan yang mau menyususi(nya) sebelum itu;"}], "benar": 0},
+      "bacaan": [
+        [{"kutip": "… “Berikanlah putramu ASI,” demikian Allah mengilhamkan pada Yokhebed, ibunda Nabi Musa, setelah ia melahirkan anak ketiganya (Nabi Musa). Betapa ketakutannya Yokhebed. Firaun telah mengeluarkan dekrit untuk membunuhi bayi laki-laki Bani Israil tersebab ia bermimpi bahwa kekuasaannya akan runtuh di tangan pemuda Bani Israil. Firaun menugaskan beberapa bidan wanita kebangsaan Koptik untuk mengawasi wanita Bani Israil yang hamil. Jika telah tiba hari persalinan, merekalah yang akan mengurus.", "hlm": 295, "rinci": "Yokhebed"}],
+        [{"kutip": "Jadi, di antara pasukannya Firaun adalah pasukan-pasukan bidan kerajaan. Sambil membawa pisau, mereka pantau jenis kelamin si bayi. Jika ia perempuan, maka dibiarkan. Jika ia lelaki, maka segera dibunuh. Setelah beberapa tahun dilaksanakan, ada aduan dari sebagian pejabat Mesir bahwa nanti Kerajaan Mesir akan kekurangan budak lelaki Bani Israil kalau dibunuh terus. Maka diselinglah, pembunuhan bayi dilakukan dua tahun sekali.", "hlm": 295}],
+        ["28:7", {"kutip": "Yokhebed tak khawatir dengan Harun. Ia lahir di tahun dimana tidak ada pembunuhan bayi lelaki. Tetapi adiknya, Musa, akan lahir di tahun pembunuhan. Allah beri ia (Yokhebed) sejumlah karamah, di antaranya adalah kehamilannya yang tidak kentara sehingga tidak disadari oleh para wanita Koptik.", "hlm": 295, "rinci": "Yokhebed"}],
+        [{"kutip": "Di hari persalinan, ia tidak dibantu bidan tetapi hanya dibantu putri pertamanya, Miryam. Setelah beberapa waktu bayi yang dirahasiakan itu disusui, Allah ilhamkan bahwa jika ia mengkhawatirkan keselamatan si bayi, sebab ia akan tumbuh pula pada akhirnya, maka silakan masukkan ia ke dalam peti. Hendaklah peti tersebut dihanyutkan ke Sungai Nil. Allah juga menenangkan sang ibu serta menjanjikan akan mengembalikan si bayi ke pangkuan sang ibu.", "hlm": 295, "rinci": "Miryam"}]
+      ],
+      "sambung": {"kutip": "… Dipungutlah peti berisi bayi itu oleh Asiyah, istri Firaun.", "hlm": 296}
+    },
+    {
+      "nama": "Percaya Janji Allah", "ayat": "28:5-13",
+      "gambar": "fajar>2:siang | 0:sungai@200 ; 1:peti@200 ; 2:istana@110 ; 3:cahaya@200,1,90",
+      "inti": {"kutip": "Demikianlah janji Allah. Kini sang ibu merawat langsung anaknya tanpa kuatir.", "hlm": 296},
+      "soal": {"kutip": "Sūrah al-Qaṣaṣ tema besarnya adalah “Percaya Janji Allah.”", "hlm": 295, "pilihan": ["28:5", "28:13", {"ayat": "28:15", "potong": "Dan dia (Musa) masuk ke kota (Memphis) ketika penduduknya sedang lengah, maka dia mendapati di dalam kota itu dua orang laki-laki sedang berkelahi;"}], "benar": 1},
+      "bacaan": [
+        ["28:5", {"kutip": "Sūrah al-Qaṣaṣ tema besarnya adalah “Percaya Janji Allah.”", "hlm": 295}],
+        ["28:9", {"kutip": "… Dipungutlah peti berisi bayi itu oleh Asiyah, istri Firaun. Ia begitu bahagia melihat bayi nan sehat setelah peti dibuka. Firaun mengenali bahwa bayi ini berkebangsaan Bani Israil, bukan Koptik dari warna kulitnya. Karena Koptik Negroid sementara Bani Israil bangsa Kaukasoid. Ia lalu hampir membunuhnya sesuai peraturan, sebelum dicegah oleh Asiyah. Firaun pun membiarkannya karena ia sangat mencintai Asiyah. Bahkan ia biarkan Asiyah mencari ibu susuan Musa kecil.", "hlm": 296, "rinci": "Asiyah"}],
+        ["28:13", {"kutip": "Miryam yang menguntit arah hanyutnya peti segera membawa sang ibu ke istana untuk ikut seleksi. Hanya ibunda kandung, Yokhebed, yang berhasil menyusui Musa. Maka Yokhebed pun tinggal di istana tanpa diketahui bahwa ia adalah ibu kandungnya. Demikianlah janji Allah. Kini sang ibu merawat langsung anaknya tanpa kuatir. Bahkan dengan biaya yang ditanggung Firaun.", "hlm": 296, "rinci": "Miryam"}]
+      ],
+      "sambung": {"kutip": "Musa muda memang tumbuh dari lingkungan istana …", "hlm": 297}
+    },
+    {
+      "nama": "Mudah-mudahan Rabbku menunjuki jalan yang benar", "ayat": "28:15-24",
+      "gambar": "senja>2:malam>3:pagi | 0:kota@320,0.8 ; 1:jalan@200 ; 4:sumur@90 ; 4:pohon@140",
+      "inti": {"kutip": "Berlari tanpa arah, tibalah Musa di perbatasan kota Madyan …", "hlm": 297},
+      "soal": {"kutip": "“Mudah-mudahan Rabbku menunjuki jalan yang benar,” gumam Musa berdoa.", "hlm": 297, "pilihan": ["28:22", {"ayat": "28:20", "potong": "Dan seorang laki-laki datang bergegas dari ujung kota seraya berkata, \"Wahai Musa!"}, "28:24"], "benar": 0},
+      "bacaan": [
+        ["28:15", {"kutip": "Musa muda memang tumbuh dari lingkungan istana tetapi tetap saja mengalir pada diri beliau darah Bani Israil. Maka kala ia berjalan di pasar dan menjumpai seorang Koptik bertikai dengan seorang dari Bani Israil, ia dimintai tolong oleh orang yang dari Bani Israil. Musa pun memukul si Koptik lantas meninggal dunialah ia seketika. Tak sengaja pembunuhan itu dilakukan. Musa menyesal dan meminta ampun pada Allah …", "hlm": 297}],
+        ["28:20", {"kutip": "… “Sungguh para pemuka kerajaan telah bersidang untuk memburon kamu, ingin membunuhmu. Maka Larikanlah dirimu dari Mesir.” Berlari tanpa arah, tibalah Musa di perbatasan kota Madyan (utara Arab Saudi).", "hlm": 297}],
+        ["28:22", {"kutip": "“Mudah-mudahan Rabbku menunjuki jalan yang benar,” gumam Musa berdoa.", "hlm": 297}],
+        ["28:24", {"kutip": "… Hal pertama yang beliau lakukan adalah membantu dua wanita memberi minum hewan gembalaan mereka. Setelahnya, Musa bersandar di pohon seraya melangitkan doa …", "hlm": 298}]
+      ],
+      "sambung": {"kutip": "Di perjalanan, beliau menjumpai api.", "hlm": 298}
+    },
+    {
+      "nama": "Di perjalanan, beliau menjumpai api", "ayat": "28:25-30",
+      "gambar": "senja>2:malam | 0:rumah@90 ; 1:jalan@200 ; 2:gunung@300 ; 2:api@280,0.7",
+      "inti": {"kutip": "… Musa diperdengarkan firman Allah, diajak berbicara oleh-Nya …", "hlm": 298},
+      "soal": {"kutip": "Maharnya ialah bekerja minimal delapan tahun.", "hlm": 298, "pilihan": [{"ayat": "28:27", "potong": "Dia (Syu'aib) berkata, \"Sesungguhnya aku bermaksud ingin menikahkan engkau dengan salah seorang dari kedua anak perempuanku ini, dengan ketentuan bahwa engkau bekerja padaku selama delapan"}, {"ayat": "28:25", "potong": "Kemudian datanglah kepada Musa salah seorang dari kedua perempuan itu berjalan sambil malu-malu, dia berkata, \"Sesungguhnya ayahku mengundangmu untuk memberi balasan sebagai imbalan atas"}, "28:30"], "benar": 0},
+      "bacaan": [
+        ["28:27", {"kutip": "… “Wahai Rabbku, aku fakir terhadap rahmat yang engkau turunkan.” Beliau lantas diundang menjumpai ayah kedua wanita tadi, yang merupakan seorang tokoh negeri Madyan. Beliau lalu dinikahkan dengan yang tertua dari dua putrinya yang baru saja dibantu. Maharnya ialah bekerja minimal delapan tahun. Tapi Nabi Musa memenuhi hal tersebut hingga menyelesaikan masa bekerja 10 tahun sebelum akhirnya kembali ke Mesir membawa keluarga.", "hlm": 298}],
+        ["28:30", {"kutip": "Di perjalanan, beliau menjumpai api. Setiba di sana, Musa diperdengarkan firman Allah, diajak berbicara oleh-Nya, dan diutus kepada Bani Israil dan Koptik.", "hlm": 298}]
+      ],
+      "sambung": {"kutip": "… termasuk Qarun (Korah). Dengan rezeki Allah …", "hlm": 298}
+    },
+    {
+      "nama": "Qarun", "ayat": "28:76-83",
+      "gambar": "siang>3:badai | 0:kota@90 ; 1:harta@300 ; 2:peti@340 ; 3:batu@320",
+      "inti": {"kutip": "Saat sombong, pongah, dan ingin berlaku lancang kepada Nabi Musa itulah Allah tenggelamkan ia …", "hlm": 299},
+      "soal": {"kutip": "Bahkan kunci-kunci gudangnya saja tak kuasa diangkat …", "hlm": 299, "pilihan": [{"ayat": "28:76", "potong": "Sesungguhnya Karun termasuk kaum Musa, tetapi dia berlaku zalim terhadap mereka, dan Kami telah menganugerahkan kepadanya perbendaraan harta yang kunci-kuncinya sungguh berat dipikul oleh"}, {"ayat": "28:79", "potong": "Maka keluarlah dia (Karun) kepada kaumnya dengan kemegahannya."}, "28:81"], "benar": 0},
+      "bacaan": [
+        ["28:78", {"kutip": "Hampir tidak ada Koptik yang beriman kecuali sedikit, Allah sebutkan beberapanya. Sementara Bani Israil hampir semua masuk Islam, kecuali beberapa pemukanya yang dekat dengan Firaun serta sudah tertipu dunia. Mereka tahu islam hanya saja memilih dunia seperti Bal’am, Qarun. Di antara yang masuk Islam, banyak yang munafik. Kelak mereka akan menampakkan kekafirannya, termasuk Qarun (Korah). Dengan rezeki Allah, ia orang yang sangat kaya raya.", "hlm": 298}],
+        ["28:79", {"kutip": "… “Aku peroleh harta melimpah ini dari kepandaian dan kepiawaianku. Aku tahu bahwa aku memang berhak mendapatkannya.” Celotehnya. Ia lalu memamerkan kekayaannya. Jadi ini seperti antitesis dari sūrah an-Naml bahwa pamer, kekuasaan bisa jadi keburukan.", "hlm": 299}],
+        ["28:76", "28:81", {"kutip": "Bahkan kunci-kunci gudangnya saja tak kuasa diangkat kecuali oleh beberapa lelaki kuat. Saat sombong, pongah, dan ingin berlaku lancang kepada Nabi Musa itulah Allah tenggelamkan ia bersama harta-hartanya ke dalam bumi.", "hlm": 299}],
+        ["28:83", {"kutip": "Pun demikian akhir kehidupan Firaun dan Qarun sama-sama menegaskan konsep bahwa kejayaan negeri akhirat itu Allah sediakan bagi orang-orang yang tidak menyombongkan diri dan tidak berbuat kerusakan di muka bumi.", "hlm": 299}]
+      ],
+      "sambung": {"kutip": "… Sungguh Allah yang mewajibkan engkau untuk hijrah wahai Nabi …", "hlm": 296}
+    },
+    {
+      "nama": "Mengembalikanmu ke tempat kembali", "ayat": "28:85-88",
+      "gambar": "senja>2:fajar | 0:kabah@200 ; 1:jalan@200 ; 2:cahaya@200,1,120",
+      "inti": {"kutip": "… Semua fana kecuali Dia, nama, dan sifat-Nya.", "hlm": 300},
+      "soal": {"kutip": "Semua amal akan sirna kecuali yang ikhlas karena-Nya.", "hlm": 300, "pilihan": [{"ayat": "28:85", "potong": "Sesungguhnya (Allah) yang mewajibkan engkau (Muhammad) untuk (melaksanakan hukum-hukum) Al-Qur`an, benar-benar akan mengembalikanmu ke tempat kembali."}, {"ayat": "28:88", "potong": "Dan Jangan (pula) engkau sembah tuhan yang lain selain Allah. Tidak ada tuhan (yang berhak disembah) selain Dia. Segala sesuatu pasti binasa, kecuali Allah."}, "28:86"], "benar": 1},
+      "bacaan": [
+        ["28:85", {"kutip": "… Sungguh Allah yang mewajibkan engkau untuk hijrah wahai Nabi, akan mengembalikan engkau ke Makkah.", "hlm": 296}],
+        ["28:88", {"kutip": "… Semua fana kecuali Dia, nama, dan sifat-Nya. Semua amal akan sirna kecuali yang ikhlas karena-Nya.", "hlm": 300}]
+      ],
+      "sambung": {"kutip": "Apakah orang-orang yang mengerjakan kejahatan itu mengira …", "hlm": 300}
+    },
+    {
+      "nama": "Masing-masing mereka itu Kami azab", "ayat": "29:40",
+      "gambar": "badai | 0:reruntuhan@200 ; 1:hujan@200 ; 1:angin@90",
+      "inti": {"kutip": "Masing-masing mereka itu Kami azab karena dosa-dosanya.", "hlm": 300},
+      "soal": {"kutip": "… beserta seluruh penentang para rasul hingga Qarun.", "hlm": 300, "pilihan": [{"ayat": "29:40", "potong": "Maka masing-masing (mereka itu) Kami azab karena dosa-dosanya, di antara mereka ada yang Kami timpakan kepadanya hujan batu kerikil, ada yang ditimpa suara keras yang mengguntur, ada yang"}, {"ayat": "29:38", "potong": "Juga (ingatlah) kaum 'Ād dan Samud, sungguh telah nyata bagi kamu (kehancuran mereka) dari (puing-puing) tempat tinggal mereka."}, "29:34"], "benar": 0},
+      "bacaan": [
+        ["29:40", {"kutip": "Apakah orang-orang yang mengerjakan kejahatan itu mengira bahwa mereka akan luput dari azab Kami? Kaum Nuh, ‘Ad, Ṡamūd, kaum Luṭ, Syu’aib, Firaun, Haman, dan pasukannya, beserta seluruh penentang para rasul hingga Qarun. Masing-masing mereka itu Kami azab karena dosa-dosanya.", "hlm": 300}]
+      ],
+      "sambung": {"kutip": "Sūrah al-‘Ankabūt adalah pengulangan penegasan sūrah al-Kahf.", "hlm": 301}
+    },
+    {
+      "nama": "Ujian Nabi Nuh", "ayat": "29:2-14",
+      "gambar": "badai>2:fajar | 0:laut@200 ; 1:jampasir@90 ; 2:bahtera@220",
+      "inti": {"kutip": "Dengannya, nampaklah mereka yang jujur dan mereka yang dusta.", "hlm": 301},
+      "soal": {"kutip": "Allah tunjukkan ujian Nabi Nuh yang berdakwah 950 tahun …", "hlm": 301, "pilihan": ["29:14", "29:24", {"ayat": "29:33", "potong": "Dan ketika para utusan Kami (para malaikat) datang kepada Luṭ, dia merasa bersedih hati karena (kedatangan) mereka, dan (merasa) tidak mempunyai kekuatan untuk melindungi mereka, dan mereka"}], "benar": 0},
+      "bacaan": [
+        ["29:3", {"kutip": "… Di sisi lain, siksaan, celaan, hijrah, dan jihad adalah warna-warni ujian-Nya di jalan keimanan. Apakah manusia itu mengira bahwa mereka dibiarkan (saja) mengatakan: “Kami telah beriman”, sedang mereka tidak diuji lagi? (QS Al-‘Ankabūt: 2) Sungguh, Kami telah menguji orang-orang sebelum mereka.", "hlm": 301}],
+        ["29:14", {"kutip": "Sūrah al-‘Ankabūt adalah pengulangan penegasan sūrah al-Kahf. Al-Kahf berbicara tentang fitnah (ujian), sūrah al-‘Ankabūt juga begitu. Allah tunjukkan ujian Nabi Nuh yang berdakwah 950 tahun, Nabi Ibrahim yang sampai dilempar ke api, Nabi Luṭ dan Nabi Syu’aib yang hendak diusir kaumnya. Dengannya, nampaklah mereka yang jujur dan mereka yang dusta.", "hlm": 301}]
+      ],
+      "sambung": {"kutip": "Maka istiqamahlah dalam mengikuti Al-Qur’an …", "hlm": 301}
+    },
+    {
+      "nama": "Maka istiqamahlah", "ayat": "29:45",
+      "gambar": "fajar | 0:masjid@200 ; 1:mushaf@310",
+      "inti": {"kutip": "Maka istiqamahlah dalam mengikuti Al-Qur’an yang telah diwahyukan dan laksanakanlah salat.", "hlm": 301},
+      "soal": {"kutip": "… dalam mengikuti Al-Qur’an yang telah diwahyukan dan laksanakanlah salat.", "hlm": 301, "pilihan": [{"ayat": "29:45", "potong": "Bacalah Kitab (Al-Qur`an) yang telah diwahyukan kepadamu (Muhammad) dan laksanakanlah salat. Sesungguhnya salat itu mencegah dari (perbuatan) keji dan mungkar."}, {"ayat": "29:48", "potong": "Dan engkau (Muhammad) tidak pernah membaca sesuatu kitab sebelum (Al-Qur`an) dan engkau tidak (pernah) menulis suatu kitab dengan tangan kananmu;"}, "29:51"], "benar": 0},
+      "bacaan": [
+        ["29:45", {"kutip": "Maka istiqamahlah dalam mengikuti Al-Qur’an …", "hlm": 301}]
+      ]
+    }
+  ]
+}
