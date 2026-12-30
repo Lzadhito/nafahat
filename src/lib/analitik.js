@@ -1,13 +1,15 @@
-// Statistik pemakaian (Umami Cloud): apakah orang lain memakai aplikasi, dan apakah masih kembali.
-// Ringan: skrip ~2 KB tanpa cookie, dimuat async hanya sesudah halaman selesai dan peramban menganggur, jadi tidak menyentuh waktu mulai.
-// Hanya jalan di build produksi dan bila VITE_UMAMI_WEBSITE_ID diisi. Tanpa ID, tidak ada yang dimuat atau dikirim.
+// Statistik pemakaian (PostHog Cloud): apakah orang lain memakai aplikasi, dan apakah masih kembali.
+// Ringan: posthog-js dimuat lewat import() dinamis (potongan terpisah, bukan bagian bundel utama) hanya sesudah halaman selesai
+// dan peramban menganggur, jadi tidak menyentuh waktu mulai. Peristiwa sebelum itu diantre.
+// Hanya jalan di build produksi dan bila VITE_POSTHOG_KEY diisi. Tanpa kunci, tidak ada yang dimuat atau dikirim.
 // Yang dikirim: jalur layar (mis. /sirah), peristiwa pasang, dan mode tampilan. Tanpa nama, email, isi catatan, atau progres belajar.
-const ID = import.meta.env?.VITE_UMAMI_WEBSITE_ID
-const SKRIP = import.meta.env?.VITE_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js'
+// Autocapture, rekaman sesi, heatmap, survei, dan profil orang dimatikan.
+const KUNCI = import.meta.env?.VITE_POSTHOG_KEY
+const HOST = import.meta.env?.VITE_POSTHOG_HOST || 'https://us.i.posthog.com'
 const MATI = 'analitik-mati' // sengaja tanpa awalan "nafahat-" supaya tidak dihitung sebagai catatan pengunjung lama (lihat rute.js)
 
-/** Sah bila bentuknya UUID, seperti ID situs di Umami. */
-export const idSah = (id) => typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
+/** Sah bila bentuknya kunci proyek PostHog, mis. phc_AbC123. */
+export const idSah = (id) => typeof id === 'string' && /^phc_[A-Za-z0-9]{8,}$/.test(id)
 
 /** Pemilik mematikannya di perangkat sendiri: buka alamat dengan ?analitik=mati (hidup lagi dengan ?analitik=hidup). */
 export function terapkanPilihan(search, simpan) {
@@ -30,17 +32,18 @@ export const jalurDariHash = (hash) => (hash || '').replace(/^#/, '').split('?')
 const standalone = () => !!(window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone)
 
 let aktif = false
-let antre = [] // peristiwa sebelum skrip selesai dimuat
+let antre = [] // peristiwa sebelum posthog-js selesai dimuat
+let ph = null
 let terakhir = null
 
 function kirim(f) {
-  if (window.umami) f(window.umami)
+  if (ph) f(ph)
   else antre.push(f)
 }
 
 /** Kirim peristiwa. Aman dipanggil kapan saja; tidak melakukan apa-apa bila statistik mati. */
 export function catat(nama, data) {
-  if (aktif) kirim((u) => u.track(nama, data))
+  if (aktif) kirim((p) => p.capture(nama, data))
 }
 
 function layar() {
@@ -49,28 +52,39 @@ function layar() {
   terakhir = j
   // Layar baru bisa diarahkan ulang (alias) lewat replaceState tanpa hashchange; tunggu itu selesai dulu.
   setTimeout(() => {
-    const url = jalurDariHash(location.hash)
-    kirim((u) => u.track((p) => ({ ...p, url, title: document.title })))
+    const url = location.origin + jalurDariHash(location.hash)
+    kirim((p) => p.capture('$pageview', { $current_url: url }))
   }, 0)
 }
 
-function muatSkrip() {
-  const s = document.createElement('script')
-  s.async = true
-  s.defer = true
-  s.src = SKRIP
-  s.dataset.websiteId = ID
-  s.dataset.autoTrack = 'false' // routernya berbasis hash; layar dikirim sendiri
-  s.dataset.doNotTrack = 'true'
-  s.onload = () => { const a = antre; antre = []; a.forEach(kirim) }
-  document.head.appendChild(s)
+async function muatPostHog() {
+  try {
+    const { default: posthog } = await import('posthog-js')
+    posthog.init(KUNCI, {
+      api_host: HOST,
+      defaults: '2025-05-24',
+      persistence: 'localStorage', // supaya pengunjung yang kembali dikenali (tanpa cookie); mode memori membuat tiap kunjungan tampak baru
+      autocapture: false,
+      capture_pageview: false, // routernya berbasis hash; layar dikirim sendiri
+      capture_pageleave: false,
+      disable_session_recording: true,
+      disable_surveys: true,
+      disable_external_dependency_loading: true,
+      person_profiles: 'identified_only', // tanpa profil orang; peristiwa anonim cukup untuk retensi
+      respect_dnt: true,
+      ip: false,
+      loaded: (p) => p.register({ display_mode: standalone() ? 'standalone' : 'browser' }),
+    })
+    ph = posthog
+    const a = antre; antre = []; a.forEach(kirim)
+  } catch { aktif = false; antre = [] /* skrip diblokir atau tidak ada jaringan: diam saja */ }
 }
 
 export function mulaiAnalitik() {
   if (typeof window === 'undefined') return
   let simpan
   try { simpan = localStorage; terapkanPilihan(location.search, simpan) } catch { simpan = { getItem: () => null } }
-  if (!boleh({ id: ID, prod: import.meta.env?.PROD, simpan, dnt: navigator.doNotTrack })) return
+  if (!boleh({ id: KUNCI, prod: import.meta.env?.PROD, simpan, dnt: navigator.doNotTrack })) return
   aktif = true
 
   layar()
@@ -79,8 +93,8 @@ export function mulaiAnalitik() {
   // iOS tidak punya appinstalled; dibuka dari layar utama menunjukkan aplikasi terpasang dan dipakai.
   if (standalone()) catat('pwa_open')
 
-  // Skrip baru diminta sesudah halaman selesai dan peramban menganggur.
-  const tunda = () => ('requestIdleCallback' in window ? requestIdleCallback(muatSkrip, { timeout: 5000 }) : setTimeout(muatSkrip, 2000))
+  // posthog-js baru diminta sesudah halaman selesai dan peramban menganggur.
+  const tunda = () => ('requestIdleCallback' in window ? requestIdleCallback(muatPostHog, { timeout: 5000 }) : setTimeout(muatPostHog, 2000))
   if (document.readyState === 'complete') tunda()
   else window.addEventListener('load', tunda, { once: true })
 }

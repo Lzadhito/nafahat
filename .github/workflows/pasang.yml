@@ -6,8 +6,8 @@
 #   GOOGLE_CLIENT_ID       Client ID OAuth "Web application" untuk tombol Masuk dengan Google
 #   ISTIQAMAH_SUPABASE_URL, ISTIQAMAH_SUPABASE_ANON_KEY   untuk habit di Istiqamah (opsional)
 # Variabel repo (bukan rahasia; Settings > Secrets and variables > Actions > Variables):
-#   VITE_UMAMI_WEBSITE_ID   ID situs Umami Cloud; kosong = statistik mati
-#   VITE_UMAMI_SCRIPT_URL   opsional; bawaannya https://cloud.umami.is/script.js
+#   VITE_POSTHOG_KEY   kunci proyek PostHog (phc_...); kosong = statistik mati
+#   VITE_POSTHOG_HOST  opsional; bawaannya https://us.i.posthog.com (pakai https://eu.i.posthog.com untuk region EU)
 # Repo ini publik: log Actions terbaca siapa saja, jadi tidak ada rahasia yang dicetak.
 name: Pasang ke Cloudflare
 
@@ -72,8 +72,8 @@ jobs:
       - name: Build
         if: steps.cek.outputs.siap == '1'
         env:
-          VITE_UMAMI_WEBSITE_ID: ${{ vars.VITE_UMAMI_WEBSITE_ID }}
-          VITE_UMAMI_SCRIPT_URL: ${{ vars.VITE_UMAMI_SCRIPT_URL }}
+          VITE_POSTHOG_KEY: ${{ vars.VITE_POSTHOG_KEY }}
+          VITE_POSTHOG_HOST: ${{ vars.VITE_POSTHOG_HOST }}
         run: pnpm build
 
       - name: Deploy Worker

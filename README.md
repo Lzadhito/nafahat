@@ -97,9 +97,9 @@ Butuh akun Cloudflare (paket gratis, tanpa kartu kredit). Pemasangan berjalan ot
 4. Jalankan workflow. Ia menguji, membuat database D1 `nafahat-utama` bila belum ada, menjalankan migrasi, build, lalu deploy.
 5. Buka aplikasi lalu masuk dengan Google; akunnya dibuat otomatis.
 
-### Statistik pemakaian (Umami Cloud, opsional)
+### Statistik pemakaian (PostHog Cloud, opsional)
 
-Isi **variabel** repo (bukan rahasia) `VITE_UMAMI_WEBSITE_ID` dengan ID situs dari Umami Cloud (GitHub → Settings → Secrets and variables → Actions → Variables), lalu jalankan ulang workflow. Opsional `VITE_UMAMI_SCRIPT_URL` bila memakai Umami sendiri (bawaan: `https://cloud.umami.is/script.js`). Dibaca saat build; tanpa ID tidak ada skrip yang dimuat. Skripnya ~2 KB, tanpa cookie, dimuat sesudah halaman selesai. Yang dikirim hanya jalur layar, pasang aplikasi (`pwa_install`), dan buka dari layar utama (`pwa_open`); tanpa data pribadi. Mode dev dan perangkat dengan Do Not Track tidak mengirim apa pun. Untuk mengecualikan perangkatmu sendiri, buka sekali `https://nafahat.lzadhito.com/?analitik=mati` (`?analitik=hidup` menyalakannya lagi).
+Isi **variabel** repo (bukan rahasia) `VITE_POSTHOG_KEY` dengan *Project API key* (`phc_...`) dari PostHog (GitHub → Settings → Secrets and variables → Actions → Variables), lalu jalankan ulang workflow. Bila proyek PostHog-mu di region EU, isi juga `VITE_POSTHOG_HOST=https://eu.i.posthog.com` (bawaan: US). Dibaca saat build; tanpa kunci tidak ada yang dimuat. `posthog-js` dimuat lewat `import()` terpisah sesudah halaman selesai dan peramban menganggur, tidak masuk bundel utama. Yang dikirim hanya jalur layar, pasang aplikasi (`pwa_install`), dan buka dari layar utama (`pwa_open`); autocapture, rekaman sesi, heatmap, dan profil orang mati. Mode dev dan perangkat dengan Do Not Track tidak mengirim apa pun. Untuk mengecualikan perangkatmu sendiri, buka sekali `https://nafahat.lzadhito.com/?analitik=mati` (`?analitik=hidup` menyalakannya lagi).
 
 Domain sendiri: `https://nafahat.lzadhito.com` (diatur di `routes` pada `wrangler.jsonc`). Sebelum deploy, `lzadhito.com` harus berstatus aktif di Cloudflare dan token API harus mencakup zona itu. Sesi masuk tersimpan per alamat, jadi setiap perangkat perlu masuk lagi di alamat baru. Untuk masuk dengan Google, tambahkan alamat ini ke *Authorized JavaScript origins*.
 
