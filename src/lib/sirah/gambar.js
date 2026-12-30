@@ -1,5 +1,6 @@
 // Gambar peta dan kepala surat Sirah. Hanya tempat dan benda, tanpa makhluk bernyawa.
 // Warna memakai variabel CSS (.sirah-pudar / .sirah-warna di styles.css), jadi satu gambar dipakai dua kali.
+import { lukisanKisah } from './lukisan.js'
 const P=(d,f,s='')=>`<path d="${d}" fill="${f}" ${s}/>`, g='stroke="var(--garis)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
 const T=(x,y,s,i)=>`<g transform="translate(${x} ${y}) scale(${s})">${i}</g>`;
 const kurma=(x,y,s=1)=>T(x,y,s,'<g class="g-kurma">'+P('M-3 0Q0-26 2-44L7-44Q5-24 5 0Z','var(--batang)',g)+[[-26,-40,-14,-60],[-20,-56,-8,-64],[6,-72,8,-62],[30,-56,20,-64],[34,-38,24,-60]].map(a=>P(`M4-46Q${a[2]} ${a[3]} ${a[0]} ${a[1]}Q${a[2]+4} ${a[3]+12} 4-46Z`,'var(--daun)',g)).join('')+'<circle cx="1" cy="-42" r="3.5" fill="var(--emasp)"/><circle cx="8" cy="-41" r="3.5" fill="var(--emasp)"/></g>');
@@ -107,8 +108,10 @@ const LANGIT_SIANG=['#cfdfec','#eab98a','#f6e2bd'];
 const GELAP=new Set(['malam','gua','langit','aqsa']);
 /** Apakah gambar kepala surat itu sudah berlangit malam. */
 export const gelap=(id,no,kunci)=>id==='hijrah'?no>=3&&no<=6:GELAP.has(kunci);
-/** Gambar kepala satu surat: tengaranya diperbesar, siang atau malam. */
+/** Gambar kepala satu surat: lukisan bila kisahnya punya (lukisan.js), selain itu tengaranya diperbesar, siang atau malam. */
 export function pemandangan(id,no,kunci){
+  const l=lukisanKisah(id,no);
+  if(l)return`<svg class="sirah-lukisan${l.malam?' malam':''}" viewBox="0 0 400 274" aria-hidden="true"><image href="${l.src}" width="400" height="274" preserveAspectRatio="xMidYMid slice"/>${l.malam?'<rect width="400" height="274"/>':''}</svg>`;
   if(id==='hijrah')return PEMANDANGAN[no-1]();
   const malam=GELAP.has(kunci),atas=kunci==='langit';
   const langit=malam?'#2f4c69':LANGIT_SIANG[no%3];
