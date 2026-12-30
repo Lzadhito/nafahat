@@ -13,12 +13,16 @@ Aplikasi SHALL menampilkan hadis tentang nafahat beserta sumber dan penilaiannya
 - **WHEN** halaman dibuka lagi atau dimuat ulang di tab yang sama
 - **THEN** layar pembuka SHALL tampil lagi
 
+#### Scenario: Kembali dari latar belakang
+- **WHEN** orang kembali ke aplikasi sesudah semenit atau lebih di latar belakang
+- **THEN** layar pembuka SHALL tampil lagi di atas layar terakhirnya, tanpa memuat ulang aplikasi
+
 #### Scenario: Mengganti bahasa
 - **WHEN** aplikasi memuat ulang dirinya sesudah bahasa diganti
 - **THEN** layar pembuka MUST NOT tampil
 
 ### Requirement: Tidak menahan orang
-Layar pembuka SHALL langsung tertutup saat diketuk atau saat tombol ditekan, dan MUST NOT menunggu jaringan lebih dari 8 detik.
+Layar pembuka SHALL langsung memutar animasi kata menjadi ikon saat diketuk atau saat tombol ditekan, SHALL tertutup pada ketukan kedua, dan MUST NOT menunggu jaringan lebih dari 8 detik.
 
 #### Scenario: Gerakan dikurangi
 - **WHEN** perangkat meminta gerakan dikurangi
