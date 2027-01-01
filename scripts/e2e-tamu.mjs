@@ -126,7 +126,7 @@ try {
   // Bahasa: Inggris bawaan; tombol pertama dari halaman depan bertanya sekali, lalu pilihannya disimpan.
   {
     const hasil = []
-    for (const [nama, kode] of [['Indonesia', 'id'], ['English', 'en']]) {
+    for (const [nama, kode] of [['Indonesian', 'id'], ['English', 'en']]) {
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1, reducedMotion: 'reduce' })
       await ctx.addInitScript(() => { try { sessionStorage.setItem('nafahat-lewati-pembuka', '1') } catch {} })
       const p = await ctx.newPage(), tanya = p.locator('[data-tanya-bahasa]')

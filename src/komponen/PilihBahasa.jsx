@@ -31,22 +31,22 @@ export default function PilihBahasa(props) {
 }
 
 /**
- * Pertanyaan sekali saat mulai dari halaman depan. Ditulis dalam dua bahasa karena bahasanya belum dipilih.
+ * Pertanyaan sekali saat mulai dari halaman depan. Selalu dalam bahasa Inggris (bahasa bawaan).
  * `pilih(kode)` dipanggil bila memilih; `tutup()` bila dibatalkan.
  */
 export function TanyaBahasa(props) {
   let dialog
   onSettled(() => { dialog.showModal() })
   return (
-    <dialog ref={(el) => { dialog = el }} class="modal modal-bottom sm:modal-middle" aria-labelledby="tanya-bahasa" onClose={() => props.tutup()} data-tanya-bahasa>
+    <dialog lang="en" ref={(el) => { dialog = el }} class="modal modal-bottom sm:modal-middle" aria-labelledby="tanya-bahasa" onClose={() => props.tutup()} data-tanya-bahasa>
       <div class="modal-box space-y-4 text-center">
-        <h2 id="tanya-bahasa" class="text-xl text-primary"><span class="block" lang="en">{TANYA.judul.en}</span><span class="block" lang="id">{TANYA.judul.id}</span></h2>
+        <h2 id="tanya-bahasa" class="text-xl text-primary">{TANYA.judul}</h2>
         <div class="grid grid-cols-2 gap-3">
           <For each={[...PILIHAN_BAHASA].reverse()}>{(b) => (
-            <button type="button" lang={b.k} class="btn h-auto flex-col gap-2 py-4" onClick={() => props.pilih(b.k)}>{BENDERA[b.k]('h-10')}{b.t}</button>
+            <button type="button" class="btn h-auto flex-col gap-2 py-4" onClick={() => props.pilih(b.k)}>{BENDERA[b.k]('h-10')}{TANYA.pilihan[b.k]}</button>
           )}</For>
         </div>
-        <p class="text-sm opacity-70"><span class="block" lang="en">{TANYA.catatan.en}</span><span class="block" lang="id">{TANYA.catatan.id}</span></p>
+        <p class="text-sm opacity-70">{TANYA.catatan}</p>
       </div>
       <form method="dialog" class="modal-backdrop"><button aria-label={TANYA.tutup}>✕</button></form>
     </dialog>
