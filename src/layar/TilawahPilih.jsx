@@ -5,7 +5,7 @@ import { namaSurah } from '../lib/mufradat/jalur.js'
 import { idSurat, jalurPilihan, jumlahAyat, rapikan, rentang } from '../lib/tilawah/isi.js'
 import { dibuka, muatSurah, muatTilawah, pilihan, simpanPilihan } from '../lib/tilawah/toko.js'
 
-const SURAH = Array.from({ length: 114 }, (_, i) => i + 1)
+const SURAH = Array.from({ length: 114 }, (_, i) => 114 - i) // dari An-Nas (114) turun ke Al-Fatihah (1)
 
 /** Satu surat di daftar: tanda sudah dibuka dan ayatnya. */
 export function BarisSurat(props) {
