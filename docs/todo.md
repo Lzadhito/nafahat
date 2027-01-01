@@ -19,4 +19,4 @@
 
 ## Urutan halaman Arab
 
-- [ ] Catatan Radhiyya (2027-01-01): urutkan halaman (surat) Arab sesuai urutan turunnya surat (tartib nuzul). Belum dikerjakan.
+- [ ] Catatan Radhiyya (2027-01-01): "sort the order of the arabic pages surah descendants order". Belum dikerjakan. Maksudnya belum dikonfirmasi: urutan turunnya wahyu (tartib nuzul) atau nomor surat menurun (114 ke 1).
