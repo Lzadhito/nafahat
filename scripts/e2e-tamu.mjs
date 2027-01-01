@@ -123,6 +123,39 @@ try {
     await ctx.close()
   }
 
+  // Bahasa: Inggris bawaan; tombol pertama dari halaman depan bertanya sekali, lalu pilihannya disimpan.
+  {
+    const hasil = []
+    for (const [nama, kode] of [['Indonesia', 'id'], ['English', 'en']]) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.gambar ? 2 : 1, reducedMotion: 'reduce' })
+      await ctx.addInitScript(() => { try { sessionStorage.setItem('nafahat-lewati-pembuka', '1') } catch {} })
+      const p = await ctx.newPage(), tanya = p.locator('[data-tanya-bahasa]')
+      p.setDefaultTimeout(10000)
+      p.on('pageerror', (e) => { galat.push(e.message); console.log('  [pageerror]', e.message) })
+      await p.goto(ALAMAT)
+      const simpan = () => p.evaluate(() => localStorage.getItem('nafahat-bahasa'))
+      const awal = await p.evaluate(() => document.documentElement.lang) === 'en'
+      if (o.gambar) { mkdirSync(o.gambar, { recursive: true }); await p.screenshot({ path: `${o.gambar}/bahasa-halaman-depan.png` }) }
+      await p.getByRole('link', { name: 'Start with the Sirah' }).first().click()
+      await tanya.waitFor()
+      if (o.gambar) await p.screenshot({ path: `${o.gambar}/bahasa-tanya.png` })
+      await p.keyboard.press('Escape')
+      await tanya.waitFor({ state: 'detached' })
+      const batal = await simpan() === null && await p.locator('[data-beranda]').count() === 1
+      await p.getByRole('link', { name: 'Start with the Sirah' }).first().click()
+      await tanya.getByRole('button', { name: nama }).click()
+      await p.waitForURL(/#\/sirah$/)
+      await p.locator('.dock').waitFor()
+      hasil.push(awal && batal && await simpan() === kode && await p.evaluate(() => document.documentElement.lang) === kode)
+      await p.goto(`${ALAMAT}/#/tentang`)
+      await p.locator('[data-beranda] a[href="#/sirah"]').first().click()
+      await p.locator('.dock').waitFor()
+      hasil.push(await tanya.count() === 0)
+      await ctx.close()
+    }
+    catat(hasil.every(Boolean), 'halaman depan: bahasa ditanyakan sekali saat mulai, bisa dibatalkan, dan pilihannya disimpan')
+  }
+
   // Mendaftar: perkenalan Sirah tampil sekali, bertahan saat dimuat ulang, lalu membuka perjalanan pertama.
   {
     const d = await perangkat('daftar', { daftar: true }), { p, tombol } = d, kenalan = p.locator('[data-kenalan=sirah]')

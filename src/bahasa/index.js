@@ -13,6 +13,18 @@ export const lokal = bahasa === 'en' ? 'en-GB' : 'id-ID'
 export function gantiBahasa(k) {
   if (k === bahasa) return
   localStorage.setItem(KUNCI, k)
+  muatUlang()
+}
+
+/** Belum pernah memilih: yang tampil bahasa bawaan. */
+export const belumPilihBahasa = () => tersimpan() === null
+/** Jadikan pilihan bawaan orang ini, juga bila sama dengan yang sedang tampil (tanpa muat ulang). */
+export function pilihBahasa(k) {
+  if (k !== bahasa) return gantiBahasa(k)
+  try { localStorage.setItem(KUNCI, k) } catch { /* penyimpanan ditutup: ditanya lagi lain kali */ }
+}
+
+function muatUlang() {
   // Muat ulang dari dalam aplikasi, bukan membuka aplikasi: layar pembuka dilewati (index.html).
   try { sessionStorage.setItem('nafahat-lewati-pembuka', '1') } catch { /* penyimpanan ditutup: layar pembuka tampil */ }
   location.reload()

@@ -1,9 +1,10 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import ISI from '../../data/beranda.json'
 import { saya } from '../api.js'
-import { bahasa, gantiBahasa, PILIHAN_BAHASA, t } from '../bahasa/index.js'
+import { bahasa, belumPilihBahasa, pilihBahasa, t } from '../bahasa/index.js'
 import { Arab, TombolDengar } from '../komponen/AyatKata.jsx'
 import AyatPerKata from '../komponen/AyatPerKata.jsx'
+import PilihBahasa, { TanyaBahasa } from '../komponen/PilihBahasa.jsx'
 import { ALAMAT_ISTIQAMAH } from '../lib/istiqamah.js'
 import { munculSaatTerlihat } from '../lib/gerak.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
@@ -61,7 +62,20 @@ export default function Beranda() {
   onSettled(() => { document.documentElement.classList.add('beranda-latar'); return () => document.documentElement.classList.remove('beranda-latar') })
   let isi
   onSettled(() => munculSaatTerlihat(isi.querySelectorAll('.beranda-bagian .space-y-3, .beranda-bagian li, .beranda-bagian .beranda-ayat, .beranda-bagian [data-contoh-soal], .beranda-bagian dl > div, .beranda-tutup .tutup-amplop > *')))
-  const lain = PILIHAN_BAHASA.find((b) => b.k !== bahasa)
+  // Saat pertama kali mulai dari halaman depan, tanyakan bahasanya dulu, lalu lanjut ke tujuan yang ditekan.
+  const [tujuan, setTujuan] = createSignal(null)
+  const mulai = (e) => {
+    const a = e.target.closest('a[href^="#/"]:not([data-tanpa-tanya])')
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || !belumPilihBahasa()) return
+    e.preventDefault()
+    setTujuan(a.getAttribute('href'))
+  }
+  const dipilih = (k) => {
+    const ke = tujuan()
+    setTujuan(null)
+    location.hash = ke
+    pilihBahasa(k)
+  }
   const SUMBER = [
     { n: BUKU.judul, t: t('urutan dan kisah sirah, dengan nomor halamannya') },
     { n: t('Al-Bukhari dan Muslim'), t: t('hadis di sirah, dengan nomornya') },
@@ -69,11 +83,12 @@ export default function Beranda() {
     { n: bahasa === 'id' ? t('Kementerian Agama RI') : 'Saheeh International', t: t('terjemahan ayat di pelajaran bahasa Arab') },
   ]
   return (
-    <div class="overflow-x-clip" data-beranda ref={(el) => { isi = el }}>
+    <div class="overflow-x-clip" data-beranda ref={(el) => { isi = el }} onClick={mulai}>
+      <Show when={tujuan()}><TanyaBahasa pilih={dipilih} tutup={() => setTujuan(null)} /></Show>
       <div class="di-biru pb-7">
         <header class="beranda-lebar flex items-center gap-2 pt-[max(.75rem,env(safe-area-inset-top))]">
           <img src="/nafahat-arab.svg" alt="Nafahat" class="mr-auto h-[42px]" />
-          <button type="button" class="btn btn-sm min-h-11 rounded-full" lang={lain.k} onClick={() => gantiBahasa(lain.k)}>{lain.t}</button>
+          <PilihBahasa kecil />
           <Show when={!saya()}><a class="btn btn-sm min-h-11 rounded-full" href="#/masuk">{t('Masuk')}</a></Show>
         </header>
         <main class="beranda-lebar grid items-end gap-x-12 gap-y-10 pt-10 lg:grid-cols-[1fr_1.05fr] lg:pt-16">
@@ -126,7 +141,7 @@ export default function Beranda() {
       <footer class="beranda-kaki">
         <div class="beranda-lebar flex flex-wrap items-center gap-x-8 gap-y-3 py-7 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
           <p class="mr-auto"><b>Nafahat</b> © {new Date().getFullYear()} <b>Lzadhito™</b></p>
-          <a class="link py-2" href="#/kata/sumber">{t('Sumber dan atribusi')}</a>
+          <a class="link py-2" href="#/kata/sumber" data-tanpa-tanya>{t('Sumber dan atribusi')}</a>
           <a class="link py-2" href={ALAMAT_ISTIQAMAH} target="_blank" rel="noopener">{t('Istiqamah, pencatat kebiasaan')}</a>
         </div>
       </footer>
