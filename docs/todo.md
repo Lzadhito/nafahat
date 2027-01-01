@@ -12,3 +12,7 @@
 ## Progres dan tujuan
 
 - [ ] Catatan Radhiyya (2027-01-01): salah satu yang membuat kita mau terus belajar adalah mengetahui progres dan tujuan (goal) belajar. Perlu dipikirkan cara menonjolkan progres dan tujuan itu di aplikasi (belum dirancang).
+
+## Arab untuk salat
+
+- [ ] Catatan Radhiyya (2027-01-01): belajar Arab sampai bisa memahami surat yang dibaca saat salat terasa sangat rewarding. Perlu dipikirkan cara menonjolkan hubungan antara pelajaran Arab dan surat-surat salat di aplikasi (belum dirancang).
