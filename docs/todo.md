@@ -16,3 +16,7 @@
 ## Arab untuk salat
 
 - [ ] Catatan Radhiyya (2027-01-01): belajar Arab sampai bisa memahami surat yang dibaca saat salat terasa sangat rewarding. Perlu dipikirkan cara menonjolkan hubungan antara pelajaran Arab dan surat-surat salat di aplikasi (belum dirancang).
+
+## Urutan halaman Arab
+
+- [ ] Catatan Radhiyya (2027-01-01): urutkan halaman (surat) Arab sesuai urutan turunnya surat (tartib nuzul). Belum dikerjakan.
