@@ -8,3 +8,7 @@
 ## Istiqamah dan lingkungan
 
 - [ ] Catatan Radhiyya (2027-01-01): seringkali yang membuat istiqamah adalah lingkungan, maka aplikasi ini perlu menyediakan ekosistem lingkungan untuk penggunanya (belum dirancang).
+
+## Progres dan tujuan
+
+- [ ] Catatan Radhiyya (2027-01-01): salah satu yang membuat kita mau terus belajar adalah mengetahui progres dan tujuan (goal) belajar. Perlu dipikirkan cara menonjolkan progres dan tujuan itu di aplikasi (belum dirancang).
