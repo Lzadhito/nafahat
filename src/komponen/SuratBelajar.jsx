@@ -1,47 +1,62 @@
 import { createSignal, onSettled, Show } from 'solid-js'
 import { t } from '../bahasa/index.js'
+import { doaAcak } from '../lib/doa.js'
 
-/** Thaha: 114, bagian akhirnya. Doa umum meminta ilmu; jangan diberi label "doa sebelum belajar". */
-export const DOA = 'وَقُل رَّبِّ زِدۡنِي عِلۡمٗا'
 const PUDAR = 300 // sama dengan .surat-belajar.usai di styles.css
+const JAGA = 600 // ketukan ganda pada "buka suratnya" tidak boleh langsung melewati doanya
 
 /**
- * Persiapan sebelum belajar: surat bersegel, lalu suratnya terbuka dan kertasnya membesar menjadi doa, lalu pelajarannya.
+ * Persiapan sebelum belajar: surat bersegel, lalu suratnya terbuka sambil menampilkan satu doa, lalu pelajarannya.
+ * Pelajarannya terbuka sendiri; ketukan di mana saja mempercepatnya.
  * props: judul, ket, segel (Arab); mulai() dipanggil saat pelajaran boleh tampil, kembali() saat batal.
  */
 export default function SuratBelajar(props) {
   const [tahap, setTahap] = createSignal('surat') // surat → doa → usai → habis
-  let tombolSurat, tombolDoa, jeda
+  const [doa, setDoa] = createSignal(null)
+  const [siap, setSiap] = createSignal(false)
+  let tombolSurat, tombolLanjut, jaga, jeda
   onSettled(() => {
     tombolSurat?.focus({ preventScroll: true })
-    return () => clearTimeout(jeda)
+    return () => { clearTimeout(jaga); clearTimeout(jeda) }
   })
-  const buka = () => { setTahap('doa'); requestAnimationFrame(() => tombolDoa?.focus({ preventScroll: true })) }
-  const mulai = () => { setTahap('usai'); props.mulai(); jeda = setTimeout(() => setTahap('habis'), PUDAR) }
+  const mulai = () => {
+    clearTimeout(jeda)
+    setTahap('usai'); props.mulai(); jeda = setTimeout(() => setTahap('habis'), PUDAR)
+  }
+  const buka = () => {
+    const d = doaAcak()
+    setDoa(d); setTahap('doa')
+    jaga = setTimeout(() => { setSiap(true); requestAnimationFrame(() => tombolLanjut?.focus({ preventScroll: true })) }, JAGA)
+    jeda = setTimeout(mulai, d.lama)
+  }
+  const ketuk = () => { if (tahap() === 'doa' && siap()) mulai() }
   return (
     <Show when={tahap() !== 'habis'}>
-      <div class={`surat-belajar ${tahap() === 'surat' ? '' : 'terbuka'} ${tahap() === 'usai' ? 'usai' : ''}`} data-surat-belajar={tahap()}>
-        <div class="muka" inert={tahap() !== 'surat'}>
+      <div class={`surat-belajar ${tahap() === 'surat' ? '' : 'terbuka'} ${tahap() === 'usai' ? 'usai' : ''}`} data-surat-belajar={tahap()} onClick={ketuk}>
+        <div class="muka">
           <p class="font-extrabold">{t('Untukmu, hari ini')}</p>
           <h2 class="text-3xl">{props.judul}</h2>
           <div class="amplop-surat" aria-hidden="true">
             <div class="isi" /><div class="depan" /><div class="tutup" />
             <span class={`sirah-segel ${props.segel.length > 7 ? 'panjang' : ''}`} lang="ar">{props.segel}</span>
           </div>
-          <p>{props.ket}</p>
-          <button ref={(el) => { tombolSurat = el }} type="button" class="btn btn-primary mt-6 w-full" onClick={buka}>{t('Bismillah, buka suratnya')}</button>
-          <button type="button" class="btn btn-ghost" onClick={() => props.kembali()}>{t('Ke menu')}</button>
-        </div>
-        <Show when={tahap() !== 'surat'}>
-          <div class="doa kertas">
-            <div class="isi-doa">
-              <p class="arab-quran text-4xl leading-loose text-primary" lang="ar">… {DOA}</p>
-              <p class="text-lg">{t('“… dan katakanlah, ‘Ya Tuhanku, tambahkanlah ilmu kepadaku.’”')}</p>
-              <p class="text-sm">{t('QS. Thaha: 114')} · {t('Terjemahan: Kemenag RI')}</p>
-              <button ref={(el) => { tombolDoa = el }} type="button" class="btn btn-primary mt-8 w-full" disabled={tahap() === 'usai'} onClick={mulai}>{t('Mulai belajar')}</button>
+          {/* Keterangan dan doa menempati kotak yang sama, jadi amplopnya tidak bergeser saat dibuka. */}
+          <div class="bawah-surat">
+            <div class="sebelum" inert={tahap() !== 'surat'}>
+              <p>{props.ket}</p>
+              <button ref={(el) => { tombolSurat = el }} type="button" class="btn btn-primary mt-6 w-full" onClick={buka}>{t('Bismillah, buka suratnya')}</button>
+              <button type="button" class="btn btn-ghost" onClick={() => props.kembali()}>{t('Ke menu')}</button>
             </div>
+            <Show when={doa()}>{(d) => (
+              <div class="doa kertas" data-doa>
+                <p class="arab-quran text-3xl leading-loose text-primary" lang="ar">{d().arab}</p>
+                <p class="text-lg">{d().arti()}</p>
+                <p class="text-sm">{d().sumber()}</p>
+                <button ref={(el) => { tombolLanjut = el }} type="button" class="btn btn-ghost" disabled={!siap() || tahap() === 'usai'}>{t('Lanjut ke pelajaran')}</button>
+              </div>
+            )}</Show>
           </div>
-        </Show>
+        </div>
       </div>
     </Show>
   )

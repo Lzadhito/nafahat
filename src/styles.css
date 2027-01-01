@@ -335,16 +335,22 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .sirah-k { background: var(--color-secondary); color: var(--color-secondary-content); }
 .sirah-d { background: var(--color-warning); }
 /*
- * Sebelum belajar (SuratBelajar.jsx): surat bersegel, lalu segelnya lepas, tutupnya terbuka, dan kertasnya naik lalu
- * membesar memenuhi layar dengan doa. Tanpa gerakan: doanya langsung tampil.
+ * Sebelum belajar (SuratBelajar.jsx): surat bersegel, lalu segelnya lepas, tutupnya terbuka, dan kertasnya naik sambil
+ * satu doa muncul di bawah amplop. Tanpa gerakan: doanya langsung tampil.
  * Supaya ringan di HP, yang dianimasikan hanya transform dan opacity: tanpa filter, clip-path, atau z-index di dalam keyframe gerak.
  */
 .surat-belajar { position: fixed; inset: 0; z-index: 900; max-width: 36rem; margin-inline: auto; overflow: hidden; background: var(--color-secondary) var(--serat); color: var(--color-secondary-content); text-align: center; }
 .surat-belajar.usai { opacity: 0; pointer-events: none; transition: opacity .3s; }
-.surat-belajar :is(.muka, .doa) { position: absolute; inset: 0; overflow-y: auto; display: grid; padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom)); }
-.surat-belajar .muka { align-content: center; justify-items: center; gap: .5rem; }
-.surat-belajar .doa { color: var(--color-base-content); animation: surat-kertas .5s .9s cubic-bezier(.4, 0, .2, 1) both; will-change: transform, opacity; }
-.surat-belajar .isi-doa { margin: auto; width: 100%; display: grid; gap: 1rem; animation: surat-muncul .4s 1.4s both; }
+.surat-belajar .muka { position: absolute; inset: 0; overflow-y: auto; display: grid; align-content: safe center; justify-items: center; gap: .5rem; padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom)); }
+.surat-belajar.terbuka { cursor: pointer; }
+.bawah-surat { display: grid; width: 100%; }
+.bawah-surat > * { grid-area: 1 / 1; display: grid; align-content: start; justify-items: center; gap: .5rem; }
+.surat-belajar .sebelum > .btn-primary { justify-self: stretch; }
+.terbuka .sebelum { visibility: hidden; }
+/* Doanya di secarik kertas, bukan tulisan cokelat di atas biru. Judulnya memudar karena tertutup surat yang naik. */
+.surat-belajar .doa { padding: 1rem; border-radius: .75rem; box-shadow: var(--bayang-kertas); color: var(--color-base-content); animation: surat-muncul .5s .6s both; }
+.surat-belajar .muka > :is(p, h2) { transition: opacity .3s; }
+.surat-belajar.terbuka .muka > :is(p, h2) { opacity: 0; }
 .amplop-surat { position: relative; width: min(300px, 80vw); height: 200px; margin-block: 1.5rem; perspective: 900px; border-radius: 12px; box-shadow: 0 5px 14px rgb(86 56 40 / .3); }
 .amplop-surat > div { position: absolute; border-radius: 12px; }
 .amplop-surat > .isi { inset: 12px 16px; background: var(--color-base-100) var(--serat); }
@@ -363,7 +369,6 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 @keyframes surat-tutup { to { transform: rotateX(180deg); } }
 @keyframes surat-tutup-belakang { to { z-index: -1; } }
 @keyframes surat-naik { to { transform: translateY(-90px); } }
-@keyframes surat-kertas { from { transform: translateY(-12%) scale(.64, .2); opacity: 0; } 25% { opacity: 1; } }
 @keyframes surat-muncul { from { opacity: 0; transform: translateY(8px); } }
 /* Halaman mushaf sebelum tafsir (BacaQuran.jsx): teks mengalir mengikuti lebar layar, isinya sama dengan halaman mushaf Madinah. */
 .halaman-quran { padding: .75rem 1rem; background: var(--color-base-200); border: 1.5px solid var(--tepi); border-radius: .75rem; outline: 1px solid var(--tepi); outline-offset: -6px; box-shadow: var(--bayang-kertas); }
