@@ -4,3 +4,7 @@
 
 - [ ] Doa muncul setelah klik "Belajar" di sirah dan tafsir membuat belajar terasa tidak nyambung. Ekspektasinya langsung materi pelajaran, jadi doa (atau surat untukmu) sebaiknya tidak menghalangi masuk ke materi, atau dipindah/dibuat opsional.
 - [ ] Di sirah, kuis yang menampilkan tebakan dari materi sebelumnya terasa tidak nyambung. Ekspektasinya kuis tentang ingatan materi sebelumnya yang berkaitan dengan materi yang akan dipelajari, jadi pertanyaan kuis sebaiknya dipilih dari kisah yang terhubung dengan kisah hari ini.
+
+## Istiqamah dan lingkungan
+
+- [ ] Catatan Radhiyya (2027-01-01): seringkali yang membuat istiqamah adalah lingkungan, maka aplikasi ini perlu menyediakan ekosistem lingkungan untuk penggunanya (belum dirancang).
