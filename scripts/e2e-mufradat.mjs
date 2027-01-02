@@ -283,40 +283,48 @@ try {
     const kenal = cari('button', 'Kata yang kukenal'), isi = document.querySelector('.mufradat')
     return {
       bergulir: getComputedStyle(m).overflowY === 'auto' && m.clientHeight <= innerHeight * 0.46,
-      bawah: isi.lastElementChild.textContent === 'Belajar' && isi.lastElementChild.previousElementSibling === kenal && kotak(kenal).top > kotak(m).bottom,
+      bawah: isi.lastElementChild.matches('[data-pilih-belajar]') && isi.lastElementChild.previousElementSibling === kenal && kotak(kenal).top > kotak(m).bottom,
       lebar: document.documentElement.scrollWidth <= innerWidth,
     }
   })
-  catat(Object.values(letak).every(Boolean), 'kotak ayat bergulir sendiri; Kata yang kukenal lalu Belajar paling bawah', JSON.stringify(letak))
+  catat(Object.values(letak).every(Boolean), 'kotak ayat bergulir sendiri; Kata yang kukenal lalu tombol belajar paling bawah', JSON.stringify(letak))
   await p.getByRole('button', { name: 'Pengaturan belajar' }).click()
   const sakelar = p.getByRole('checkbox', { name: /Bunyi saat belajar/ })
   const bawaan = await sakelar.isChecked()
   await sakelar.click()
   await foto('19-pengaturan-bunyi')
   await p.getByRole('button', { name: 'Tutup' }).click()
-  await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+  await p.locator('[data-mulai=baru]').click()
   await jalaniPelajaran()
   catat(bawaan && await p.evaluate(() => window.nada.length) === 0, 'bunyi menyala secara bawaan; setelah dimatikan pelajaran 2 tanpa nada')
-  catat(await p.locator('ul > li .arab-quran').count() === 8, 'tombol Belajar: 4 kata baru disisipi 4 kata lama')
+  catat(await p.locator('ul > li .arab-quran').count() === 4 && await p.locator('[data-murajaah-berikut]').innerText() === 'Murajaah berikutnya besok, 10 kata.', 'Belajar kata baru: 4 kata baru saja; hasilnya menyebut murajaah berikutnya', await p.locator('[data-murajaah-berikut]').innerText())
   await p.getByRole('button', { name: 'Lanjut' }).click()
   await p.locator('.mushaf .mkata-selesai').first().waitFor()
   catat(await paham() === '8 dari 30', 'dua pelajaran menyala di mushaf')
   await foto('1b-jalur-menyala')
-  // Kata lama jatuh tempo: masih lewat tombol yang sama. 8 kata → disisipkan (maks. 6); 12 kata → kata lama saja.
-  const majukan = () => wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_kata SET jatuh_tempo = '2020-01-01' WHERE orang_id = 'dito'")
-  const belajar = async () => {
-    await p.reload()
-    await p.getByRole('button', { name: 'Belajar', exact: true }).click()
-    await jalaniPelajaran()
-    const n = await p.locator('ul > li .arab-quran').count()
-    await foto('10-selesai-campuran')
-    await p.getByRole('button', { name: 'Lanjut' }).click()
-    await p.locator('.mushaf .mkata').first().waitFor()
-    return n
-  }
-  majukan()
-  catat(await belajar() === 10 && await paham() === '12 dari 30', '8 kata jatuh tempo: 4 kata baru + 6 kata lama')
-  catat(await p.getByRole('button', { name: /murajaah/i }).count() === 0, 'tidak ada tombol murajaah terpisah')
+  // Murajaah terpisah: disarankan saat ada yang jatuh tempo, tanpa menghalangi kata baru.
+  const majukan = (n = 999) => wr('d1', 'execute', 'nafahat-utama', '--local', '--command', `UPDATE mufradat_kata SET jatuh_tempo = '2099-01-01' WHERE orang_id = 'dito'; UPDATE mufradat_kata SET jatuh_tempo = '2020-01-01' WHERE rowid IN (SELECT rowid FROM mufradat_kata WHERE orang_id = 'dito' ORDER BY lokasi LIMIT ${n})`)
+  const pilihan = p.locator('[data-pilih-belajar]')
+  const utama = () => p.locator('[data-mulai].btn-primary').evaluateAll((e) => e.map((x) => x.dataset.mulai).join())
+  const jumlahHasil = () => p.locator('ul > li .arab-quran').count()
+  const muatUlang = async () => { await p.reload(); await p.locator('.mushaf .mkata').first().waitFor() }
+  await foto('10-semua-segar')
+  catat(await utama() === 'baru' && await pilihan.getByText('Semua katamu masih segar').isVisible() && await jumlahDi('.mkata-redup') === 0 && await p.locator('[data-ajakan-murajaah]').count() === 0, 'tidak ada yang jatuh tempo: kata baru disarankan')
+  majukan(7)
+  await muatUlang()
+  await foto('10-mulai-pudar')
+  catat(await utama() === 'murajaah' && await pilihan.getByText('7 kata mulai pudar').isVisible() && await jumlahDi('.mkata-redup') > 0 && await p.locator('[data-ajakan-murajaah]').innerText() === 'Murajaah 7 kata', '7 kata jatuh tempo: murajaah disarankan, katanya memudar di mushaf')
+  await p.locator('[data-mulai=baru]').click()
+  const jenisBaru = await jalaniPelajaran()
+  catat(jenisBaru.has('Kata baru') && await jumlahHasil() === 4 && await p.locator('[data-tawar-murajaah]').getByText('7 kata mulai pudar').isVisible(), 'kata baru tetap bisa dipilih, tanpa kata lama; sesudahnya murajaah ditawarkan')
+  await p.locator('[data-tawar-murajaah]').scrollIntoViewIfNeeded()
+  await foto('10-tawaran-sesudah')
+  await p.getByRole('button', { name: 'Murajaah sekarang' }).click()
+  const jenisLama = await jalaniPelajaran()
+  catat(!jenisLama.has('Kata baru') && await jumlahHasil() === 7 && await p.getByText('Murajaah selesai').isVisible() && await p.locator('[data-tawar-murajaah]').count() === 0, 'murajaah: 7 kata yang jatuh tempo saja')
+  await p.getByRole('button', { name: 'Lanjut' }).click()
+  await p.locator('.mushaf .mkata').first().waitFor()
+  catat(await utama() === 'baru' && await paham() === '12 dari 30', 'sesudah murajaah kata baru disarankan lagi')
   // Beda kata yang mirip: rabb (1:2:3) dipasangkan dengan ilāh, dengan kutipan tafsir.
   const menyala = p.locator('.mushaf button.mkata-selesai')
   await menyala.nth((await menyala.allInnerTexts()).findIndex((t) => kerangka(t) === 'رب')).click()
@@ -327,8 +335,29 @@ try {
   await foto('15-kata-mirip')
   await dialog.getByRole('button', { name: 'Tutup kartu kata' }).click()
   await dialog.waitFor({ state: 'detached' })
+  // Menumpuk: pengingat sekali sehari sebelum kata baru, dan murajaah bisa disambung.
   majukan()
-  catat(await belajar() === 12 && await paham() === '12 dari 30', '12 kata jatuh tempo: sesi berisi kata lama saja')
+  await muatUlang()
+  await p.locator('[data-mulai=baru]').click()
+  const ingat = p.locator('[data-saran-murajaah]')
+  await ingat.waitFor()
+  await foto('10-pengingat')
+  await ingat.getByRole('button', { name: 'Tetap belajar kata baru' }).click()
+  await p.locator('[data-surat-belajar=surat]').getByRole('heading', { name: 'Al-Fatihah' }).waitFor()
+  await p.getByRole('button', { name: 'Ke menu' }).click()
+  await p.locator('[data-mulai=baru]').click()
+  await p.locator('[data-surat-belajar=surat]').waitFor()
+  catat(await ingat.count() === 0, 'kata lama menumpuk: pengingat tampil sekali, kata baru tidak dihalangi')
+  await p.getByRole('button', { name: 'Ke menu' }).click()
+  await p.locator('[data-mulai=murajaah]').click()
+  await jalaniPelajaran()
+  const sesiSatu = await jumlahHasil()
+  await p.getByRole('button', { name: 'Murajaah lagi' }).click()
+  await p.locator('progress.progress-success').waitFor()
+  await jalaniPelajaran({ surat: false })
+  catat(sesiSatu === 12 && await jumlahHasil() === 4 && await p.locator('[data-tawar-murajaah]').count() === 0, 'murajaah 12 kata, lalu disambung sampai habis', `${sesiSatu} + ${await jumlahHasil()}`)
+  await p.getByRole('button', { name: 'Lanjut' }).click()
+  await p.locator('.mushaf .mkata').first().waitFor()
 
   // Kata yang kukenal: daftar menurut tingkat.
   await p.getByRole('button', { name: /Kata yang kukenal/ }).click()
@@ -354,7 +383,7 @@ try {
   // Surah selain Al-Fatihah juga per kata inti; اللَّه dan ال yang sudah dikenal tidak dikenalkan lagi.
   await p.locator('.mushaf .mkata-berikut').first().waitFor()
   const awal112 = await paham()
-  await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+  await p.locator('[data-mulai=baru]').click()
   const jenis112 = await jalaniPelajaran()
   const baru112 = (await p.locator('ul > li').allInnerTexts()).slice(0, 4).join(' ')
   catat(jenis112.has('Kata baru') && /berkata/.test(baru112) && !/Allah|arti uji/.test(baru112), 'Al-Ikhlas: pelajaran per kata inti, tanpa mengulang yang sudah dikenal', awal112)
@@ -514,7 +543,7 @@ try {
   await bagianSalat(1).waitFor()
   catat(p3.url().endsWith('/kata/shalat'), 'halaman surah salat yang lama mengarah ke Salatku')
   await ctx3.close()
-  // Pahami Surah: mufradat An-Nazi'at tuntas → tombol Belajar membuka bacaan dan soal makna; soal yang salah muncul lagi.
+  // Pahami Surah: mufradat An-Nazi'at tuntas → tombol kata baru membuka bacaan dan soal makna; soal yang salah muncul lagi.
   const SOAL_PAHAMI = PAHAMI.surah.flatMap((s) => s.langkah.map((l) => l.soal))
   const jawabPahami = async (benar) => {
     const s = SOAL_PAHAMI.find((x) => x.id === soalId)
@@ -527,7 +556,7 @@ try {
   await p.reload()
   await p.getByRole('heading', { name: /An-Nazi/ }).waitFor()
   for (let i = 0; i < 6; i++) { // ayat uji hanya sebagian, jadi pelajarannya sedikit
-    await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+    await p.locator('[data-mulai=baru]').click()
     await jalaniPelajaran()
     if (await p.getByRole('button', { name: "Pahami pesan An-Nazi'at" }).isVisible()) break
     await p.getByRole('button', { name: 'Lanjut' }).click()
@@ -536,7 +565,7 @@ try {
   await p.locator('[data-kutipan-pahami]').waitFor()
   catat(true, 'sesudah pelajaran terakhir: hasil menawarkan Pahami Surah')
   await p.getByRole('button', { name: 'Tutup' }).click()
-  await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+  await p.locator('[data-mulai=baru]').click()
   await p.locator('[data-surat-belajar=surat]').getByRole('heading', { name: "Pahami pesan An-Nazi'at" }).waitFor()
   await lewatiSurat(p)
   let pas = true, bacaan = 0
@@ -556,11 +585,11 @@ try {
   await foto('22-pahami-pesan')
   catat(bacaan === 3 && pas && await p.getByText('1 soal belum tepat').isVisible(), 'Pahami Surah: 3 bacaan, 3 soal, soal yang salah diulang lalu dijadwalkan')
   await p.getByRole('button', { name: 'Lanjut' }).click()
-  await p.getByRole('button', { name: 'Belajar', exact: true }).waitFor()
+  await p.locator('[data-mulai=baru]').waitFor()
   await tidur(500)
   wr('d1', 'execute', 'nafahat-utama', '--local', '--command', "UPDATE mufradat_pahami SET jatuh_tempo = '2020-01-01'")
   await p.reload()
-  await p.getByRole('button', { name: 'Belajar', exact: true }).click()
+  await p.locator('[data-mulai=murajaah]').click()
   const jenisUlang = await jalaniPelajaran()
   catat(SOAL_PAHAMI.filter((x) => x.id.startsWith('79-')).every((x) => jenisUlang.has(x.tanya)), 'semua soal makna, benar atau salah, muncul lagi otomatis saat jatuh tempo')
   catat(galatHalaman.length === 0, 'tanpa galat halaman')

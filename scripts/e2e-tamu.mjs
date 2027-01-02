@@ -190,7 +190,7 @@ try {
     await p.locator('.mushaf').waitFor()
     await foto('2-belajar-tanpa-akun')
     const bonus = p.waitForResponse((r) => r.url().includes('/bonus') && r.request().method() === 'POST')
-    await tombol('Belajar', { exact: true }).click()
+    await p.locator('[data-mulai=baru]').click()
     await bonus
     await lewatiSurat(p)
     await p.locator('progress.progress-success').waitFor()

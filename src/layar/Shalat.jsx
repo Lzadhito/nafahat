@@ -111,7 +111,7 @@ export function PilihSurahSalat() {
   return (
     <Show when={siap()} fallback={<Tunggu galat={galat()} ulang={ulang} />}>
       <div class="space-y-3">
-        <p>{t('Centang surah yang biasa kamu baca saat salat. Tombol Belajar mendahulukan surah-surah ini, mulai dari yang kamu centang lebih dulu.')}</p>
+        <p>{t('Centang surah yang biasa kamu baca saat salat. Tombol Belajar kata baru mendahulukan surah-surah ini, mulai dari yang kamu centang lebih dulu.')}</p>
         <ul class="space-y-1">
           <li class="flex items-center gap-3 rounded-box bg-base-200 px-3 py-3"><span class="w-5 text-center text-success" aria-hidden="true">✓</span><span><b>{namaSurah(1)}</b> <span class="text-sm opacity-70">{t('selalu ada')}</span></span></li>
           <For each={Array.from({ length: 113 }, (_, i) => 114 - i)}>{(s) => (

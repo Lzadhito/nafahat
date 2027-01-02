@@ -22,8 +22,8 @@ describe('Router: sedikit layar untuk HP', () => {
   })
   it('kerja fokus dibuka sebagai lembar layar penuh dengan induk yang benar', () => {
     expect(rute.lembar('/kata/belajar/s1a1-7~1').induk).toBe('/kata')
-    expect(rute.lembar('/kata/belajar/lanjut')).toEqual({ judul: 'Belajar', induk: '/kata' })
-    expect(rute.arahkan('/kata/belajar/murajaah')).toBe('/kata/belajar/lanjut')
+    expect(rute.lembar('/kata/belajar/lanjut')).toEqual({ judul: 'Kata baru', induk: '/kata' })
+    expect(rute.lembar('/kata/belajar/murajaah')).toEqual({ judul: 'Murajaah', induk: '/kata' })
     expect(rute.lembar('/kata/kenal')).toEqual({ judul: 'Kata yang kukenal', induk: '/kata' })
     expect(rute.lembar('/kata/pilih').induk).toBe('/kata')
     expect(rute.lembar('/kata/shalat')).toEqual({ judul: 'Salatku', induk: '/kata' })
