@@ -93,6 +93,26 @@ try {
   await dito.locator('[data-surat]').waitFor({ state: 'detached' })
   catat(await dito.locator('[data-tanda-surat]').count() === 0, 'surat yang sudah dibuka hilang bersama tandanya')
 
+  // Tulisan sendiri: pilihan kecil di bawah kalimat siap pakai.
+  await yusuf.goto(`${ALAMAT}/#/teman`)
+  await yusuf.locator('[data-sepekan]').waitFor()
+  await tombol(yusuf, 'Tulis surat untuk Dito', 'Write a letter to Dito').first().click()
+  await yusuf.getByRole('radiogroup').waitFor()
+  await yusuf.locator('[data-ganti-tulisan]').click()
+  catat(await tombol(yusuf, 'Segel dan kirim', 'Seal and send').isDisabled(), 'tulisan kosong belum bisa dikirim')
+  await yusuf.getByRole('textbox').fill('Semangat, Dito. Satu pelajaran pendek malam ini sudah cukup.')
+  await lebar(yusuf, 'Tulis sendiri')
+  await foto(yusuf, '4b-tulis-sendiri')
+  await tombol(yusuf, 'Segel dan kirim', 'Seal and send').click()
+  await yusuf.locator('[data-terkirim]').waitFor()
+  await dito.goto(`${ALAMAT}/#/teman`)
+  await dito.reload()
+  await dito.locator('[data-surat] button').click()
+  await tombol(dito, 'Buka suratnya', 'Open the letter').click()
+  catat((await dito.locator('[data-isi-surat]').innerText()).startsWith('Semangat, Dito.'), 'tulisan sendiri sampai apa adanya')
+  await foto(dito, '7b-tulisan-sendiri-dibuka')
+  await dito.locator('[data-baca-surat]').getByRole('button', { name: id ? 'Tutup' : 'Close', exact: true }).click()
+
   const nyalakan = async (p) => {
     await p.goto(`${ALAMAT}/#/teman/jelajah`)
     await p.locator('[data-nyalakan]').waitFor()

@@ -5,7 +5,10 @@ export const ISI_LINGKAR = 7
 export const MAKS_IKUTI = 100
 export const MAKS_LAPOR = 3
 
-/** Surat hanya boleh berisi salah satu kalimat ini; yang disimpan kuncinya. */
+/** Panjang paling banyak surat dengan tulisan sendiri. */
+export const PANJANG_SURAT = 200
+
+/** Kalimat siap pakai; yang disimpan kuncinya. */
 export const BARIS_SURAT = {
   mudah: () => t('Semoga Allah mudahkan ilmu untukmu.'),
   ingat: () => t('Aku teringat kamu hari ini. Lanjut, yuk?'),

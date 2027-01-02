@@ -46,7 +46,7 @@ describe('Lingkaran', () => {
     expect(r.lingkar.kode).not.toBe(kode)
     expect((await kirim('hamza', '/gabung', 'POST', { kode })).status).toBe(404)
   })
-  it('surat: hanya kalimat siap pakai, hanya ke teman, satu per teman, hilang setelah dibuka', async () => {
+  it('surat: kalimat siap pakai atau tulisan sendiri, hanya ke teman, satu per teman, hilang setelah dibuka', async () => {
     expect((await kirim('aisyah', '/surat', 'POST', { untuk: 'bilal', baris: 'teks bebas' })).status).toBe(400)
     expect((await kirim('aisyah', '/surat', 'POST', { untuk: 'salman', baris: 'mudah' })).status).toBe(400)
     await kirim('aisyah', '/surat', 'POST', { untuk: 'bilal', baris: 'mudah' })
@@ -54,8 +54,14 @@ describe('Lingkaran', () => {
     const { surat } = await ambil('bilal')
     expect(surat).toMatchObject([{ dari: 'aisyah', nama: 'Aisyah', baris: 'ingat' }])
     await kirim('citra', `/surat/${surat[0].id}/buka`, 'POST') // bukan miliknya
+    for (const isi of [{ teks: '   ' }, { teks: 'a'.repeat(201) }, { teks: 7 }, { teks: 'halo', baris: 'mudah' }]) expect((await kirim('aisyah', '/surat', 'POST', { untuk: 'bilal', ...isi })).status).toBe(400)
+    expect((await kirim('aisyah', '/surat', 'POST', { untuk: 'salman', teks: 'halo' })).status).toBe(400)
+    await kirim('aisyah', '/surat', 'POST', { untuk: 'bilal', teks: '  Semangat ya 🤲  ' })
+    expect((await ambil('bilal')).surat).toMatchObject([{ baris: '', teks: 'Semangat ya 🤲' }])
+    await kirim('aisyah', '/surat', 'POST', { untuk: 'bilal', baris: 'ingat' }) // kalimat siap pakai menggantikan tulisan
+    expect((await ambil('bilal')).surat).toMatchObject([{ baris: 'ingat', teks: null }])
     expect(await ambil('bilal', '/tanda')).toEqual({ surat: 1 })
-    await kirim('bilal', `/surat/${surat[0].id}/buka`, 'POST')
+    await kirim('bilal', `/surat/${(await ambil('bilal')).surat[0].id}/buka`, 'POST')
     expect(await ambil('bilal', '/tanda')).toEqual({ surat: 0 })
   })
   it('pembuat keluar: diganti anggota terlama, dan suratnya ikut hilang', async () => {
