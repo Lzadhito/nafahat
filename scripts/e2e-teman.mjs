@@ -62,7 +62,7 @@ try {
   catat(await pemberitahuan(yusuf).count() === 0, 'sudah dijawab: tidak muncul lagi')
   for (const n of ['ahmad', 'bilal', 'umair']) { const p = await orang(n); await oke(p); await p.context().close() }
   const umar = await orang('umar')
-  await jawab(umar, 'Sembunyikan aku. Aku di bawah 18 tahun atau tidak mau.', 'Hide me. I am under 18 or prefer not to.')
+  await jawab(umar, 'Sembunyikan aku', 'Hide me')
 
   const dito = await orang('dito')
   await oke(dito)

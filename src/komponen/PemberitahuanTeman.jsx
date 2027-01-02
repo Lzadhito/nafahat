@@ -16,7 +16,7 @@ export default function PemberitahuanTeman() {
         <p>{t('Ikhwan dan akhwat sama-sama bisa melihatmu.')}</p>
         <Show when={galat()}><p class="alert alert-error text-sm" role="alert">{galat()}</p></Show>
         <button type="button" class="btn btn-primary w-full" onClick={() => jawab({ tahu: true })}>{t('OK')}</button>
-        <button type="button" class="btn btn-ghost h-auto min-h-10 w-full py-2" onClick={() => jawab({ cari: false })}>{t('Sembunyikan aku. Aku di bawah 18 tahun atau tidak mau.')}</button>
+        <button type="button" class="btn btn-ghost h-auto min-h-10 w-full py-2" onClick={() => jawab({ cari: false })}>{t('Sembunyikan aku')}</button>
       </div>
     </dialog>
   )
