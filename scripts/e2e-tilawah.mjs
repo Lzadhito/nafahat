@@ -19,7 +19,7 @@ const wr = (...args) => execFileSync('pnpm', ['wrangler', ...args], { stdio: 'pi
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
 const orang = [['dito', 'Dito']]
-wr('d1', 'execute', 'nafahat-utama', '--local', '--command', orang.map(([id, nama]) => `INSERT INTO orang (id, nama) VALUES ('${id}', '${nama}'); INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}')`).join('; '))
+wr('d1', 'execute', 'nafahat-utama', '--local', '--command', orang.map(([id, nama]) => `INSERT INTO orang (id, nama) VALUES ('${id}', '${nama}'); INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}'); INSERT INTO teman_profil (orang_id, tahu) VALUES ('${id}', 1)`).join('; '))
 const ALAMAT = 'http://localhost:8787'
 const server = spawn('pnpm', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: 'ignore', env, detached: true })
 const browser = await chromium.launch()

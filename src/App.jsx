@@ -7,8 +7,9 @@ import { t } from './bahasa/index.js'
 import BukaAmplop from './komponen/BukaAmplop.jsx'
 import PasangAplikasi from './komponen/PasangAplikasi.jsx'
 import TombolTeman from './komponen/TombolTeman.jsx'
+import PemberitahuanTeman from './komponen/PemberitahuanTeman.jsx'
+import { belumTahu } from './lib/temanData.js'
 import Teman, { TulisSurat } from './layar/Teman.jsx'
-import TemanCari from './layar/TemanCari.jsx'
 import Akun from './layar/Akun.jsx'
 import Beranda from './layar/Beranda.jsx'
 import Masuk from './layar/Masuk.jsx'
@@ -106,7 +107,6 @@ export default function App() {
             <Lembar info={info()}>
               <Switch>
                 <Match when={jalur() === '/akun'}><Akun /></Match>
-                <Match when={jalur() === '/teman/jelajah'}><TemanCari /></Match>
                 <Match when={bagianJalur()[0] === 'teman' && bagianJalur()[1] === 'tulis' && bagianJalur()[2]} keyed>{(id) => <TulisSurat id={id} />}</Match>
                 <Match when={bagianJalur()[0] === 'kata' && bagianJalur()[1] === 'belajar'}><MufradatPelajaran id={bagianJalur()[2]} /></Match>
                 <Match when={jalur() === '/kata/shalat'}><Shalat /></Match>
@@ -138,6 +138,8 @@ export default function App() {
         )}</Show>
         {/* Ditahan selama layar pindahan, supaya amplopnya terbuka tepat ke halaman utama. */}
         <Show when={baruMasuk() && !perluPindah()}><BukaAmplop selesai={() => setBaruMasuk(false)} /></Show>
+        {/* Sekali per akun, hanya di atas tab: tidak memotong pelajaran, amplop masuk, atau perkenalan. */}
+        <Show when={belumTahu() && !perluPindah() && !baruMasuk() && !lembar(jalur()) && !kenalanTampil()}><PemberitahuanTeman /></Show>
         <PasangAplikasi tampil={!perluPindah() && !lembar(jalur()) && !kenalanTampil()} />
       </Show>
     </Show>
