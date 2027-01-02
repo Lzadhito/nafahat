@@ -34,6 +34,7 @@ describe('Isi Sirah', () => {
     it(`${p.judul}: tebakan, gambar, dan jalannya lengkap`, () => {
       expect(p.daftar.map((s) => Boolean(s.tebak))).toEqual(p.daftar.map((_, i) => i < p.daftar.length - 1))
       for (const s of p.daftar.slice(0, -1)) expect(s.tebak.pilihan[s.tebak.benar]).toBeTruthy()
+      p.daftar.slice(0, -1).forEach((s, i) => expect(p.daftar[i + 1].adegan[s.tebak.adegan - 1], `${s.id}: adegan jawaban`).toBeTruthy())
       p.daftar.forEach((s, i) => expect(pemandangan(p.id, i + 1, s.gambar)).toMatch(/<svg/))
       const { svg, segmen, titik, tinggi } = petaSirah(p.id, p.daftar)
       expect(svg).not.toMatch(/undefined|NaN/)

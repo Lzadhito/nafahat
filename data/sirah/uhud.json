@@ -50,6 +50,7 @@
      "Mengirim utusan damai"
     ],
     "benar": 1,
+    "adegan": 1,
     "jawab": "Nabi ﷺ cenderung bertahan, tetapi beliau mengikuti pendapat kebanyakan untuk keluar."
    },
    "bawa": "Harta yang banyak dikeluarkan untuk melawan kebenaran, dan akhirnya menjadi penyesalan.",
@@ -111,6 +112,7 @@
      "Seranglah lebih dulu"
     ],
     "benar": 0,
+    "adegan": 1,
     "jawab": "Mereka tidak boleh meninggalkan bukit sebelum dipanggil, apa pun yang terjadi."
    },
    "bawa": "Tiga ratus orang pulang. Yang tinggal, tinggal karena iman.",
@@ -173,6 +175,7 @@
      "Pemanah kembali tepat waktu"
     ],
     "benar": 0,
+    "adegan": 1,
     "jawab": "Pasukan berkuda datang dari belakang, dan musuh yang lari pun berbalik."
    },
    "bawa": "Kemenangan berubah karena satu perintah ditinggalkan.",
@@ -246,6 +249,7 @@
      "“Quraisy mendapat bantuan”"
     ],
     "benar": 1,
+    "adegan": 1,
     "jawab": "Tersebar kabar bahwa Nabi ﷺ sudah terbunuh. Kabar itu bohong."
    },
    "bawa": "Mereka menjadikan tubuh sendiri sebagai perisai bagi beliau.",
@@ -320,6 +324,7 @@
      "Hamzah"
     ],
     "benar": 2,
+    "adegan": 1,
     "jawab": "Wahsyi dijanjikan merdeka kalau ia membunuh Hamzah."
    },
    "bawa": "Agama ini tidak bergantung pada umur seseorang, sekalipun ia seorang nabi.",
@@ -382,6 +387,7 @@
      "Sa’d, Thalhah, dan Az-Zubair"
     ],
     "benar": 0,
+    "adegan": 5,
     "jawab": "Ia menanyakan Nabi ﷺ, Abu Bakar, dan Umar."
    },
    "bawa": "Yang satu paman beliau, yang satu guru pertama Madinah. Keduanya hampir tidak punya kain kafan.",
@@ -448,6 +454,7 @@
      "Menggali parit"
     ],
     "benar": 1,
+    "adegan": 1,
     "jawab": "Yang ikut Uhud diminta berangkat lagi, mengejar Quraisy."
    },
    "bawa": "Nama Allah dibela dulu, sebelum nama siapa pun.",

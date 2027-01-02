@@ -43,6 +43,7 @@
      "Menyuruhnya mengambil kunci"
     ],
     "benar": 1,
+    "adegan": 4,
     "jawab": "Anak itu duduk di pangkuannya. “Kamu takut aku akan membunuhnya? Aku tidak akan melakukannya.”"
    },
    "bawa": "Janji mereka palsu. Penjagaan Allah nyata.",
@@ -98,6 +99,7 @@
      "Para pedagang"
     ],
     "benar": 1,
+    "adegan": 1,
     "jawab": "Mereka dikenal sebagai al-qurra’, para pembaca Al-Quran dari kalangan Anshar."
    },
    "bawa": "Dua rakaat dalam ketenangan, di hadapan kematian.",
@@ -154,6 +156,7 @@
      "Membunuh Nabi ﷺ"
     ],
     "benar": 2,
+    "adegan": 1,
     "jawab": "Mereka berkhianat dan berniat membunuh beliau, tetapi Allah melindungi beliau."
    },
    "bawa": "Orang yang dekat dengan Al-Quran, dan berani karenanya.",
@@ -246,6 +249,7 @@
      "Kedua pihak lupa"
     ],
     "benar": 0,
+    "adegan": 2,
     "jawab": "Nabi ﷺ menunggu di Badar. Abu Sufyan berbalik di tengah jalan."
    },
    "bawa": "Benteng setinggi apa pun tidak bisa menahan keputusan Allah.",

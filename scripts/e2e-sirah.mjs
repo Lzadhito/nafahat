@@ -104,11 +104,18 @@ try {
       await p.locator('[data-surat-belajar]').waitFor({ state: 'detached' })
     } else await lewatiSurat(p)
     await p.locator('h2', { hasText: s.judul }).waitFor()
-    if (i > 0 && !(await p.locator('[data-hasil-tebakan]').isVisible())) catat(false, `hasil tebakan tidak tampil di surat ${i + 1}`)
     for (const [j, a] of s.adegan.entries()) {
       await p.getByText(a.teks, { exact: true }).waitFor()
       if (j === 0) await foto(`surat-${i + 1}`)
-      if (j === 0 && i === 1) catat((await p.locator('[data-hasil-tebakan]').innerText()).includes('Tebakanmu tepat'), 'tebakan dijawab di surat berikutnya')
+      if (i > 0) {
+        const di = SURAT[i - 1].tebak.adegan - 1
+        const [pengingat, hasilTebakan] = [await p.locator('[data-tebakan-lalu]').count(), await p.locator('[data-hasil-tebakan]').count()]
+        if (hasilTebakan !== Number(j === di)) catat(false, `hasil tebakan salah tempat di surat ${i + 1}`, `adegan ${j + 1}`)
+        if (pengingat !== Number(j === 0 && di !== 0)) catat(false, `pengingat tebakan salah tempat di surat ${i + 1}`, `adegan ${j + 1}`)
+        if (j === di && i === 1) catat((await p.locator('[data-hasil-tebakan]').innerText()).includes('Tebakanmu tepat'), 'tebakan dijawab di adegan yang menjawabnya')
+        if (j === di) await foto(`hasil-${i + 1}`)
+        if (j === 0 && i === 1) await foto('pengingat-2')
+      }
       if (a.ayat) await foto(`ayat-${i + 1}`)
       const lebar = await p.evaluate(() => document.documentElement.scrollWidth)
       if (lebar > 390) catat(false, `melebar di surat ${i + 1}`, String(lebar))
@@ -208,24 +215,47 @@ try {
   await p.reload()
   await p.getByText('Seluruh sirah').waitFor()
   await tidur(800) // waktu segel dan jadwal diambil dari server
-  const baruBuka = `${ALAMAT}/#/sirah/${PERJALANAN[4].id}/1`
-  await p.goto(baruBuka)
-  await lewatiSurat(p)
   const ingat = p.locator('[data-ingat]')
+  // Baca satu kisah baru sampai halaman pelajarannya.
+  const segelKisah = async (x, n) => {
+    const s = x.daftar[n]
+    await p.goto(`${ALAMAT}/#/sirah/${x.id}/${n + 1}`)
+    await lewatiSurat(p)
+    await p.getByText(s.adegan[0].teks, { exact: true }).waitFor()
+    if (await ingat.count()) catat(false, 'pertanyaan muncul sebelum kisah')
+    for (let j = 1; j < s.adegan.length; j++) await tombol(/^Lanjut$/).click()
+    if (s.tebak) { await tombol('Tebak kelanjutannya').click(); await tombol(s.tebak.pilihan[s.tebak.benar]).click() }
+    await tombol('Segel kisah ini').click()
+    await p.getByText(s.pelajaran.teks, { exact: true }).waitFor()
+  }
+  await segelKisah(PERJALANAN[4], 0)
+  await tombol(/^Lanjut$/).click()
   await ingat.waitFor()
   const id = await ingat.getAttribute('data-ingat')
-  catat(Boolean(SOAL[id]), 'kisah baru didahului pertanyaan dari kisah lama', id)
+  catat(Boolean(SOAL[id]), 'pertanyaan dari kisah lama datang sesudah kisah disegel', id)
+  catat((await ingat.locator('[data-asal]').innerText()).startsWith('Dari kisah lama: '), 'pertanyaan menyebut kisah asalnya')
   await foto('ingat-1')
   await tombol(SOAL[id].pilihan[SOAL[id].benar]).click()
   await p.getByText('Kamu masih ingat.').waitFor()
-  catat(await tombol('Satu lagi').isVisible(), 'jawaban benar tampil bersama sumber dan tawaran satu lagi')
+  catat(await tombol('Satu lagi').isVisible() && !(await tombol('Lewati').count()), 'jawaban benar tampil bersama sumber dan tawaran satu lagi')
   await foto('ingat-2')
   await tombol(/^Lanjut$/).click()
-  await p.getByText(PERJALANAN[4].daftar[0].adegan[0].teks, { exact: true }).waitFor()
+  await p.locator('.sirah-peta').waitFor()
+  await segelKisah(PERJALANAN[4], 1)
+  catat(!(await tombol(/^Lanjut$/).count()) && await tombol('Kembali ke peta').isVisible(), 'hanya satu pertanyaan sehari yang datang sendiri')
+
+  mundur(); await bersihkan()
+  await p.goto(`${ALAMAT}/#/sirah`)
   await p.reload()
-  await lewatiSurat(p)
-  await p.getByText(PERJALANAN[4].daftar[0].adegan[0].teks, { exact: true }).waitFor()
-  catat(!await ingat.count(), 'hanya satu pertanyaan wajib sehari')
+  await p.getByText('Seluruh sirah').waitFor()
+  await tidur(800)
+  // Waktu segel dimundurkan, jadi kisah baru berikutnya yang pertama hari itu lagi.
+  await segelKisah(PERJALANAN[4], 2)
+  await tombol(/^Lanjut$/).click()
+  await ingat.waitFor()
+  await tombol('Lewati').click()
+  await p.locator('.sirah-peta').waitFor()
+  catat(await p.evaluate(() => Object.entries(localStorage).filter(([k]) => k.startsWith('nafahat-sirah')).every(([, v]) => !Object.keys(JSON.parse(v).ulang ?? {}).length)), '"Lewati" kembali ke peta tanpa menyimpan jawaban')
 
   await p.evaluate((selesai) => fetch('/api/sirah', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${localStorage.getItem('nafahat-sesi')}` }, body: JSON.stringify({ selesai }) }), PERJALANAN.flatMap((x) => x.daftar.map((s) => s.id)))
   mundur(); await bersihkan()

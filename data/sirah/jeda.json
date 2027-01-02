@@ -49,6 +49,7 @@
      "Pindah ke Syam"
     ],
     "benar": 0,
+    "adegan": 2,
     "jawab": "Menurut kitab sirah, Umair dan Shafwan merencanakan pembunuhan Nabi ﷺ."
    },
    "bawa": "Kegembiraan mereka dimulai dengan takbir, setelah sebulan berpuasa.",
@@ -109,6 +110,7 @@
      "Bani Quraizhah"
     ],
     "benar": 1,
+    "adegan": 2,
     "jawab": "Bani Qainuqa, para perajin emas dan besi."
    },
    "bawa": "Kisah ini terkenal tetapi sanadnya lemah, jadi dibaca sebagai cerita, bukan kepastian.",
@@ -183,6 +185,7 @@
      "Pergi ke Makkah membangkitkan dendam Quraisy"
     ],
     "benar": 2,
+    "adegan": 1,
     "jawab": "Ka’b bin Al-Asyraf pergi ke Makkah dan membakar semangat balas dendam mereka."
    },
    "bawa": "Perjanjian menjaga semua pihak, selama semua pihak menjaganya.",

@@ -54,6 +54,7 @@
      "Seorang musafir"
     ],
     "benar": 1,
+    "adegan": 5,
     "jawab": "Addas, pelayan Nasrani dari Ninawa."
    }
   },
@@ -112,6 +113,7 @@
      "“Aku berharap keturunan mereka menyembah Allah.”"
     ],
     "benar": 2,
+    "adegan": 2,
     "jawab": "Beliau berharap dari keturunan mereka lahir orang yang menyembah Allah."
    }
   },
@@ -177,6 +179,7 @@
      "Dijemput para sahabat"
     ],
     "benar": 0,
+    "adegan": 2,
     "jawab": "Al-Muth’im bin Adi, yang belum beriman, memberi perlindungan."
    }
   },
@@ -225,6 +228,7 @@
      "Tetap boleh menyembah berhala"
     ],
     "benar": 1,
+    "adegan": 3,
     "jawab": "Mereka meminta kekuasaan menjadi milik mereka sesudah beliau."
    }
   },
@@ -277,6 +281,7 @@
      "Ia tetap mendengar, lalu masuk Islam"
     ],
     "benar": 2,
+    "adegan": 4,
     "jawab": "Ia tetap mendengar sedikit, tertarik, lalu masuk Islam."
    }
   },
@@ -343,6 +348,7 @@
      "Hirah"
     ],
     "benar": 0,
+    "adegan": 1,
     "jawab": "Yatsrib, kota yang kelak bernama Madinah."
    }
   },
