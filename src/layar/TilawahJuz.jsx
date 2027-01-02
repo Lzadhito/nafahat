@@ -1,5 +1,4 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
-import { KartuIstiqamah } from '../komponen/Istiqamah.jsx'
 import GambarTafsir from '../komponen/GambarTafsir.jsx'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
@@ -44,7 +43,6 @@ export default function TilawahJuz(props) {
       <Show when={n() < N} fallback={
         <>
           <button class="btn btn-primary w-full" onClick={() => pergi('/tilawah')}>{t('Lihat tiga puluh juz')}</button>
-          <KartuIstiqamah judul={t('Baca Quran setiap hari')} isi={t('Jadikan kebiasaan, lalu catat harinya di Istiqamah bersama shalat dan dzikirmu.')} />
         </>
       }>
         <div class="sirah-navi tafsir-navi"><button class="btn btn-primary flex-1" onClick={() => buka(j.daftar[n()])}>{n() ? t('Lanjut: {nama}', { nama: j.daftar[n()].nama }) : t('Mulai dari {nama}', { nama: j.daftar[0].nama })}</button></div>

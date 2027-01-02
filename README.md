@@ -61,7 +61,13 @@ Masuk tidak wajib. Tanpa akun, Mufradat, Sirah, dan Tilawah terbuka dan progresn
 
 Habit "Belajar bahasa Arab" dan "Belajar sirah" di Istiqamah tercentang sendiri lewat `GET /api/istiqamah?since=YYYY-MM-DD` (`worker/istiqamah.js`). Jawabannya hanya tanggal: hari dengan pelajaran atau murajaah mufradat yang selesai, dan hari dengan surat sirah yang selesai (termasuk dibaca ulang). Tanpa `since` jawabannya seluruh riwayat, dipakai Istiqamah untuk memindahkan hari-hari lama saat orangnya baru mulai memakai Istiqamah. Pemanggil memakai sesi Istiqamah; sesi itu diperiksa ke Supabase Istiqamah lalu dicocokkan lewat email Google, jadi kedua aplikasi harus memakai akun Google yang sama.
 
-Di Nafahat, hitungan istiqamah di kepala layar mencakup bahasa Arab, Sirah, dan Tafsir (`/api/belajar`, `src/lib/belajar.js`). Panggilan dari Istiqamah dicatat di `orang.istiqamah_sinkron`, supaya yang sudah tersambung tidak diajak lagi. Kartu ajakan baru tampil sejak `MULAI_KARTU` (`src/lib/istiqamah.js`).
+Di Nafahat, hari belajar mencakup bahasa Arab, Sirah, dan Tafsir (`/api/belajar`, `src/lib/belajar.js`). Istiqamah hanya ditawarkan di Akun; panggilan darinya dicatat di `orang.istiqamah_sinkron`, dan yang sudah tersambung melihat status sambungannya.
+
+## Teman
+
+Tombol ikon di kepala layar (`src/komponen/TombolTeman.jsx`) melebar dengan label selama halaman Teman terbuka, dan bersegel merah bila ada surat. Di halaman `/teman`: titik hari belajar pekan ini (tanpa jumlah, runtun, atau peringkat; nama berurutan abjad), surat berkalimat siap pakai, minta disurati, dan menyembunyikan hari. Teman datang dari dua jalan: lingkaran 2–7 orang lewat tautan undangan, atau saling mengikuti lewat Cari teman (`/teman/jelajah`).
+
+Aturan privasinya dipegang Worker (`worker/teman.js`, dijaga `test/worker/teman.test.js`): hari hanya untuk teman dan hanya pekan ini; Cari teman mati sampai dinyalakan, butuh pernyataan 18 tahun ke atas, ikhwan hanya melihat ikhwan dan akhwat hanya akhwat, dan hanya nama depan; mengikuti satu arah tidak membuka apa pun. Blokir memutus dua arah. Laporan tersimpan di `teman_lapor` dan dibaca pemilik lewat konsol D1 (`SELECT dilapor, count(*) FROM teman_lapor GROUP BY dilapor`); tiga pelapor menyembunyikan orangnya dari Cari teman. Kalimat surat dan pilihan doa belum diperiksa ustadz. Uji alurnya: `pnpm build && pnpm test:teman`.
 
 ## Layar pembuka
 
