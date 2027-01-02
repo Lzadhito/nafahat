@@ -75,3 +75,18 @@ describe('Aturan bersama', () => {
     }
   })
 })
+
+describe('Kata yang dulu dibawa ke salat', () => {
+  it('menjadi ayat tempat katanya berada; tidak menimpa ayat yang sudah dibawa; sekali saja', async () => {
+    const isi = new Map()
+    globalThis.localStorage ??= { getItem: (k) => isi.get(k) ?? null, setItem: (k, v) => isi.set(k, v), removeItem: (k) => isi.delete(k) }
+    const { lepasBawa, muatQuest, pindahkanBawaKata } = await import('../../src/lib/quest/toko.js')
+    const kata = { 'inti|x': { l: '112:2:1' } }, lama = { baca: ['1:1'], tawar: null, bawa: { kunci: 'inti|x', tanggal: '2027-01-01' } }
+    expect(pindahkanBawaKata(lama, kata)).toEqual({ baca: ['1:1'] })
+    expect(muatQuest().bawa.tafsir).toEqual({ s: 112, a: 1, hari: '2027-01-01' })
+    pindahkanBawaKata({ ...lama, bawa: { kunci: 'inti|x', tanggal: '2027-01-09' } }, kata)
+    expect(muatQuest().bawa.tafsir.hari).toBe('2027-01-01')
+    lepasBawa('tafsir')
+    expect(pindahkanBawaKata({ baca: [] }, kata)).toBeNull()
+  })
+})

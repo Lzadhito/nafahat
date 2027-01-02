@@ -71,6 +71,11 @@ export async function simpanProfil(isi) {
   const milik = pemilik()
   return milik ? pasang(await api('/api/mufradat/profil', { method: 'PUT', body: isi }), milik) : simpanTamu({ ...mufradatTamu(), profil: isi })
 }
+/** Simpan surah yang dibaca saat salat (nomor surah, tanpa Al-Fatihah). */
+export async function simpanSalat(surah) {
+  const milik = pemilik()
+  return milik ? pasang(await api('/api/mufradat/salat', { method: 'PUT', body: { surah } }), milik) : simpanTamu({ ...mufradatTamu(), salat: surah })
+}
 
 const KUNCI = 'nafahat-antrean-mufradat'
 const baca = () => { try { return JSON.parse(localStorage.getItem(KUNCI) || '[]') } catch { return [] } }

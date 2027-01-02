@@ -1,6 +1,6 @@
 import { For, Match, onSettled, Show, Switch } from 'solid-js'
 import { baruMasuk, galatMasuk, mulaiSesi, saya, setBaruMasuk, setGalatMasuk, siap } from './api.js'
-import { bagianJalur, BERANDA, jalur, juzJalur, lembar, momenJalur, salatJalur, pergi, perluMasuk, pilihanJalur, singgahanJalur, tabAktif, tabUntuk } from './rute.js'
+import { bagianJalur, BERANDA, jalur, juzJalur, lembar, momenJalur, salatJalur, shalatJalur, pergi, perluMasuk, pilihanJalur, singgahanJalur, tabAktif, tabUntuk } from './rute.js'
 import { perluPindah } from './lib/pindah.js'
 import { kenalanTampil } from './lib/kenalan.js'
 import { t } from './bahasa/index.js'
@@ -15,7 +15,7 @@ import MufradatKenal from './layar/MufradatKenal.jsx'
 import MufradatPelajaran from './layar/MufradatPelajaran.jsx'
 import MufradatPilih from './layar/MufradatPilih.jsx'
 import MufradatSumber from './layar/MufradatSumber.jsx'
-import Shalat from './layar/Shalat.jsx'
+import Shalat, { BacaAyat, Bekal, PilihSurahSalat, SuratSurah } from './layar/Shalat.jsx'
 import Pindah from './layar/Pindah.jsx'
 import { adeganAsal } from './lib/sirah/ayat.js'
 import Sirah from './layar/Sirah.jsx'
@@ -24,7 +24,7 @@ import SirahSumber from './layar/SirahSumber.jsx'
 import SirahSurat from './layar/SirahSurat.jsx'
 import Tilawah from './layar/Tilawah.jsx'
 import SirahSehari, { SirahMomen } from './layar/SirahSehari.jsx'
-import TilawahSalat, { TilawahBekal, TilawahPaham } from './layar/TilawahSalat.jsx'
+import TilawahPaham from './layar/TilawahSalat.jsx'
 import TilawahJuz from './layar/TilawahJuz.jsx'
 import TilawahPilih from './layar/TilawahPilih.jsx'
 import TilawahPilihan from './layar/TilawahPilihan.jsx'
@@ -105,14 +105,16 @@ export default function App() {
                 <Match when={jalur() === '/akun'}><Akun /></Match>
                 <Match when={bagianJalur()[0] === 'kata' && bagianJalur()[1] === 'belajar'}><MufradatPelajaran id={bagianJalur()[2]} /></Match>
                 <Match when={jalur() === '/kata/shalat'}><Shalat /></Match>
+                <Match when={jalur() === '/kata/shalat/bekal'}><Bekal /></Match>
+                <Match when={jalur() === '/kata/shalat/pilih'}><PilihSurahSalat /></Match>
+                <Match when={shalatJalur(jalur())?.a && jalur()} keyed>{(j) => <BacaAyat {...shalatJalur(j)} />}</Match>
+                <Match when={shalatJalur(jalur())?.s && jalur()} keyed>{(j) => <SuratSurah {...shalatJalur(j)} />}</Match>
                 <Match when={jalur() === '/kata/pilih'}><MufradatPilih /></Match>
                 <Match when={jalur() === '/kata/kenal'}><MufradatKenal /></Match>
                 <Match when={jalur() === '/kata/atur'}><AturMufradat selesai={() => pergi('/kata')} /></Match>
                 <Match when={jalur() === '/kata/sumber'}><MufradatSumber /></Match>
                 <Match when={momenJalur(jalur()) === null}><SirahSehari /></Match>
                 <Match when={momenJalur(jalur())} keyed>{(id) => <SirahMomen id={id} />}</Match>
-                <Match when={salatJalur(jalur()) === null}><TilawahSalat /></Match>
-                <Match when={salatJalur(jalur()) === 'bekal'}><TilawahBekal /></Match>
                 <Match when={salatJalur(jalur())} keyed>{(n) => <TilawahPaham no={n} />}</Match>
                 <Match when={jalur() === '/sirah/sumber'}><SirahSumber /></Match>
                 <Match when={bagianJalur()[0] === 'sirah' && !bagianJalur()[2] && bagianJalur()[1]} keyed>{(id) => <SirahPeta id={id} />}</Match>
