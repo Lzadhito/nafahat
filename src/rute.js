@@ -91,7 +91,24 @@ const baca = () => {
   return baru
 }
 export const [jalur, setJalur] = createSignal(baca())
-window.addEventListener('hashchange', () => { setJalur(baca()); window.scrollTo(0, 0) })
+/**
+ * Kisah yang ditinggalkan untuk membuka rujukan dari kartu nama: { jalur: '/sirah/<p>/<no>/<adegan>', judul }, atau null.
+ * Berlaku selama pembaca masih di kisah lain atau di Tafsir; lepas begitu ia sampai kembali atau pindah ke layar lain.
+ */
+export const [titipan, setTitipan] = createSignal(null)
+const masihMerujuk = (j, asal) => !j.startsWith(asal.replace(/\d+$/, '')) && /^\/(sirah\/[^/]+\/\d+|tilawah\/[^/]+\/)/.test(j)
+/** Panggil tepat sebelum tautan rujukan dibuka. Rujukan berantai tetap mengingat kisah pertama. */
+export function titipkan(asal, judul) {
+  // Tombol kembali HP pun mendarat di adegan yang sama, bukan di awal kisah.
+  history.replaceState(null, '', location.pathname + location.search + '#' + asal)
+  if (!titip) { titip = asal; setTitipan({ jalur: asal, judul }) }
+}
+let titip = null // salinan yang terbaca seketika di luar reaktivitas
+window.addEventListener('hashchange', () => {
+  const j = baca()
+  if (titip && !masihMerujuk(j, titip)) { titip = null; setTitipan(null) }
+  setJalur(j); window.scrollTo(0, 0)
+})
 export const pergi = (j) => { location.hash = '#' + arahkan(j) }
 export const bagianJalur = () => jalur().split('/').filter(Boolean)
 
@@ -115,7 +132,7 @@ export function lembar(j) {
   if (salatJalur(j)) return { judul: namaSurah(salatJalur(j)), induk: '/kata/shalat' }
   if (momenJalur(j) !== undefined) return { judul: t('Sehari bersama sirah'), induk: momenJalur(j) ? '/sirah/sehari' : '/sirah' }
   const sirah = b[0] === 'sirah' && b[1] && perjalanan(b[1])
-  if (sirah) return b[2] ? { judul: t('Kisah {nomor}', { nomor: b[2] }), induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
+  if (sirah) return b[2] ? { judul: t('Kisah {nomor}', { nomor: b[2] }), induk: titipan()?.jalur ?? `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }
   if (j === '/tilawah/sumber') return { judul: t('Sumber tafsir'), induk: '/tilawah' }
   if (j === '/tilawah/pilih') return { judul: t('Pilih ayat'), induk: '/tilawah' }
   if (j === '/tilawah/ulang') return { judul: t('Ingat lagi'), induk: '/tilawah' }

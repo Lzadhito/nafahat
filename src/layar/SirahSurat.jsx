@@ -1,5 +1,5 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
-import { pergi } from '../rute.js'
+import { pergi, titipan, titipkan } from '../rute.js'
 import SuratBelajar from '../komponen/SuratBelajar.jsx'
 import { t } from '../bahasa/index.js'
 import KartuOrang from '../komponen/KartuOrang.jsx'
@@ -158,7 +158,7 @@ export default function SirahSurat(props) {
   // Setelah pelajaran dan "Ingat lagi": bila kisah ini melengkapi bagian, lembarnya dulu; selain itu kembali ke peta.
   function keluar() {
     if (tamat() >= 0 && !lembarBagian()) { setTanya(false); setLembarBagian(true); return }
-    pergi(peta)
+    pergi(titipan()?.jalur ?? peta)
   }
   const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Lihat pelajaran') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel kisah ini'))
   return (
@@ -174,7 +174,7 @@ export default function SirahSurat(props) {
           <>
             <Tersegel surat={surat} id={id} baru={!lama()} />
             <AjakDaftar />
-            <div class="sirah-navi"><button class="btn btn-primary flex-1" onClick={() => (ingat() ? setTanya(true) : keluar())}>{ingat() ? t('Lanjut') : t('Kembali ke peta')}</button></div>
+            <div class="sirah-navi"><button class="btn btn-primary flex-1" onClick={() => (ingat() ? setTanya(true) : keluar())}>{ingat() ? t('Lanjut') : titipan() ? t('Kembali ke kisahmu') : t('Kembali ke peta')}</button></div>
           </>
         }>
           <div><p class="font-bold opacity-70">{surat.nama}</p><h2 class="text-3xl text-primary">{surat.judul}</h2><Show when={keterangan()}><p class="mt-1 text-sm opacity-80" data-waktu>{keterangan().teks}</p></Show></div>
@@ -200,7 +200,10 @@ export default function SirahSurat(props) {
               </div>
             </Show>
           </div>
-          <div class="sirah-navi">
+          <div class="sirah-navi flex-wrap">
+            <Show when={titipan()}>{(x) => (
+              <button type="button" class="btn btn-secondary w-full min-w-0" data-kembali-rujukan onClick={() => pergi(x().jalur)}><span class="truncate">↩ {t('Kembali ke “{judul}”', { judul: x().judul })}</span></button>
+            )}</Show>
             <button class={`btn ${hal() ? '' : 'invisible'}`} onClick={() => pindah(hal() - 1)}>{t('Kembali')}</button>
             <button class="btn btn-primary flex-1" disabled={diTebak() && pilihan() == null} onClick={lanjut}>{tulisan()}</button>
           </div>
@@ -208,7 +211,7 @@ export default function SirahSurat(props) {
       </article>}>
         <LembarBagian i={tamat()} selesai={keadaan().selesai} catatan={keadaan().catatan} lanjut={() => pergi(peta)} />
       </Show>
-      <Show when={orang()} keyed>{(o) => <KartuOrang orang={o} kisah={surat.id} tutup={() => setOrang(null)} />}</Show>
+      <Show when={orang()} keyed>{(o) => <KartuOrang orang={o} kisah={surat.id} rujuk={() => titipkan(`/sirah/${id}/${no}/${hal() + 1}`, surat.judul)} tutup={() => setOrang(null)} />}</Show>
       <Show when={lembar()} keyed>{(ayat) => <LembarAyat ayat={ayat} asal={{ id, no, hal: hal() + 1 }} tutup={() => setLembar(null)} />}</Show>
       </Show>
       </Show>
