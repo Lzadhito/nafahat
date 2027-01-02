@@ -138,7 +138,7 @@ try {
     await p.getByText(s.pelajaran.teks, { exact: true }).waitFor()
     if (i === 0) {
       await foto('3b-tersegel')
-      await tombol('+ Apa yang ingin kamu amalkan?').click()
+      await tombol('+ Apa yang sudah kamu pelajari?').click()
       await p.getByRole('textbox').fill('Bertawakal sambil berusaha')
       await foto('3c-catatan')
     }

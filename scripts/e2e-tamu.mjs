@@ -84,7 +84,7 @@ async function belajar({ p, tombol }) {
   await foto('ajak-daftar')
   await ajak.getByRole('button', { name: 'Nanti saja' }).click()
   catat(await ajak.count() === 0 && await p.evaluate(() => localStorage.getItem('nafahat-ajak-daftar')) === '1', 'ajakan daftar tampil sesudah kisah disegel dan bisa dilewati')
-  await tombol('+ Apa yang ingin kamu amalkan?').click()
+  await tombol('+ Apa yang sudah kamu pelajari?').click()
   await p.getByRole('textbox').fill(`Catatan ${surat.id}`)
   await tombol('Kembali ke peta').click()
   await tombol(/^Menuju|^Buka kisah|^Lanjut membaca/).first().waitFor()

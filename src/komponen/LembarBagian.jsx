@@ -23,7 +23,7 @@ export default function LembarBagian(props) {
       </ol>
       <Show when={catatan().length}>
         <div class="space-y-2 border-s-4 border-base-300 ps-3 text-sm">
-          <p class="font-extrabold">{t('Apa yang ingin kamu amalkan?')}</p>
+          <p class="font-extrabold">{t('Apa yang sudah kamu pelajari?')}</p>
           <For each={catatan()}>{(k) => <p>{props.catatan[k.id]}</p>}</For>
         </div>
       </Show>
