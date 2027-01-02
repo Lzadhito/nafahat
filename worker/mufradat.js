@@ -1,7 +1,7 @@
 // Belajar mufradat: data surah (cache), profil, progres per kata, XP harian, istiqamah.
 // Isi kata terbuka juga tanpa akun; progres hanya milik pemiliknya.
 import { ATURAN_MUFRADAT, istiqamah, jadwalSesudah, lulusPenempatan, xpUntuk } from '../src/lib/mufradat/jadwal.js'
-import { AL_FATIHAH, cariBagian } from '../src/lib/mufradat/jalur.js'
+import { AL_FATIHAH, bersihSalat, cariBagian } from '../src/lib/mufradat/jalur.js'
 import { soalPahamiAda } from '../src/lib/mufradat/pahami.js'
 import { ejaanMufradat } from '../src/lib/mufradat/kata.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
@@ -53,9 +53,12 @@ function galatSumber(e) {
   return galat(502, 'Sumber data kata sedang tidak bisa dihubungi. Coba lagi nanti. [{rinci}]', { rinci })
 }
 
+export const simpanSalat = (env, orang, surah) => env.UTAMA.prepare('INSERT OR REPLACE INTO mufradat_salat (orang_id, surah) VALUES (?, ?)').bind(orang.id, JSON.stringify(surah))
+
 export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
   const hariIni = tanggalLokal(waktu, orang.zona)
   const profil = await env.UTAMA.prepare('SELECT target, dengar, pilihan FROM mufradat_profil WHERE orang_id = ?').bind(orang.id).first()
+  const salat = await env.UTAMA.prepare('SELECT surah FROM mufradat_salat WHERE orang_id = ?').bind(orang.id).first()
   const { results: kata } = await env.UTAMA.prepare('SELECT kunci, lokasi, tingkat, jatuh_tempo, terakhir FROM mufradat_kata WHERE orang_id = ?').bind(orang.id).all()
   const { results: hari } = await env.UTAMA.prepare('SELECT tanggal, SUM(xp) AS xp FROM mufradat_riwayat WHERE orang_id = ? GROUP BY tanggal ORDER BY tanggal DESC LIMIT 400').bind(orang.id).all()
   const { results: pel } = await env.UTAMA.prepare("SELECT DISTINCT pelajaran FROM mufradat_riwayat WHERE orang_id = ? AND jenis = 'pelajaran'").bind(orang.id).all()
@@ -65,6 +68,7 @@ export async function ringkasanMufradat(env, orang, waktu = Date.now()) {
   return {
     hari_ini: hariIni,
     profil: profil ? { target: profil.target, dengar: !!profil.dengar, pilihan: profil.pilihan, target_xp: ATURAN_MUFRADAT.target[profil.target] } : null,
+    salat: salat ? JSON.parse(salat.surah) : null,
     xp_hari_ini: hari.find((h) => h.tanggal === hariIni)?.xp ?? 0,
     istiqamah: istiqamah(hari.map((h) => h.tanggal), hariIni),
     kata: Object.fromEntries(kata.map((k) => [k.kunci, { t: k.tingkat, j: k.jatuh_tempo, l: k.lokasi, w: k.terakhir }])),
@@ -188,6 +192,12 @@ export async function ruteMufradat(request, env, p, orang) {
     if (b.pilihan != null && !cariBagian(b.pilihan)) return galat(400, 'Bagian tidak sah')
     await env.UTAMA.prepare('INSERT INTO mufradat_profil (orang_id, target, dengar, pilihan) VALUES (?, ?, ?, ?) ON CONFLICT (orang_id) DO UPDATE SET target = excluded.target, dengar = excluded.dengar, pilihan = excluded.pilihan')
       .bind(orang.id, b.target, b.dengar ? 1 : 0, b.pilihan ?? null).run()
+    return json(await ringkasanMufradat(env, orang))
+  }
+  if (p[1] === 'salat' && m === 'PUT') {
+    const surah = bersihSalat((await bacaJson(request))?.surah)
+    if (!surah) return galat(400, 'Surah tidak sah')
+    await simpanSalat(env, orang, surah).run()
     return json(await ringkasanMufradat(env, orang))
   }
   if (p[1] === 'selesai' && m === 'POST') {

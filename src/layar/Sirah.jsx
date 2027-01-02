@@ -10,6 +10,9 @@ import { SirahCukup } from './SirahCukup.jsx'
 import { munculSaatTerlihat } from '../lib/gerak.js'
 import { catatHari } from '../lib/belajar.js'
 import Ingat, { soalWajib } from './SirahIngat.jsx'
+import { kemajuan } from '../lib/sirah/tujuan.js'
+import { waktu } from '../lib/sirah/orang.js'
+import JalurSirah from '../komponen/JalurSirah.jsx'
 
 /** Tab Sirah. Sesudah mendaftar, perkenalannya tampil lebih dulu. */
 export default function Sirah() {
@@ -25,6 +28,11 @@ function DaftarSirah() {
   const kini = () => berikutnya(keadaan().selesai)
   const jumlah = (id) => perjalanan(id).daftar.length
   const rupa = (id) => (!id ? '' : terbuka(id) === jumlah(id) ? 'usai' : id === kini()?.id ? 'kini' : 'buka')
+  const M = () => kemajuan(keadaan().selesai)
+  const [dibuka, setDibuka] = createSignal({}) // bagian di luar bagian sekarang yang sedang dibuka
+  const gantiBuka = (i) => setDibuka((d) => ({ ...d, [i]: !d[i] }))
+  // Kisah berikutnya: waktunya sebagaimana tertulis di data; bila tidak ada, subjudul perjalanan.
+  const subjudul = (p) => { const s = p.daftar[terbuka(p.id)]; return (s && waktu(s.id, 1)?.teks) || p.isi }
   return (
     <div class="space-y-5" ref={(el) => { isi = el }}>
       <Show when={kini()} fallback={
@@ -32,7 +40,7 @@ function DaftarSirah() {
       }>{(p) => (
         <div class="card amplop"><div class="card-body tutup-amplop p-4 pb-7">
           <h2 class="text-2xl">{p().judul}</h2>
-          <p>{p().isi}</p>
+          <p>{subjudul(p())}</p>
           <div class="flex items-center gap-3" role="img" aria-label={t('{dibuka} dari {jumlah} kisah selesai', { dibuka: terbuka(p().id), jumlah: p().daftar.length })} data-kemajuan-sirah>
             <progress class="progress progress-primary flex-1" value={terbuka(p().id)} max={p().daftar.length} /><b>{terbuka(p().id)}/{p().daftar.length}</b>
           </div>
@@ -41,6 +49,16 @@ function DaftarSirah() {
           </Show>
         </div></div>
       )}</Show>
+      <Show when={M().kini}>
+        <section class="card gap-3 bg-base-100 p-4" data-tujuan-sirah>
+          <div><p class="text-xs font-extrabold opacity-70">{t('Tujuanmu berikutnya')}</p><h2 class="text-2xl text-primary">{M().kini.tujuan}</h2></div>
+          <JalurSirah bagian={M().bagian} kini={M().kini.i} />
+          <div class="flex items-center gap-3" role="img" aria-label={t('{dibaca} dari {total} kisah di bagian ini', { dibaca: M().kini.dibaca, total: M().kini.total })}>
+            <progress class="progress progress-primary flex-1" value={M().kini.dibaca} max={M().kini.total} /><b>{M().kini.dibaca}/{M().kini.total}</b>
+          </div>
+          <p class="text-sm"><b>{t('Tinggal {n} kisah lagi', { n: M().kini.sisa })}</b> {t('Kamu sudah membaca {dibaca} dari {total} kisah dalam seluruh sirah.', { dibaca: M().dibaca, total: M().total })}</p>
+        </section>
+      </Show>
       <button class="card w-full flex-row items-center justify-between gap-3 bg-base-100 p-3 text-start" data-quest-sirah onClick={() => pergi('/sirah/sehari')}>
         <span><b>{t('Sehari bersama sirah')}</b><span class="block text-sm">{t('Kisah untuk saat-saat yang kamu alami hari ini')}</span></span><b aria-hidden="true">›</b>
       </button>
@@ -51,9 +69,18 @@ function DaftarSirah() {
         <h2 class="text-xl">{t('Seluruh sirah')}</h2>
         <p class="text-sm opacity-70">{t('30 perjalanan, urut mengikuti {buku}. Boleh mulai dari mana saja.', { buku: BUKU.judul })}</p>
       </div>
-      <For each={BAGIAN}>{(b) => (
+      <For each={BAGIAN}>{(b, i) => {
+        const g = () => M().bagian[i()]
+        const lipat = () => M().kini && M().kini.i !== i() // bagian lain dilipat menjadi satu baris
+        const buka = () => !lipat() || Boolean(dibuka()[i()])
+        return (
         <section class="space-y-2">
-          <h3 class="flex items-center justify-between gap-2 text-lg">{b.judul}<Show when={!b.perjalanan.some((x) => x.id)}><span class="sirah-cap sirah-k">{t('Segera hadir')}</span></Show></h3>
+          <Show when={lipat()} fallback={<h3 class="flex items-center justify-between gap-2 text-lg">{b.judul}<Show when={!b.perjalanan.some((x) => x.id)}><span class="sirah-cap sirah-k">{t('Segera hadir')}</span></Show></h3>}>
+            <button type="button" class="card flex w-full flex-row items-center justify-between gap-3 bg-base-100 p-3 text-start" aria-expanded={String(buka())} onClick={() => gantiBuka(i())}>
+              <b class="text-lg">{b.judul}</b><span class="shrink-0 text-sm font-bold">{g().dibaca}/{g().total}{g().usai ? ' ✓' : ''} <span aria-hidden="true">{buka() ? '⌃' : '⌄'}</span></span>
+            </button>
+          </Show>
+          <Show when={buka()}>
           <ol class="sirah-jalan">
             <For each={b.perjalanan}>{(x) => (
               <li class={rupa(x.id)}>
@@ -67,8 +94,10 @@ function DaftarSirah() {
               </li>
             )}</For>
           </ol>
+          </Show>
         </section>
-      )}</For>
+        )
+      }}</For>
       <div class="text-center"><button class="btn btn-ghost btn-sm" onClick={() => pergi('/sirah/sumber')}>{t('Sumber dan arti label')}</button></div>
     </div>
   )

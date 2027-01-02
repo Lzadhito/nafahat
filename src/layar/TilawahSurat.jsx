@@ -1,5 +1,4 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
-import { KartuIstiqamah } from '../komponen/Istiqamah.jsx'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
 import { Arab } from '../komponen/AyatKata.jsx'
@@ -43,7 +42,6 @@ export default function TilawahSurat(props) {
         )}</For>
         <p class="text-sm opacity-80">{t('Terjemahan: Kementerian Agama RI. Tafsir tiap ayat: Al-Mukhtashar fi Tafsir V1.0.0. Keduanya dari QuranEnc.com.')}</p>
         <button class="btn btn-primary w-full" onClick={() => pergi(props.asal ?? kembali)}>{props.asal ? t('Kembali ke kisah') : t('Selesai')}</button>
-        <KartuIstiqamah judul={t('Baca Quran setiap hari')} isi={t('Jadikan kebiasaan, lalu catat harinya di Istiqamah bersama shalat dan dzikirmu.')} />
       </article>
     )}</Show>
   )

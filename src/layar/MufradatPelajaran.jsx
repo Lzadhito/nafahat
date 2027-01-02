@@ -1,7 +1,5 @@
 import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js'
-import { KartuIstiqamah } from '../komponen/Istiqamah.jsx'
 import TandaPilih from '../komponen/TandaPilih.jsx'
-import { HARI_KARTU_PELAJARAN } from '../lib/istiqamah.js'
 import { saya } from '../api.js'
 import { Arab, KonteksAyat, TombolDengar } from '../komponen/AyatKata.jsx'
 import GambarKata from '../komponen/GambarKata.jsx'
@@ -15,12 +13,13 @@ import { pergi } from '../rute.js'
 import { t, tj } from '../bahasa/index.js'
 import { bunyikan } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT, jatuhTempoHariIni, jumlahSisipan, lulusPenempatan, pilihLama, TINGKAT } from '../lib/mufradat/jadwal.js'
-import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah, namaSurahArab } from '../lib/mufradat/jalur.js'
+import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah, namaSurahArab, surahSalat } from '../lib/mufradat/jalur.js'
 import { susunMirip } from '../lib/mufradat/mirip.js'
 import { pahamiBerikut, pahamiJatuhTempo, pahamiUntuk, susunPahami } from '../lib/mufradat/pahami.js'
 import { cariDikenal, hasilPerKata, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
 import { satuanSurah } from '../lib/mufradat/urai.js'
 import { tandaiBaru } from '../lib/mufradat/baru.js'
+import { SesudahPelajaran } from '../komponen/Salat.jsx'
 import { asalShalat } from '../lib/mufradat/shalat.js'
 import { catatSelesai, muatBonus, muatKartu, muatMirip, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
 
@@ -71,7 +70,7 @@ function SoalPasangan(props) {
 /** Hasil tes penempatan: skor, lalu Al-Fatihah dilewati (lulus) atau mulai dari pelajaran 1. */
 function HasilPenempatan(props) {
   const benar = () => props.h.kata.filter((k) => k.benar).length
-  const berikut = () => bagianAktif(ringkasan()?.tuntas ?? [], null)
+  const berikut = () => bagianAktif(ringkasan()?.tuntas ?? [], null, surahSalat(ringkasan()))
   return (
     <div class="hasil space-y-4 text-center">
       <Show when={props.h.lulus}><Taburan /></Show>
@@ -129,7 +128,7 @@ function isiSurat(id, r) {
   const lanjut = id === 'lanjut'
   const pesan = lanjut && pahamiBerikut(r.tuntas, r.pahami)
   if (pesan) return { judul: t('Pahami pesan {nama}', { nama: pesan.nama }), ket: t('Bahasa Arab'), segel: namaSurahArab(pesan.surah) }
-  const b = lanjut ? bagianAktif(r.tuntas, r.profil?.pilihan) : cariBagian(id.split('~')[0])
+  const b = lanjut ? bagianAktif(r.tuntas, r.profil?.pilihan, surahSalat(r)) : cariBagian(id.split('~')[0])
   if (!b || (lanjut && jatuhTempoHariIni(r.kata, r.hari_ini).length >= ATURAN_MUFRADAT.maksMurajaah)) return { judul: t('Mengingat kata lama'), ket: t('Bahasa Arab'), segel: 'القرآن' }
   return { judul: b.judul, ket: [t('Juz {juz}', { juz: b.juz }), b.rentang].filter(Boolean).join(' · '), segel: namaSurahArab(b.surah) }
 }
@@ -200,7 +199,7 @@ export default function MufradatPelajaran(props) {
     const jatuh = lanjut ? jatuhTempoHariIni(r.kata, r.hari_ini).length : 0
     const pesan = lanjut && pahamiBerikut(r.tuntas, r.pahami)
     if (pesan) return mulaiPahami(pesan)
-    const bagian = lanjut ? bagianAktif(r.tuntas, r.profil?.pilihan) : cariBagian(props.id.split('~')[0])
+    const bagian = lanjut ? bagianAktif(r.tuntas, r.profil?.pilihan, surahSalat(r)) : cariBagian(props.id.split('~')[0])
     if (lanjut && (!bagian || jatuh >= ATURAN_MUFRADAT.maksMurajaah)) return sesiLamaSaja(r, status, benih)
     if (!bagian) { setGalat(t('Pelajaran tidak ditemukan.')); return }
     const d = await muatSurah(bagian.surah)
@@ -258,9 +257,10 @@ export default function MufradatPelajaran(props) {
     bunyikan('selesai')
     const per = hasilPerKata(catatan)
     const kata = sesi().target.map((k) => ({ kunci: k.kunci, lokasi: k.lokasi, benar: per[k.kunci] ?? true }))
-    tandaiBaru(kata.filter((k) => !ringkasan()?.kata[k.kunci]).map((k) => k.kunci))
+    const baru = kata.filter((k) => !ringkasan()?.kata[k.kunci]).map((k) => k.kunci)
+    tandaiBaru(baru)
     catatSelesai({ jenis: sesi().jenis === 'pahami' ? 'murajaah' : sesi().jenis, pahami: catatanPahami, pelajaran: sesi().pelajaran, bagian_tuntas: sesi().bagianTuntas, kata }, saya()?.zona)
-    setHasil({ salahPahami: catatanPahami.filter((x) => !x.benar).length, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })), lulus: sesi().jenis === 'penempatan' && lulusPenempatan(kata) })
+    setHasil({ baru, salahPahami: catatanPahami.filter((x) => !x.benar).length, kata: sesi().target.map((k) => ({ ...k, benar: per[k.kunci] ?? true })), lulus: sesi().jenis === 'penempatan' && lulusPenempatan(kata) })
   }
   /** Kelas kartu pilihan: biru saat dipilih; sesudah diperiksa, jawaban benar hijau pekat berteks putih dan pilihan salah merah bata. */
   const kelasPilihan = (dipilih, benarnya) => (cek() ? (benarnya ? 'pilihan-benar' : dipilih ? 'pilihan-salah' : 'pilihan-padam') : dipilih ? 'pilihan-aktif' : '')
@@ -427,6 +427,7 @@ export default function MufradatPelajaran(props) {
           <div class="mx-auto max-w-40">
             <div class="kotak-stat" style={{ '--warna': 'var(--color-secondary)', '--warna-teks': 'var(--color-secondary-content)' }}><div>{t('Kata')}</div><div>📖 {h().kata.length}</div></div>
           </div>
+          <SesudahPelajaran baru={h().baru} />
           <ul class="space-y-2 text-start">
             <For each={h().kata}>{(k, i) => (
               <li style={{ '--i': i() }} class="card bg-base-100"><button type="button" class="card-body flex-row items-center gap-3 p-3 text-start" disabled={k.imbuhan} aria-label={k.imbuhan ? undefined : t('Buka kartu kata {ar}, {arti}', { ar: k.ar, arti: k.arti })} onClick={() => setKartu(k)}>
@@ -438,7 +439,6 @@ export default function MufradatPelajaran(props) {
           <Show when={pahamiUntuk(sesi().bagianTuntas)} fallback={<button class="btn btn-primary w-full" onClick={kembali}>{t('Lanjut')}</button>}>{(s) => (
             <button class="btn btn-primary w-full" onClick={() => mulaiPahami(s())}>{t('Pahami pesan {nama}', { nama: s().nama })}</button>
           )}</Show>
-          <KartuIstiqamah judul={t('Jaga terus setiap hari')} isi={t('Istiqamah otomatis mencentang hari belajarmu di Nafahat, bersama kebiasaan harianmu yang lain.')} minHari={HARI_KARTU_PELAJARAN} sinkron />
           <Show when={kartu()} keyed>{(k) => <KartuKata kata={k} tutup={() => setKartu(null)} />}</Show>
         </div>
         }><HasilPenempatan h={h()} /></Show>}><HasilPahami surah={sesi().surah} salah={h().salahPahami} lanjut={() => pergi('/kata')} /></Show>

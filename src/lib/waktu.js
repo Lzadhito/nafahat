@@ -18,3 +18,7 @@ export function tambahHari(tanggal, n) {
 }
 /** Selisih hari (b - a) antara dua tanggal 'YYYY-MM-DD'. */
 export const selisihHari = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000)
+/** Senin pada pekan `tanggal`. */
+export const senin = (tanggal) => tambahHari(tanggal, -((new Date(`${tanggal}T00:00:00Z`).getUTCDay() + 6) % 7))
+/** Senin sampai Minggu pada pekan `tanggal`. */
+export const pekan = (tanggal) => Array.from({ length: 7 }, (_, i) => tambahHari(senin(tanggal), i))

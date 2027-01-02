@@ -3,11 +3,13 @@ import PilihBahasa from '../komponen/PilihBahasa.jsx'
 import { pergi, setJalur } from '../rute.js'
 import { t, tj } from '../bahasa/index.js'
 import { BarisIstiqamah } from '../komponen/Istiqamah.jsx'
+import SakelarTeman from '../komponen/SakelarTeman.jsx'
 
-/** Lembar akun: bahasa dan logout. Dibuka dari nama di kepala layar. */
+/** Lembar akun: teman, bahasa, dan logout. Dibuka dari nama di kepala layar. */
 export default function Akun() {
   return (
     <div class="space-y-3">
+      <SakelarTeman />
       <div class="card bg-base-200"><div class="card-body gap-2 p-4">
         <h2 class="card-title text-base">{t('Bahasa')}</h2>
         <PilihBahasa />

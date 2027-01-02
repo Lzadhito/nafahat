@@ -5,21 +5,31 @@ import { bacaJson, galat, json } from './util.js'
 const JENIS = ['sirah', 'tafsir']
 const MAKS_HARI = 400
 
+/**
+ * Tanggal belajar sejak `mulai` untuk beberapa orang sekaligus ({id, zona}), masing-masing menurut zonanya: bahasa Arab,
+ * Sirah, dan Tafsir. Selalu empat pernyataan berapa pun orangnya (D1 gratis: 50 per permintaan).
+ */
+export async function hariSejak(env, orang, mulai) {
+  const ids = JSON.stringify(orang.map((o) => o.id))
+  const ambil = (kolom, tabel, saring) => env.UTAMA.prepare(`SELECT DISTINCT orang_id, ${kolom} AS x FROM ${tabel} WHERE orang_id IN (SELECT value FROM json_each(?)) AND ${saring} >= ?`).bind(ids, mulai)
+  const [arab, hari, sirah, tafsir] = await env.UTAMA.batch([
+    ambil('tanggal', 'mufradat_riwayat', 'tanggal'), ambil('tanggal', 'hari_belajar', 'tanggal'),
+    ambil('waktu', 'sirah_surat', 'waktu'), ambil('waktu', 'tilawah_surat', 'waktu'),
+  ])
+  const per = new Map(orang.map((o) => [o.id, { zona: o.zona, tanggal: new Set() }]))
+  for (const r of [...arab.results, ...hari.results]) per.get(r.orang_id).tanggal.add(r.x)
+  for (const r of [...sirah.results, ...tafsir.results]) { const o = per.get(r.orang_id); o.tanggal.add(tanggalLokal(r.x, o.zona)) }
+  return new Map([...per].map(([id, o]) => [id, [...o.tanggal].sort()]))
+}
+
 async function ringkasanBelajar(env, orang) {
   const mulai = tambahHari(tanggalLokal(Date.now(), orang.zona), -MAKS_HARI)
-  const [arab, hari, sirah, tafsir, o] = await env.UTAMA.batch([
-    env.UTAMA.prepare('SELECT DISTINCT tanggal FROM mufradat_riwayat WHERE orang_id = ? AND tanggal >= ?').bind(orang.id, mulai),
-    env.UTAMA.prepare('SELECT DISTINCT tanggal FROM hari_belajar WHERE orang_id = ? AND tanggal >= ?').bind(orang.id, mulai),
-    env.UTAMA.prepare('SELECT waktu FROM sirah_surat WHERE orang_id = ? AND waktu >= ?').bind(orang.id, mulai),
-    env.UTAMA.prepare('SELECT waktu FROM tilawah_surat WHERE orang_id = ? AND waktu >= ?').bind(orang.id, mulai),
-    env.UTAMA.prepare('SELECT istiqamah_sinkron FROM orang WHERE id = ?').bind(orang.id),
+  const [hari, o] = await Promise.all([
+    hariSejak(env, [orang], mulai).then((m) => m.get(orang.id)),
+    env.UTAMA.prepare('SELECT istiqamah_sinkron FROM orang WHERE id = ?').bind(orang.id).first(),
   ])
-  const tanggal = new Set([
-    ...[...arab.results, ...hari.results].map((r) => r.tanggal),
-    ...[...sirah.results, ...tafsir.results].map((r) => tanggalLokal(r.waktu, orang.zona)),
-  ])
-  const sinkron = o.results[0]?.istiqamah_sinkron
-  return { hari: [...tanggal].sort(), sinkron: sinkron ? tanggalLokal(sinkron, orang.zona) : null }
+  const sinkron = o?.istiqamah_sinkron
+  return { hari, sinkron: sinkron ? tanggalLokal(sinkron, orang.zona) : null }
 }
 
 export async function ruteBelajar(request, env, p, orang) {

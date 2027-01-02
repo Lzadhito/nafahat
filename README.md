@@ -35,9 +35,11 @@ pnpm build && pnpm test:mufradat   # alur tiap tab di Chromium; juga test:sirah 
 
 Uji e2e menghapus database lokal lalu mengisinya dengan orang contoh. Butuh Playwright (dipakai dari instalasi global bila tidak ada di proyek).
 
-## Memahami shalatku
+## Salatku
 
-Dari tab Bahasa Arab (`/kata/shalat`): Al-Fatihah lalu Al-Ikhlas memakai pelajaran dan progres mufradat yang sama. Sesudah belajar, pelajar membawa satu kata ke shalat berikutnya; ayat yang semua katanya dikenal bisa dibaca tanpa terjemahan. Catatannya (`nafahat-shalat-<id>`) hanya ada di perangkat. Ruku', sujud, dan tasyahud menunggu pemeriksaan ustadz. Diuji di `pnpm test:mufradat`. Spesifikasi: `openspec/changes/memahami-shalatku/`.
+Dari tab Bahasa Arab (`/kata/shalat`): surah yang dibaca orangnya saat salat, dan ayat mana yang sudah dipahami. Orangnya memilih surahnya sendiri (bawaan: Al-Ikhlas, Al-'Asr, Al-Kautsar, Al-Falaq, An-Nas; Al-Fatihah selalu ada). Tombol Belajar mendahulukan surah itu sesudah Al-Fatihah. Pelajaran berakhir di ayat salat yang katanya baru dikenal; ayat yang semua katanya dikenal bisa dibaca tanpa terjemahan; surah yang dipahami seluruhnya membuka suratnya sekali. Aplikasi tidak menanyakan, menghitung, atau mengingatkan salatnya.
+
+Daftar surah tersimpan di `mufradat_salat` (`PUT /api/mufradat/salat`). Ayat yang sudah dibaca dan surat yang sudah dibuka (`nafahat-shalat-<id>`) hanya ada di perangkat. Ruku', sujud, dan tasyahud menunggu pemeriksaan ustadz. Diuji di `pnpm test:mufradat` dan `pnpm test:quest`. Spesifikasi: `openspec/changes/salatku/`.
 
 ## Sirah
 
@@ -59,7 +61,13 @@ Masuk tidak wajib. Tanpa akun, Mufradat, Sirah, dan Tilawah terbuka dan progresn
 
 Habit "Belajar bahasa Arab" dan "Belajar sirah" di Istiqamah tercentang sendiri lewat `GET /api/istiqamah?since=YYYY-MM-DD` (`worker/istiqamah.js`). Jawabannya hanya tanggal: hari dengan pelajaran atau murajaah mufradat yang selesai, dan hari dengan surat sirah yang selesai (termasuk dibaca ulang). Tanpa `since` jawabannya seluruh riwayat, dipakai Istiqamah untuk memindahkan hari-hari lama saat orangnya baru mulai memakai Istiqamah. Pemanggil memakai sesi Istiqamah; sesi itu diperiksa ke Supabase Istiqamah lalu dicocokkan lewat email Google, jadi kedua aplikasi harus memakai akun Google yang sama.
 
-Di Nafahat, hitungan istiqamah di kepala layar mencakup bahasa Arab, Sirah, dan Tafsir (`/api/belajar`, `src/lib/belajar.js`). Panggilan dari Istiqamah dicatat di `orang.istiqamah_sinkron`, supaya yang sudah tersambung tidak diajak lagi. Kartu ajakan baru tampil sejak `MULAI_KARTU` (`src/lib/istiqamah.js`).
+Di Nafahat, hari belajar mencakup bahasa Arab, Sirah, dan Tafsir (`/api/belajar`, `src/lib/belajar.js`). Istiqamah hanya ditawarkan di Akun; panggilan darinya dicatat di `orang.istiqamah_sinkron`, dan yang sudah tersambung melihat status sambungannya.
+
+## Teman
+
+Tombol ikon di kepala layar (`src/komponen/TombolTeman.jsx`) melebar dengan label selama halaman Teman terbuka, dan bersegel merah bila ada surat. Halaman `/teman` berisi semuanya: cari nama depan, surat, pengikut baru, umpan siapa yang belajar (hari ini, kemarin, sepekan ini; yang tidak belajar tidak disebut), semua orang lain yang juga belajar, tombol ajak teman (membagikan alamat aplikasinya), dan daftar semua teman. Surat berkalimat siap pakai, atau tulisan sendiri paling panjang 200 huruf tanpa saringan. Teman berarti saling mengikuti.
+
+Aturan privasinya dipegang Worker (`worker/teman.js`, dijaga `test/worker/teman.test.js`): semua akun aktif tampil di daftar sejak awal, kecuali yang memilih "Sembunyikan aku" di pemberitahuan satu kali atau mematikannya di Akun; ikhwan dan akhwat saling melihat; yang belum berteman hanya melihat nama depan; teman melihat satu tanggal belajar terakhir dalam sepekan; dua sakelar di Akun mematikan keduanya. Blokir memutus dua arah. Laporan tersimpan di `teman_lapor` dan dibaca pemilik lewat konsol D1 (`SELECT dilapor, count(*) FROM teman_lapor GROUP BY dilapor`); tiga pelapor menyembunyikan orangnya dari daftar. Kalimat surat dan pilihan doa belum diperiksa ustadz. Uji alurnya: `pnpm build && pnpm test:teman`.
 
 ## Layar pembuka
 
@@ -91,7 +99,7 @@ Lewat "Baru selesai tilawah?" (`/tilawah/pilih`), pembaca memilih surah dan rent
 
 Dua quest tanpa skor: yang dipahami dibawa satu ke hari itu, ditanyakan lagi besoknya, dan meredup sampai disegarkan (1, 3, 7, 30 hari). Tidak ada yang terkunci, dan aplikasi tidak pernah menanyakan ibadahnya, hanya apa yang diingat.
 
-- "Memahami surah salatku" (`/tilawah/salat`, `data/quest/salat.json`): Al-Fatihah dan lima surah pendek, ayatnya menyala saat dipahami, dengan bekal dua rakaat sebelum salat.
+- Pesan surah salat (`/tilawah/salat/<surah>`, `data/quest/salat.json`): Al-Fatihah dan lima surah pendek, ayat demi ayat bersama tafsirnya. Dibuka dari Salatku.
 - "Sehari bersama sirah" (`/sirah/sehari`, `data/quest/momen.json`): tujuh momen dalam sehari, masing-masing dengan kisah dan pelajaran yang sudah ada di `data/sirah`.
 
 Yang dipahami disimpan sebagai `p<surah>` di `tilawah_surat` dan `m-<kisah>` di `sirah_surat`, jadi ikut akun tanpa migrasi; momen tidak menyegel kisah di petanya. Yang dibawa dan jadwalnya hanya di perangkat (`src/lib/quest/toko.js`). Pencocokan momen dengan pelajaran dan pemilihan kutipannya dibantu AI dan belum diperiksa ustadz, dan ditandai di layarnya. Uji alurnya: `pnpm build && pnpm test:quest`. Spesifikasi: `openspec/changes/quest-salat-sehari/`.
