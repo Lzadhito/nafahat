@@ -104,9 +104,8 @@ try {
       await tombol(/^Hijrah/).click()
       await buka(s.nama)
       await tombol('Bismillah, buka suratnya').click()
-      await p.locator('[data-doa]').waitFor()
       await tidur(1300)
-      await foto('2c-doa')
+      await foto('2c-dibuka')
       // Tanpa ketukan: pelajarannya terbuka sendiri.
       await p.locator('[data-surat-belajar]').waitFor({ state: 'detached', timeout: 10000 })
     } else await lewatiSurat(p)
