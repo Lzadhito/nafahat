@@ -22,7 +22,7 @@ export default function KartuOrang(props) {
           <h3>{t('Kamu bertemu dengannya di')}</h3>
           <ul>
             <For each={isi().kisah}>{(k) => (
-              <li><Show when={!k.dibaca} fallback={<span class="inline-block py-1.5">{k.nama} <span class="opacity-70">{t('(sedang dibaca)')}</span></span>}><a class="link inline-block py-1.5" href={`#${k.jalur}`}>{k.nama}</a></Show></li>
+              <li><Show when={!k.dibaca} fallback={<span class="inline-block py-1.5">{k.nama} <span class="opacity-70">{t('(sedang dibaca)')}</span></span>}><a class="link inline-block py-1.5" href={`#${k.jalur}`} onClick={() => props.rujuk()}>{k.nama}</a></Show></li>
             )}</For>
           </ul>
           <Show when={isi().sisa}><p class="text-sm opacity-70">{t('Masih ada {n} kisah lagi tentangnya.', { n: isi().sisa })}</p></Show>

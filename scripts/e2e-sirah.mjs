@@ -326,11 +326,29 @@ try {
   await tombol('Lanjut membaca').click()
   await lembar.waitFor({ state: 'detached' })
   await tombol(/^Bilal$/).click()
+  const asal = `${p.url().replace(/(#\/sirah\/terang\/5).*$/, '$1')}/${await p.locator('.sirah-garis i.ya').count()}`
   await lembar.getByRole('link').first().click()
   await p.waitForURL(/#\/sirah\/diam\/2$/)
   await p.locator('h2', { hasText: PERJALANAN[3].daftar[1].judul }).waitFor()
   await lembar.waitFor({ state: 'detached' })
   catat(p.url().endsWith('#/sirah/diam/2'), 'tautan di kartu membuka kisah yang disebut', p.url())
+  const pulang = p.locator('[data-kembali-rujukan]')
+  const diAsal = async (cara) => {
+    await p.waitForURL(asal)
+    await tombol(/^Bilal$/).waitFor()
+    catat(await pulang.count() === 0, `${cara}: kembali ke adegan yang tadi dibaca`, p.url())
+  }
+  const rujukLagi = async () => { await tombol(/^Bilal$/).click(); await lembar.getByRole('link').first().click(); await pulang.waitFor() }
+  await foto('nama-3-rujukan')
+  await tombol(/^Lanjut$/).click() // tetap ada di adegan berikutnya
+  await pulang.click()
+  await diAsal('tombol kembali ke kisah')
+  await rujukLagi()
+  await tombol('Tutup').click()
+  await diAsal('tombol ✕')
+  await rujukLagi()
+  await p.goBack()
+  await diAsal('tombol kembali HP')
   catat(!galat.length, 'tanpa galat halaman')
 } finally {
   await browser.close()
