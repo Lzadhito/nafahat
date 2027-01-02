@@ -274,7 +274,7 @@ try {
   await dialog.getByRole('button', { name: 'Tutup kartu kata' }).click()
   await dialog.waitFor({ state: 'detached' })
   catat(!(await p.getByRole('button', { name: 'Ikut tes penempatan' }).isVisible()), 'tawaran tes hilang setelah pelajaran Al-Fatihah dimulai')
-  catat((await p.locator('[data-istiqamah]').innerText()).trim() === '1' && await p.getByText(/XP/).count() === 0, 'istiqamah tampil; tidak ada XP')
+  catat(await p.getByText(/XP/).count() === 0, 'tidak ada XP')
   const letak = await p.evaluate(() => {
     const kotak = (el) => el.getBoundingClientRect()
     const cari = (sel, teks) => [...document.querySelectorAll(sel)].find((e) => e.textContent.includes(teks))
@@ -287,13 +287,6 @@ try {
     }
   })
   catat(Object.values(letak).every(Boolean), 'kotak ayat bergulir sendiri; Kata yang kukenal lalu Belajar paling bawah', JSON.stringify(letak))
-  await p.locator('[data-istiqamah]').click()
-  const lembar = p.getByRole('dialog')
-  await lembar.getByRole('link', { name: 'Buka Istiqamah' }).waitFor()
-  catat(await lembar.getByRole('heading', { name: '1 hari istiqamah' }).isVisible() && await lembar.getByRole('img', { name: 'belajar', exact: true }).count() === 1, 'istiqamah di kepala layar membuka lembar sepekan dengan ajakan')
-  await foto('9b-istiqamah')
-  await lembar.getByRole('button', { name: 'Tutup' }).click()
-  await lembar.waitFor({ state: 'detached' })
   await p.getByRole('button', { name: 'Pengaturan belajar' }).click()
   const sakelar = p.getByRole('checkbox', { name: /Bunyi saat belajar/ })
   const bawaan = await sakelar.isChecked()

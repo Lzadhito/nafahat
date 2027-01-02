@@ -50,8 +50,11 @@ export const momenJalur = (j) => {
   const x = j.match(/^\/sirah\/sehari\/([^/]+)$/)?.[1]
   return MOMEN.momen.some((m) => m.id === x) ? x : undefined
 }
+/** Halaman Teman: /teman/jelajah, /teman/tulis/<id>, /teman/gabung/<kode>. Akhiran /masuk: minta masuk lalu kembali ke sini. */
+const TEMAN = /^\/teman\/(jelajah|masuk|tulis\/[\w-]+|gabung\/[A-Z0-9]{12}(\/masuk)?)$/
 export const arahkan = (j) => {
   for (const [re, ke] of ALIAS) if (re.test(j)) return j.replace(re, ke)
+  if (/^\/teman\//.test(j)) return TEMAN.test(j) ? j : '/teman'
   // Ayat yang tidak ada di mushaf kembali ke pemilihnya.
   if (/^\/tilawah\/juz(\/|$)/.test(j)) return singgahanJalur(j) || juzJalur(j) ? j : '/tilawah'
   if (/^\/tilawah\/salat(\/|$)/.test(j)) return salatJalur(j) ? j : '/kata/shalat'
@@ -92,6 +95,8 @@ export const bagianJalur = () => jalur().split('/').filter(Boolean)
 export function lembar(j) {
   const b = j.split('/').filter(Boolean)
   if (j === '/akun') return { judul: t('Akun'), induk: '/sirah' }
+  if (j === '/teman/jelajah') return { judul: t('Cari teman'), induk: '/teman' }
+  if (b[0] === 'teman' && b[1] === 'tulis') return { judul: t('Tulis surat'), induk: '/teman' }
   if (j === '/kata/belajar/ulang') return { judul: t('Quiz murajaah'), induk: '/kata/kenal' }
   if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? t('Belajar') : b[2] === 'penempatan' ? t('Tes penempatan') : t('Pelajaran'), induk: '/kata' }
   const salat = shalatJalur(j)
@@ -120,7 +125,7 @@ export function lembar(j) {
 }
 
 /** Layar yang butuh akun. Selain ini semuanya terbuka tanpa masuk. */
-export const perluMasuk = (j) => j === '/masuk' || j === '/akun'
+export const perluMasuk = (j) => j === '/masuk' || j === '/akun' || j === '/teman/jelajah' || /^\/teman\/(tulis\/|(gabung\/\w+\/)?masuk$)/.test(j)
 
 /** Tab bawah: satu per fitur utama, sama untuk semua orang. */
 export const tabUntuk = () => [

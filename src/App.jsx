@@ -6,7 +6,9 @@ import { kenalanTampil } from './lib/kenalan.js'
 import { t } from './bahasa/index.js'
 import BukaAmplop from './komponen/BukaAmplop.jsx'
 import PasangAplikasi from './komponen/PasangAplikasi.jsx'
-import { TombolIstiqamah } from './komponen/Istiqamah.jsx'
+import TombolTeman from './komponen/TombolTeman.jsx'
+import Teman, { TulisSurat } from './layar/Teman.jsx'
+import TemanCari from './layar/TemanCari.jsx'
 import Akun from './layar/Akun.jsx'
 import Beranda from './layar/Beranda.jsx'
 import Masuk from './layar/Masuk.jsx'
@@ -79,7 +81,7 @@ export default function App() {
             <div class="mx-auto flex min-h-dvh max-w-xl flex-col pt-[max(.75rem,env(safe-area-inset-top))]">
               <header class="di-biru mb-3 flex items-center justify-between gap-2 px-4">
                 <h1 class="flex shrink-0 items-center gap-2"><img src="/nafahat-arab.svg" alt="Nafahat" class="-my-[3px] h-[42px]" /></h1>
-                <TombolIstiqamah />
+                <TombolTeman />
                 <Show when={saya()} fallback={<button class="btn btn-sm btn-ghost rounded-full border border-primary/45" onClick={() => pergi('/masuk')}>{t('Masuk')}</button>}>
                   <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-primary/45" onClick={() => pergi('/akun')} aria-label={t('Akun dan pengaturan')}><span class="truncate">{saya()?.nama}</span> ⚙︎</button>
                 </Show>
@@ -88,8 +90,9 @@ export default function App() {
                 <Switch fallback={<Sirah />}>
                   <Match when={jalur() === '/kata'}><Mufradat /></Match>
                   <Match when={jalur() === '/tilawah'}><Tilawah /></Match>
+                  <Match when={bagianJalur()[0] === 'teman'}><Teman /></Match>
                 </Switch>
-                <Show when={!saya() && !kenalanTampil()}><AjakMasuk /></Show>
+                <Show when={!saya() && !kenalanTampil() && bagianJalur()[0] !== 'teman'}><AjakMasuk /></Show>
               </main>
               <nav class="dock pb-[env(safe-area-inset-bottom)]">
                 <For each={tabUntuk()}>{(m) => (
@@ -103,6 +106,8 @@ export default function App() {
             <Lembar info={info()}>
               <Switch>
                 <Match when={jalur() === '/akun'}><Akun /></Match>
+                <Match when={jalur() === '/teman/jelajah'}><TemanCari /></Match>
+                <Match when={bagianJalur()[0] === 'teman' && bagianJalur()[1] === 'tulis' && bagianJalur()[2]} keyed>{(id) => <TulisSurat id={id} />}</Match>
                 <Match when={bagianJalur()[0] === 'kata' && bagianJalur()[1] === 'belajar'}><MufradatPelajaran id={bagianJalur()[2]} /></Match>
                 <Match when={jalur() === '/kata/shalat'}><Shalat /></Match>
                 <Match when={jalur() === '/kata/shalat/bekal'}><Bekal /></Match>

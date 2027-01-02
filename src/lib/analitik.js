@@ -26,8 +26,8 @@ export function boleh({ id, prod, simpan, dnt }) {
   try { return !simpan.getItem(MATI) } catch { return true }
 }
 
-/** Jalur layar dari hash, tanpa query: "#/sirah/x?a=1" jadi "/sirah/x". */
-export const jalurDariHash = (hash) => (hash || '').replace(/^#/, '').split('?')[0] || '/'
+/** Jalur layar dari hash, tanpa query: "#/sirah/x?a=1" jadi "/sirah/x". Kode undangan dan id teman tidak ikut terkirim. */
+export const jalurDariHash = (hash) => (hash || '').replace(/^#/, '').split('?')[0].replace(/^\/teman\/(gabung|tulis)\/.*/, '/teman/$1') || '/'
 
 const standalone = () => !!(window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone)
 

@@ -69,8 +69,3 @@ export function lepasBelajarTamu(dipakai) {
   }
   localStorage.removeItem('nafahat-hari-')
 }
-
-const KUNCI_TUTUP = 'nafahat-istiqamah-tutup'
-const [ditutup, setDitutup] = createSignal(typeof localStorage !== 'undefined' && localStorage.getItem(KUNCI_TUTUP) === '1')
-export { ditutup }
-export const tutupKartu = () => { localStorage.setItem(KUNCI_TUTUP, '1'); setDitutup(true) }

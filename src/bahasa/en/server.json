@@ -21,5 +21,12 @@
  "Target tidak sah": "Invalid target",
  "Bagian tidak sah": "Invalid part",
  "Surat tidak dikenal": "Unknown letter",
-  "Surah tidak sah": "Invalid surah"
+  "Surah tidak sah": "Invalid surah",
+ "Kamu sudah ada di sebuah lingkaran.": "You are already in a circle.",
+ "Hanya pembuat lingkaran yang bisa mengeluarkan anggota.": "Only the person who made the circle can remove members.",
+ "Undangan ini tidak berlaku lagi.": "This invitation is no longer valid.",
+ "Lingkaran ini sudah penuh.": "This circle is full.",
+ "Nyalakan Cari teman dulu.": "Turn on Find friends first.",
+ "Orang ini tidak bisa diikuti.": "You can’t follow this person.",
+ "Kamu sudah mengikuti terlalu banyak orang.": "You are already following too many people."
 }
