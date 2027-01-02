@@ -6,7 +6,7 @@ import { tanggalLokal } from './waktu.js'
 
 /** Zona tamu sama dengan zona bawaan akun baru, supaya tanggal belajarnya tidak bergeser saat dipindahkan. */
 export const ZONA_TAMU = 'Asia/Jakarta'
-export const TAMU_KOSONG = { profil: null, kata: {}, riwayat: [], tuntas: {}, pahami: {} }
+export const TAMU_KOSONG = { profil: null, salat: null, kata: {}, riwayat: [], tuntas: {}, pahami: {} }
 
 /** Catat satu pelajaran/murajaah/tes penempatan selesai. Aturannya sama dengan catatSelesai di worker/mufradat.js. */
 export function catatTamu(k, x) {
@@ -30,6 +30,7 @@ export function ringkasanTamu(k, waktu = Date.now()) {
   return {
     hari_ini: hariIni,
     profil: k.profil && { ...k.profil, target_xp: ATURAN_MUFRADAT.target[k.profil.target] },
+    salat: k.salat,
     xp_hari_ini: k.riwayat.reduce((n, r) => n + (r.tanggal === hariIni ? r.xp : 0), 0),
     istiqamah: istiqamah(k.riwayat.map((r) => r.tanggal), hariIni),
     kata: k.kata,

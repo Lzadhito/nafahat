@@ -5,7 +5,7 @@ import { createSignal } from 'solid-js'
 import SALAT from '../data/quest/salat.json' with { type: 'json' }
 import MOMEN from '../data/quest/momen.json' with { type: 'json' }
 import { t } from './bahasa/index.js'
-import { namaSurah } from './lib/mufradat/jalur.js'
+import { jumlahAyat, namaSurah } from './lib/mufradat/jalur.js'
 import { perjalanan } from './lib/sirah/isi.js'
 import { adeganAsal } from './lib/sirah/ayat.js'
 import { bacaPilihan, jalurPilihan, rentang } from './lib/tilawah/isi.js'
@@ -21,17 +21,28 @@ const ALIAS = [
   [/^\/pengaturan$/, '/akun'],
   [/^\/uji$/, '/akun'],
   [/^\/kata\/belajar\/murajaah$/, '/kata/belajar/lanjut'],
+  // Halaman surah salat di tab Tafsir menyatu dengan Salatku.
+  [/^\/tilawah\/salat$/, '/kata/shalat'],
+  [/^\/tilawah\/salat\/bekal$/, '/kata/shalat/bekal'],
 ]
 /** Pilihan ayat pada jalur /tilawah/<surah>/<dari>-<sampai>[/<ayat pertama surat>]. */
 export const pilihanJalur = (j) => { const [, tab, s, ayat] = j.split('/'); return tab === 'tilawah' ? bacaPilihan(s, ayat) : null }
 /** Peta satu juz: /tilawah/juz/<juz>. Satu singgahan: /tilawah/juz/<juz>/<nomor>. Null bila tidak ada. */
 export const juzJalur = (j) => juz(j.match(/^\/tilawah\/juz\/(\d+)$/)?.[1])
 export const singgahanJalur = (j) => { const m = j.match(/^\/tilawah\/juz\/(\d+)\/(\d+)$/); return m && singgahan(`j${m[1]}-${m[2]}`) }
-/** "Memahami surah salatku": /tilawah/salat (null), /tilawah/salat/bekal ('bekal'), /tilawah/salat/<surah> (nomor). undefined bila tidak ada. */
-export const salatJalur = (j) => {
-  if (j === '/tilawah/salat') return null
-  const x = j.match(/^\/tilawah\/salat\/([^/]+)$/)?.[1]
-  return x === 'bekal' ? x : SALAT.surah.includes(Number(x)) && String(Number(x)) === x ? Number(x) : undefined
+/** Pesan satu surah salat: /tilawah/salat/<surah>. Null bila surahnya tidak disiapkan. */
+export const salatJalur = (j) => { const n = Number(j.match(/^\/tilawah\/salat\/([1-9]\d{0,2})$/)?.[1]); return SALAT.surah.includes(n) ? n : null }
+/**
+ * Salatku: /kata/shalat ({}), /kata/shalat/bekal dan /kata/shalat/pilih ({ layar }), surat satu surah /kata/shalat/<surah> ({ s }),
+ * dan membaca satu ayat /kata/shalat/<surah>/<ayat> ({ s, a }). Null bila tidak ada.
+ */
+export const shalatJalur = (j) => {
+  const m = j.match(/^\/kata\/shalat(?:\/(bekal|pilih)|\/([1-9]\d{0,2})(?:\/([1-9]\d{0,2}))?)?$/)
+  if (!m) return null
+  if (m[1]) return { layar: m[1] }
+  if (!m[2]) return {}
+  const s = Number(m[2]), a = m[3] && Number(m[3])
+  return s > 114 || a > jumlahAyat(s) ? null : a ? { s, a } : { s }
 }
 /** "Sehari bersama sirah": /sirah/sehari (null), /sirah/sehari/<id surat momen>. undefined bila tidak ada. */
 export const momenJalur = (j) => {
@@ -43,7 +54,8 @@ export const arahkan = (j) => {
   for (const [re, ke] of ALIAS) if (re.test(j)) return j.replace(re, ke)
   // Ayat yang tidak ada di mushaf kembali ke pemilihnya.
   if (/^\/tilawah\/juz(\/|$)/.test(j)) return singgahanJalur(j) || juzJalur(j) ? j : '/tilawah'
-  if (/^\/tilawah\/salat(\/|$)/.test(j)) return salatJalur(j) === undefined ? '/tilawah/salat' : j
+  if (/^\/tilawah\/salat(\/|$)/.test(j)) return salatJalur(j) ? j : '/kata/shalat'
+  if (/^\/kata\/shalat(\/|$)/.test(j)) return shalatJalur(j) ? j : '/kata/shalat'
   if (/^\/sirah\/sehari(\/|$)/.test(j)) return momenJalur(j) === undefined ? '/sirah/sehari' : j
   if (/^\/tilawah\/./.test(j) && !['/tilawah/sumber', '/tilawah/pilih', '/tilawah/ulang'].includes(j) && !pilihanJalur(j)) return '/tilawah/pilih'
   // Perjalanan sirah yang belum berisi atau tidak dikenal kembali ke daftarnya.
@@ -82,13 +94,17 @@ export function lembar(j) {
   if (j === '/akun') return { judul: t('Akun'), induk: '/sirah' }
   if (j === '/kata/belajar/ulang') return { judul: t('Quiz murajaah'), induk: '/kata/kenal' }
   if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? t('Belajar') : b[2] === 'penempatan' ? t('Tes penempatan') : t('Pelajaran'), induk: '/kata' }
-  if (j === '/kata/shalat') return { judul: t('Memahami shalatku'), induk: '/kata' }
+  const salat = shalatJalur(j)
+  if (salat) {
+    const judul = salat.a ? t('{surah} ayat {a}', { surah: namaSurah(salat.s), a: salat.a }) : salat.s ? namaSurah(salat.s) : { bekal: t('Bacaan salatku'), pilih: t('Pilih surah salatmu') }[salat.layar] ?? t('Salatku')
+    return { judul, induk: j === '/kata/shalat' ? '/kata' : '/kata/shalat' }
+  }
   if (j === '/kata/pilih') return { judul: t('Pilih surah atau juz'), induk: '/kata' }
   if (j === '/kata/kenal') return { judul: t('Kata yang kukenal'), induk: '/kata' }
   if (j === '/kata/atur') return { judul: t('Pengaturan belajar'), induk: '/kata' }
   if (j === '/kata/sumber') return { judul: t('Sumber dan atribusi'), induk: '/kata' }
   if (j === '/sirah/sumber') return { judul: t('Sumber sirah'), induk: '/sirah' }
-  if (salatJalur(j) !== undefined) return { judul: salatJalur(j) === 'bekal' ? t('Bacaan salatku') : salatJalur(j) ? namaSurah(salatJalur(j)) : t('Surah salatku'), induk: salatJalur(j) ? '/tilawah/salat' : '/tilawah' }
+  if (salatJalur(j)) return { judul: namaSurah(salatJalur(j)), induk: '/kata/shalat' }
   if (momenJalur(j) !== undefined) return { judul: t('Sehari bersama sirah'), induk: momenJalur(j) ? '/sirah/sehari' : '/sirah' }
   const sirah = b[0] === 'sirah' && b[1] && perjalanan(b[1])
   if (sirah) return b[2] ? { judul: t('Kisah {nomor}', { nomor: b[2] }), induk: `/sirah/${b[1]}` } : { judul: sirah.judul, induk: '/sirah' }

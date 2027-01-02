@@ -29,7 +29,7 @@ export default function MufradatPilih() {
       <Show when={ringkasan()?.profil?.pilihan}>
         <button class="btn btn-outline w-full" onClick={() => pilih(null)}>{t('Kembali ke jalur bawaan')}</button>
       </Show>
-      <p class="text-sm opacity-70">{t('Jalur bawaan: Al-Fatihah, lalu Juz 30, 29, dan seterusnya. Pilihanmu tidak menghapus progres jalur bawaan.')}</p>
+      <p class="text-sm opacity-70">{t('Jalur bawaan: Al-Fatihah, surah salatmu, lalu Juz 30, 29, dan seterusnya. Pilihanmu tidak menghapus progres jalur bawaan.')}</p>
       <ul><Baris b={AL_FATIHAH} /></ul>
       <For each={URUTAN_JUZ}>{(j) => (
         <details class="collapse collapse-arrow bg-base-100" open={j === 30}>

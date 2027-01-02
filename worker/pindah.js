@@ -2,12 +2,12 @@
 // Akun yang masih kosong langsung diisi. Akun yang sudah berisi dijawab 409 beserta pratinjaunya, dan baru diganti
 // bila orangnya memilih progres perangkat (ganti: true). Tabel kelas lama tidak disentuh.
 import { ATURAN_MUFRADAT } from '../src/lib/mufradat/jadwal.js'
-import { cariBagian } from '../src/lib/mufradat/jalur.js'
+import { bersihSalat, cariBagian } from '../src/lib/mufradat/jalur.js'
 import { soalPahamiAda } from '../src/lib/mufradat/pahami.js'
 import { pratinjau } from '../src/lib/tamu.js'
 import { idSah } from '../src/lib/tilawah/isi.js'
 import { tanggalLokal } from '../src/lib/waktu.js'
-import { KUNCI_SAH, LOKASI_SAH, PELAJARAN_SAH, ringkasanMufradat } from './mufradat.js'
+import { KUNCI_SAH, LOKASI_SAH, PELAJARAN_SAH, ringkasanMufradat, simpanSalat } from './mufradat.js'
 import { SELESAI_SAH, ulangSah } from './sirah.js'
 import { bacaJson, galat, json, sekarang } from './util.js'
 
@@ -27,6 +27,7 @@ function bersihkan(b, zona) {
   const surat = (daftar, waktu, sah) => [...new Set(Array.isArray(daftar) ? daftar : [])].filter(sah).map((k) => ({ k, w: iso(waktu?.[k]) }))
   return {
     profil: p && Object.hasOwn(ATURAN_MUFRADAT.target, p.target) ? { target: p.target, dengar: p.dengar ? 1 : 0, pilihan: cariBagian(p.pilihan)?.id ?? null } : null,
+    salat: bersihSalat(m.salat),
     kata: Object.entries(objek(m.kata)).filter(([k, v]) => k.length <= 200 && jadwalSah(v) && LOKASI_SAH.test(v.l ?? '')).slice(0, MAKS).map(([k, v]) => ({ k, l: v.l, t: v.t, j: v.j, w: iso(v.w) })),
     riwayat: (Array.isArray(m.riwayat) ? m.riwayat : []).filter((r) => KUNCI_SAH.test(r?.kunci ?? '') && (r.jenis === 'pelajaran' ? PELAJARAN_SAH.test(r.pelajaran ?? '') : ['murajaah', 'penempatan'].includes(r.jenis)) && bulat(r.xp, 0, 15) && bulat(r.benar, 0, 60) && bulat(r.jumlah, 0, 60))
       .slice(-MAKS).map((r) => { const w = iso(r.waktu); return { k: r.kunci, w, d: tanggalLokal(w, zona), j: r.jenis, p: r.jenis === 'pelajaran' ? r.pelajaran : null, x: r.xp, b: r.benar, n: r.jumlah } }),
@@ -58,7 +59,7 @@ async function progresAkun(env, orang) {
   ])
   const [riwayat, sirah, tilawah] = tabel.map((x) => new Set(x.map((y) => y.k)))
   const terakhir = tabel.flat().map((x) => x.waktu).sort().at(-1)
-  return { berisi: tabel.flat().length > 0, profil: r.profil, riwayat, sirah, tilawah, pratinjau: pratinjau({ ringkasan: r, sirah: [...sirah], tafsir: [...tilawah], terakhir }) }
+  return { berisi: tabel.flat().length > 0, profil: r.profil, salat: r.salat, riwayat, sirah, tilawah, pratinjau: pratinjau({ ringkasan: r, sirah: [...sirah], tafsir: [...tilawah], terakhir }) }
 }
 
 export async function rutePindah(request, env, p, orang) {
@@ -72,6 +73,7 @@ export async function rutePindah(request, env, p, orang) {
   // Perangkat baru memilih target saja, belum belajar: tidak ada yang perlu ditanyakan.
   if (!baru.riwayat.length && !baru.sirah.length && !baru.tilawah.length) {
     if (baru.profil && !akun.profil && !akun.berisi) await tulisProfil().run()
+    if (baru.salat && !akun.salat && !akun.berisi) await simpanSalat(env, orang, baru.salat).run()
     return json({ ok: true })
   }
   // Semuanya sudah ada di akun, misalnya jawaban pindahan sebelumnya tidak sampai ke perangkat.
@@ -79,6 +81,7 @@ export async function rutePindah(request, env, p, orang) {
   if (akun.berisi && b.ganti !== true) return json({ akun: akun.pratinjau }, 409)
   const stmt = TABEL.map((n) => env.UTAMA.prepare(`DELETE FROM ${n} WHERE orang_id = ?`).bind(orang.id))
   if (baru.profil) stmt.push(tulisProfil())
+  if (baru.salat) stmt.push(simpanSalat(env, orang, baru.salat))
   for (const [n, sql] of Object.entries(SISIP)) {
     for (let i = 0; i < baru[n].length; i += POTONG) stmt.push(env.UTAMA.prepare(sql).bind(orang.id, JSON.stringify(baru[n].slice(i, i + POTONG))))
   }

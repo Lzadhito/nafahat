@@ -35,9 +35,11 @@ pnpm build && pnpm test:mufradat   # alur tiap tab di Chromium; juga test:sirah 
 
 Uji e2e menghapus database lokal lalu mengisinya dengan orang contoh. Butuh Playwright (dipakai dari instalasi global bila tidak ada di proyek).
 
-## Memahami shalatku
+## Salatku
 
-Dari tab Bahasa Arab (`/kata/shalat`): Al-Fatihah lalu Al-Ikhlas memakai pelajaran dan progres mufradat yang sama. Sesudah belajar, pelajar membawa satu kata ke shalat berikutnya; ayat yang semua katanya dikenal bisa dibaca tanpa terjemahan. Catatannya (`nafahat-shalat-<id>`) hanya ada di perangkat. Ruku', sujud, dan tasyahud menunggu pemeriksaan ustadz. Diuji di `pnpm test:mufradat`. Spesifikasi: `openspec/changes/memahami-shalatku/`.
+Dari tab Bahasa Arab (`/kata/shalat`): surah yang dibaca orangnya saat salat, dan ayat mana yang sudah dipahami. Orangnya memilih surahnya sendiri (bawaan: Al-Ikhlas, Al-'Asr, Al-Kautsar, Al-Falaq, An-Nas; Al-Fatihah selalu ada). Tombol Belajar mendahulukan surah itu sesudah Al-Fatihah. Pelajaran berakhir di ayat salat yang katanya baru dikenal; ayat yang semua katanya dikenal bisa dibaca tanpa terjemahan; surah yang dipahami seluruhnya membuka suratnya sekali. Aplikasi tidak menanyakan, menghitung, atau mengingatkan salatnya.
+
+Daftar surah tersimpan di `mufradat_salat` (`PUT /api/mufradat/salat`). Ayat yang sudah dibaca dan surat yang sudah dibuka (`nafahat-shalat-<id>`) hanya ada di perangkat. Ruku', sujud, dan tasyahud menunggu pemeriksaan ustadz. Diuji di `pnpm test:mufradat` dan `pnpm test:quest`. Spesifikasi: `openspec/changes/salatku/`.
 
 ## Sirah
 
@@ -91,7 +93,7 @@ Lewat "Baru selesai tilawah?" (`/tilawah/pilih`), pembaca memilih surah dan rent
 
 Dua quest tanpa skor: yang dipahami dibawa satu ke hari itu, ditanyakan lagi besoknya, dan meredup sampai disegarkan (1, 3, 7, 30 hari). Tidak ada yang terkunci, dan aplikasi tidak pernah menanyakan ibadahnya, hanya apa yang diingat.
 
-- "Memahami surah salatku" (`/tilawah/salat`, `data/quest/salat.json`): Al-Fatihah dan lima surah pendek, ayatnya menyala saat dipahami, dengan bekal dua rakaat sebelum salat.
+- Pesan surah salat (`/tilawah/salat/<surah>`, `data/quest/salat.json`): Al-Fatihah dan lima surah pendek, ayat demi ayat bersama tafsirnya. Dibuka dari Salatku.
 - "Sehari bersama sirah" (`/sirah/sehari`, `data/quest/momen.json`): tujuh momen dalam sehari, masing-masing dengan kisah dan pelajaran yang sudah ada di `data/sirah`.
 
 Yang dipahami disimpan sebagai `p<surah>` di `tilawah_surat` dan `m-<kisah>` di `sirah_surat`, jadi ikut akun tanpa migrasi; momen tidak menyegel kisah di petanya. Yang dibawa dan jadwalnya hanya di perangkat (`src/lib/quest/toko.js`). Pencocokan momen dengan pelajaran dan pemilihan kutipannya dibantu AI dan belum diperiksa ustadz, dan ditandai di layarnya. Uji alurnya: `pnpm build && pnpm test:quest`. Spesifikasi: `openspec/changes/quest-salat-sehari/`.

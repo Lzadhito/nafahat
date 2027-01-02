@@ -17,7 +17,7 @@ describe('Pindahan progres tanpa akun', () => {
     expect((await korea('/api/pindah', { method: 'POST', body: 'x' })).status).toBe(400)
   })
   it('akun kosong langsung terisi: ringkasannya sama dengan di perangkat, waktu surat sirah ikut', async () => {
-    const m = belajar(pelajaran({ waktu: jamLalu(49) }), pelajaran({ bagian_tuntas: 's114a1-6', pahami: [{ id: '78-1', benar: true }] }))
+    const m = { ...belajar(pelajaran({ waktu: jamLalu(49) }), pelajaran({ bagian_tuntas: 's114a1-6', pahami: [{ id: '78-1', benar: true }] })), salat: [112, 67] }
     const waktu = jamLalu(72)
     const r = await pindah(lain, { mufradat: m, sirah: { selesai: ['hijrah-1', 'asing-1'], waktu: { 'hijrah-1': waktu }, ulang: { 'hijrah-1': { t: 2, j: '2026-01-04', w: waktu }, 'asing-1': { t: 2, j: '2026-01-04', w: waktu } } } })
     expect(r.status).toBe(200)
