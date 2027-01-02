@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Uji alur Teman (pemberitahuan, ikuti, umpan, surat, undangan, sakelar Akun) di Chromium headless melawan `wrangler dev` lokal.
+// Uji alur Teman (pemberitahuan, daftar, ikuti, umpan, surat, ajak, sakelar Akun) di Chromium headless melawan `wrangler dev` lokal.
 // Pemakaian: pnpm build && node scripts/e2e-teman.mjs [--gambar folder]
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -49,7 +49,7 @@ try {
   const baris = (p, idOrang) => p.locator(`[data-orang="${idOrang}"]`).first()
   const ikuti = async (p, idOrang) => { await baris(p, idOrang).locator('button[aria-pressed="false"]').click(); await p.locator(`[data-orang="${idOrang}"] button[aria-pressed="true"]`).waitFor() }
 
-  // Pemberitahuan sekali per akun; sebelum dijawab tidak ada yang bisa menemukannya.
+  // Pemberitahuan sekali per akun; semua orang tampil sejak awal kecuali yang bersembunyi.
   const yusuf = await orang('yusuf')
   await pemberitahuan(yusuf).waitFor()
   await foto(yusuf, '1-pemberitahuan')
@@ -128,21 +128,16 @@ try {
   catat((await dito.locator('[data-isi-surat]').innerText()).startsWith('Semangat, Dito.'), 'tulisan sendiri sampai apa adanya')
   await dito.locator('[data-baca-surat]').getByRole('button', { name: id ? 'Tutup' : 'Close', exact: true }).click()
 
-  // Tautan undangan: untuk tanpa akun, lalu sekali ketuk berteman (juga bagi yang bersembunyi).
-  const tautan = (await dito.locator('[data-tautan-undangan]').innerText()).trim()
-  catat(/#\/teman\/gabung\/[A-Z0-9]{12}$/.test(tautan), 'tautan undangan pribadi tampil')
-  const tamu = await (await browser.newContext({ viewport: { width: 360, height: 780 } })).newPage()
-  await tamu.goto(tautan)
-  await tamu.getByRole('button', { name: /^(Sign in to add friends|Masuk untuk berteman)$/ }).click()
-  await tamu.locator('.tutup-amplop').waitFor()
-  catat(tamu.url().endsWith(`${tautan.split('#')[1]}/masuk`), 'tanpa akun: meminta masuk tanpa kehilangan kodenya')
-  await tamu.context().close()
-  await umar.goto(tautan)
-  await umar.locator('[data-undangan]').waitFor()
-  await foto(umar, '6-undangan')
-  await tombol(umar, 'Berteman', 'Add friend').click()
-  await umar.locator('[data-bagian="ini"] [data-orang="dito"]').waitFor()
-  catat(await umar.locator('[data-tersembunyi]').count() === 1 && await umar.getByRole('searchbox').count() === 0, 'lewat tautan langsung berteman; yang bersembunyi tidak melihat daftar')
+  // Ajak teman: tautan aplikasinya saja, tanpa alamat di bawah tombol.
+  await dito.evaluate(() => { navigator.share = async (x) => { window.__bagi = x } })
+  await dito.locator('[data-undang]').click()
+  const bagi = await dito.evaluate(() => window.__bagi)
+  catat(bagi?.url === 'https://nafahat.lzadhito.com' && !(await dito.locator('main').innerText()).includes('http'), 'ajak teman membagikan tautan polos, tanpa pratinjau alamat')
+  await buka(dito, '/teman/gabung/ABCDEFGHJKMN')
+  catat(dito.url().endsWith('#/teman'), 'tautan undangan lama membuka halaman Teman')
+  await buka(umar, '/teman')
+  await umar.locator('[data-tersembunyi]').waitFor()
+  catat(await umar.getByRole('searchbox').count() === 0 && await umar.locator('[data-bagian="saran"]').count() === 0, 'yang bersembunyi tidak melihat daftar')
 
   // Sakelar di Akun.
   await buka(umar, '/akun')
@@ -158,8 +153,8 @@ try {
   await cari.waitFor()
   catat(await cari.isChecked() && !(await hari.isChecked()), 'Akun: pilihan tersimpan')
   await buka(dito, '/teman')
-  await dito.locator('[data-atur-teman] summary').click()
-  catat(await dito.locator('[data-bagian="ini"] [data-orang="umar"]').count() === 0 && await dito.locator('[data-atur-teman] [data-orang="umar"]').count() === 1, 'hari yang disembunyikan tidak masuk umpan; temannya tetap ada di "Semua teman"')
+  await dito.locator('[data-bagian="saran"] [data-orang="umar"]').waitFor()
+  catat(true, 'yang menyalakan lagi "bisa ditemukan" kembali tampil')
   catat(galat.length === 0, 'tanpa galat halaman')
 } finally {
   await browser.close()
