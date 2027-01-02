@@ -14,6 +14,8 @@ const { values: o } = parseArgs({ options: { gambar: { type: 'string' } } })
 const SURAT = PERJALANAN.find((p) => p.id === 'hijrah').daftar
 const hasil = []
 const catat = (lolos, nama, rinci = '') => { hasil.push(lolos); console.log(`${lolos ? '✓' : '✗'} ${nama}${rinci ? ' · ' + rinci : ''}`) }
+/** Bagian yang dilipat di tab Sirah dibuka dulu, supaya tiap perjalanannya bisa dijangkau. */
+const bukaSemuaBagian = async (p) => { await p.waitForTimeout(800); const tertutup = p.locator('button[aria-expanded="false"]'); while (await tertutup.count()) await tertutup.first().click() }
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms))
 const sidik = (t) => createHash('sha256').update(t).digest('hex')
 const env = { ...process.env, WRANGLER_SEND_METRICS: 'false' }
@@ -45,8 +47,10 @@ try {
 
   await p.goto(`${ALAMAT}/#t=tautan-dito`)
   await p.getByRole('button', { name: 'Sirah', exact: true }).click()
-  await p.getByText('Seluruh sirah').waitFor()
+  await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
+  await bukaSemuaBagian(p)
   catat(await p.locator('.sirah-jalan li').count() === 30, 'tab Sirah: 30 perjalanan')
+  catat(await p.locator('[data-tujuan-sirah]').count() === 1, 'tab Sirah: kartu tujuan berikutnya tampil')
   catat(await p.locator('.sirah-jalan li button').count() === PERJALANAN.length, `${PERJALANAN.length} perjalanan bisa dibuka`)
   await foto('1-sirah')
   await tombol('Mulai perjalanan').click()
@@ -55,7 +59,8 @@ try {
   await p.goto(`${ALAMAT}/#/sirah/${PERJALANAN[0].id}`)
   await tombol(`Buka kisah: ${PERJALANAN[0].daftar[0].nama}`).waitFor()
   await p.goto(`${ALAMAT}/#/sirah/tidak-ada`)
-  await p.getByText('Seluruh sirah').waitFor()
+  await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
+  await bukaSemuaBagian(p)
   catat(true, 'perjalanan yang belum ada kembali ke tab Sirah')
   await tombol(/^Hijrah/).click()
   await tombol('Buka kisah: Keluar Makkah').waitFor()
@@ -77,7 +82,8 @@ try {
       await foto('4c-kenapa')
       await p.locator('dialog').getByRole('button', { name: 'Tutup' }).last().click()
       await tombol('Selesai').click()
-      await p.getByText('Seluruh sirah').waitFor()
+      await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
+      await bukaSemuaBagian(p)
       catat(await p.locator('[data-cukup]').count() === 1, 'sesudah satu kisah: cukup untuk hari ini, di peta dan di tab Sirah')
       await tombol(/^Hijrah/).click()
     }
@@ -92,7 +98,8 @@ try {
         catat(m.every(Boolean), `surat muat di ${w}×${h}`)
       }
       await tombol('Ke menu').click()
-      await p.getByText('Seluruh sirah').waitFor()
+      await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
+      await bukaSemuaBagian(p)
       catat(true, 'surat: "Ke menu" kembali ke tab Sirah')
       await tombol(/^Hijrah/).click()
       await buka(s.nama)
@@ -213,7 +220,8 @@ try {
   const bersihkan = () => p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('nafahat-sirah')).forEach((k) => localStorage.removeItem(k)))
   mundur(); await bersihkan()
   await p.reload()
-  await p.getByText('Seluruh sirah').waitFor()
+  await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
+  await bukaSemuaBagian(p)
   await tidur(800) // waktu segel dan jadwal diambil dari server
   const ingat = p.locator('[data-ingat]')
   // Baca satu kisah baru sampai halaman pelajarannya.
@@ -247,7 +255,8 @@ try {
   mundur(); await bersihkan()
   await p.goto(`${ALAMAT}/#/sirah`)
   await p.reload()
-  await p.getByText('Seluruh sirah').waitFor()
+  await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
+  await bukaSemuaBagian(p)
   await tidur(800)
   // Waktu segel dimundurkan, jadi kisah baru berikutnya yang pertama hari itu lagi.
   await segelKisah(PERJALANAN[4], 2)

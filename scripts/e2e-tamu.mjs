@@ -91,7 +91,7 @@ async function belajar({ p, tombol }) {
   await p.goto(`${ALAMAT}/#/tilawah/1/1-7/1`)
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('nafahat-tilawah-') ?? '{}').buka?.length)
   await p.goto(`${ALAMAT}/#/sirah`)
-  await p.locator('[data-kemajuan-sirah]').or(p.getByText('Seluruh sirah')).first().waitFor()
+  await p.locator('[data-kemajuan-sirah]').or(p.getByRole('heading', { name: 'Seluruh sirah' })).first().waitFor()
 }
 
 try {
@@ -145,11 +145,11 @@ try {
     await tombol(/^Mulai dari awal/).click()
     await p.waitForURL(/#\/sirah\/arab$/)
     await p.goto(`${ALAMAT}/#/sirah`)
-    await p.getByText('Seluruh sirah').waitFor()
+    await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
     await p.goto(`${ALAMAT}/#/akun`)
     await tombol('Logout').click()
     await d.masuk()
-    await p.getByText('Seluruh sirah').waitFor()
+    await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
     catat(muat && await kenalan.count() === 0, 'mendaftar: perkenalan Sirah tampil sekali, muat di 320 px, tidak tampil saat masuk lagi')
     await d.ctx.close()
   }
@@ -183,7 +183,7 @@ try {
     await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
     await p.evaluate(() => history.replaceState(null, '', '/'))
     await p.reload()
-    await p.getByText('Seluruh sirah').waitFor()
+    await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
     catat(await p.locator('.dock-label').allInnerTexts().then((x) => x.join() === 'Sirah,Bahasa Arab,Tafsir'), 'pernah membuka aplikasi: alamat polos langsung ke Sirah, dengan tab Sirah, Bahasa Arab, dan Tafsir')
     await foto('1-tanpa-akun')
     await belajar(d)
@@ -205,7 +205,7 @@ try {
     await tombol('Masuk dengan Google').waitFor()
     catat(true, 'halaman akun tanpa akun: diminta masuk')
     await tombol('Lanjut tanpa akun').click()
-    await p.getByText('Seluruh sirah').waitFor()
+    await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
     // Kata tanpa kunci Quran Foundation di uji ini menjawab 502/503; yang tidak boleh ada: 401.
     catat(!ditolak.some((x) => x.startsWith('401')), 'tanpa akun: tidak ada permintaan yang ditolak karena belum masuk', ditolak.join(', '))
     await tombol('Masuk').first().click()
@@ -219,7 +219,7 @@ try {
     await p.unroute('**/api/pindah')
     await tombol('Coba lagi').click()
     await p.locator('.dock').waitFor()
-    catat(await p.getByText('Seluruh sirah').isVisible() && await p.locator('[data-kenalan]').count() === 0, 'mendaftar sesudah membaca sirah tanpa akun: perkenalan dilewati')
+    catat(await p.getByRole('heading', { name: 'Seluruh sirah' }).isVisible() && await p.locator('[data-kenalan]').count() === 0, 'mendaftar sesudah membaca sirah tanpa akun: perkenalan dilewati')
     const { sesi } = await bukaSesi('baru')
     const [m, s, f] = [await kirim(sesi, '/api/mufradat/saya'), await kirim(sesi, '/api/sirah'), await kirim(sesi, '/api/tilawah')]
     catat(f.buka.join() === '1:1' && m.penempatan?.jumlah === 10 && m.profil && m.istiqamah === 1 && s.selesai.join() === 'hijrah-1', 'akun kosong: progres pindah ke database tanpa ditanya')
@@ -227,7 +227,7 @@ try {
     catat(await p.evaluate(() => Object.keys(localStorage).some((k) => k.startsWith('nafahat-sirah-') && JSON.parse(localStorage.getItem(k)).catatan?.['hijrah-1'] === 'Catatan hijrah-1')), 'sesudah pindah: catatan amalan ikut ke akun')
     await p.goto(`${ALAMAT}/#/akun`)
     await tombol('Logout').click()
-    await p.getByText('Seluruh sirah').waitFor()
+    await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
     catat(true, 'Logout: kembali ke tampilan tanpa akun, progres akun tidak tampil')
     await d.masuk()
     await p.locator('.dock').waitFor()

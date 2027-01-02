@@ -7,6 +7,9 @@ import { bunyikan } from '../lib/bunyi.js'
 import { waktuAdegan } from '../lib/sirah/suasana.js'
 import { gelap, pemandangan } from '../lib/sirah/gambar.js'
 import { perjalanan, rujukanPelajaran } from '../lib/sirah/isi.js'
+import { bagianBaruTamat, bagianDari, bagianSirah, kemajuan } from '../lib/sirah/tujuan.js'
+import JalurSirah from '../komponen/JalurSirah.jsx'
+import LembarBagian from '../komponen/LembarBagian.jsx'
 import Ingat, { soalWajib, Sumber } from './SirahIngat.jsx'
 import { tandai, waktu } from '../lib/sirah/orang.js'
 import { saya } from '../api.js'
@@ -59,12 +62,26 @@ function Tersegel(props) {
   const [buka, setBuka] = createSignal(Boolean(awal))
   let kotak
   const tulis = () => { setBuka(true); requestAnimationFrame(() => { kotak?.focus({ preventScroll: true }); kotak?.scrollIntoView({ block: 'center' }) }) }
+  // Jalan dan jarak hanya untuk kisah yang baru disegel; saat dibaca ulang tidak tampil.
+  const M = () => kemajuan(keadaan().selesai)
+  const bi = () => bagianDari(props.id)
+  const perjalananIni = () => perjalanan(props.id)
+  const sisaJalan = () => perjalananIni().daftar.filter((k) => !keadaan().selesai.includes(k.id)).length
   return (
     <div class="sirah-adegan space-y-3" data-tersegel>
       <div class="flex items-center gap-3">
         <span class="cap"><span class="sirah-segel sirah-segel-kecil" lang="ar" aria-hidden="true">{s.ar}</span></span>
         <div><p class="text-sm font-bold opacity-70">{s.nama}</p><h2 class="text-xl text-primary">{t('Kisah ini tersegel')}</h2></div>
       </div>
+      <Show when={props.baru && bi() >= 0}>
+        <div class="card gap-2 bg-base-100 p-3" data-jalan-tersegel>
+          <JalurSirah bagian={M().bagian} kini={M().kini?.i ?? -1} />
+          <div class="flex items-center gap-3" role="img" aria-label={t('Bagian ini: {dibaca} dari {total} kisah', { dibaca: M().bagian[bi()].dibaca, total: M().bagian[bi()].total })}>
+            <progress class="progress progress-primary flex-1" value={M().bagian[bi()].dibaca} max={M().bagian[bi()].total} /><b>{M().bagian[bi()].dibaca}/{M().bagian[bi()].total}</b>
+          </div>
+          <p class="text-sm">{sisaJalan() ? t('Tinggal {n} kisah lagi untuk menyelesaikan {judul}', { n: sisaJalan(), judul: perjalananIni().judul }) : t('{judul} sudah selesai', { judul: perjalananIni().judul })}</p>
+        </div>
+      </Show>
       <div class="card gap-1 bg-base-100 p-3">
         <h3 class="text-xs font-extrabold opacity-70">{t('Pelajaran kisah ini')}</h3>
         <p class="text-base leading-normal">{s.pelajaran.teks}</p>
@@ -124,12 +141,24 @@ export default function SirahSurat(props) {
   let atas
   const [arah, setArah] = createSignal(1) // -1 saat mundur, supaya adegannya masuk dari kiri
   const pindah = (n) => { setArah(n < hal() ? -1 : 1); setHal(n); atas?.scrollIntoView({ block: 'nearest' }) }
+  const [tamat, setTamat] = createSignal(-1) // bagian yang baru tamat karena kisah ini
+  const [lembarBagian, setLembarBagian] = createSignal(false) // lembar sesudah bagian tamat sedang tampil
   function lanjut() {
     if (hal() < jumlah() - 1) return pindah(hal() + 1)
-    if (!lama()) { segel(id, no); bunyikan('selesai') }
+    if (!lama()) {
+      const sebelum = keadaan().selesai
+      segel(id, no)
+      bunyikan('selesai')
+      setTamat(bagianBaruTamat(id, sebelum, keadaan().selesai))
+    }
     catatHari('sirah') // membaca ulang juga dihitung
     setTersegel(true)
     atas?.scrollIntoView({ block: 'nearest' })
+  }
+  // Setelah pelajaran dan "Ingat lagi": bila kisah ini melengkapi bagian, lembarnya dulu; selain itu kembali ke peta.
+  function keluar() {
+    if (tamat() >= 0 && !lembarBagian()) { setTanya(false); setLembarBagian(true); return }
+    pergi(peta)
   }
   const tulisan = () => (hal() < jumlah() - 1 ? (surat.tebak && !lama() && hal() === surat.adegan.length - 1 ? t('Tebak kelanjutannya') : t('Lanjut')) : lama() ? t('Lihat pelajaran') : diTebak() && pilihan() == null ? t('Pilih tebakanmu') : t('Segel kisah ini'))
   return (
@@ -138,14 +167,14 @@ export default function SirahSurat(props) {
         <SuratBelajar judul={surat.judul} ket={t('{judul} · kisah {no} dari {jumlah}', { judul: perjalanan(id).judul, no, jumlah: daftar.length })} segel={surat.ar} mulai={() => setMulai(true)} kembali={() => pergi('/sirah')} />
       </Show>
       <Show when={mulai()}>
-      <Show when={!tanya()} fallback={<div ref={(el) => requestAnimationFrame(() => el.scrollIntoView({ block: 'nearest' }))} class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} lewati={() => pergi(peta)} lanjut={() => pergi(peta)} /></div></div>}>
+      <Show when={!tanya()} fallback={<div ref={(el) => requestAnimationFrame(() => el.scrollIntoView({ block: 'nearest' }))} class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} lewati={keluar} lanjut={keluar} /></div></div>}>
       <div class="sirah-layar -mx-3 -mt-3" data-suasana={suasana()} style={{ '--z': bidik()[0], '--gx': bidik()[1] }} innerHTML={pemandangan(id, no, surat.gambar, surat.benda)} />
-      <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" style={{ '--arah': arah() }} ref={(el) => { atas = el }}>
+      <Show when={lembarBagian()} fallback={<article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" style={{ '--arah': arah() }} ref={(el) => { atas = el }}>
         <Show when={!tersegel()} fallback={
           <>
-            <Tersegel surat={surat} />
+            <Tersegel surat={surat} id={id} baru={!lama()} />
             <AjakDaftar />
-            <div class="sirah-navi"><button class="btn btn-primary flex-1" onClick={() => (ingat() ? setTanya(true) : pergi(peta))}>{ingat() ? t('Lanjut') : t('Kembali ke peta')}</button></div>
+            <div class="sirah-navi"><button class="btn btn-primary flex-1" onClick={() => (ingat() ? setTanya(true) : keluar())}>{ingat() ? t('Lanjut') : t('Kembali ke peta')}</button></div>
           </>
         }>
           <div><p class="font-bold opacity-70">{surat.nama}</p><h2 class="text-3xl text-primary">{surat.judul}</h2><Show when={keterangan()}><p class="mt-1 text-sm opacity-80" data-waktu>{keterangan().teks}</p></Show></div>
@@ -176,7 +205,9 @@ export default function SirahSurat(props) {
             <button class="btn btn-primary flex-1" disabled={diTebak() && pilihan() == null} onClick={lanjut}>{tulisan()}</button>
           </div>
         </Show>
-      </article>
+      </article>}>
+        <LembarBagian i={tamat()} selesai={keadaan().selesai} catatan={keadaan().catatan} lanjut={() => pergi(peta)} />
+      </Show>
       <Show when={orang()} keyed>{(o) => <KartuOrang orang={o} kisah={surat.id} tutup={() => setOrang(null)} />}</Show>
       <Show when={lembar()} keyed>{(ayat) => <LembarAyat ayat={ayat} asal={{ id, no, hal: hal() + 1 }} tutup={() => setLembar(null)} />}</Show>
       </Show>
