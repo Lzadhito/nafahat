@@ -65,7 +65,7 @@ Di Nafahat, hari belajar mencakup bahasa Arab, Sirah, dan Tafsir (`/api/belajar`
 
 ## Teman
 
-Tombol ikon di kepala layar (`src/komponen/TombolTeman.jsx`) melebar dengan label selama halaman Teman terbuka, dan bersegel merah bila ada surat. Di halaman `/teman`: titik hari belajar pekan ini (tanpa jumlah, runtun, atau peringkat; nama berurutan abjad), surat berkalimat siap pakai, minta disurati, dan menyembunyikan hari. Teman datang dari dua jalan: lingkaran 2–7 orang lewat tautan undangan, atau saling mengikuti lewat Cari teman (`/teman/jelajah`).
+Tombol ikon di kepala layar (`src/komponen/TombolTeman.jsx`) melebar dengan label selama halaman Teman terbuka, dan bersegel merah bila ada surat. Di halaman `/teman`: titik hari belajar pekan ini (tanpa jumlah, runtun, atau peringkat; nama berurutan abjad), surat berkalimat siap pakai (atau tulisan sendiri, paling panjang 200 huruf, tanpa saringan), minta disurati, dan menyembunyikan hari. Teman datang dari dua jalan: lingkaran 2–7 orang lewat tautan undangan, atau saling mengikuti lewat Cari teman (`/teman/jelajah`).
 
 Aturan privasinya dipegang Worker (`worker/teman.js`, dijaga `test/worker/teman.test.js`): hari hanya untuk teman dan hanya pekan ini; Cari teman mati sampai dinyalakan, butuh pernyataan 18 tahun ke atas, ikhwan hanya melihat ikhwan dan akhwat hanya akhwat, dan hanya nama depan; mengikuti satu arah tidak membuka apa pun. Blokir memutus dua arah. Laporan tersimpan di `teman_lapor` dan dibaca pemilik lewat konsol D1 (`SELECT dilapor, count(*) FROM teman_lapor GROUP BY dilapor`); tiga pelapor menyembunyikan orangnya dari Cari teman. Kalimat surat dan pilihan doa belum diperiksa ustadz. Uji alurnya: `pnpm build && pnpm test:teman`.
 

@@ -3,7 +3,7 @@
 //   dari orang yang menyembunyikan harinya; apa dan berapa yang dipelajari tidak pernah dikirim;
 // - yang belum dikenal hanya terlihat bila memilih tampil di Cari teman, hanya oleh sesama ikhwan atau sesama akhwat,
 //   dan hanya nama depannya.
-import { BARIS_SURAT, giliran, ISI_LINGKAR, MAKS_IKUTI, MAKS_LAPOR, namaDepan, namaLingkar } from '../src/lib/teman.js'
+import { BARIS_SURAT, giliran, ISI_LINGKAR, MAKS_IKUTI, MAKS_LAPOR, namaDepan, namaLingkar, PANJANG_SURAT } from '../src/lib/teman.js'
 import { senin as seninDari, tambahHari, tanggalLokal } from '../src/lib/waktu.js'
 import { hariSejak } from './belajar.js'
 import { bacaJson, galat, idAcak, json, kodeAcak, sekarang } from './util.js'
@@ -63,7 +63,7 @@ async function ringkasan(env, orang) {
       minta: i.minta === seninDari(tanggalLokal(Date.now(), i.zona)),
     }
   })
-  const surat = (await semua(q(env, 'SELECT id, dari, baris FROM teman_surat WHERE untuk = ? ORDER BY dikirim', orang.id))).filter((s) => h.teman.has(s.dari))
+  const surat = (await semua(q(env, 'SELECT id, dari, baris, teks FROM teman_surat WHERE untuk = ? ORDER BY dikirim', orang.id))).filter((s) => h.teman.has(s.dari))
   const idLingkar = h.anggota.map((x) => x.id)
   const lain = [...h.teman.keys()].sort()
   const diblokir = await semua(q(env, 'SELECT o.id, o.nama FROM teman_blokir b JOIN orang o ON o.id = b.diblokir WHERE b.orang_id = ?', orang.id))
@@ -233,8 +233,12 @@ export async function ruteTeman(request, env, p, orang) {
   // ---- Surat ----
   if (satu === 'surat' && n === 2 && m === 'POST') {
     const b = await bacaJson(request)
-    if (!Object.hasOwn(BARIS_SURAT, b?.baris ?? '') || !(await hubungan(env, orang)).teman.has(b.untuk)) return galat(400, 'Isian tidak sah')
-    await q(env, 'INSERT OR REPLACE INTO teman_surat (id, dari, untuk, baris, dikirim) VALUES (?, ?, ?, ?, ?)', idAcak('s'), orang.id, b.untuk, b.baris, sekarang()).run()
+    // Salah satu saja: kunci kalimat siap pakai, atau tulisan sendiri.
+    const sendiri = b?.teks !== undefined
+    const teks = sendiri && typeof b.teks === 'string' ? b.teks.trim() : ''
+    const sah = sendiri ? b.baris === undefined && teks !== '' && [...teks].length <= PANJANG_SURAT : Object.hasOwn(BARIS_SURAT, b?.baris ?? '')
+    if (!sah || !(await hubungan(env, orang)).teman.has(b.untuk)) return galat(400, 'Isian tidak sah')
+    await q(env, 'INSERT OR REPLACE INTO teman_surat (id, dari, untuk, baris, teks, dikirim) VALUES (?, ?, ?, ?, ?, ?)', idAcak('s'), orang.id, b.untuk, sendiri ? '' : b.baris, sendiri ? teks : null, sekarang()).run()
     return beres()
   }
   if (satu === 'surat' && tiga === 'buka' && n === 4 && m === 'POST') {

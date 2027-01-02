@@ -3,7 +3,7 @@ import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { api, saya } from '../api.js'
 import { lokal, t } from '../bahasa/index.js'
 import { bagianJalur, pergi } from '../rute.js'
-import { BARIS_SURAT, DOA_TEMAN, ISI_LINGKAR } from '../lib/teman.js'
+import { BARIS_SURAT, DOA_TEMAN, ISI_LINGKAR, PANJANG_SURAT } from '../lib/teman.js'
 import { teman, ubahTeman } from '../lib/temanData.js'
 import { pekan } from '../lib/waktu.js'
 
@@ -45,7 +45,7 @@ function Janji() {
     <ul class="space-y-2 text-sm">
       <li>✓ {t('Temanmu melihat nama depanmu dan hari apa saja kamu belajar pekan ini.')}</li>
       <li>✕ {t('Tidak pernah: apa yang kamu pelajari, berapa banyak, pekan-pekan lalu, atau doamu.')}</li>
-      <li>✉︎ {t('Surat hanya berisi kalimat siap pakai.')}</li>
+      <li>✉︎ {t('Surat berisi kalimat siap pakai, atau tulisan temanmu sendiri.')}</li>
       <li>☾ {t('Kamu bisa menyembunyikan harimu dan tetap berteman.')}</li>
     </ul>
   )
@@ -80,7 +80,7 @@ function BacaSurat(props) {
           </div>
           <Show when={buka()}>
             <div class="doa kertas">
-              <p class="text-2xl font-bold text-primary" data-isi-surat>{BARIS_SURAT[props.surat.baris]?.()}</p>
+              <p class={`font-bold break-words whitespace-pre-line text-primary ${props.surat.teks ? 'text-xl' : 'text-2xl'}`} data-isi-surat>{props.surat.teks ?? BARIS_SURAT[props.surat.baris]?.()}</p>
               <button type="button" class="btn btn-primary mt-4 w-full" onClick={() => { props.tutup(true); pergi('/sirah') }}>{t('Lanjut belajar')}</button>
               <button type="button" class="btn w-full" onClick={() => { props.tutup(true); pergi(`/teman/tulis/${props.surat.dari}`) }}>{t('Balas')}</button>
               <Show when={doa()} fallback={<button type="button" class="btn btn-ghost" onClick={() => setDoa(DOA_TEMAN[Math.floor(Math.random() * DOA_TEMAN.length)])}>🤲 {t('Doakan {nama}', { nama: props.surat.nama })}</button>}>{(d) => <Doa doa={d()} />}</Show>
@@ -325,13 +325,16 @@ export default function Teman() {
 export function TulisSurat(props) {
   const a = pakaiTindakan()
   const [baris, setBaris] = createSignal('mudah')
+  // Kalimat siap pakai adalah jalan utama; menulis sendiri hanya pilihan kecil di bawahnya.
+  const [sendiri, setSendiri] = createSignal(false)
+  const [teks, setTeks] = createSignal('')
   const [terkirim, setTerkirim] = createSignal(false)
   const [doa, setDoa] = createSignal(null)
   onSettled(() => { a.lakukan(() => ubahTeman()) })
   const untuk = () => teman()?.teman.find((x) => x.id === props.id && !x.saya)
   // Bukan (lagi) teman: kembali ke halaman Teman.
   createEffect(() => !!teman() && !untuk(), (asing) => { if (asing) pergi('/teman') })
-  const kirim = () => a.lakukan(async () => { await ubahTeman('/surat', { method: 'POST', body: { untuk: props.id, baris: baris() } }); setTerkirim(true) })
+  const kirim = () => a.lakukan(async () => { await ubahTeman('/surat', { method: 'POST', body: { untuk: props.id, ...(sendiri() ? { teks: teks() } : { baris: baris() }) } }); setTerkirim(true) })
   return (
     <Show when={untuk()}>{(x) => (
       <div class="space-y-3">
@@ -345,12 +348,20 @@ export function TulisSurat(props) {
           </div>
         }>
           <h2 class="text-2xl text-primary">{t('Surat untuk {nama}', { nama: x().nama })}</h2>
-          <div class="space-y-2" role="radiogroup" aria-label={t('Pilih kalimatnya')}>
-            <For each={Object.entries(BARIS_SURAT)}>{([k, teks]) => (
-              <button type="button" role="radio" aria-checked={String(baris() === k)} class={`pilihan block w-full rounded-box p-3 text-start ${baris() === k ? 'pilihan-aktif' : ''}`} onClick={() => setBaris(k)}>{teks()}</button>
-            )}</For>
-          </div>
-          <button class="btn btn-primary btn-lg w-full" disabled={a.sibuk()} onClick={kirim}>{t('Segel dan kirim')}</button>
+          <Show when={sendiri()} fallback={
+            <div class="space-y-2" role="radiogroup" aria-label={t('Pilih kalimatnya')}>
+              <For each={Object.entries(BARIS_SURAT)}>{([k, isi]) => (
+                <button type="button" role="radio" aria-checked={String(baris() === k)} class={`pilihan block w-full rounded-box p-3 text-start ${baris() === k ? 'pilihan-aktif' : ''}`} onClick={() => setBaris(k)}>{isi()}</button>
+              )}</For>
+            </div>
+          }>
+            <div class="space-y-1">
+              <textarea class="textarea h-40 w-full text-lg" maxlength={PANJANG_SURAT} aria-label={t('Tulisanmu')} value={teks()} onInput={(e) => setTeks(e.currentTarget.value)} />
+              <p class="text-end text-xs opacity-70">{teks().length} / {PANJANG_SURAT}</p>
+            </div>
+          </Show>
+          <button class="btn btn-primary btn-lg w-full" disabled={a.sibuk() || (sendiri() && !teks().trim())} onClick={kirim}>{t('Segel dan kirim')}</button>
+          <button type="button" class="btn btn-link btn-sm mx-auto flex font-normal opacity-70" data-ganti-tulisan onClick={() => setSendiri(!sendiri())}>{sendiri() ? t('Kembali ke kalimat siap pakai') : t('Tulis sendiri')}</button>
         </Show>
         <Show when={doa()} fallback={<button class="btn btn-ghost w-full" onClick={() => setDoa(DOA_TEMAN[Math.floor(Math.random() * DOA_TEMAN.length)])}>🤲 {t('Doakan {nama}', { nama: x().nama })}</button>}>{(d) => <Doa doa={d()} />}</Show>
         <p class="text-center text-xs opacity-60">{t('Kalimat surat dan pilihan doanya belum diperiksa ustadz.')}</p>

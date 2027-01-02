@@ -41,7 +41,7 @@ export default function TemanCari() {
               <li>• {t('Ikhwan hanya melihat ikhwan, akhwat hanya melihat akhwat.')}</li>
               <li>• {t('Yang terlihat hanya nama depanmu.')}</li>
               <li>• {t('Hari belajar baru terlihat setelah kalian saling mengikuti.')}</li>
-              <li>• {t('Surat hanya berisi kalimat siap pakai. Siapa pun bisa kamu blokir atau laporkan.')}</li>
+              <li>• {t('Surat berisi kalimat siap pakai atau tulisan temanmu sendiri. Siapa pun bisa kamu blokir atau laporkan.')}</li>
             </ul>
             <Show when={!teman().profil.jk}>
               <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t('Kamu ikhwan atau akhwat?')}>
