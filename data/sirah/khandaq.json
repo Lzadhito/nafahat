@@ -48,6 +48,7 @@
      "Sekitar seribu orang"
     ],
     "benar": 2,
+    "adegan": 3,
     "jawab": "Jabir mengundang beberapa orang. Nabi ﷺ mengajak semua penggali parit."
    },
    "bawa": "Pemimpin mereka ikut mengangkut tanah.",
@@ -109,6 +110,7 @@
      "“Mari pulang ke rumah”"
     ],
     "benar": 1,
+    "adegan": 2,
     "jawab": "Ujian itu justru menambah iman mereka. Yang minta pulang adalah orang munafik."
    },
    "bawa": "Lapar bersama, lalu kenyang bersama.",
@@ -181,6 +183,7 @@
      "Memutus perjanjian"
     ],
     "benar": 2,
+    "adegan": 1,
     "jawab": "Mereka memihak musuh saat kota sedang dikepung."
    },
    "bawa": "Pasukan yang sama. Ada yang bertambah iman, ada yang bertambah ragu.",
@@ -244,6 +247,7 @@
      "Pasukan bantuan dari Yaman"
     ],
     "benar": 0,
+    "adegan": 1,
     "jawab": "Angin kencang memporak-porandakan kemah mereka."
    },
    "bawa": "Saat semua arah tertutup, arah ke atas tetap terbuka.",
@@ -311,6 +315,7 @@
      "Abu Sufyan"
     ],
     "benar": 1,
+    "adegan": 1,
     "jawab": "Jibril menyuruh beliau berangkat menuju Bani Quraizhah."
    },
    "bawa": "Kewajiban yang berat terasa ringan ketika dijalankan.",
@@ -372,6 +377,7 @@
      "Ia pindah ke Syam"
     ],
     "benar": 0,
+    "adegan": 2,
     "jawab": "Allah mengabulkan doanya, dan ia wafat sebagai syahid."
    },
    "bawa": "Dua kelompok berbeda pendapat dan sama-sama ingin taat. Keduanya tidak dicela.",
@@ -435,6 +441,7 @@
      "Melepaskannya begitu saja"
     ],
     "benar": 2,
+    "adegan": 2,
     "jawab": "Beliau melepaskannya tanpa syarat, dan hatinya berubah."
    },
    "bawa": "Hanya beberapa tahun memeluk Islam, dan ’Arsy bergetar karenanya.",

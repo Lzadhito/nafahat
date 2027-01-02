@@ -70,6 +70,7 @@
      "Membangun tiruannya di Makkah"
     ],
     "benar": 1,
+    "adegan": 2,
     "jawab": "Ia berangkat dengan enam puluh ribu tentara untuk merobohkannya."
    }
   },
@@ -138,6 +139,7 @@
      "Di Makkah"
     ],
     "benar": 0,
+    "adegan": 1,
     "jawab": "Di Yatsrib, dalam perjalanan dagang atau membeli kurma."
    }
   },
@@ -195,6 +197,7 @@
      "Karena keluarganya terlalu miskin"
     ],
     "benar": 1,
+    "adegan": 3,
     "jawab": "Karena beliau yatim. Mereka berharap upah dari seorang ayah."
    }
   },
@@ -267,6 +270,7 @@
      "Hanya sampai umur enam tahun"
     ],
     "benar": 2,
+    "adegan": 2,
     "jawab": "Hanya sampai beliau berumur enam tahun."
    }
   },
@@ -330,6 +334,7 @@
      "Bertani kurma"
     ],
     "benar": 0,
+    "adegan": 1,
     "jawab": "Menggembala kambing. Semua nabi pernah melakukannya."
    }
   },
@@ -399,6 +404,7 @@
      "Siapa yang meletakkan Hajar Aswad"
     ],
     "benar": 2,
+    "adegan": 4,
     "jawab": "Kehormatan meletakkan Hajar Aswad di tempatnya."
    }
   },

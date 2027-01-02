@@ -56,15 +56,26 @@ Peta dan gambar MUST hanya memuat tempat dan benda.
 - **THEN** gambarnya hanya jejak, tempat, atau benda
 
 ### Requirement: Ingat lagi
-Sebelum kisah baru pertama pada hari itu, aplikasi SHALL menanyakan satu pertanyaan dari kisah lama yang jatuh tempo (jarak 1, 3, 7, 30 hari), paling banyak tiga sehari. Setiap pertanyaan MUST punya sumber. Tidak ada skor.
+Sesudah kisah baru pertama pada hari itu disegel, aplikasi SHALL menawarkan satu pertanyaan dari kisah lama yang jatuh tempo (jarak 1, 3, 7, 30 hari), paling banyak tiga sehari, di layar sendiri yang menyebut kisah asalnya dan MUST bisa dilewati. Setiap pertanyaan MUST punya sumber. Tidak ada skor.
 
 #### Scenario: Kisah disegel kemarin
-- **WHEN** murid membuka kisah baru pertama hari ini dan ada kisah yang jatuh tempo
-- **THEN** pertanyaannya tampil lebih dulu, lalu kisah barunya
+- **WHEN** murid menyegel kisah baru pertama hari ini dan ada kisah yang jatuh tempo
+- **THEN** sesudah halaman pelajaran, tombol "Lanjut" membuka pertanyaannya
+
+#### Scenario: Dilewati
+- **WHEN** murid mengetuk "Lewati"
+- **THEN** tidak ada jawaban yang disimpan dan ia kembali ke peta
 
 #### Scenario: Semua kisah sudah dibaca
 - **WHEN** masa Makkah selesai dan ada pertanyaan jatuh tempo
 - **THEN** pertanyaannya tampil di tab Sirah
+
+### Requirement: Hasil tebakan di dalam kisah
+Kisah SHALL dibuka dengan pengingat pertanyaan dan tebakan dari kisah sebelumnya tanpa menyebut benar atau salah, lalu hasilnya MUST tampil di adegan yang menjawabnya (`tebak.adegan`), tanpa kotak berwarna milik "Ingat lagi".
+
+#### Scenario: Adegan yang menjawab
+- **WHEN** murid sampai di adegan yang menjawab tebakannya
+- **THEN** di bawah teksnya tampil "Tebakanmu tepat." atau "Ternyata bukan itu." beserta jawabannya
 
 ### Requirement: Satu kisah sehari terasa cukup
 Sesudah kisah baru disegel, peta dan tab Sirah SHALL mengajak berhenti untuk hari itu, dan MUST tetap membiarkan murid melanjutkan tanpa batas. Alasannya SHALL tersedia lewat ikon (?), dengan sumbernya.

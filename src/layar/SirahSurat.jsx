@@ -81,7 +81,7 @@ function Tersegel(props) {
   )
 }
 
-/** Satu surat dari satu perjalanan: adegan pendek satu per layar, lalu satu tebakan yang dijawab surat berikutnya. props.hal: adegan yang dituju saat kembali dari Tafsir. */
+/** Satu surat dari satu perjalanan: adegan pendek satu per layar, lalu satu tebakan yang dijawab surat berikutnya. Sesudah disegel, "Ingat lagi" bila jatuh tempo. props.hal: adegan yang dituju saat kembali dari Tafsir. */
 export default function SirahSurat(props) {
   const no = props.no, id = props.id
   const daftar = perjalanan(id).daftar
@@ -93,7 +93,8 @@ export default function SirahSurat(props) {
   const [lembar, setLembar] = createSignal(null) // ayat yang makna dan tafsirnya sedang dibuka
   const [tersegel, setTersegel] = createSignal(false)
   const [mulai, setMulai] = createSignal(false) // surat dan doa sebelum kisah baru sudah dilewati
-  const [ingat, setIngat] = createSignal(null) // kisah lama yang ditanyakan sebelum kisah baru ini
+  const [ingat, setIngat] = createSignal(null) // kisah lama yang ditanyakan sesudah kisah baru ini disegel
+  const [tanya, setTanya] = createSignal(false) // pertanyaan itu sedang tampil
   onSettled(() => {
     const selesai = muatSirah()
     const buka = () => {
@@ -101,7 +102,7 @@ export default function SirahSurat(props) {
       const dibaca = no <= terbuka(id)
       setLama(dibaca)
       if (dibaca || props.hal) setMulai(true)
-      if (!dibaca && !props.hal) setIngat(soalWajib()) // kembali dari Tafsir: jangan ditanya di tengah kisah
+      if (!dibaca) setIngat(soalWajib()) // dipilih sebelum disegel: sesudahnya tidak ada lagi yang wajib hari ini
       setSiap(true)
     }
     // Tautan langsung di perangkat baru: tunggu server sebelum menilai terkunci.
@@ -110,6 +111,7 @@ export default function SirahSurat(props) {
   const sebelum = surat && daftar[no - 2]
   const tebakLalu = () => sebelum && keadaan().tebak[sebelum.id]
   const tepat = () => tebakLalu() === sebelum.tebak.benar
+  const diJawab = () => tebakLalu() != null && hal() + 1 === sebelum.tebak.adegan // adegan yang menjawab tebakan kisah sebelumnya
   const jumlah = () => surat.adegan.length + (surat.tebak && !lama() ? 1 : 0)
   const diTebak = () => hal() >= surat.adegan.length
   const pilihan = () => keadaan().tebak[surat.id]
@@ -136,21 +138,21 @@ export default function SirahSurat(props) {
         <SuratBelajar judul={surat.judul} ket={t('{judul} · kisah {no} dari {jumlah}', { judul: perjalanan(id).judul, no, jumlah: daftar.length })} segel={surat.ar} mulai={() => setMulai(true)} kembali={() => pergi('/sirah')} />
       </Show>
       <Show when={mulai()}>
-      <Show when={!ingat()} fallback={<div class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} lanjut={() => setIngat(null)} /></div></div>}>
+      <Show when={!tanya()} fallback={<div ref={(el) => requestAnimationFrame(() => el.scrollIntoView({ block: 'nearest' }))} class="card bg-base-100"><div class="card-body p-4"><Ingat id={ingat()} lewati={() => pergi(peta)} lanjut={() => pergi(peta)} /></div></div>}>
       <div class="sirah-layar -mx-3 -mt-3" data-suasana={suasana()} style={{ '--z': bidik()[0], '--gx': bidik()[1] }} innerHTML={pemandangan(id, no, surat.gambar, surat.benda)} />
       <article class="kertas surat sirah-surat relative -mx-3 -mt-5 space-y-4 px-4 pt-5" style={{ '--arah': arah() }} ref={(el) => { atas = el }}>
         <Show when={!tersegel()} fallback={
           <>
             <Tersegel surat={surat} />
             <AjakDaftar />
-            <div class="sirah-navi"><button class="btn btn-primary flex-1" onClick={() => pergi(peta)}>{t('Kembali ke peta')}</button></div>
+            <div class="sirah-navi"><button class="btn btn-primary flex-1" onClick={() => (ingat() ? setTanya(true) : pergi(peta))}>{ingat() ? t('Lanjut') : t('Kembali ke peta')}</button></div>
           </>
         }>
           <div><p class="font-bold opacity-70">{surat.nama}</p><h2 class="text-3xl text-primary">{surat.judul}</h2><Show when={keterangan()}><p class="mt-1 text-sm opacity-80" data-waktu>{keterangan().teks}</p></Show></div>
           <div class="sirah-garis" role="img" aria-label={t('Halaman {hal} dari {jumlah}', { hal: hal() + 1, jumlah: jumlah() })}><For each={Array.from({ length: jumlah() }, (_, i) => i)}>{(i) => <i class={i <= hal() ? 'ya' : ''} />}</For></div>
           <div class="min-h-56 space-y-4" aria-live="polite">
-            <Show when={hal() === 0 && tebakLalu() != null}>
-              <div class={`rounded-box p-3 ${tepat() ? 'bg-success text-white' : 'bg-secondary text-secondary-content'}`} data-hasil-tebakan><b class="block">{tepat() ? t('Tebakanmu tepat.') : t('Ternyata bukan itu.')}</b>{sebelum.tebak.jawab}</div>
+            <Show when={hal() === 0 && tebakLalu() != null && !diJawab()}>
+              <div class="border-s-4 border-secondary ps-3 text-sm" data-tebakan-lalu><p class="opacity-80">{t('Kisah sebelumnya bertanya:')} {sebelum.tebak.tanya}</p><p class="mt-1">{t('Tebakanmu:')} <b>{sebelum.tebak.pilihan[tebakLalu()]}</b></p></div>
             </Show>
             <Show when={diTebak()} fallback={<Show when={surat.adegan[hal()]} keyed>{(a) => <Adegan a={a} kisah={surat.id} no={hal() + 1} buka={setOrang} bukaAyat={setLembar} />}</Show>}>
               <div class="grid gap-2">
@@ -158,6 +160,14 @@ export default function SirahSurat(props) {
                 <For each={surat.tebak.pilihan}>{(o, i) => (
                   <button type="button" class={`btn pilihan h-auto min-h-14 w-full justify-start text-start ${pilihan() === i() ? 'pilihan-aktif' : ''}`} aria-pressed={pilihan() === i()} onClick={() => simpanTebakan(surat.id, i())}>{o}</button>
                 )}</For>
+              </div>
+            </Show>
+            <Show when={!diTebak() && diJawab()}>
+              <div class="border-s-4 border-secondary ps-3 text-sm" data-hasil-tebakan>
+                <Show when={hal() === 0}><p class="mb-1 opacity-80">{t('Kisah sebelumnya bertanya:')} {sebelum.tebak.tanya}</p></Show>
+                <b class="block text-base text-primary">{tepat() ? t('Tebakanmu tepat.') : t('Ternyata bukan itu.')}</b>
+                <p>{t('Tebakanmu:')} {sebelum.tebak.pilihan[tebakLalu()]}</p>
+                <Show when={!tepat()}><p class="mt-1 font-bold">{sebelum.tebak.jawab}</p></Show>
               </div>
             </Show>
           </div>

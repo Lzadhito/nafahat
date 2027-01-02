@@ -58,6 +58,7 @@
      "“Tahun depan kamu ikut”"
     ],
     "benar": 0,
+    "adegan": 1,
     "jawab": "“Hanya saja tidak ada nabi setelahku.”"
    },
    "bawa": "Ada yang menangis karena tidak bisa ikut berkorban.",
@@ -112,6 +113,7 @@
      "Mereka tersesat"
     ],
     "benar": 1,
+    "adegan": 1,
     "jawab": "Pasukan Romawi tidak datang. Kabilah di perbatasan meminta damai."
    },
    "bawa": "Kesulitan di jalan menyaring siapa yang benar-benar ingin ikut.",
@@ -181,6 +183,7 @@
      "Ia tidak punya alasan apa pun"
     ],
     "benar": 2,
+    "adegan": 3,
     "jawab": "Ia memilih jujur, sekalipun akibatnya berat."
    },
    "bawa": "Niat yang tulus membawa pahala, sekalipun badan tertahan di rumah.",
@@ -231,6 +234,7 @@
      "Satu tahun"
     ],
     "benar": 1,
+    "adegan": 4,
     "jawab": "Lima puluh malam, sampai bumi terasa sempit bagi mereka."
    },
    "bawa": "“Nanti saja” yang diulang setiap hari akhirnya menjadi “tidak pernah”.",
@@ -287,6 +291,7 @@
      "“Tinggalkan kota ini!”"
     ],
     "benar": 1,
+    "adegan": 1,
     "jawab": "Allah telah menerima tobat mereka."
    },
    "bawa": "Pintu lain terbuka lebar untuknya, dan ia memilih menunggu di pintu yang benar.",
@@ -344,6 +349,7 @@
      "Haji pindah bulan"
     ],
     "benar": 1,
+    "adegan": 4,
     "jawab": "Dan tidak boleh ada yang thawaf tanpa pakaian."
    },
    "bawa": "Kejujuran menyakitkan lima puluh malam, lalu menyelamatkan selamanya.",

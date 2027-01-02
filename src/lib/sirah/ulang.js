@@ -1,4 +1,4 @@
-// "Ingat lagi": satu pertanyaan dari kisah lama sebelum kisah baru, berjarak 1/3/7/30 hari seperti Mufradat.
+// "Ingat lagi": satu pertanyaan dari kisah lama sesudah kisah baru, berjarak 1/3/7/30 hari seperti Mufradat.
 import { terjemahkan } from '../../bahasa/index.js'
 import ULANG from '../../../data/sirah/ulang.json' with { type: 'json' }
 import { jadwalSesudah } from '../mufradat/jadwal.js'
@@ -28,7 +28,7 @@ export function pilihSoal(k, hariIni, zona) {
 
 export const dijawabHari = (k, hariIni, zona) => Object.values(k.ulang ?? {}).filter((c) => tanggalLokal(c.w, zona) === hariIni).length
 
-/** Pertanyaan wajib hanya sebelum kisah baru pertama hari itu: belum menjawab dan belum menyegel apa pun hari ini. */
+/** Pertanyaan datang sendiri hanya bersama kisah baru pertama hari itu: belum menjawab dan belum menyegel apa pun hari ini. */
 export const perluTanya = (k, hariIni, zona) =>
   !dijawabHari(k, hariIni, zona) && !Object.entries(k.waktu ?? {}).some(([id, w]) => !id.startsWith('m-') && tanggalLokal(w, zona) === hariIni)
 
