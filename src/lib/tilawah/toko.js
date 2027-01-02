@@ -1,5 +1,6 @@
 // Pilihan ayat dan surat yang sudah dibuka: disimpan di perangkat dulu (tetap jalan saat luring), lalu disamakan dengan server.
 import { createSignal } from 'solid-js'
+import { bahasa } from '../../bahasa/index.js'
 import { api, saya } from '../../api.js'
 import { berikut, cocok, idSurat } from './isi.js'
 import { jatuhTempoTafsir, juz } from './perjalanan.js'
@@ -25,7 +26,7 @@ const surah = new Map()
 /** Surat dan ayat satu surah. Hanya surah yang dibuka yang diunduh. */
 export function muatSurah(s) {
   if (!surah.has(s)) {
-    const janji = fetch(`/tilawah/${s}.json`).then((r) => {
+    const janji = fetch(`/tilawah/${bahasa === 'en' ? 'en/' : ''}${s}.json`).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       return r.json()
     })

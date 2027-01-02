@@ -2,6 +2,7 @@
 // Menambah juz: tulis data/tafsir/juz<n>.json, lalu daftarkan di juz.js.
 import { getJuzMeta } from 'quran-meta/hafs'
 import ISI from './juz.js'
+import { t } from '../../bahasa/index.js'
 import { pecah } from '../sirah/ayat.js'
 import { acakBerbenih, kocok } from '../mufradat/pelajaran.js'
 
@@ -34,7 +35,7 @@ export const urai = (x) => { const o = typeof x === 'string' ? { ayat: x } : x, 
 export function teksPilihan(p, [ar, arti]) {
   if (!p.potong) return { ar, arti }
   const kata = pecah(ar), [dari, sampai] = p.kata, awal = dari > 1 ? '… ' : '', akhir = sampai < kata.length ? ' …' : ''
-  return { ar: awal + kata.slice(dari - 1, sampai).join(' ') + akhir, arti: awal + p.potong + akhir }
+  return { ar: awal + kata.slice(dari - 1, sampai).join(' ') + akhir, arti: awal + t(p.potong) + akhir }
 }
 
 /** Soal satu singgahan dengan pilihan teracak menurut benih. `jawab` pilihan = nomor aslinya di data. */

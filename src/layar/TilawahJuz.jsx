@@ -1,7 +1,7 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import GambarTafsir from '../komponen/GambarTafsir.jsx'
 import { pergi } from '../rute.js'
-import { t } from '../bahasa/index.js'
+import { bahasa, t } from '../bahasa/index.js'
 import { jumlahSegel } from '../lib/tilawah/perjalanan.js'
 import { ambilBaru, dibuka, muatTilawah } from '../lib/tilawah/toko.js'
 import { ayatJuz, ayatSinggahan } from './Tilawah.jsx'
@@ -32,9 +32,9 @@ export default function TilawahJuz(props) {
           return (
             <li class={usai() ? 'usai' : kini() ? 'kini' : ''} style={{ '--i': x.no }} data-singgahan={x.id}>
               <span class={cap() === x.no ? 'cap' : ''}><span class={usai() ? 'sirah-segel sirah-segel-kecil' : 'sirah-titik'} aria-hidden="true">{usai() ? '✓' : x.no}</span></span>
-              <button class="card w-full min-w-0 bg-base-100 p-3 text-start break-words" disabled={!usai() && !kini()} aria-label={usai() ? t('{nama}, sudah dibuka', { nama: x.nama }) : kini() ? t('{nama}, buka singgahan', { nama: x.nama }) : t('{nama}, belum terbuka', { nama: x.nama })} onClick={() => buka(x)}>
-                <span class="flex items-center gap-3"><GambarTafsir id={x.id} diam tahap={usai() ? x.bacaan.length : 0} class={`kecil ${cap() === x.no ? 'baru' : ''}`} /><span class="min-w-0"><b lang="id">{x.nama}</b><span class="block text-sm opacity-80">{ayatSinggahan(x)}</span></span></span>
-                <Show when={usai()}><span class="mt-2 block border-t-2 border-base-300 pt-2 text-sm" lang="id">{x.inti.kutip} <span class="opacity-70">({t('hlm. {hlm}', { hlm: x.inti.hlm })})</span></span></Show>
+              <button class="card w-full min-w-0 bg-base-100 p-3 text-start break-words" disabled={!usai() && !kini()} aria-label={usai() ? t('{nama}, sudah dibuka', { nama: t(x.nama) }) : kini() ? t('{nama}, buka singgahan', { nama: t(x.nama) }) : t('{nama}, belum terbuka', { nama: t(x.nama) })} onClick={() => buka(x)}>
+                <span class="flex items-center gap-3"><GambarTafsir id={x.id} diam tahap={usai() ? x.bacaan.length : 0} class={`kecil ${cap() === x.no ? 'baru' : ''}`} /><span class="min-w-0"><b lang={bahasa}>{t(x.nama)}</b><span class="block text-sm opacity-80">{ayatSinggahan(x)}</span></span></span>
+                <Show when={usai()}><span class="mt-2 block border-t-2 border-base-300 pt-2 text-sm" lang={bahasa}>{t(x.inti.kutip)} <span class="opacity-70">({t('hlm. {hlm}', { hlm: x.inti.hlm })})</span></span></Show>
               </button>
             </li>
           )
@@ -45,7 +45,7 @@ export default function TilawahJuz(props) {
           <button class="btn btn-primary w-full" onClick={() => pergi('/tilawah')}>{t('Lihat tiga puluh juz')}</button>
         </>
       }>
-        <div class="sirah-navi tafsir-navi"><button class="btn btn-primary flex-1" onClick={() => buka(j.daftar[n()])}>{n() ? t('Lanjut: {nama}', { nama: j.daftar[n()].nama }) : t('Mulai dari {nama}', { nama: j.daftar[0].nama })}</button></div>
+        <div class="sirah-navi tafsir-navi"><button class="btn btn-primary flex-1" onClick={() => buka(j.daftar[n()])}>{n() ? t('Lanjut: {nama}', { nama: t(j.daftar[n()].nama) }) : t('Mulai dari {nama}', { nama: t(j.daftar[0].nama) })}</button></div>
       </Show>
     </div>
   )

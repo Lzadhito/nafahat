@@ -103,10 +103,9 @@ try {
       catat(true, 'surat: "Ke menu" kembali ke tab Sirah')
       await tombol(/^Hijrah/).click()
       await buka(s.nama)
-      await tombol('Bismillah, buka suratnya').click()
       await p.locator('[data-doa]').waitFor()
-      await tidur(1300)
       await foto('2c-doa')
+      await tombol('Bismillah, buka suratnya').click()
       // Tanpa ketukan: pelajarannya terbuka sendiri.
       await p.locator('[data-surat-belajar]').waitFor({ state: 'detached', timeout: 10000 })
     } else await lewatiSurat(p)

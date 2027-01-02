@@ -26,7 +26,7 @@ export default function Tilawah() {
         return (
           <div class="card overflow-hidden bg-base-100"><Show when={berikut().id} keyed>{(id) => <GambarTafsir id={id} tahap={1} class="rata" />}</Show><div class="card-body p-4">
             <p class="font-bold">{t('Juz {no} · singgahan {n} dari {jumlah}', { no: j().no, n: berikut().no, jumlah: j().daftar.length })}</p>
-            <h2 class="text-2xl" lang="id">{berikut().nama}</h2>
+            <h2 class="text-2xl" lang={bahasa}>{t(berikut().nama)}</h2>
             <p>{ayatSinggahan(berikut())}</p>
             <div class="flex items-center gap-3" role="img" aria-label={t('{n} dari {jumlah} singgahan selesai', { n: segel(j()), jumlah: j().daftar.length })} data-kemajuan-tafsir>
               <progress class="progress progress-primary flex-1" value={segel(j())} max={j().daftar.length} /><b>{segel(j())}/{j().daftar.length}</b>
@@ -54,7 +54,6 @@ export default function Tilawah() {
       <div>
         <h2 class="text-xl">{t('Tiga puluh juz')}</h2>
         <p class="text-sm opacity-70">{t('Mengikuti Tafsīr Ijmāliyy 30 Juz karya Nur Fajri Romadhon.')}</p>
-        <Show when={bahasa !== 'id'}><p class="mt-1 text-sm opacity-70">{t('Isi tafsir di tab ini masih berbahasa Indonesia.')}</p></Show>
       </div>
       <ol class="sirah-jalan">
         <For each={JUZ}>{(j) => (
@@ -69,7 +68,7 @@ export default function Tilawah() {
           </li>
         )}</For>
       </ol>
-      <div class="text-center"><p class="text-sm opacity-70">{t('Pemilihan kutipan dan pembagian singgahan dibantu AI dan belum diperiksa ahli ilmu.')}</p><button type="button" class="btn btn-ghost btn-sm" onClick={() => pergi('/tilawah/sumber')}>{t('Sumber tafsir')}</button></div>
+      <div class="text-center"><p class="text-sm opacity-70">{t('Pemilihan kutipan dan pembagian singgahan dibantu AI dan belum diperiksa ahli ilmu.')}</p><Show when={bahasa === 'en'}><p class="text-sm opacity-70">{t('Kutipan buku diterjemahkan dari bahasa Indonesia dengan bantuan AI dan belum diperiksa.')}</p></Show><button type="button" class="btn btn-ghost btn-sm" onClick={() => pergi('/tilawah/sumber')}>{t('Sumber tafsir')}</button></div>
     </div>
   )
 }

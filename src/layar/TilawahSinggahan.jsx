@@ -1,6 +1,6 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
-import { t } from '../bahasa/index.js'
+import { bahasa, t } from '../bahasa/index.js'
 import { Arab } from '../komponen/AyatKata.jsx'
 import BacaQuran from '../komponen/BacaQuran.jsx'
 import GambarTafsir from '../komponen/GambarTafsir.jsx'
@@ -23,7 +23,7 @@ function Ayat(props) {
   return (
     <section class="space-y-2 text-center" data-ayat={props.ayat}>
       <p class="leading-loose" lang="ar" dir="rtl"><For each={kataAyat(s, a, ar)}>{(k) => <><button type="button" class="kata-ketuk" onClick={() => props.ketuk({ ...k, ar: tanpaWaqaf(k.ar) })}><Arab class="text-3xl leading-loose">{k.ar}</Arab></button>{' '}</>}</For></p>
-      <p lang="id">{arti}</p>
+      <p lang={bahasa}>{arti}</p>
       <p class="text-sm opacity-80">{namaSurah(s)} {a}</p>
       <TafsirLipat n={a} isi={tafsir} />
     </section>
@@ -70,7 +70,7 @@ export default function TilawahSinggahan(props) {
   return (
     <>
     <Show when={lama() === false}>
-      <SuratBelajar judul={x.nama} ket={t('Juz {no} · singgahan {n} dari {jumlah}', { no: x.juz, n: x.no, jumlah: juz(x.juz).daftar.length })} segel={namaSurahArab(Number(x.ayat.split(':')[0]))} mulai={() => setMulai(true)} kembali={() => pergi('/tilawah')} />
+      <SuratBelajar judul={t(x.nama)} ket={t('Juz {no} · singgahan {n} dari {jumlah}', { no: x.juz, n: x.no, jumlah: juz(x.juz).daftar.length })} segel={namaSurahArab(Number(x.ayat.split(':')[0]))} mulai={() => setMulai(true)} kembali={() => pergi('/tilawah')} />
     </Show>
     <Show when={mulai() && surah()} fallback={<Muat gagal={gagal()} ulang={muat} />}>{(d) => (
       <Show when={quran()} fallback={<BacaQuran juz={x.juz} halaman={halaman} surah={d()} selesai={() => { setQuran(true); requestAnimationFrame(() => atas?.scrollIntoView({ block: 'start' })) }} />}>
@@ -81,7 +81,7 @@ export default function TilawahSinggahan(props) {
         </div>
         <Show when={!segel()} fallback={
           <div class="sirah-adegan space-y-4" data-tersegel>
-            <div><p class="text-sm font-bold opacity-70" lang="id">{x.nama}</p><h2 class="text-xl text-primary">{t('Singgahan ini tersegel')}</h2></div>
+            <div><p class="text-sm font-bold opacity-70" lang={bahasa}>{t(x.nama)}</p><h2 class="text-xl text-primary">{t('Singgahan ini tersegel')}</h2></div>
             <div class={`rounded-box p-3 ${tepat() ? 'bg-success text-white' : 'bg-secondary text-secondary-content'}`} data-hasil-tebakan><b class="block">{tepat() ? t('Tebakanmu tepat.') : t('Ternyata bukan itu.')}</b>{t('Kalimat tadi membicarakan {surah} ayat {a}.', { surah: namaSurah(jawaban.s), a: jawaban.a })}</div>
             <Show when={x.sambung} fallback={<p>{t('Ini singgahan terakhir di juz ini.')}</p>}>
               <div class="space-y-2"><h3 class="font-bold">{t('Lalu ke mana?')}</h3><div class="tilawah-surat"><KutipanTafsir k={x.sambung} /></div></div>
@@ -89,7 +89,7 @@ export default function TilawahSinggahan(props) {
             <div class="sirah-navi tafsir-navi"><button class="btn btn-primary flex-1" onClick={() => pergi(peta)}>{berikut ? t('Ke peta juz') : t('Lihat juz yang sudah kamu jelajahi')}</button></div>
           </div>
         }>
-          <h2 class="text-3xl text-primary" lang="id">{x.nama}</h2>
+          <h2 class="text-3xl text-primary" lang={bahasa}>{t(x.nama)}</h2>
           <div class="sirah-garis" role="img" aria-label={t('Halaman {hal} dari {jumlah}', { hal: hal() + 1, jumlah: jumlah() })}><For each={Array.from({ length: jumlah() }, (_, i) => i)}>{(i) => <i class={i <= hal() ? 'ya' : ''} />}</For></div>
           <Show when={lama() && hal() === 0 && halaman.some((h) => !dibuka().includes(idHalaman(h)))}>
             <button type="button" class="btn w-full" onClick={() => setQuran(false)}>{t('Baca halaman Al-Qur\'annya')}</button>
@@ -98,7 +98,7 @@ export default function TilawahSinggahan(props) {
             <Show when={x.bacaan[hal() - awal()]} keyed>{(isi) => (
               <div class="sirah-adegan space-y-6" data-bacaan>
                 <For each={isi}>{(k) => (typeof k === 'string' ? <Ayat ayat={k} surah={d()} ketuk={setKata} /> : (
-                  <div class="tilawah-surat"><KutipanTafsir k={k} /><Show when={k.rinci}><p class="mt-2 border-s-4 border-base-300 ps-3 text-sm">{t('Nama {nama} dari buku ini. Ayatnya dan Al-Mukhtashar tidak menyebutnya.', { nama: k.rinci })}</p></Show></div>
+                  <div class="tilawah-surat"><KutipanTafsir k={k} /><Show when={k.rinci}><p class="mt-2 border-s-4 border-base-300 ps-3 text-sm">{t('Nama {nama} dari buku ini. Ayatnya dan Al-Mukhtashar tidak menyebutnya.', { nama: t(k.rinci) })}</p></Show></div>
                 ))}</For>
               </div>
             )}</Show>
