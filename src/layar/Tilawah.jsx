@@ -35,8 +35,8 @@ export default function Tilawah() {
           </div></div>
         )
       }}</Show>
-      <button class="card w-full flex-row items-center justify-between gap-3 bg-base-100 p-3 text-start" data-quest-salat onClick={() => pergi('/tilawah/salat')}>
-        <span><b>{t('Memahami surah salatku')}</b><span class="block text-sm">{t('Pahami surah pendek yang kamu baca saat salat')}</span></span><b aria-hidden="true">›</b>
+      <button class="card w-full flex-row items-center justify-between gap-3 bg-base-100 p-3 text-start" data-quest-salat onClick={() => pergi('/kata/shalat')}>
+        <span><b>{t('Salatku')}</b><span class="block text-sm">{t('Pahami surah yang kamu baca saat salat')}</span></span><b aria-hidden="true">›</b>
       </button>
       <div class="card bg-base-100 p-3" data-kemajuan-khatam>
         <p class="flex justify-between gap-2"><b>{t('Khatam Al-Qur\'an')}</b><b>{jumlahDibaca(dibuka())}/{JUMLAH_HALAMAN}</b></p>

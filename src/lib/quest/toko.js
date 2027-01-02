@@ -17,6 +17,14 @@ const simpan = (k) => { try { localStorage.setItem(kunci(), JSON.stringify(k)) }
 
 /** Bawa satu hal hari ini. quest: 'tafsir' ({ s, a }) | 'sirah' ({ id }). */
 export const bawa = (quest, isi) => { const k = baca(); simpan({ ...k, bawa: { ...k.bawa, [quest]: { ...isi, hari: hariIni() } } }) }
+/** Dulu yang dibawa dari "Memahami shalatku" satu kata; kini ayat tempat katanya berada. `kata` = progres mufradat. */
+export function pindahkanBawaKata(catatan, kata) {
+  const { bawa: lama, tawar, ...sisa } = catatan
+  if (!lama && tawar === undefined) return null
+  const [s, a] = (kata[lama?.kunci]?.l ?? '').split(':').map(Number), k = baca()
+  if ((s === 1 || s === 112) && !k.bawa.tafsir) simpan({ ...k, bawa: { ...k.bawa, tafsir: { s, a: a - 1, hari: lama.tanggal } } })
+  return sisa
+}
 export const lepasBawa = (quest) => { const k = baca(), b = { ...k.bawa }; delete b[quest]; simpan({ ...k, bawa: b }) }
 /** Jadwalkan lagi sesudah dipahami atau diingat. id: "p<surah>" atau "m-<kisah>". */
 export function catatIngat(id, benar) {

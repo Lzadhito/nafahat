@@ -49,6 +49,7 @@
      "Hewan kurban yang gemuk"
     ],
     "benar": 1,
+    "adegan": 3,
     "jawab": "Ia pernah menemui kaisar dan raja, dan belum pernah melihat yang seperti itu."
    },
    "bawa": "Mereka datang dengan pakaian ihram, bukan baju perang.",
@@ -99,6 +100,7 @@
      "Bilal"
     ],
     "benar": 0,
+    "adegan": 1,
     "jawab": "Utsman dihormati di Makkah, dan punya keluarga yang bisa melindunginya."
    },
    "bawa": "Orang yang jujur mengakui kebenaran, sekalipun dari pihak lawan.",
@@ -169,6 +171,7 @@
      "Meminta orang lain menulis"
     ],
     "benar": 1,
+    "adegan": 2,
     "jawab": "“Aku Rasulullah, sekalipun kalian mendustakanku. Tulislah: Muhammad bin Abdullah.”"
    },
    "bawa": "Utsman tidak hadir, tetapi tangan yang mewakilinya lebih baik dari tangannya sendiri.",
@@ -219,6 +222,7 @@
      "Abu Jandal, putra Suhail sendiri"
     ],
     "benar": 2,
+    "adegan": 1,
     "jawab": "Ayahnya sendiri yang menuntut ia dikembalikan."
    },
    "bawa": "Nama boleh dihapus dari kertas. Kebenarannya tetap.",
@@ -276,6 +280,7 @@
      "Suhail bin Amr"
     ],
     "benar": 1,
+    "adegan": 1,
     "jawab": "Istri beliau, Ummu Salamah, menyarankan agar beliau memulainya sendiri."
    },
    "bawa": "Abu Bakar tidak menunggu alasan untuk percaya.",
@@ -342,6 +347,7 @@
      "Di penjara Makkah"
     ],
     "benar": 0,
+    "adegan": 2,
     "jawab": "Orang-orang Muslim yang lari dari Makkah berkumpul bersamanya di sana."
    },
    "bawa": "Yang tampak seperti kekalahan disebut Allah kemenangan yang nyata.",

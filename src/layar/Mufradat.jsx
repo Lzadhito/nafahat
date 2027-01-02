@@ -7,11 +7,12 @@ import { bunyikan, bunyiNyala, setBunyi } from '../lib/bunyi.js'
 import { ATURAN_MUFRADAT } from '../lib/mufradat/jadwal.js'
 import { terbangkanKata } from '../lib/gerak.js'
 import { ambilBaru } from '../lib/mufradat/baru.js'
-import { AL_FATIHAH, bagianAktif, bagianSesudah } from '../lib/mufradat/jalur.js'
+import { AL_FATIHAH, bagianAktif, bagianSesudah, surahSalat } from '../lib/mufradat/jalur.js'
 import { fotoBagian } from '../lib/mufradat/gambar.js'
 import { keadaanBagian } from '../lib/mufradat/pelajaran.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
 import { satuanKata } from '../lib/mufradat/urai.js'
+import { KartuSalat, TanyaAyat } from '../komponen/Salat.jsx'
 import { lupakanDariShalat } from '../lib/mufradat/shalat.js'
 import { kirimTertunda, muatRingkasan, muatSurah, ringkasan, simpanProfil } from '../lib/mufradat/toko.js'
 
@@ -137,7 +138,7 @@ export default function Mufradat() {
   const [galatData, setGalatData] = createSignal(null)
   let bagianDimuat = null
   async function muatBagian(r) {
-    const b = bagianAktif(r.tuntas, r.profil?.pilihan)
+    const b = bagianAktif(r.tuntas, r.profil?.pilihan, surahSalat(r))
     if (!b || b.id === bagianDimuat) return
     bagianDimuat = b.id
     setPelajaran(null); setGalatData(null)
@@ -152,13 +153,14 @@ export default function Mufradat() {
       <Show when={galat()}><div role="alert" class="alert alert-error text-sm">{galat()}</div></Show>
       <Show when={ringkasan()} fallback={<Show when={!galat()}><span class="loading loading-dots" /></Show>}>{(r) => (
         <Show when={r().profil} fallback={<KenalanArab />}>
-          <Show when={bagianAktif(r().tuntas, r().profil.pilihan)} fallback={
+          <TanyaAyat />
+          <Show when={bagianAktif(r().tuntas, r().profil.pilihan, surahSalat(r()))} fallback={
             <p class="font-bold">{t('Masya Allah, semua bagian sudah tuntas.')}</p>
           }>{(b) => (
             <div class="space-y-3">
               <div class="flex items-center gap-3">
                 <div class="min-w-0 flex-1">
-                  <p class="text-xs font-bold uppercase tracking-wide opacity-60">{r().profil.pilihan === b().id ? t('Juz {juz} · pilihanmu', { juz: b().juz }) : t('Juz {juz}', { juz: b().juz })}</p>
+                  <p class="text-xs font-bold uppercase tracking-wide opacity-60">{r().profil.pilihan === b().id ? t('Juz {juz} · pilihanmu', { juz: b().juz }) : surahSalat(r()).includes(b().surah) ? t('Juz {juz} · surah salatmu', { juz: b().juz }) : t('Juz {juz}', { juz: b().juz })}</p>
                   <h2 class="text-xl font-extrabold">{b().judul}<Show when={b().rentang}><span class="text-base font-semibold opacity-70"> · {b().rentang}</span></Show></h2>
                 </div>
                 <button class="btn btn-sm shrink-0" onClick={() => pergi('/kata/pilih')}>{t('Ganti')}</button>
@@ -176,12 +178,10 @@ export default function Mufradat() {
               <Show when={pelajaran()?.bagian.id === b().id ? pelajaran() : null} fallback={<Show when={!galatData()}><span class="loading loading-dots" /></Show>}>{(pl) => (
                 <MushafBercahaya pl={pl()} kata={r().kata} />
               )}</Show>
-              <Show when={bagianSesudah(b().id, r().tuntas)}>{(n) => <p class="text-center text-xs opacity-60">{t('Sesudah ini: {judul} (Juz {juz})', { judul: n().judul, juz: n().juz })}</p>}</Show>
+              <Show when={bagianSesudah(b().id, r().tuntas, surahSalat(r()))}>{(n) => <p class="text-center text-xs opacity-60">{t('Sesudah ini: {judul} (Juz {juz})', { judul: n().judul, juz: n().juz })}</p>}</Show>
             </div>
           )}</Show>
-          <button class="card w-full bg-base-100 text-start" data-kartu-shalat onClick={() => pergi('/kata/shalat')}>
-            <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">🤲</span><div class="flex-1"><b>{t('Memahami shalatku')}</b><p class="text-sm opacity-70">{t('Pahami Al-Fatihah dan Al-Ikhlas yang kamu baca saat shalat.')}</p></div><span class="text-2xl opacity-70" aria-hidden="true">›</span></div>
-          </button>
+          <KartuSalat />
           <div class="flex justify-center gap-2 pt-2 text-sm">
             <button class="btn btn-ghost btn-sm" onClick={() => pergi('/kata/atur')}>{t('Pengaturan belajar')}</button>
             <button class="btn btn-ghost btn-sm" onClick={() => pergi('/kata/sumber')}>{t('Sumber')}</button>

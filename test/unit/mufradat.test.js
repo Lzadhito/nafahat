@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AL_FATIHAH, bagianAktif, bagianJuz, bagianSesudah, jalurBawaan, uraiBagian } from '../../src/lib/mufradat/jalur.js'
+import { AL_FATIHAH, bagianAktif, bagianJuz, bagianSesudah, bersihSalat, SALAT_BAWAAN, surahSalat, jalurBawaan, uraiBagian } from '../../src/lib/mufradat/jalur.js'
 import { ejaanMufradat, kerangka, kunciKata } from '../../src/lib/mufradat/kata.js'
 import { istiqamah, jadwalSesudah, jatuhTempo, jumlahSisipan, lulusPenempatan, pilihLama, tingkatSesudah, xpUntuk } from '../../src/lib/mufradat/jadwal.js'
 import { hasilPerKata, kataSurah, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../../src/lib/mufradat/pelajaran.js'
@@ -41,6 +41,22 @@ describe('Jalur', () => {
     expect(bagianAktif([], 's112a1-4').surah).toBe(112)
     expect(bagianAktif(['s112a1-4'], 's112a1-4')).toBe(AL_FATIHAH)
     expect(bagianSesudah('s1a1-7', ['s78a1-40']).surah).toBe(79)
+  })
+  it('surah salat didahulukan sesudah Al-Fatihah, lalu jalur biasa; pilihan lewat Ganti tetap menang', () => {
+    const salat = [112, 103]
+    expect(bagianAktif([], null, salat)).toBe(AL_FATIHAH)
+    expect(bagianAktif(['s1a1-7'], null, salat).surah).toBe(112)
+    expect(bagianAktif(['s1a1-7', 's112a1-4'], null, salat).surah).toBe(103)
+    expect(bagianAktif(['s1a1-7', 's112a1-4', 's103a1-3'], null, salat).surah).toBe(78)
+    expect(bagianAktif(['s1a1-7'], 's80a1-42', salat).surah).toBe(80)
+    expect(bagianSesudah('s112a1-4', [], salat).surah).toBe(103)
+    expect(bagianSesudah('s103a1-3', [], salat).surah).toBe(78)
+  })
+  it('daftar surah salat: bawaan bila belum memilih, kosong boleh, isi rusak ditolak', () => {
+    expect(surahSalat(null)).toBe(SALAT_BAWAAN)
+    expect(surahSalat({ salat: [] })).toEqual([])
+    expect(bersihSalat([1, 112, 112, 67])).toEqual([112, 67])
+    for (const x of [null, 'x', [0], [115], ['112'], Array(41).fill(112)]) expect(bersihSalat(x)).toBeNull()
   })
 })
 

@@ -62,6 +62,7 @@
      "“Siapa engkau?”"
     ],
     "benar": 1,
+    "adegan": 2,
     "jawab": "“Aku tidak bisa membaca,” jawab beliau sampai tiga kali."
    }
   },
@@ -123,6 +124,7 @@
      "“Mungkin itu hanya mimpi.”"
     ],
     "benar": 0,
+    "adegan": 2,
     "jawab": "“Allah tidak akan pernah menghinakanmu.”"
    }
   },
@@ -195,6 +197,7 @@
      "Enam bulan"
     ],
     "benar": 1,
+    "adegan": 1,
     "jawab": "Beberapa hari saja, bukan tiga tahun seperti yang sering disebut."
    }
   },
@@ -249,6 +252,7 @@
      "Bangunlah dan beri peringatan"
     ],
     "benar": 2,
+    "adegan": 1,
     "jawab": "“Bangunlah, lalu berilah peringatan.”"
    }
   },

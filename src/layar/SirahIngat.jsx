@@ -41,12 +41,13 @@ function Soal(props) {
   }
   return (
     <div class="space-y-4" data-ingat={id}>
-      <div><p class="font-bold opacity-70">{t('Ingat lagi')} · {perjalanan(p).judul}</p><h2 class="text-xl">{s.tanya}</h2></div>
+      <div><p class="font-bold opacity-70">{t('Ingat lagi')}</p><p class="mb-3 text-sm opacity-70" data-asal>{t('Dari kisah lama: {judul}', { judul: perjalanan(p).daftar[no - 1].judul })}</p><h2 class="text-xl">{s.tanya}</h2></div>
       <div class="grid gap-2">
         <For each={[...urutan, -1]}>{(i) => (
           <button type="button" class={`btn pilihan h-auto min-h-14 w-full justify-start text-start ${pilih() === i ? 'pilihan-aktif' : ''}`} aria-pressed={pilih() === i} disabled={pilih() != null && pilih() !== i} onClick={() => jawab(i)}>{i < 0 ? t('Aku lupa') : s.pilihan[i]}</button>
         )}</For>
       </div>
+      <Show when={props.lewati && pilih() == null}><button class="btn btn-ghost w-full" onClick={props.lewati}>{t('Lewati')}</button></Show>
       <div aria-live="polite" class="space-y-3">
         <Show when={pilih() != null}>
           <div class={`rounded-box p-3 ${tepat() ? 'bg-success text-white' : 'bg-secondary text-secondary-content'}`}><b class="block">{tepat() ? t('Kamu masih ingat.') : t('Ini jawabannya.')}</b>{s.jawab}</div>
@@ -62,8 +63,8 @@ function Soal(props) {
   )
 }
 
-/** Mulai dari kisah `props.id`; "Satu lagi" mengganti pertanyaannya. */
+/** Mulai dari kisah `props.id`; "Satu lagi" mengganti pertanyaannya. `lewati` (opsional) menampilkan tombol Lewati sebelum dijawab. */
 export default function Ingat(props) {
   const [id, setId] = createSignal(props.id)
-  return <Show when={id()} keyed>{(x) => <Soal id={x} lagi={setId} lanjut={props.lanjut} dijawab={props.dijawab} />}</Show>
+  return <Show when={id()} keyed>{(x) => <Soal id={x} lewati={props.lewati} lagi={setId} lanjut={props.lanjut} dijawab={props.dijawab} />}</Show>
 }
