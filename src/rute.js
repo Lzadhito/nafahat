@@ -24,7 +24,6 @@ const ALIAS = [
   [/^\/teman\/jelajah$/, '/teman'],
   // Tautan undangan pribadi sudah tidak dipakai.
   [/^\/teman\/gabung(\/.*)?$/, '/teman'],
-  [/^\/kata\/belajar\/murajaah$/, '/kata/belajar/lanjut'],
   // Halaman surah salat di tab Tafsir menyatu dengan Salatku.
   [/^\/tilawah\/salat$/, '/kata/shalat'],
   [/^\/tilawah\/salat\/bekal$/, '/kata/shalat/bekal'],
@@ -118,7 +117,7 @@ export function lembar(j) {
   if (j === '/akun') return { judul: t('Akun'), induk: '/sirah' }
   if (b[0] === 'teman' && b[1] === 'tulis') return { judul: t('Tulis surat'), induk: '/teman' }
   if (j === '/kata/belajar/ulang') return { judul: t('Quiz murajaah'), induk: '/kata/kenal' }
-  if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? t('Belajar') : b[2] === 'penempatan' ? t('Tes penempatan') : t('Pelajaran'), induk: '/kata' }
+  if (b[0] === 'kata' && b[1] === 'belajar' && b[2]) return { judul: b[2] === 'lanjut' ? t('Kata baru') : b[2] === 'murajaah' ? t('Murajaah') : b[2] === 'penempatan' ? t('Tes penempatan') : t('Pelajaran'), induk: '/kata' }
   const salat = shalatJalur(j)
   if (salat) {
     const judul = salat.a ? t('{surah} ayat {a}', { surah: namaSurah(salat.s), a: salat.a }) : salat.s ? namaSurah(salat.s) : { bekal: t('Bacaan salatku'), pilih: t('Pilih surah salatmu') }[salat.layar] ?? t('Salatku')

@@ -12,13 +12,15 @@ import UraiKata from '../komponen/UraiKata.jsx'
 import { pergi } from '../rute.js'
 import { t, tj } from '../bahasa/index.js'
 import { bunyikan } from '../lib/bunyi.js'
-import { ATURAN_MUFRADAT, jatuhTempoHariIni, jumlahSisipan, lulusPenempatan, pilihLama, TINGKAT } from '../lib/mufradat/jadwal.js'
+import { ATURAN_MUFRADAT, lulusPenempatan, pilihLama, TINGKAT } from '../lib/mufradat/jadwal.js'
 import { AL_FATIHAH, bagianAktif, cariBagian, namaSurah, namaSurahArab, surahSalat } from '../lib/mufradat/jalur.js'
+import { isiMurajaah, keadaanMurajaah } from '../lib/mufradat/murajaah.js'
 import { susunMirip } from '../lib/mufradat/mirip.js'
 import { pahamiBerikut, pahamiJatuhTempo, pahamiUntuk, susunPahami } from '../lib/mufradat/pahami.js'
-import { cariDikenal, hasilPerKata, keadaanBagian, sisipkanLama, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
+import { cariDikenal, hasilPerKata, keadaanBagian, susunLatihan, susunMurajaah, susunPenempatan } from '../lib/mufradat/pelajaran.js'
 import { satuanSurah } from '../lib/mufradat/urai.js'
 import { tandaiBaru } from '../lib/mufradat/baru.js'
+import { SesudahSesi } from '../komponen/Murajaah.jsx'
 import { SesudahPelajaran } from '../komponen/Salat.jsx'
 import { asalShalat } from '../lib/mufradat/shalat.js'
 import { catatSelesai, muatBonus, muatKartu, muatMirip, muatRingkasan, muatSurah, ringkasan } from '../lib/mufradat/toko.js'
@@ -129,15 +131,15 @@ function isiSurat(id, r) {
   const pesan = lanjut && pahamiBerikut(r.tuntas, r.pahami)
   if (pesan) return { judul: t('Pahami pesan {nama}', { nama: pesan.nama }), ket: t('Bahasa Arab'), segel: namaSurahArab(pesan.surah) }
   const b = lanjut ? bagianAktif(r.tuntas, r.profil?.pilihan, surahSalat(r)) : cariBagian(id.split('~')[0])
-  if (!b || (lanjut && jatuhTempoHariIni(r.kata, r.hari_ini).length >= ATURAN_MUFRADAT.maksMurajaah)) return { judul: t('Mengingat kata lama'), ket: t('Bahasa Arab'), segel: 'القرآن' }
+  if (!b) return { judul: t('Mengingat kata lama'), ket: t('Bahasa Arab'), segel: 'القرآن' }
   return { judul: b.judul, ket: [t('Juz {juz}', { juz: b.juz }), b.rentang].filter(Boolean).join(' · '), segel: namaSurahArab(b.surah) }
 }
 
 /** Lembar pelajaran: soal satu per satu, tombol Periksa, umpan balik, ringkasan akhir. */
 export default function MufradatPelajaran(props) {
-  // "ulang" = quiz murajaah dari Kata yang kukenal: kata lama saja, lalu kembali ke daftarnya.
-  const quiz = () => props.id === 'ulang'
-  const kembali = () => pergi(asalShalat() ? '/kata/shalat' : quiz() ? '/kata/kenal' : '/kata')
+  // Murajaah: kata lama saja. "ulang" = dibuka dari Kata yang kukenal atau Salatku, lalu kembali ke sana.
+  const murajaah = () => props.id === 'murajaah' || props.id === 'ulang'
+  const kembali = () => pergi(asalShalat() ? '/kata/shalat' : props.id === 'ulang' ? '/kata/kenal' : '/kata')
   const [galat, setGalat] = createSignal(null)
   const [surat, setSurat] = createSignal(null) // isi surat sebelum belajar; tes penempatan tidak memakainya
   const [mulai, setMulai] = createSignal(props.id === 'penempatan')
@@ -160,10 +162,11 @@ export default function MufradatPelajaran(props) {
     const target = dipilih.map((kunci) => { const { l } = r.kata[kunci], d = data.get(Number(l.split(':')[0])); return d && cariDikenal(d, l, kunci) }).filter(Boolean)
     return { target, data, soal: susunMurajaah({ kata: target, kolam, status, benih }) }
   }
-  async function sesiLamaSaja(r, status, benih, pesan = true) {
-    const lama = await siapkanLama(r, status, pilihLama(r.kata, r.hari_ini, ATURAN_MUFRADAT.maksMurajaah), benih)
+  async function sesiMurajaah(r, status) {
+    const benih = `ulang-${r.hari_ini}-${r.xp_hari_ini}`
+    const lama = await siapkanLama(r, status, pilihLama(r.kata, r.hari_ini, isiMurajaah(keadaanMurajaah(r))), benih)
     if (!lama.target.length) { setGalat(t('Kata yang perlu diulang belum bisa dimuat. Periksa sambungan, lalu coba lagi.')); return }
-    setSesi({ jenis: 'murajaah', ...lama, soal: [...lama.soal, ...(pesan ? pahamiJatuhTempo(r.pahami, r.hari_ini, benih) : [])] })
+    setSesi({ jenis: 'murajaah', ...lama, soal: [...lama.soal, ...pahamiJatuhTempo(r.pahami, r.hari_ini, benih)] })
   }
   /** Sesi "Pahami Surah" untuk surah yang mufradatnya sudah tuntas. */
   function mulaiPahami(surah) {
@@ -188,19 +191,16 @@ export default function MufradatPelajaran(props) {
       setSesi({ jenis: 'penempatan', target, data: new Map([[AL_FATIHAH.surah, d]]), soal })
       return
     }
-    // Satu tombol "Belajar": pelajaran berikutnya dengan kata lama disisipkan. Bila terlalu banyak kata jatuh tempo,
-    // atau semua bagian sudah tuntas, sesi berisi kata lama saja.
+    // "lanjut" = kata baru saja: pesan surah yang baru tuntas, atau pelajaran berikutnya. Kata lama ada di sesi murajaah.
     const lanjut = props.id === 'lanjut'
-    if ((lanjut || quiz()) && !r) throw new Error(t('Data belajar belum bisa dimuat. Periksa sambungan, lalu coba lagi.'))
-    if (r && (lanjut || quiz() || cariBagian(props.id.split('~')[0]))) setSurat(isiSurat(props.id, r))
+    if ((lanjut || murajaah()) && !r) throw new Error(t('Data belajar belum bisa dimuat. Periksa sambungan, lalu coba lagi.'))
+    if (r && (lanjut || murajaah() || cariBagian(props.id.split('~')[0]))) setSurat(isiSurat(props.id, r))
     else setMulai(true)
-    if (quiz()) return sesiLamaSaja(r, status, `ulang-${r.hari_ini}-${r.xp_hari_ini}`, false)
-    const benih = lanjut ? `${r.hari_ini}-${r.xp_hari_ini}` : ''
-    const jatuh = lanjut ? jatuhTempoHariIni(r.kata, r.hari_ini).length : 0
+    if (murajaah()) return sesiMurajaah(r, status)
     const pesan = lanjut && pahamiBerikut(r.tuntas, r.pahami)
     if (pesan) return mulaiPahami(pesan)
     const bagian = lanjut ? bagianAktif(r.tuntas, r.profil?.pilihan, surahSalat(r)) : cariBagian(props.id.split('~')[0])
-    if (lanjut && (!bagian || jatuh >= ATURAN_MUFRADAT.maksMurajaah)) return sesiLamaSaja(r, status, benih)
+    if (lanjut && !bagian) return sesiMurajaah(r, status) // semua bagian sudah tuntas
     if (!bagian) { setGalat(t('Pelajaran tidak ditemukan.')); return }
     const d = await muatSurah(bagian.surah)
     const { berikut: pel, dikenal, tuntasSesudah } = keadaanBagian(d, bagian, r?.kata)
@@ -209,13 +209,9 @@ export default function MufradatPelajaran(props) {
       else setGalat(t('Pelajaran tidak ditemukan.'))
       return
     }
-    const [{ contoh, seakar, data }, lama] = await Promise.all([
-      bahanSeakar(pel.kata),
-      lanjut ? siapkanLama(r, status, pilihLama(r.kata, r.hari_ini, jumlahSisipan(jatuh), pel.kata.map((k) => k.kunci)), benih) : { target: [], data: new Map(), soal: [] },
-    ])
-    const soalBaru = susunLatihan({ pelajaran: pel, data: d, status, dengar: !!r?.profil?.dengar, contoh, seakar })
-    setSesi({ jenis: 'pelajaran', pelajaran: pel.id, target: [...pel.kata, ...seakar, ...lama.target], data: new Map([...lama.data, ...data, [bagian.surah, d]]), bagianTuntas: tuntasSesudah ? bagian.id : null,
-      soal: sisipkanLama(soalBaru, [...lama.soal.filter((s) => s.jenis !== 'E5'), ...(lanjut ? pahamiJatuhTempo(r.pahami, r.hari_ini, benih) : [])]) })
+    const { contoh, seakar, data } = await bahanSeakar(pel.kata)
+    const soal = susunLatihan({ pelajaran: pel, data: d, status, dengar: !!r?.profil?.dengar, contoh, seakar })
+    setSesi({ jenis: 'pelajaran', pelajaran: pel.id, target: [...pel.kata, ...seakar], data: new Map([...data, [bagian.surah, d]]), bagianTuntas: tuntasSesudah ? bagian.id : null, soal })
   }
   /** Tambahkan soal beda kata yang mirip di akhir sesi. Bila gagal dimuat (mis. luring), sesi berjalan tanpa soal ini. */
   async function tambahMirip() {
@@ -227,7 +223,15 @@ export default function MufradatPelajaran(props) {
     if (soalMirip.length && !hasil()) setSesi({ ...sesi(), soal: [...sesi().soal, ...soalMirip] })
   }
   // Pelajarannya disiapkan selagi surat dan doanya dibaca.
-  onSettled(() => { siapkan().then(() => { tambahMirip().catch(() => {}) }, (e) => { setGalat(e.message); if (!surat()) setMulai(true) }) })
+  const muat = () => { siapkan().then(() => { tambahMirip().catch(() => {}) }, (e) => { setGalat(e.message); if (!surat()) setMulai(true) }) }
+  onSettled(() => { muat() })
+  /** Sesi murajaah berikutnya dari layar hasil, tanpa membuka surat lagi. */
+  function ulangi() {
+    catatan.length = 0; catatanPahami = []
+    setNo(0); setKartu(null); setHasil(null); setSesi(null)
+    window.scrollTo(0, 0)
+    muat()
+  }
 
   const soal = () => sesi()?.soal[no()]
   const dataUntuk = (k) => sesi()?.data.get(Number(k.lokasi.split(':')[0]))
@@ -423,7 +427,7 @@ export default function MufradatPelajaran(props) {
         <div class="hasil space-y-4 text-center">
           <Taburan />
           <p class="hasil-ikon text-5xl" aria-hidden="true">🎉</p>
-          <h2 class="text-2xl font-extrabold">{quiz() ? t('Murajaah selesai') : t('Pelajaran selesai')}</h2>
+          <h2 class="text-2xl font-extrabold">{murajaah() ? t('Murajaah selesai') : t('Pelajaran selesai')}</h2>
           <div class="mx-auto max-w-40">
             <div class="kotak-stat" style={{ '--warna': 'var(--color-secondary)', '--warna-teks': 'var(--color-secondary-content)' }}><div>{t('Kata')}</div><div>📖 {h().kata.length}</div></div>
           </div>
@@ -436,7 +440,7 @@ export default function MufradatPelajaran(props) {
               </button></li>
             )}</For>
           </ul>
-          <Show when={pahamiUntuk(sesi().bagianTuntas)} fallback={<button class="btn btn-primary w-full" onClick={kembali}>{t('Lanjut')}</button>}>{(s) => (
+          <Show when={pahamiUntuk(sesi().bagianTuntas)} fallback={<SesudahSesi murajaah={murajaah()} ulangi={ulangi} usai={kembali} />}>{(s) => (
             <button class="btn btn-primary w-full" onClick={() => mulaiPahami(s())}>{t('Pahami pesan {nama}', { nama: s().nama })}</button>
           )}</Show>
           <Show when={kartu()} keyed>{(k) => <KartuKata kata={k} tutup={() => setKartu(null)} />}</Show>

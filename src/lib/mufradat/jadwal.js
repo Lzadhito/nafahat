@@ -11,8 +11,8 @@ export const ATURAN_MUFRADAT = {
   target: { ringan: 10, rutin: 20, tekun: 30, intens: 50 },
   kataPerPelajaran: 4,
   soalContoh: 2,              // soal kata seakar di ayat lain per pelajaran [Asumsi]
-  sisipan: { min: 4, maks: 6 }, // kata lama yang disisipkan di antara kata baru dalam satu sesi [Asumsi]
-  maksMurajaah: 12,             // jatuh tempo sebanyak ini: sesi berisi kata lama saja, supaya tidak menumpuk [Asumsi]
+  minMurajaah: 4,             // sesi murajaah yang jatuh temponya lebih sedikit dilengkapi sampai sebanyak ini [Asumsi]
+  maksMurajaah: 12,           // kata dalam satu sesi murajaah; jatuh tempo sebanyak ini dianggap menumpuk [Asumsi]
   penempatan: { soal: 10, lulus: 8 }, // tes penempatan Al-Fatihah: lulus ≥ 8 dari 10 benar [Asumsi]
   xpPenempatan: 10,
 }
@@ -38,20 +38,16 @@ export function jadwalSesudah(lama, benar, tanggal) {
 }
 
 /**
- * Kunci kata lama untuk satu sesi belajar: yang jatuh tempo dulu (terlama lewat), lalu yang paling lama tidak dijawab,
- * sehingga sesi berikutnya berganti kata. `kecuali` = kata yang sudah ada di pelajaran itu sendiri.
+ * Kunci kata lama untuk satu sesi murajaah: yang jatuh tempo dulu (terlama lewat), lalu yang paling lama tidak dijawab,
+ * sehingga sesi berikutnya berganti kata.
  */
-export function pilihLama(kata, hariIni, maks, kecuali = []) {
+export function pilihLama(kata, hariIni, maks) {
   const banding = (a, b) => (a < b ? -1 : a > b ? 1 : 0)
-  const lewati = new Set(kecuali)
-  const semua = Object.entries(kata).filter(([kunci]) => !lewati.has(kunci))
+  const semua = Object.entries(kata)
   const jatuh = semua.filter(([, v]) => v.j <= hariIni).sort((a, b) => banding(a[1].j, b[1].j))
   const belum = semua.filter(([, v]) => v.j > hariIni).sort((a, b) => banding(a[1].w ?? '', b[1].w ?? ''))
   return [...jatuh, ...belum].slice(0, maks).map(([kunci]) => kunci)
 }
-
-/** Berapa kata lama yang disisipkan di antara kata baru, menurut banyaknya kata yang jatuh tempo. */
-export const jumlahSisipan = (jatuh) => Math.min(Math.max(jatuh, ATURAN_MUFRADAT.sisipan.min), ATURAN_MUFRADAT.sisipan.maks)
 
 export function xpUntuk(jenis, adaSalah) {
   if (jenis === 'murajaah') return ATURAN_MUFRADAT.xpMurajaah
@@ -68,7 +64,6 @@ export function istiqamah(tanggalKegiatan, hariIni) {
   return n
 }
 
-export const jatuhTempoHariIni = (kata, hariIni) => Object.values(kata).filter((k) => k.j && k.j <= hariIni)
 export const hariSejak = selisihHari
 
 /** Tes penempatan lulus? Dihitung per kata yang diuji (benar pada percobaan pertama). */

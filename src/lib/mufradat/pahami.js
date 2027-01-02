@@ -4,7 +4,7 @@ import { terjemahkan } from '../../bahasa/index.js'
 import DATA from '../../../data/mufradat/pahami.json' with { type: 'json' }
 import { acakBerbenih, kocok } from './pelajaran.js'
 
-export const MAKS_PAHAMI = 3 // soal makna jatuh tempo yang disisipkan dalam satu sesi mufradat [Asumsi]
+export const MAKS_PAHAMI = 3 // soal makna jatuh tempo dalam satu sesi murajaah [Asumsi]
 
 export const PAHAMI = terjemahkan(DATA.surah)
 const SOAL = new Map(PAHAMI.flatMap((s) => s.langkah.map((l) => [l.soal.id, l.soal])))
@@ -27,6 +27,6 @@ function soalP2(soal, benih) {
 /** Satu sesi: tiap bacaan (P1) langsung diikuti soalnya (P2). */
 export const susunPahami = (s, benih = '') => s.langkah.flatMap((l) => [{ jenis: 'P1', judul: l.judul, bacaan: l, nama: s.nama, kunci: [] }, soalP2(l.soal, benih)])
 
-/** Soal makna yang jatuh tempo (terlama lewat dulu), untuk disisipkan di antara soal mufradat. Jadwalnya `jadwalSesudah`, sama dengan kata. */
+/** Soal makna yang jatuh tempo (terlama lewat dulu), untuk sesi murajaah. Jadwalnya `jadwalSesudah`, sama dengan kata. */
 export const pahamiJatuhTempo = (pahami = {}, hariIni, benih = '') =>
   Object.entries(pahami).filter(([id, v]) => v.j <= hariIni && SOAL.has(id)).sort((a, b) => (a[1].j < b[1].j ? -1 : a[1].j > b[1].j ? 1 : 0)).slice(0, MAKS_PAHAMI).map(([id]) => soalP2(SOAL.get(id), benih))

@@ -32,27 +32,39 @@ Sistem SHALL mencatat tingkat penguasaan per lema (Baru, Kenal, Ingat, Paham, Mu
 ### Requirement: Kata yang kukenal
 Sistem SHALL menampilkan semua kata yang dikenal pengguna menurut tingkat (Kenal sampai Mutqin).
 
-### Requirement: Satu tombol belajar
-Sistem SHALL menyediakan satu tombol "Belajar" dan SHALL NOT meminta pengguna memilih antara belajar kata baru dan murajaah.
+### Requirement: Kata baru dan murajaah terpisah
+Sistem SHALL menyediakan dua tombol: "Murajaah" (kata lama saja) dan "Belajar kata baru" (kata baru saja). Sistem SHALL menyarankan murajaah saat ada yang jatuh tempo dan SHALL NOT menghalangi pengguna belajar kata baru.
 
-#### Scenario: Kata lama disisipkan
-- **WHEN** pengguna menekan "Belajar" dan kurang dari 12 kata jatuh tempo
-- **THEN** pelajaran berikutnya dibuka dengan 4 sampai 6 kata lama disisipkan: yang jatuh tempo dulu, lalu yang paling lama tidak dijawab
+#### Scenario: Ada kata jatuh tempo
+- **WHEN** satu kata atau soal makna atau lebih jatuh tempo
+- **THEN** halaman menyebut jumlah kata yang mulai pudar, tombol Murajaah menjadi tombol utama, kata itu tampak memudar di kotak ayat, dan ajakan murajaah tampil di atas kotak itu
+
+#### Scenario: Tidak ada yang jatuh tempo
+- **WHEN** semua kata masih segar
+- **THEN** "Belajar kata baru" menjadi tombol utama dan halaman menyebut kapan murajaah berikutnya serta jumlah katanya
 
 #### Scenario: Kata lama menumpuk
-- **WHEN** 12 kata atau lebih jatuh tempo, atau semua bagian sudah tuntas
-- **THEN** sesi berisi paling banyak 12 kata lama tanpa kata baru
+- **WHEN** 12 kata atau lebih jatuh tempo dan pengguna memulai kata baru
+- **THEN** sekali sehari sistem menawarkan murajaah dulu, dengan pilihan tetap belajar kata baru
+
+#### Scenario: Akhir sesi
+- **WHEN** sebuah sesi selesai dan masih ada yang jatuh tempo
+- **THEN** layar hasil menawarkan murajaah, dengan pilihan "Nanti saja"
+
+#### Scenario: Isi sesi murajaah
+- **WHEN** pengguna membuka murajaah
+- **THEN** sesi memuat kata yang jatuh tempo, 4 sampai 12 kata, atau 12 kata yang paling lama tidak dijawab bila tidak ada yang jatuh tempo
 
 ### Requirement: Pahami Surah
 Untuk surah yang punya bahan tafsir ringkas, sistem SHALL menawarkan sesi "Pahami Surah" sesudah mufradat surah itu tuntas: bacaan pendek berisi ayat dan kutipan tafsir, masing-masing diikuti satu soal makna, lalu pesan surah. Kutipan MUST disalin apa adanya dengan nama buku dan nomor halaman. Bahan yang disusun AI (judul, soal, rangkuman) MUST disebutkan sebagai bantuan AI.
 
 #### Scenario: Surah tuntas
 - **WHEN** mufradat An-Naba' tuntas dan soal maknanya belum semua dijawab
-- **THEN** tombol "Belajar" membuka Pahami Surah An-Naba' sebelum pelajaran berikutnya
+- **THEN** tombol "Belajar kata baru" membuka Pahami Surah An-Naba' sebelum pelajaran berikutnya
 
 #### Scenario: Pengulangan berjarak
 - **WHEN** soal makna sudah dijawab dan jatuh tempo menurut jadwal yang sama dengan kata
-- **THEN** paling banyak tiga soal makna disisipkan otomatis di sesi "Belajar" berikutnya; jawaban benar memperpanjang jaraknya, jawaban salah memendekkannya
+- **THEN** paling banyak tiga soal makna ditanyakan di sesi murajaah berikutnya; jawaban benar memperpanjang jaraknya, jawaban salah memendekkannya
 
 #### Scenario: Soal makna salah
 - **WHEN** pengguna salah menjawab soal makna
@@ -66,7 +78,7 @@ Pelajaran SHALL memainkan nada pendek yang berbeda untuk jawaban benar, jawaban 
 - **THEN** pelajaran berjalan tanpa nada, dan tombol putar bacaan kata tetap berfungsi
 
 ### Requirement: Istiqamah dan susunan halaman
-Halaman Mufradat SHALL menampilkan jumlah hari beruntun yang memenuhi minimal satu pelajaran atau murajaah sebagai ikon api dan angka saja di kiri judul bagian aktif, tanpa XP. Teks ayat bagian aktif SHALL berada dalam kotak yang bisa digulir sendiri, dan kata berikutnya digulirkan agar terlihat. "Kata yang kukenal" lalu tombol Belajar SHALL menjadi dua isi terbawah halaman.
+Halaman Mufradat SHALL menampilkan jumlah hari beruntun yang memenuhi minimal satu pelajaran atau murajaah sebagai ikon api dan angka saja di kiri judul bagian aktif, tanpa XP. Teks ayat bagian aktif SHALL berada dalam kotak yang bisa digulir sendiri, dan kata berikutnya digulirkan agar terlihat. "Kata yang kukenal" lalu tombol Murajaah dan Belajar kata baru SHALL menjadi dua isi terbawah halaman.
 
 ### Requirement: Kartu Kata
 Mengetuk kata yang sudah dipelajari SHALL membuka Kartu Kata berisi arti, ayat asal, akar kata, dan paling banyak tiga ayat lain yang memakai akar yang sama beserta terjemahan Kemenag. Semua isinya MUST berasal dari sumber terbitan, kecuali arti tiap bagian di susunan kata, yang diberi keterangan tersendiri.

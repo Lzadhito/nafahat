@@ -10,10 +10,12 @@ import { ambilBaru } from '../lib/mufradat/baru.js'
 import { AL_FATIHAH, bagianAktif, bagianSesudah, surahSalat } from '../lib/mufradat/jalur.js'
 import { fotoBagian } from '../lib/mufradat/gambar.js'
 import { keadaanBagian } from '../lib/mufradat/pelajaran.js'
+import { pahamiBerikut } from '../lib/mufradat/pahami.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
 import { satuanKata } from '../lib/mufradat/urai.js'
 import { KartuSalat, TanyaAyat } from '../komponen/Salat.jsx'
-import { lupakanDariShalat } from '../lib/mufradat/shalat.js'
+import { AjakanMurajaah, belajarBaru, PilihBelajar } from '../komponen/Murajaah.jsx'
+import { jatuhTempoKata, lupakanDariShalat, perluDiingat } from '../lib/mufradat/shalat.js'
 import { kirimTertunda, muatRingkasan, muatSurah, ringkasan, simpanProfil } from '../lib/mufradat/toko.js'
 
 const PILIHAN_TARGET = [
@@ -66,7 +68,7 @@ const angkaArab = (n) => n.toLocaleString('ar-EG')
 
 /**
  * Peta pelajaran "Mushaf bercahaya": teks ayat bagian aktif. Kata menyala bila semua bagiannya (imbuhan dan kata inti)
- * sudah dikenal, berbingkai bila pelajaran berikutnya mengambil salah satu bagiannya dari kata itu, selain itu redup. Tap kata yang menyala untuk membuka
+ * sudah dikenal, memudar bila waktunya diulang, berbingkai bila pelajaran berikutnya mengambil salah satu bagiannya dari kata itu, selain itu redup. Tap kata yang menyala untuk membuka
  * Kartu Kata, tap kata berbingkai untuk memulai pelajarannya.
  */
 function MushafBercahaya(props) {
@@ -79,6 +81,9 @@ function MushafBercahaya(props) {
     return { ...k, lokasi: `${props.pl.bagian.surah}:${ay.a}:${k.p}`, kunci: utuh in props.kata ? utuh : (satuan.find((s) => !s.imbuhan) ?? satuan[0]).kunci }
   }
   const [kartu, setKartu] = createSignal(null) // kata yang Kartu Kata-nya terbuka
+  const jatuh = createMemo(() => jatuhTempoKata(props.pl.data, props.kata, props.hariIni))
+  const pudar = (a, k) => perluDiingat(props.pl.bagian.surah, a, k, jatuh()) || props.kata[kunciKata(k)]?.j <= props.hariIni
+  const adaPudar = () => ayat().some((ay) => ay.kata.some((k) => keadaan().statusKata(ay.a, k) === 'selesai' && pudar(ay.a, k)))
   let wadah
   const baru = ambilBaru() // kata dari pelajaran yang baru selesai
   const isBaru = (ay, k) => baru.size > 0 && [kunciKata(k), ...satuanKata(props.pl.bagian.surah, ay.a, k).map((s) => s.kunci)].some((x) => baru.has(x))
@@ -93,7 +98,10 @@ function MushafBercahaya(props) {
   return (
     <div class="space-y-3">
       <Show when={foto().length}><div class="foto-surah" data-foto-surah aria-hidden="true"><For each={foto()}>{(x) => <span class={x.kenal ? 'kenal' : ''}><Show when={x.kenal}><img src={x.src} alt="" loading="lazy" /></Show></span>}</For></div></Show>
-      <p class="text-sm opacity-70">{t('{dikenal} dari {jumlah} kata sudah kamu pahami', { dikenal: keadaan().dikenal.length, jumlah: keadaan().jumlah })}</p>
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-sm opacity-70">{t('{dikenal} dari {jumlah} kata sudah kamu pahami', { dikenal: keadaan().dikenal.length, jumlah: keadaan().jumlah })}</p>
+        <AjakanMurajaah />
+      </div>
       <div ref={wadah} class="mushaf" aria-label={t('Ayat {judul}', { judul: props.pl.bagian.judul })}>
         <p class="arab-quran mushaf-teks">
           <For each={ayat()}>{(ay) => (
@@ -105,12 +113,12 @@ function MushafBercahaya(props) {
                     <Show when={st() === 'selesai' || st() === 'berikut'} fallback={<span class={`mkata mkata-${st()}`}>{k.ar}</span>}>
                       <button
                         type="button"
-                        class={`mkata mkata-${st()}`}
+                        class={`mkata mkata-${st()} ${st() === 'selesai' && pudar(ay.a, k) ? 'mkata-redup' : ''}`}
                         style={{ '--i': giliran(ay.a, k.p) }}
                         data-baru={isBaru(ay, k) ? '' : undefined}
                         title={st() === 'selesai' ? k.arti : undefined}
                         aria-label={st() === 'selesai' ? t('{ar}: sudah dipahami, artinya {arti}', { ar: k.ar, arti: k.arti }) : t('{ar}: pelajaran berikutnya', { ar: k.ar })}
-                        onClick={() => (st() === 'selesai' ? setKartu(kartuUntuk(ay, k)) : pergi('/kata/belajar/lanjut'))}
+                        onClick={() => (st() === 'selesai' ? setKartu(kartuUntuk(ay, k)) : belajarBaru())}
                       >{k.ar}</button>
                     </Show>{' '}
                   </>
@@ -121,14 +129,21 @@ function MushafBercahaya(props) {
           )}</For>
         </p>
       </div>
-      <div class="flex justify-center gap-4 text-xs opacity-70" aria-hidden="true">
+      <div class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs opacity-70" aria-hidden="true">
         <span><i class="legenda mkata-selesai" /> {t('sudah dipahami, tap untuk kartunya')}</span>
+        <Show when={adaPudar()}><span><i class="legenda mkata-selesai mkata-redup" /> {t('mulai pudar, waktunya diulang')}</span></Show>
         <span><i class="legenda mkata-berikut" /> {t('berikutnya')}</span>
         <span><i class="legenda mkata-terkunci" /> {t('belum')}</span>
       </div>
       <Show when={kartu()} keyed>{(k) => <KartuKata kata={k} tutup={() => setKartu(null)} />}</Show>
     </div>
   )
+}
+
+/** Yang dibuka tombol kata baru: pesan surah yang baru tuntas, atau bagian aktif. Null bila semuanya tuntas. */
+function namaBaru(r) {
+  const pesan = pahamiBerikut(r.tuntas, r.pahami)
+  return pesan ? t('Pahami pesan {nama}', { nama: pesan.nama }) : bagianAktif(r.tuntas, r.profil.pilihan, surahSalat(r))?.judul ?? null
 }
 
 /** Tab Mufradat: peta pelajaran berupa ayat yang menyala kata demi kata. */
@@ -176,7 +191,7 @@ export default function Mufradat() {
               </Show>
               <Show when={galatData()}><div role="alert" class="alert alert-warning text-sm">{galatData()}<button class="btn btn-xs" onClick={() => muatBagian(ringkasan())}>{t('Coba lagi')}</button></div></Show>
               <Show when={pelajaran()?.bagian.id === b().id ? pelajaran() : null} fallback={<Show when={!galatData()}><span class="loading loading-dots" /></Show>}>{(pl) => (
-                <MushafBercahaya pl={pl()} kata={r().kata} />
+                <MushafBercahaya pl={pl()} kata={r().kata} hariIni={r().hari_ini} />
               )}</Show>
               <Show when={bagianSesudah(b().id, r().tuntas, surahSalat(r()))}>{(n) => <p class="text-center text-xs opacity-60">{t('Sesudah ini: {judul} (Juz {juz})', { judul: n().judul, juz: n().juz })}</p>}</Show>
             </div>
@@ -191,7 +206,7 @@ export default function Mufradat() {
               <div class="card-body flex-row items-center gap-3 p-4"><span class="text-2xl" aria-hidden="true">📖</span><div class="flex-1"><b>{t('Kata yang kukenal')}</b><p class="text-sm opacity-70">{t('{n} kata', { n: n() })}</p></div><span class="text-2xl opacity-70" aria-hidden="true">›</span></div>
             </button>
           )}</Show>
-          <button class="btn btn-primary btn-lg w-full" onClick={() => pergi('/kata/belajar/lanjut')}>{t('Belajar')}</button>
+          <PilihBelajar baru={namaBaru(r())} />
         </Show>
       )}</Show>
     </div>

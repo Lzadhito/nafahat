@@ -108,7 +108,7 @@ export default function App() {
               <Switch>
                 <Match when={jalur() === '/akun'}><Akun /></Match>
                 <Match when={bagianJalur()[0] === 'teman' && bagianJalur()[1] === 'tulis' && bagianJalur()[2]} keyed>{(id) => <TulisSurat id={id} />}</Match>
-                <Match when={bagianJalur()[0] === 'kata' && bagianJalur()[1] === 'belajar'}><MufradatPelajaran id={bagianJalur()[2]} /></Match>
+                <Match when={bagianJalur()[0] === 'kata' && bagianJalur()[1] === 'belajar' && bagianJalur()[2]} keyed>{(id) => <MufradatPelajaran id={id} />}</Match>
                 <Match when={jalur() === '/kata/shalat'}><Shalat /></Match>
                 <Match when={jalur() === '/kata/shalat/bekal'}><Bekal /></Match>
                 <Match when={jalur() === '/kata/shalat/pilih'}><PilihSurahSalat /></Match>
