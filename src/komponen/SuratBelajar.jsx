@@ -32,21 +32,23 @@ export default function SuratBelajar(props) {
         <div class="muka">
           <p class="font-extrabold">{t('Untukmu, hari ini')}</p>
           <h2 class="text-3xl">{props.judul}</h2>
-          <div class="amplop-surat" aria-hidden="true">
-            <div class="isi" /><div class="depan" /><div class="tutup" />
-            <span class={`sirah-segel ${props.segel.length > 7 ? 'panjang' : ''}`} lang="ar">{props.segel}</span>
+          <div class="amplop-ruang" aria-hidden="true">
+            <div class="amplop-surat">
+              <div class="isi" /><div class="depan" /><div class="tutup" />
+              <span class={`sirah-segel ${props.segel.length > 7 ? 'panjang' : ''}`} lang="ar">{props.segel}</span>
+            </div>
           </div>
           {/* Doa dan tombol buka berada di kotak yang sama, jadi amplopnya tidak bergeser saat dibuka. */}
           <div class="bawah-surat">
             <div class="sebelum" inert={tahap() !== 'surat'}>
               <p>{props.ket}</p>
               <div class="doa kertas" data-doa>
-                <p class="arab-quran text-3xl leading-loose text-primary" lang="ar">{doa.arab}</p>
-                <p class="text-lg">{doa.arti()}</p>
-                <p class="text-sm">{doa.sumber()}</p>
+                <p class="arab-quran text-primary" lang="ar">{doa.arab}</p>
+                <p class="arti">{doa.arti()}</p>
+                <p class="text-xs">{doa.sumber()}</p>
               </div>
-              <button ref={(el) => { tombolSurat = el }} type="button" class="btn btn-primary mt-6 w-full" onClick={buka}>{t('Bismillah, buka suratnya')}</button>
-              <button type="button" class="btn btn-ghost" onClick={() => props.kembali()}>{t('Ke menu')}</button>
+              <button ref={(el) => { tombolSurat = el }} type="button" class="btn btn-primary mt-[min(1rem,1.5dvh)] w-full" onClick={buka}>{t('Bismillah, buka suratnya')}</button>
+              <button type="button" class="btn btn-ghost btn-sm" onClick={() => props.kembali()}>{t('Ke menu')}</button>
             </div>
           </div>
         </div>
