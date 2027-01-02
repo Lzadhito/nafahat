@@ -35,7 +35,7 @@ export default function MufradatPilih() {
         <details class="collapse collapse-arrow bg-base-100" open={j === 30}>
           <summary class="collapse-title font-bold">{t('Juz {j}', { j })}</summary>
           <ul class="collapse-content">
-            <For each={bagianJuz(j).filter((b) => b.id !== AL_FATIHAH.id)}>{(b) => <Baris b={b} />}</For>
+            <For each={bagianJuz(j).filter((b) => b.id !== AL_FATIHAH.id).reverse()}>{(b) => <Baris b={b} />}</For>
           </ul>
         </details>
       )}</For>
