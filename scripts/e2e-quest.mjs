@@ -18,7 +18,7 @@ const surah = (s) => JSON.parse(readFileSync(`public/tilawah/${s}.json`, 'utf8')
 
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
-wr('d1', 'execute', 'nafahat-utama', '--local', '--command', `INSERT INTO orang (id, nama) VALUES ('dito', 'Dito'); INSERT INTO tautan (sha256, orang_id) VALUES ('${createHash('sha256').update('tautan-dito').digest('hex')}', 'dito')`)
+wr('d1', 'execute', 'nafahat-utama', '--local', '--command', `INSERT INTO orang (id, nama) VALUES ('dito', 'Dito'); INSERT INTO tautan (sha256, orang_id) VALUES ('${createHash('sha256').update('tautan-dito').digest('hex')}', 'dito'); INSERT INTO teman_profil (orang_id, tahu) VALUES ('dito', 1)`)
 const ALAMAT = 'http://localhost:8787'
 const server = spawn('pnpm', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: 'ignore', env, detached: true })
 const browser = await chromium.launch()

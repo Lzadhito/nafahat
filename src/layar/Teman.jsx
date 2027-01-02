@@ -1,14 +1,14 @@
-// Teman: sepekan hari belajar bersama lingkaran dan yang saling mengikuti, surat berkalimat siap pakai, dan Cari teman.
+// Teman: satu halaman berisi pencarian, surat, siapa yang belajar, dan orang lain yang juga belajar.
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { api, saya } from '../api.js'
 import { lokal, t } from '../bahasa/index.js'
 import { bagianJalur, pergi } from '../rute.js'
-import { BARIS_SURAT, DOA_TEMAN, ISI_LINGKAR, PANJANG_SURAT } from '../lib/teman.js'
+import { BARIS_SURAT, DOA_TEMAN, PANJANG_SURAT } from '../lib/teman.js'
 import { teman, ubahTeman } from '../lib/temanData.js'
-import { pekan } from '../lib/waktu.js'
+import { tambahHari } from '../lib/waktu.js'
 
 const Segel = () => <span class="sirah-segel sirah-segel-kecil" lang="ar" aria-hidden="true">سلام</span>
-const namaHari = (d) => new Intl.DateTimeFormat(lokal, { timeZone: 'UTC', weekday: 'narrow' }).format(new Date(`${d}T00:00:00Z`))
+const namaHari = (d) => new Intl.DateTimeFormat(lokal, { timeZone: 'UTC', weekday: 'long' }).format(new Date(`${d}T00:00:00Z`))
 
 /** Jalankan satu tindakan ke server; galatnya ditampilkan di tempat. */
 function pakaiTindakan() {
@@ -34,29 +34,12 @@ function Yakin(props) {
   )
 }
 
-const kunciTanya = () => `nafahat-teman-tanya-${saya().id}`
-const catatTanya = () => { try { localStorage.setItem(kunciTanya(), String(Date.now())) } catch { /* penyimpanan ditutup */ } }
-const waktunyaTanya = () => { try { return Date.now() - Number(localStorage.getItem(kunciTanya()) ?? 0) > 30 * 86400000 } catch { return false } }
-const ujiNiat = () => t('Bersama orang saleh membuatmu bersemangat? Bayangkan amal yang sama saat mereka tidak bisa melihatnya. Kalau kamu tetap bersemangat, itu karena Allah.')
-
-/** Yang dilihat dan tidak dilihat teman, sebelum membuat atau bergabung ke lingkaran. */
-function Janji() {
-  return (
-    <ul class="space-y-2 text-sm">
-      <li>✓ {t('Temanmu melihat nama depanmu dan hari apa saja kamu belajar pekan ini.')}</li>
-      <li>✕ {t('Tidak pernah: apa yang kamu pelajari, berapa banyak, pekan-pekan lalu, atau doamu.')}</li>
-      <li>✉︎ {t('Surat berisi kalimat siap pakai, atau tulisan temanmu sendiri.')}</li>
-      <li>☾ {t('Kamu bisa menyembunyikan harimu dan tetap berteman.')}</li>
-    </ul>
-  )
-}
-
 /** Untuk yang belum masuk. */
 function BelumMasuk(props) {
   return (
     <div class="card bg-base-100"><div class="card-body gap-4 p-5">
       <h2 class="text-2xl text-primary">{props.judul}</h2>
-      <Janji />
+      <p>{t('Lihat siapa yang juga belajar, dan saling berkirim surat.')}</p>
       <button class="btn btn-primary w-full" onClick={() => pergi(props.masuk)}>{t('Masuk untuk berteman')}</button>
     </div></div>
   )
@@ -103,56 +86,34 @@ function Doa(props) {
   )
 }
 
-/** Titik sepekan. Nama berurutan abjad; tanpa jumlah, runtun, atau peringkat. */
-function Sepekan() {
-  const hari = () => pekan(teman().senin)
-  const kolom = 'grid-template-columns:minmax(0,1fr) repeat(7,1.55rem)'
-  return (
-    <div class="card bg-base-100" data-sepekan><div class="card-body gap-0 p-4">
-      <h2 class="text-xl text-primary">{t('Pekan ini')}</h2>
-      <div class="mt-2 grid gap-1 text-center text-xs font-bold opacity-70" style={kolom} aria-hidden="true"><span /><For each={hari()}>{(d) => <span>{namaHari(d)}</span>}</For></div>
-      <ul>
-        <For each={teman().teman}>{(x) => (
-          <li class="grid min-h-11 items-center gap-1 py-1" style={kolom} data-teman={x.id}>
-            <Show when={!x.saya} fallback={<b class="truncate">{t('{nama} (kamu)', { nama: x.nama })}</b>}>
-              <button type="button" class="link link-hover truncate text-start font-bold" onClick={() => pergi(`/teman/tulis/${x.id}`)} aria-label={t('Tulis surat untuk {nama}', { nama: x.nama })}>{x.nama} ✎</button>
-            </Show>
-            <Show when={x.hari} fallback={<span class="col-span-7 text-center text-sm opacity-60">{t('harinya disembunyikan')}</span>}>
-              <For each={hari()}>{(d) => {
-                const ya = () => x.hari.includes(d)
-                return <span class={`mx-auto block size-5 rounded-full ${ya() ? 'bg-success' : 'border-2 border-base-300'}`} role="img" aria-label={`${x.nama}, ${namaHari(d)}: ${ya() ? t('belajar') : t('belum belajar')}`} />
-              }}</For>
-            </Show>
-          </li>
-        )}</For>
-      </ul>
-      <p class="mt-1 text-xs opacity-70">{t('Titik berarti belajar hari itu, sebentar atau lama. Pekan baru mulai setiap Senin.')}</p>
-    </div></div>
-  )
-}
+const Kartu = (props) => (
+  <div class="card bg-base-100" data-bagian={props.bagian}><div class="card-body gap-0 p-4">
+    <Show when={props.judul}><h2 class="mb-1 text-xl text-primary">{props.judul}</h2></Show>
+    <ul>{props.children}</ul>
+  </div></div>
+)
 
-/** Satu orang yang belum saling mengikuti, atau pilihan lain tentang orang: blokir dan lapor. */
+/** Satu orang: tombol utamanya di kanan, pilihan lain (blokir, lapor) di balik ⋯. */
 function Orang(props) {
   const [lain, setLain] = createSignal(false)
   return (
-    <div class="card bg-base-100" data-orang={props.id}><div class="card-body gap-2 p-3">
-      <div class="flex items-center gap-3">
-        <span class="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-lg font-black" aria-hidden="true">{props.nama[0]}</span>
-        <div class="min-w-0 flex-1"><b class="block truncate">{props.nama}</b><Show when={props.ket}><span class="text-sm opacity-70">{props.ket}</span></Show></div>
+    <li class="py-2" data-orang={props.id}>
+      <div class="flex items-center gap-2">
+        <span class="mr-1 grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-lg font-black" aria-hidden="true">{props.nama[0]}</span>
+        <div class="min-w-0 flex-1"><b class="block truncate">{props.nama}</b><Show when={props.ket}><span class="block text-sm opacity-70">{props.ket}</span></Show></div>
         {props.children}
-        <button type="button" class="btn btn-ghost btn-circle btn-sm" aria-label={t('Pilihan untuk {nama}', { nama: props.nama })} aria-expanded={String(lain())} onClick={() => setLain(!lain())}>⋯</button>
+        <button type="button" class="btn btn-ghost btn-circle btn-xs" aria-label={t('Pilihan untuk {nama}', { nama: props.nama })} aria-expanded={String(lain())} onClick={() => setLain(!lain())}>⋯</button>
       </div>
       <Show when={lain()}>
-        <div class="flex flex-wrap justify-end gap-2">
+        <div class="mt-2 flex flex-wrap justify-end gap-2">
+          {props.lain}
           <Yakin lanjut={() => props.blokir(false)}>{t('Blokir')}</Yakin>
           <Yakin lanjut={() => props.blokir(true)}>{t('Blokir dan laporkan')}</Yakin>
         </div>
       </Show>
-    </div></div>
+    </li>
   )
 }
-const blokir = (id, lapor) => ubahTeman(`/blokir/${id}`, { method: 'PUT', body: { lapor } })
-const ikuti = (id, ya = true) => ubahTeman(`/ikuti/${id}`, { method: ya ? 'PUT' : 'DELETE' })
 
 const tautanUndangan = (kode) => `${location.origin}/#/teman/gabung/${kode}`
 function Undang(props) {
@@ -172,32 +133,20 @@ function Undang(props) {
   )
 }
 
-/** Membuat lingkaran atau bergabung: dua tombol, dengan atau tanpa memperlihatkan hari. */
-function Setuju(props) {
-  return (
-    <>
-      <Janji />
-      <p class="rounded-box bg-base-200 p-3 text-sm">{ujiNiat()}</p>
-      <button class="btn btn-primary w-full" disabled={props.sibuk} onClick={() => props.lanjut(false)}>{props.tombol}</button>
-      <button class="btn btn-ghost btn-sm" disabled={props.sibuk} onClick={() => props.lanjut(true)}>{t('Lanjut tanpa memperlihatkan hariku')}</button>
-    </>
-  )
-}
-
 function Gabung(props) {
   const [info, setInfo] = createSignal(null)
   const a = pakaiTindakan()
   onSettled(() => { a.lakukan(async () => setInfo(await api('/api/teman/undangan', { method: 'POST', body: { kode: props.kode } }))) })
-  const gabung = (sembunyi) => a.lakukan(async () => { await ubahTeman('/gabung', { method: 'POST', body: { kode: props.kode, sembunyi } }); catatTanya(); pergi('/teman') })
+  const gabung = () => a.lakukan(async () => { await ubahTeman('/gabung', { method: 'POST', body: { kode: props.kode } }); pergi('/teman') })
   return (
     <div class="space-y-3">
       <a.Galat />
       <Show when={info()}>{(i) => (
         <div class="card bg-base-100" data-undangan><div class="card-body gap-4 p-5">
-          <h2 class="text-2xl text-primary">{t('Undangan ke lingkaran')}</h2>
-          <p>{t('Di dalamnya: {nama}.', { nama: i().anggota.join(', ') })}</p>
-          <Show when={!i().sudah && !i().penuh} fallback={<p class="font-bold">{i().sudah === 'ini' ? t('Kamu sudah ada di lingkaran ini.') : i().sudah ? t('Kamu sudah ada di lingkaran lain. Keluar dulu untuk bergabung ke sini.') : t('Lingkaran ini sudah penuh.')}</p>}>
-            <Setuju tombol={t('Gabung')} sibuk={a.sibuk()} lanjut={gabung} />
+          <h2 class="text-2xl text-primary">{t('Undangan dari {nama}', { nama: i().nama })}</h2>
+          <Show when={!i().sudah && !i().sendiri} fallback={<p class="font-bold">{i().sendiri ? t('Ini tautanmu sendiri. Kirimkan ke temanmu.') : t('Kalian sudah berteman.')}</p>}>
+            <p>{t('Sekali ketuk, kalian saling mengikuti: bisa melihat hari belajar satu sama lain dan berkirim surat.')}</p>
+            <button class="btn btn-primary w-full" disabled={a.sibuk()} onClick={gabung}>{t('Berteman')}</button>
           </Show>
         </div></div>
       )}</Show>
@@ -209,101 +158,136 @@ function Gabung(props) {
 function Utama() {
   const a = pakaiTindakan()
   const [dibaca, setDibaca] = createSignal(null)
-  const [tanya, setTanya] = createSignal(waktunyaTanya())
-  onSettled(() => { a.lakukan(() => ubahTeman()) })
+  const [kata, setKata] = createSignal('')
+  const [daftar, setDaftar] = createSignal(null)
+  let urut = 0, jeda
+  const muatDaftar = async () => {
+    const n = ++urut, dicari = kata()
+    const r = await api(`/api/teman/jelajah?q=${encodeURIComponent(dicari)}`)
+    if (n === urut) setDaftar({ kata: dicari, orang: r.orang })
+  }
+  const muat = async () => { await ubahTeman(); await muatDaftar() }
+  onSettled(() => { a.lakukan(muat); return () => clearTimeout(jeda) })
+  // Pemberitahuan dijawab selagi halaman ini terbuka: daftarnya baru sekarang boleh dilihat.
+  createEffect(() => teman()?.profil.tahu, (tahu, dulu) => { if (tahu && dulu === false) muatDaftar().catch(() => {}) })
+  const ketik = (v) => { setKata(v); clearTimeout(jeda); jeda = setTimeout(() => muatDaftar().catch(() => {}), 300) }
   const d = teman
-  const ubah = (f) => a.lakukan(f)
-  const sendiri = () => d().teman.length < 2
-  const aku = () => d().teman.find((x) => x.saya)
-  const giliran = () => d().teman.find((x) => x.id === d().giliran)
-  const minta = () => d().teman.filter((x) => x.minta && !x.saya)
-  const tutupSurat = (dibukaSudah) => { setDibaca(null); if (dibukaSudah) ubah(() => ubahTeman()) }
-  const buat = (sembunyi) => ubah(async () => { await ubahTeman('/lingkar', { method: 'POST', body: { sembunyi } }); catatTanya(); setTanya(false) })
-  const tutupTanya = () => { catatTanya(); setTanya(false) }
-  const sembunyikan = (sembunyi) => ubah(() => ubahTeman('/saya', { method: 'PUT', body: { sembunyi } }))
+  const ubah = (path, init) => a.lakukan(async () => { await ubahTeman(path, init); await muatDaftar() })
+  const ikuti = (id, ya = true) => ubah(`/ikuti/${id}`, { method: ya ? 'PUT' : 'DELETE' })
+  const blokir = (id, lapor) => ubah(`/blokir/${id}`, { method: 'PUT', body: { lapor } })
+  const tulis = (id) => pergi(`/teman/tulis/${id}`)
+  const tutupSurat = (dibukaSudah) => { setDibaca(null); if (dibukaSudah) ubah('') }
+
+  const cari = () => kata().trim() !== ''
+  const ada = (id) => d().teman.some((x) => x.id === id)
+  // Tanpa kata cari: yang belum berteman. Yang mengikutimu sudah punya kartu sendiri di atas.
+  const saran = () => (daftar()?.orang ?? []).filter((x) => !ada(x.id) && !x.mengikuti)
+  const kelompok = () => {
+    const ini = d().hariIni, kemarin = tambahHari(ini, -1)
+    const belajar = d().teman.filter((x) => x.terakhir).toSorted((p, q) => q.terakhir.localeCompare(p.terakhir))
+    return [
+      { k: 'ini', judul: t('Hari ini'), orang: belajar.filter((x) => x.terakhir >= ini), ket: () => t('Belajar hari ini') },
+      { k: 'kemarin', judul: t('Kemarin'), orang: belajar.filter((x) => x.terakhir === kemarin), ket: () => t('Belajar kemarin') },
+      { k: 'lalu', judul: t('Sepekan ini'), orang: belajar.filter((x) => x.terakhir < kemarin), ket: (x) => t('Belajar hari {hari}', { hari: namaHari(x.terakhir) }) },
+    ].filter((g) => g.orang.length)
+  }
+  const Tulis = (props) => <button type="button" class="btn btn-sm" aria-label={t('Tulis surat untuk {nama}', { nama: props.x.nama })} onClick={() => tulis(props.x.id)}>✉︎ {t('Tulis')}</button>
+  const Berhenti = (props) => <Yakin lanjut={() => ikuti(props.id, false)}>{t('Berhenti ikuti')}</Yakin>
+  const Calon = (props) => {
+    const x = () => props.x
+    const teman = () => ada(x().id)
+    return (
+      <Orang id={x().id} nama={x().nama} blokir={(lapor) => blokir(x().id, lapor)}
+        ket={teman() ? t('Saling mengikuti') : x().mengikuti ? t('Mengikutimu') : x().lewat ? t('Teman {nama}', { nama: x().lewat }) : null}>
+        <Show when={!teman()} fallback={<Tulis x={x()} />}>
+          <button type="button" class={`btn btn-sm ${x().diikuti ? '' : 'btn-primary'}`} aria-pressed={String(x().diikuti)} onClick={() => ikuti(x().id, !x().diikuti)}>
+            {x().diikuti ? t('Diikuti ✓') : x().mengikuti ? t('Ikuti balik') : t('Ikuti')}
+          </button>
+        </Show>
+      </Orang>
+    )
+  }
+
   return (
     <div class="space-y-3">
       <a.Galat />
-      <Show when={d()} fallback={<Show when={!a.sibuk()} fallback={<div class="p-8 text-center"><span class="loading loading-dots" /></div>}><button class="btn w-full" onClick={() => ubah(() => ubahTeman())}>{t('Coba lagi')}</button></Show>}>
-        <For each={d().surat}>{(s) => (
-          <div class="card bg-base-100" data-surat><div class="card-body flex-row items-center gap-3 p-4">
-            <Segel />
-            <div class="min-w-0 flex-1"><b class="block">{t('Surat dari {nama}', { nama: s.nama })}</b><span class="text-sm opacity-70">{t('Masih tersegel')}</span></div>
-            <button class="btn btn-primary btn-sm" onClick={() => setDibaca(s)}>{t('Buka')}</button>
+      <Show when={d()} fallback={<Show when={!a.sibuk()} fallback={<div class="p-8 text-center"><span class="loading loading-dots" /></div>}><button class="btn w-full" onClick={() => a.lakukan(muat)}>{t('Coba lagi')}</button></Show>}>
+        <Show when={d().profil.cari} fallback={
+          <div class="card bg-base-200" data-tersembunyi><div class="card-body gap-2 p-4">
+            <p class="text-sm">{t('Kamu disembunyikan, jadi daftar orang lain juga tidak tampil. Kamu tetap bisa berteman lewat tautan.')}</p>
+            <button class="btn btn-sm self-start" onClick={() => pergi('/akun')}>{t('Ubah di Akun')}</button>
           </div></div>
-        )}</For>
-
-        <For each={d().pengikut}>{(x) => (
-          <Orang id={x.id} nama={x.nama} ket={t('Mengikutimu')} blokir={(lapor) => ubah(() => blokir(x.id, lapor))}>
-            <Show when={d().profil.jelajah} fallback={<button class="btn btn-sm" onClick={() => pergi('/teman/jelajah')}>{t('Lihat')}</button>}>
-              <button class="btn btn-primary btn-sm" onClick={() => ubah(() => ikuti(x.id))}>{t('Ikuti balik')}</button>
-            </Show>
-          </Orang>
-        )}</For>
-
-        <For each={minta()}>{(x) => (
-          <button class="card w-full bg-base-100 text-start" onClick={() => pergi(`/teman/tulis/${x.id}`)}><div class="card-body flex-row items-center gap-3 p-4">
-            <Segel /><b class="flex-1">{t('{nama} ingin sekali dikirimi surat', { nama: x.nama })}</b><span class="text-2xl opacity-70" aria-hidden="true">›</span>
-          </div></button>
-        )}</For>
-
-        <Show when={!d().lingkar && sendiri()} fallback={
-          <>
-            <Sepekan />
-            <Show when={giliran()}>{(x) => <button class="btn btn-primary w-full" onClick={() => pergi(`/teman/tulis/${x().id}`)}>{t('Tulis surat untuk {nama}', { nama: x().nama })}</button>}</Show>
-          </>
         }>
-          <div class="card bg-base-100" data-ajak-lingkaran><div class="card-body gap-4 p-5">
-            <h2 class="text-2xl text-primary">{t('Belajar bersama teman')}</h2>
-            <p>{t('Buat lingkaran kecil, 2 sampai {n} orang, lalu kirim tautannya ke temanmu. Saling kirim surat dan doa.', { n: ISI_LINGKAR })}</p>
-            <Setuju tombol={t('Buat lingkaran')} sibuk={a.sibuk()} lanjut={buat} />
-          </div></div>
+          <input type="search" class="input w-full rounded-full bg-base-100" placeholder={t('Cari nama depan')} aria-label={t('Cari nama depan')} value={kata()} onInput={(e) => ketik(e.currentTarget.value)} />
         </Show>
 
-        <button class="btn w-full" onClick={() => pergi('/teman/jelajah')}>{t('Cari teman baru')}</button>
-
-        <Show when={d().lingkar}>{(l) => (
-          <Show when={l().jumlah < ISI_LINGKAR}><Undang kode={l().kode} /></Show>
-        )}</Show>
-        <Show when={!d().lingkar && !sendiri()}>
-          <button class="btn w-full" disabled={a.sibuk()} onClick={() => buat(aku().sembunyi)}>{t('Buat lingkaran dengan tautan undangan')}</button>
-        </Show>
-
-        <Show when={d().lingkar || !sendiri()}>
-          <Show when={tanya() && !d().profil.sembunyi}>
-            <div class="card bg-base-200" data-tanya-niat><div class="card-body gap-2 p-4">
-              <p class="text-sm">{ujiNiat()}</p>
-              <div class="flex gap-2"><button class="btn btn-sm" onClick={() => { tutupTanya(); sembunyikan(true) }}>{t('Sembunyikan hariku')}</button><button class="btn btn-ghost btn-sm" onClick={tutupTanya}>{t('Tutup')}</button></div>
-            </div></div>
+        <Show when={!cari()} fallback={
+          <Show when={daftar()?.kata === kata()} fallback={<div class="p-4 text-center"><span class="loading loading-dots" /></div>}>
+            <Show when={daftar().orang.length} fallback={<p class="p-4 text-center opacity-70">{t('Tidak ada nama itu.')}</p>}>
+              <Kartu bagian="hasil"><For each={daftar().orang}>{(x) => <Calon x={x} />}</For></Kartu>
+            </Show>
           </Show>
-          <div class="flex flex-wrap justify-center gap-2">
-            <button class="btn btn-ghost btn-sm" onClick={() => ubah(() => ubahTeman('/saya', { method: 'PUT', body: { minta: !aku().minta } }))}>{aku().minta ? t('Batal minta surat') : t('Aku ingin disurati')}</button>
-            <button class="btn btn-ghost btn-sm" onClick={() => sembunyikan(!d().profil.sembunyi)}>{d().profil.sembunyi ? t('Perlihatkan hariku') : t('Sembunyikan hariku')}</button>
-          </div>
-        </Show>
-        <Show when={aku()?.minta}><p class="text-center text-sm opacity-70" role="status">{t('Temanmu sekarang tahu. Alasannya tidak ikut terkirim.')}</p></Show>
+        }>
+          <For each={d().surat}>{(s) => (
+            <div class="card bg-base-100" data-surat><div class="card-body flex-row items-center gap-3 p-4">
+              <Segel />
+              <div class="min-w-0 flex-1"><b class="block">{t('Surat dari {nama}', { nama: s.nama })}</b><span class="text-sm opacity-70">{t('Masih tersegel')}</span></div>
+              <button class="btn btn-primary btn-sm" onClick={() => setDibaca(s)}>{t('Buka')}</button>
+            </div></div>
+          )}</For>
 
-        <Show when={d().lingkar || !sendiri() || d().menunggu.length || d().diblokir.length}>
-          <details class="collapse-arrow collapse bg-base-100" data-atur-teman>
-            <summary class="collapse-title font-bold">{t('Atur teman')}</summary>
-            <div class="collapse-content space-y-2">
-              <For each={d().teman.filter((x) => !x.saya)}>{(x) => (
-                <Orang id={x.id} nama={x.nama} ket={x.diLingkar ? t('Di lingkaranmu') : t('Saling mengikuti')} blokir={(lapor) => ubah(() => blokir(x.id, lapor))}>
-                  <Show when={x.diikuti}><Yakin lanjut={() => ubah(() => ikuti(x.id, false))}>{t('Berhenti ikuti')}</Yakin></Show>
-                  <Show when={x.diLingkar && d().lingkar?.pembuat}><Yakin lanjut={() => ubah(() => ubahTeman(`/lingkar/${x.id}`, { method: 'DELETE' }))}>{t('Keluarkan')}</Yakin></Show>
-                </Orang>
+          <For each={d().pengikut}>{(x) => (
+            <Kartu bagian="pengikut">
+              <Orang id={x.id} nama={x.nama} ket={t('Mengikutimu')} blokir={(lapor) => blokir(x.id, lapor)}>
+                <button class="btn btn-primary btn-sm" onClick={() => ikuti(x.id)}>{t('Ikuti balik')}</button>
+              </Orang>
+            </Kartu>
+          )}</For>
+
+          <For each={d().teman.filter((x) => x.minta)}>{(x) => (
+            <button class="card w-full bg-base-100 text-start" onClick={() => tulis(x.id)}><div class="card-body flex-row items-center gap-3 p-4">
+              <Segel /><b class="flex-1">{t('{nama} ingin sekali dikirimi surat', { nama: x.nama })}</b><span class="text-2xl opacity-70" aria-hidden="true">›</span>
+            </div></button>
+          )}</For>
+
+          <For each={kelompok()} keyed={false}>{(g) => (
+            <Kartu bagian={g().k} judul={g().judul}>
+              <For each={g().orang}>{(x) => (
+                <Orang id={x.id} nama={x.nama} ket={g().ket(x)} blokir={(lapor) => blokir(x.id, lapor)} lain={<Berhenti id={x.id} />}><Tulis x={x} /></Orang>
               )}</For>
-              <For each={d().menunggu}>{(x) => (
-                <Orang id={x.id} nama={x.nama} ket={t('Kamu ikuti, belum mengikutimu')} blokir={(lapor) => ubah(() => blokir(x.id, lapor))}>
-                  <button class="btn btn-ghost btn-sm" onClick={() => ubah(() => ikuti(x.id, false))}>{t('Berhenti ikuti')}</button>
-                </Orang>
-              )}</For>
-              <For each={d().diblokir}>{(x) => (
-                <div class="flex items-center justify-between gap-2"><span>{t('{nama} (diblokir)', { nama: x.nama })}</span><button class="btn btn-ghost btn-sm" onClick={() => ubah(() => ubahTeman(`/blokir/${x.id}`, { method: 'DELETE' }))}>{t('Buka blokir')}</button></div>
-              )}</For>
-              <Show when={d().lingkar}><Yakin class="btn-ghost w-full" lanjut={() => ubah(() => ubahTeman('/lingkar', { method: 'DELETE' }))}>{t('Keluar dari lingkaran')}</Yakin></Show>
-            </div>
-          </details>
+            </Kartu>
+          )}</For>
+
+          <Show when={saran().length}>
+            <Kartu bagian="saran" judul={t('Yang juga belajar')}><For each={saran()}>{(x) => <Calon x={x} />}</For></Kartu>
+          </Show>
+
+          <Undang kode={d().kode} />
+
+          <Show when={d().teman.length || d().menunggu.length || d().diblokir.length}>
+            <details class="collapse-arrow collapse bg-base-100" data-atur-teman>
+              <summary class="collapse-title font-bold">{t('Semua teman')}</summary>
+              <div class="collapse-content">
+                <ul>
+                  <For each={d().teman}>{(x) => (
+                    <Orang id={x.id} nama={x.nama} blokir={(lapor) => blokir(x.id, lapor)} lain={<Berhenti id={x.id} />}><Tulis x={x} /></Orang>
+                  )}</For>
+                  <For each={d().menunggu}>{(x) => (
+                    <Orang id={x.id} nama={x.nama} ket={t('Kamu ikuti, belum mengikutimu')} blokir={(lapor) => blokir(x.id, lapor)}>
+                      <button class="btn btn-ghost btn-sm" onClick={() => ikuti(x.id, false)}>{t('Berhenti ikuti')}</button>
+                    </Orang>
+                  )}</For>
+                </ul>
+                <For each={d().diblokir}>{(x) => (
+                  <div class="flex items-center justify-between gap-2"><span>{t('{nama} (diblokir)', { nama: x.nama })}</span><button class="btn btn-ghost btn-sm" onClick={() => ubah(`/blokir/${x.id}`, { method: 'DELETE' })}>{t('Buka blokir')}</button></div>
+                )}</For>
+                <Show when={d().teman.length}>
+                  <button class="btn btn-ghost btn-sm mt-2 w-full" onClick={() => ubah('/saya', { method: 'PUT', body: { minta: !d().profil.minta } })}>{d().profil.minta ? t('Batal minta surat') : t('Aku ingin disurati')}</button>
+                  <Show when={d().profil.minta}><p class="text-center text-sm opacity-70" role="status">{t('Temanmu sekarang tahu. Alasannya tidak ikut terkirim.')}</p></Show>
+                </Show>
+              </div>
+            </details>
+          </Show>
         </Show>
       </Show>
       <Show when={dibaca()}>{(s) => <BacaSurat surat={s()} tutup={tutupSurat} />}</Show>
@@ -315,7 +299,7 @@ function Utama() {
 export default function Teman() {
   const kode = () => (bagianJalur()[1] === 'gabung' ? bagianJalur()[2] : null)
   return (
-    <Show when={saya()} fallback={<BelumMasuk judul={kode() ? t('Undangan ke lingkaran') : t('Belajar bersama teman')} masuk={kode() ? `/teman/gabung/${kode()}/masuk` : '/teman/masuk'} />}>
+    <Show when={saya()} fallback={<BelumMasuk judul={kode() ? t('Undangan berteman') : t('Belajar bersama teman')} masuk={kode() ? `/teman/gabung/${kode()}/masuk` : '/teman/masuk'} />}>
       <Show when={kode()} keyed fallback={<Utama />}>{(k) => <Gabung kode={k} />}</Show>
     </Show>
   )
@@ -331,7 +315,7 @@ export function TulisSurat(props) {
   const [terkirim, setTerkirim] = createSignal(false)
   const [doa, setDoa] = createSignal(null)
   onSettled(() => { a.lakukan(() => ubahTeman()) })
-  const untuk = () => teman()?.teman.find((x) => x.id === props.id && !x.saya)
+  const untuk = () => teman()?.teman.find((x) => x.id === props.id)
   // Bukan (lagi) teman: kembali ke halaman Teman.
   createEffect(() => !!teman() && !untuk(), (asing) => { if (asing) pergi('/teman') })
   const kirim = () => a.lakukan(async () => { await ubahTeman('/surat', { method: 'POST', body: { untuk: props.id, ...(sendiri() ? { teks: teks() } : { baris: baris() }) } }); setTerkirim(true) })

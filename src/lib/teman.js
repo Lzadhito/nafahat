@@ -1,7 +1,6 @@
 // Teman: aturan dan kalimat yang dipakai Worker dan tampilan. Fungsi murni.
 import { t } from '../bahasa/index.js'
 
-export const ISI_LINGKAR = 7
 export const MAKS_IKUTI = 100
 export const MAKS_LAPOR = 3
 
@@ -32,16 +31,3 @@ export const DOA_TEMAN = [
 ]
 
 export const namaDepan = (nama) => nama.trim().split(/\s+/)[0] ?? ''
-/** Nama depan saja; bila dua orang di lingkaran yang sama bernama depan sama, keduanya memakai nama lengkap. */
-export function namaLingkar(semua) {
-  const depan = semua.map((n) => namaDepan(n).toLowerCase())
-  return semua.map((n, i) => (depan.indexOf(depan[i]) === depan.lastIndexOf(depan[i]) ? namaDepan(n) : n))
-}
-
-/** Giliran menulis pekan ini. Di lingkaran: tidak pernah diri sendiri, dan tiap orang mendapat tepat satu penulis. */
-export function giliran(ids, saya, senin) {
-  const i = ids.indexOf(saya), n = ids.length
-  if (i < 0 || n < 2) return null
-  const pekan = Math.round(Date.parse(`${senin}T00:00:00Z`) / (7 * 86400000))
-  return ids[(i + 1 + (pekan % (n - 1))) % n]
-}
