@@ -35,12 +35,12 @@ export default function LembarAyat(props) {
               <For each={d().ayat}>{([ar, arti, tafsir], i) => (
                 <section class="space-y-2 border-b-2 border-base-300 pb-4" data-ayat-sirah={`${r.s}:${r.a + i()}`}>
                   <p class="text-center leading-loose" lang="ar" dir="rtl"><For each={kataAyat(r.s, r.a + i(), ar, y.potongan && y.ar)}>{(k) => <><button type="button" class={`kata-ketuk ${k.dikutip ? 'dikutip' : ''}`} data-kata={k.lokasi} onClick={() => setKata({ ...k, ar: tanpaWaqaf(k.ar) })}><Arab class="text-3xl leading-loose">{k.ar}</Arab></button>{' '}</>}</For></p>
-                  <Show when={bahasa === 'id'} fallback={<Show when={r.a === r.b && !y.potongan}><p class="text-center">{y.arti}</p></Show>}><p class="text-center">{arti}</p></Show>
+                  <p class="text-center">{arti}</p>
                   <TafsirLipat n={r.a + i()} isi={tafsir} />
                 </section>
               )}</For>
               <For each={d().x.isi.filter((k) => k.hlm)}>{(k) => <KutipanTafsir k={k} />}</For>
-              <p class="text-sm opacity-80">{bahasa === 'id' ? t('Terjemahan: Kementerian Agama RI. Tafsir tiap ayat: Al-Mukhtashar fi Tafsir V1.0.0. Keduanya dari QuranEnc.com.') : t('Tafsirnya masih berbahasa Indonesia: Al-Mukhtashar fi Tafsir V1.0.0, dari QuranEnc.com.')}</p>
+              <p class="text-sm opacity-80">{t('Terjemahan: Kementerian Agama RI. Tafsir tiap ayat: Al-Mukhtashar fi Tafsir V1.0.0. Keduanya dari QuranEnc.com.')}</p>
               <button type="button" class="btn h-auto min-h-12 w-full" onClick={() => pergi(jalurTafsir(r, d().x, asal.id, asal.no, asal.hal))}>{t('Baca bersama ayat sekitarnya di Tafsir')}</button>
             </>
           )}</Show>

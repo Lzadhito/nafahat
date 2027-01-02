@@ -39,7 +39,7 @@ export default function TilawahUlang() {
         <Show when={x()} keyed>{(s) => <SoalTafsir soal={soalSinggahan(s, hariIni())} surah={d().surah} pilih={pilih()} jawab={jawab} nilai />}</Show>
         <Show when={pilih() != null}>
           <p class="text-center font-bold" role="status" data-umpan>{pilih() === x().soal.benar ? t('Tepat. Soal ini kembali lagi nanti.') : t('Belum tepat. Soal ini kembali besok.')}</p>
-          <button class="btn btn-ghost w-full" onClick={() => pergi(`/tilawah/juz/${x().juz}/${x().no}`)}>{t('Baca lagi: {nama}', { nama: x().nama })}</button>
+          <button class="btn btn-ghost w-full" onClick={() => pergi(`/tilawah/juz/${x().juz}/${x().no}`)}>{t('Baca lagi: {nama}', { nama: t(x().nama) })}</button>
         </Show>
         <div class="sirah-navi tafsir-navi"><button class="btn btn-primary flex-1" disabled={pilih() == null} onClick={lanjut}>{no() < d().daftar.length - 1 ? t('Lanjut') : t('Selesai')}</button></div>
       </div>

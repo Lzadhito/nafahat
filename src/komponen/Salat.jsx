@@ -3,14 +3,14 @@ import { createMemo, createSignal, For, onSettled, Show } from 'solid-js'
 import { Arab } from './AyatKata.jsx'
 import KartuKata from './KartuKata.jsx'
 import { Pilihan } from './Quest.jsx'
-import { t } from '../bahasa/index.js'
+import { bahasa, t } from '../bahasa/index.js'
 import { saya } from '../api.js'
 import { pergi } from '../rute.js'
 import { catatHari, hariIni } from '../lib/belajar.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { kunciKata } from '../lib/mufradat/kata.js'
 import { bacaShalat, keadaanSurah, perluDiingat, pilihanAyat, sesudahPelajaran, simpanShalat } from '../lib/mufradat/shalat.js'
-import { daftarSalat, maknaAyat, maknaIndonesia, muatSalat, muatSurahSalat } from '../lib/mufradat/salatku.js'
+import { daftarSalat, maknaAyat, muatSalat, muatSurahSalat } from '../lib/mufradat/salatku.js'
 import { ringkasan } from '../lib/mufradat/toko.js'
 import { satuanKata } from '../lib/mufradat/urai.js'
 import { tanyaBawa } from '../lib/quest/inti.js'
@@ -111,8 +111,7 @@ export function AyatSurah(props) {
           <Show when={buka() === ay.a}>
             <div class="space-y-2 pt-1" data-arti>
               <p class="text-center font-bold">{ay.terjemah}</p>
-              <Show when={makna()}><p class="border-s-4 border-accent ps-3" lang="id">{makna()}</p></Show>
-              <Show when={makna() && maknaIndonesia}><p class="text-xs opacity-70">{t('Tafsirnya masih berbahasa Indonesia.')}</p></Show>
+              <Show when={makna()}><p class="border-s-4 border-accent ps-3" lang={bahasa}>{makna()}</p></Show>
             </div>
           </Show>
         </div>

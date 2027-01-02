@@ -1,7 +1,7 @@
 // Pesan surah salat: surah pendek yang dibaca saat salat, ayat demi ayat bersama tafsirnya. Dibuka dari Salatku.
 import { createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
-import { t } from '../bahasa/index.js'
+import { bahasa, t } from '../bahasa/index.js'
 import SALAT from '../../data/quest/salat.json' with { type: 'json' }
 import { Arab } from '../komponen/AyatKata.jsx'
 import KutipanTafsir from '../komponen/KutipanTafsir.jsx'
@@ -57,7 +57,7 @@ export default function TilawahPaham(props) {
             <p class="text-sm font-bold opacity-70">{t('{surah} ayat {a}', { surah: namaSurah(s), a: hal() + 1 })}</p>
             <Show when={hal() === 0 && SALAT.pengantar[s]}><div class="tilawah-surat"><KutipanTafsir k={SALAT.pengantar[s]} /></div></Show>
             <Ayat ar={ayat()[hal()][0]} />
-            <p class="text-center text-lg font-bold" lang="id">{ayat()[hal()][1]}</p>
+            <p class="text-center text-lg font-bold" lang={bahasa}>{ayat()[hal()][1]}</p>
             <div class="tilawah-surat"><KutipanTafsir k={{ kutip: ayat()[hal()][2], ayat: hal() + 1 }} /></div>
             <div class="sirah-navi tafsir-navi">
               <button class={`btn ${hal() ? '' : 'invisible'}`} onClick={() => { setHal(hal() - 1); atas() }}>{t('Kembali')}</button>
@@ -84,10 +84,10 @@ export default function TilawahPaham(props) {
               return (
                 <div class="space-y-4" data-soal={a}>
                   <h2 class="text-xl">{t('Ayat mana yang dijelaskan?')}</h2>
-                  <p class="border-s-4 border-accent ps-3" lang="id">{ayat()[a][2]}</p>
+                  <p class="border-s-4 border-accent ps-3" lang={bahasa}>{ayat()[a][2]}</p>
                   <Pilihan pilihan={pilihan} benar={a} selesai={jawab} />
                   <Show when={tepat() != null}>
-                    <p role="status"><b>{tepat() ? t('Tepat.') : t('Belum tepat. Kita temui lagi nanti.')}</b> <span lang="id">{ayat()[a][1]}</span></p>
+                    <p role="status"><b>{tepat() ? t('Tepat.') : t('Belum tepat. Kita temui lagi nanti.')}</b> <span lang={bahasa}>{ayat()[a][1]}</span></p>
                     <button type="button" class="btn btn-primary w-full" data-lanjut onClick={lanjutSoal}>{t('Lanjut')}</button>
                   </Show>
                 </div>

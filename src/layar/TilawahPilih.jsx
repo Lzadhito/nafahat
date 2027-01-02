@@ -1,6 +1,6 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { pergi } from '../rute.js'
-import { bahasa, t } from '../bahasa/index.js'
+import { t } from '../bahasa/index.js'
 import { namaSurah } from '../lib/mufradat/jalur.js'
 import { idSurat, jalurPilihan, jumlahAyat, rapikan, rentang } from '../lib/tilawah/isi.js'
 import { dibuka, muatSurah, muatTilawah, pilihan, simpanPilihan } from '../lib/tilawah/toko.js'
@@ -40,7 +40,7 @@ export default function TilawahPilih() {
   const isian = 'input h-16 w-full text-center text-3xl font-bold text-primary'
   return (
     <form class="space-y-4" onSubmit={(e) => { e.preventDefault(); pergi(jalurPilihan(ubah({ s: pilihan().s, a: dari.value, b: sampai.value }))) }}>
-      <div><h2 class="text-3xl text-primary">{t('Kamu mau memahami yang mana?')}</h2><p class="mt-1">{t('Pilih surah dan ayat yang baru kamu baca.')}</p><Show when={bahasa !== 'id'}><p class="mt-1 text-sm opacity-70">{t('Isi tafsir di tab ini masih berbahasa Indonesia.')}</p></Show></div>
+      <div><h2 class="text-3xl text-primary">{t('Kamu mau memahami yang mana?')}</h2><p class="mt-1">{t('Pilih surah dan ayat yang baru kamu baca.')}</p></div>
       <label class="block font-bold">{t('Surah')}
         <select class="select mt-1 h-14 w-full text-lg" onChange={(e) => ubah({ s: Number(e.currentTarget.value), a: 1, b: 5 })}>
           <For each={SURAH}>{(s) => <option value={s} selected={pilihan().s === s}>{s}. {namaSurah(s)}</option>}</For>
