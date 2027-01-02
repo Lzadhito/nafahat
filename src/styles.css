@@ -348,7 +348,7 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .surat-belajar .sebelum > .btn-primary { justify-self: stretch; }
 .terbuka .sebelum { visibility: hidden; }
 /* Doanya di secarik kertas, bukan tulisan cokelat di atas biru. Judulnya memudar karena tertutup surat yang naik. */
-.surat-belajar .doa { padding: 1rem; border-radius: .75rem; box-shadow: var(--bayang-kertas); color: var(--color-base-content); animation: surat-muncul .5s .6s both; }
+.surat-belajar .doa { padding: 1rem; border-radius: 1.5rem; box-shadow: var(--bayang-kertas); color: var(--color-base-content); animation: surat-muncul .5s .6s both; }
 .surat-belajar .muka > :is(p, h2) { transition: opacity .3s; }
 .surat-belajar.terbuka .muka > :is(p, h2) { opacity: 0; }
 .amplop-surat { position: relative; width: min(300px, 80vw); height: 200px; margin-block: 1.5rem; perspective: 900px; border-radius: 12px; box-shadow: 0 5px 14px rgb(86 56 40 / .3); }
