@@ -27,7 +27,7 @@ const surah1 = { surah: 1, sumber: { kata: 'uji' }, ayat: tanzil.slice(0, 7).map
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
 const sql = [`INSERT INTO mufradat_surah (surah, data) VALUES (1, '${JSON.stringify(surah1).replace(/'/g, "''")}')`]
-for (const id of ['baru', 'lama', 'daftar']) sql.push(`INSERT INTO orang (id, nama, email) VALUES ('${id}', 'Orang ${id}', '${id}@contoh.id')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}')`)
+for (const id of ['baru', 'lama', 'daftar']) sql.push(`INSERT INTO orang (id, nama, email) VALUES ('${id}', 'Orang ${id}', '${id}@contoh.id')`, `INSERT INTO tautan (sha256, orang_id) VALUES ('${sidik('tautan-' + id)}', '${id}')`, `INSERT INTO teman_profil (orang_id, tahu) VALUES ('${id}', 1)`)
 const berkasSql = join(mkdtempSync(join(tmpdir(), 'nafahat-')), 'isi.sql')
 writeFileSync(berkasSql, sql.join(';\n') + ';')
 wr('d1', 'execute', 'nafahat-utama', '--local', '--file', berkasSql)
@@ -84,42 +84,36 @@ async function belajar({ p, tombol }) {
   await foto('ajak-daftar')
   await ajak.getByRole('button', { name: 'Nanti saja' }).click()
   catat(await ajak.count() === 0 && await p.evaluate(() => localStorage.getItem('nafahat-ajak-daftar')) === '1', 'ajakan daftar tampil sesudah kisah disegel dan bisa dilewati')
-  await tombol('+ Apa yang ingin kamu amalkan?').click()
+  await tombol('+ Apa yang sudah kamu pelajari?').click()
   await p.getByRole('textbox').fill(`Catatan ${surat.id}`)
   await tombol('Kembali ke peta').click()
   await tombol(/^Menuju|^Buka kisah|^Lanjut membaca/).first().waitFor()
   await p.goto(`${ALAMAT}/#/tilawah/1/1-7/1`)
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('nafahat-tilawah-') ?? '{}').buka?.length)
   await p.goto(`${ALAMAT}/#/sirah`)
-  await p.locator('[data-kemajuan-sirah]').or(p.getByText('Seluruh sirah')).first().waitFor()
+  await p.locator('[data-kemajuan-sirah]').or(p.getByRole('heading', { name: 'Seluruh sirah' })).first().waitFor()
 }
 
 try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(ALAMAT + '/api/sehat')).ok) break } catch {} await tidur(500) }
 
-  // Layar pembuka: hadisnya tampil, ketukan melanjutkannya, tampil lagi saat dimuat ulang dan saat kembali, dan dilewati sesudah bahasa diganti.
+  // Layar pembuka: hadisnya tampil saat dibuka dari awal, ketukan melanjutkannya, dan tidak tampil lagi saat dimuat ulang atau saat kembali.
   {
     const { ctx, p } = await perangkat('baru', { pembuka: true }), layar = p.locator('#pembuka')
     await p.goto(`${ALAMAT}/#/kata`)
     await layar.getByText('Rasulullah ﷺ bersabda:').waitFor()
-    const ketuk = async () => { await layar.click(); await layar.waitFor({ state: 'detached', timeout: 4000 }) }
-    await ketuk()
-    await p.reload()
-    await layar.getByText('Rasulullah ﷺ bersabda:').waitFor()
-    await ketuk()
-    // Ke latar belakang lalu kembali: sebentar tidak menampilkannya, dua menit menampilkannya.
-    const pergi = (ms) => p.evaluate((ms) => {
-      const kini = Date.now, lihat = (v) => { Object.defineProperty(document, 'visibilityState', { value: v, configurable: true }); document.dispatchEvent(new Event('visibilitychange')) }
-      lihat('hidden'); Date.now = () => kini() + ms; lihat('visible'); Date.now = kini
-      return !!document.getElementById('pembuka')
-    }, ms)
-    const kembali = [await pergi(5000), await pergi(120000)]
-    await ketuk()
-    const tertutup = kembali.join() === 'false,true'
-    await p.evaluate(() => sessionStorage.setItem('nafahat-lewati-pembuka', '1')) // seperti gantiBahasa()
+    await layar.click()
+    await layar.waitFor({ state: 'detached', timeout: 4000 })
     await p.reload()
     await p.locator('.dock').waitFor()
-    catat(tertutup && await layar.count() === 0, 'layar pembuka: hadis tampil setiap dibuka dan saat kembali, berlanjut saat diketuk, dilewati sesudah ganti bahasa')
+    const sesudahMuatUlang = await layar.count()
+    // Dua menit di latar belakang lalu kembali.
+    const sesudahKembali = await p.evaluate(() => {
+      const kini = Date.now, lihat = (v) => { Object.defineProperty(document, 'visibilityState', { value: v, configurable: true }); document.dispatchEvent(new Event('visibilitychange')) }
+      lihat('hidden'); Date.now = () => kini() + 120000; lihat('visible'); Date.now = kini
+      return document.querySelectorAll('#pembuka').length
+    })
+    catat(sesudahMuatUlang === 0 && sesudahKembali === 0, 'layar pembuka: hadis tampil saat dibuka dari awal, berlanjut saat diketuk, tidak tampil lagi saat dimuat ulang atau kembali')
     await ctx.close()
   }
 
@@ -178,11 +172,11 @@ try {
     await tombol(/^Mulai dari awal/).click()
     await p.waitForURL(/#\/sirah\/arab$/)
     await p.goto(`${ALAMAT}/#/sirah`)
-    await p.getByText('Seluruh sirah').waitFor()
+    await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
     await p.goto(`${ALAMAT}/#/akun`)
     await tombol('Logout').click()
     await d.masuk()
-    await p.getByText('Seluruh sirah').waitFor()
+    await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
     catat(muat && await kenalan.count() === 0, 'mendaftar: perkenalan Sirah tampil sekali, muat di 320 px, tidak tampil saat masuk lagi')
     await d.ctx.close()
   }
@@ -216,7 +210,7 @@ try {
     await p.getByText("Pahami bacaan Al-Qur'an, kata demi kata.").waitFor()
     await p.evaluate(() => history.replaceState(null, '', '/'))
     await p.reload()
-    await p.getByText('Seluruh sirah').waitFor()
+    await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
     catat(await p.locator('.dock-label').allInnerTexts().then((x) => x.join() === 'Sirah,Bahasa Arab,Tafsir'), 'pernah membuka aplikasi: alamat polos langsung ke Sirah, dengan tab Sirah, Bahasa Arab, dan Tafsir')
     await foto('1-tanpa-akun')
     await belajar(d)
@@ -224,8 +218,8 @@ try {
     await tombol(/^Hijrah/).waitFor()
     catat((await tombol(/^Hijrah/).innerText()).includes('1/'), 'tanpa akun: surat sirah tetap tercatat sesudah dimuat ulang')
     await p.goto(`${ALAMAT}/#/kata`)
-    await p.locator('[data-istiqamah]').waitFor()
-    catat((await p.locator('[data-istiqamah]').innerText()).includes('1'), 'tanpa akun: istiqamah dan bagian aktif tersimpan')
+    await p.locator('.mushaf').waitFor()
+    catat(await p.evaluate(() => JSON.parse(localStorage.getItem('nafahat-hari-') || '{}').hari?.length === 1), 'tanpa akun: hari belajar tersimpan')
     await p.locator('.mushaf').waitFor()
     await foto('2-belajar-tanpa-akun')
     const bonus = p.waitForResponse((r) => r.url().includes('/bonus') && r.request().method() === 'POST')
@@ -238,7 +232,7 @@ try {
     await tombol('Masuk dengan Google').waitFor()
     catat(true, 'halaman akun tanpa akun: diminta masuk')
     await tombol('Lanjut tanpa akun').click()
-    await p.getByText('Seluruh sirah').waitFor()
+    await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
     // Kata tanpa kunci Quran Foundation di uji ini menjawab 502/503; yang tidak boleh ada: 401.
     catat(!ditolak.some((x) => x.startsWith('401')), 'tanpa akun: tidak ada permintaan yang ditolak karena belum masuk', ditolak.join(', '))
     await tombol('Masuk').first().click()
@@ -252,7 +246,7 @@ try {
     await p.unroute('**/api/pindah')
     await tombol('Coba lagi').click()
     await p.locator('.dock').waitFor()
-    catat(await p.getByText('Seluruh sirah').isVisible() && await p.locator('[data-kenalan]').count() === 0, 'mendaftar sesudah membaca sirah tanpa akun: perkenalan dilewati')
+    catat(await p.getByRole('heading', { name: 'Seluruh sirah' }).isVisible() && await p.locator('[data-kenalan]').count() === 0, 'mendaftar sesudah membaca sirah tanpa akun: perkenalan dilewati')
     const { sesi } = await bukaSesi('baru')
     const [m, s, f] = [await kirim(sesi, '/api/mufradat/saya'), await kirim(sesi, '/api/sirah'), await kirim(sesi, '/api/tilawah')]
     catat(f.buka.join() === '1:1' && m.penempatan?.jumlah === 10 && m.profil && m.istiqamah === 1 && s.selesai.join() === 'hijrah-1', 'akun kosong: progres pindah ke database tanpa ditanya')
@@ -260,7 +254,7 @@ try {
     catat(await p.evaluate(() => Object.keys(localStorage).some((k) => k.startsWith('nafahat-sirah-') && JSON.parse(localStorage.getItem(k)).catatan?.['hijrah-1'] === 'Catatan hijrah-1')), 'sesudah pindah: catatan amalan ikut ke akun')
     await p.goto(`${ALAMAT}/#/akun`)
     await tombol('Logout').click()
-    await p.getByText('Seluruh sirah').waitFor()
+    await p.getByRole('heading', { name: 'Seluruh sirah' }).waitFor()
     catat(true, 'Logout: kembali ke tampilan tanpa akun, progres akun tidak tampil')
     await d.masuk()
     await p.locator('.dock').waitFor()

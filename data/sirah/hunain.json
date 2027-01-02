@@ -58,6 +58,7 @@
      "Maju ke arah musuh"
     ],
     "benar": 2,
+    "adegan": 1,
     "jawab": "Beliau memacu bagalnya ke arah musuh sambil menyebut namanya."
    },
    "bawa": "Saat sedikit mereka menang. Saat merasa banyak, mereka hampir kalah.",
@@ -120,6 +121,7 @@
      "Penduduknya menyerah hari itu"
     ],
     "benar": 0,
+    "adegan": 4,
     "jawab": "Kota itu tidak ditaklukkan dengan pedang. Kelak mereka datang sendiri."
    },
    "bawa": "Ketika semua lari, beliau justru menyebutkan namanya.",
@@ -173,6 +175,7 @@
      "Kekalahan di Hunain"
     ],
     "benar": 1,
+    "adegan": 1,
     "jawab": "Seratus unta, lalu seratus lagi, lalu seratus lagi."
    },
    "bawa": "Kota yang dulu melemparinya batu, kini beliau doakan mendapat petunjuk.",
@@ -235,6 +238,7 @@
      "“Jangan mengeluh”"
     ],
     "benar": 1,
+    "adegan": 3,
     "jawab": "Orang lain membawa kambing dan unta. Mereka membawa beliau."
    },
    "bawa": "Harta di tangan beliau hanya alat untuk membuka hati.",
@@ -292,6 +296,7 @@
      "Hujan akan turun besok"
     ],
     "benar": 0,
+    "adegan": 2,
     "jawab": "Dari Hirah sampai Ka’bah, tanpa takut kepada siapa pun selain Allah."
    },
    "bawa": "Yang tidak mendapat unta ternyata mendapat bagian terbaik.",

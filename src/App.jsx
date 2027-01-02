@@ -1,12 +1,15 @@
 import { For, Match, onSettled, Show, Switch } from 'solid-js'
 import { baruMasuk, galatMasuk, mulaiSesi, saya, setBaruMasuk, setGalatMasuk, siap } from './api.js'
-import { bagianJalur, BERANDA, jalur, juzJalur, lembar, momenJalur, salatJalur, pergi, perluMasuk, pilihanJalur, singgahanJalur, tabAktif, tabUntuk } from './rute.js'
+import { bagianJalur, BERANDA, jalur, juzJalur, lembar, momenJalur, salatJalur, shalatJalur, pergi, perluMasuk, pilihanJalur, singgahanJalur, tabAktif, tabUntuk } from './rute.js'
 import { perluPindah } from './lib/pindah.js'
 import { kenalanTampil } from './lib/kenalan.js'
 import { t } from './bahasa/index.js'
 import BukaAmplop from './komponen/BukaAmplop.jsx'
 import PasangAplikasi from './komponen/PasangAplikasi.jsx'
-import { TombolIstiqamah } from './komponen/Istiqamah.jsx'
+import TombolTeman from './komponen/TombolTeman.jsx'
+import PemberitahuanTeman from './komponen/PemberitahuanTeman.jsx'
+import { belumTahu } from './lib/temanData.js'
+import Teman, { TulisSurat } from './layar/Teman.jsx'
 import Akun from './layar/Akun.jsx'
 import Beranda from './layar/Beranda.jsx'
 import Masuk from './layar/Masuk.jsx'
@@ -15,7 +18,7 @@ import MufradatKenal from './layar/MufradatKenal.jsx'
 import MufradatPelajaran from './layar/MufradatPelajaran.jsx'
 import MufradatPilih from './layar/MufradatPilih.jsx'
 import MufradatSumber from './layar/MufradatSumber.jsx'
-import Shalat from './layar/Shalat.jsx'
+import Shalat, { BacaAyat, Bekal, PilihSurahSalat, SuratSurah } from './layar/Shalat.jsx'
 import Pindah from './layar/Pindah.jsx'
 import { adeganAsal } from './lib/sirah/ayat.js'
 import Sirah from './layar/Sirah.jsx'
@@ -24,7 +27,7 @@ import SirahSumber from './layar/SirahSumber.jsx'
 import SirahSurat from './layar/SirahSurat.jsx'
 import Tilawah from './layar/Tilawah.jsx'
 import SirahSehari, { SirahMomen } from './layar/SirahSehari.jsx'
-import TilawahSalat, { TilawahBekal, TilawahPaham } from './layar/TilawahSalat.jsx'
+import TilawahPaham from './layar/TilawahSalat.jsx'
 import TilawahJuz from './layar/TilawahJuz.jsx'
 import TilawahPilih from './layar/TilawahPilih.jsx'
 import TilawahPilihan from './layar/TilawahPilihan.jsx'
@@ -79,7 +82,7 @@ export default function App() {
             <div class="mx-auto flex min-h-dvh max-w-xl flex-col pt-[max(.75rem,env(safe-area-inset-top))]">
               <header class="di-biru mb-3 flex items-center justify-between gap-2 px-4">
                 <h1 class="flex shrink-0 items-center gap-2"><img src="/nafahat-arab.svg" alt="Nafahat" class="-my-[3px] h-[42px]" /></h1>
-                <TombolIstiqamah />
+                <TombolTeman />
                 <Show when={saya()} fallback={<button class="btn btn-sm btn-ghost rounded-full border border-primary/45" onClick={() => pergi('/masuk')}>{t('Masuk')}</button>}>
                   <button class="btn btn-sm btn-ghost min-w-0 shrink rounded-full border border-primary/45" onClick={() => pergi('/akun')} aria-label={t('Akun dan pengaturan')}><span class="truncate">{saya()?.nama}</span> ⚙︎</button>
                 </Show>
@@ -88,8 +91,9 @@ export default function App() {
                 <Switch fallback={<Sirah />}>
                   <Match when={jalur() === '/kata'}><Mufradat /></Match>
                   <Match when={jalur() === '/tilawah'}><Tilawah /></Match>
+                  <Match when={bagianJalur()[0] === 'teman'}><Teman /></Match>
                 </Switch>
-                <Show when={!saya() && !kenalanTampil()}><AjakMasuk /></Show>
+                <Show when={!saya() && !kenalanTampil() && bagianJalur()[0] !== 'teman'}><AjakMasuk /></Show>
               </main>
               <nav class="dock pb-[env(safe-area-inset-bottom)]">
                 <For each={tabUntuk()}>{(m) => (
@@ -103,16 +107,19 @@ export default function App() {
             <Lembar info={info()}>
               <Switch>
                 <Match when={jalur() === '/akun'}><Akun /></Match>
+                <Match when={bagianJalur()[0] === 'teman' && bagianJalur()[1] === 'tulis' && bagianJalur()[2]} keyed>{(id) => <TulisSurat id={id} />}</Match>
                 <Match when={bagianJalur()[0] === 'kata' && bagianJalur()[1] === 'belajar'}><MufradatPelajaran id={bagianJalur()[2]} /></Match>
                 <Match when={jalur() === '/kata/shalat'}><Shalat /></Match>
+                <Match when={jalur() === '/kata/shalat/bekal'}><Bekal /></Match>
+                <Match when={jalur() === '/kata/shalat/pilih'}><PilihSurahSalat /></Match>
+                <Match when={shalatJalur(jalur())?.a && jalur()} keyed>{(j) => <BacaAyat {...shalatJalur(j)} />}</Match>
+                <Match when={shalatJalur(jalur())?.s && jalur()} keyed>{(j) => <SuratSurah {...shalatJalur(j)} />}</Match>
                 <Match when={jalur() === '/kata/pilih'}><MufradatPilih /></Match>
                 <Match when={jalur() === '/kata/kenal'}><MufradatKenal /></Match>
                 <Match when={jalur() === '/kata/atur'}><AturMufradat selesai={() => pergi('/kata')} /></Match>
                 <Match when={jalur() === '/kata/sumber'}><MufradatSumber /></Match>
                 <Match when={momenJalur(jalur()) === null}><SirahSehari /></Match>
                 <Match when={momenJalur(jalur())} keyed>{(id) => <SirahMomen id={id} />}</Match>
-                <Match when={salatJalur(jalur()) === null}><TilawahSalat /></Match>
-                <Match when={salatJalur(jalur()) === 'bekal'}><TilawahBekal /></Match>
                 <Match when={salatJalur(jalur())} keyed>{(n) => <TilawahPaham no={n} />}</Match>
                 <Match when={jalur() === '/sirah/sumber'}><SirahSumber /></Match>
                 <Match when={bagianJalur()[0] === 'sirah' && !bagianJalur()[2] && bagianJalur()[1]} keyed>{(id) => <SirahPeta id={id} />}</Match>
@@ -131,6 +138,8 @@ export default function App() {
         )}</Show>
         {/* Ditahan selama layar pindahan, supaya amplopnya terbuka tepat ke halaman utama. */}
         <Show when={baruMasuk() && !perluPindah()}><BukaAmplop selesai={() => setBaruMasuk(false)} /></Show>
+        {/* Sekali per akun, hanya di atas tab: tidak memotong pelajaran, amplop masuk, atau perkenalan. */}
+        <Show when={belumTahu() && !perluPindah() && !baruMasuk() && !lembar(jalur()) && !kenalanTampil()}><PemberitahuanTeman /></Show>
         <PasangAplikasi tampil={!perluPindah() && !lembar(jalur()) && !kenalanTampil()} />
       </Show>
     </Show>

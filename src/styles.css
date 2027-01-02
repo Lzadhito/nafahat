@@ -271,7 +271,8 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .mkata-selesai { background: var(--color-base-300); border-color: var(--tepi); border-bottom-width: 3px; color: var(--color-primary); cursor: pointer; }
 .mkata-berikut { background: var(--color-secondary); border-color: var(--biru-tepi); border-bottom: 3px solid var(--biru-tepi); color: var(--color-secondary-content); cursor: pointer; animation: kata-denyut 1.6s ease-in-out infinite; }
 .mkata-redup { background: var(--color-base-200); border-style: dashed; border-color: var(--color-accent); }
-.shalat-jalan .mushaf { max-height: none; }
+/* Kata dari pelajaran yang baru selesai, di ayat salat (Salat.jsx). */
+.mkata.salat-baru { background: var(--color-secondary); border-color: var(--biru-tepi); color: var(--color-secondary-content); }
 .mkata-terkunci, .mkata-tanpa { color: var(--tinta-pudar); }
 .mkata:is(button):active { translate: 0 1.5px; border-bottom-width: 1.5px; animation: none; }
 @keyframes kata-denyut { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-secondary) 55%, transparent); } }
@@ -335,16 +336,22 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .sirah-k { background: var(--color-secondary); color: var(--color-secondary-content); }
 .sirah-d { background: var(--color-warning); }
 /*
- * Sebelum belajar (SuratBelajar.jsx): surat bersegel, lalu segelnya lepas, tutupnya terbuka, dan kertasnya naik lalu
- * membesar memenuhi layar dengan doa. Tanpa gerakan: doanya langsung tampil.
+ * Sebelum belajar (SuratBelajar.jsx): surat bersegel, lalu segelnya lepas, tutupnya terbuka, dan kertasnya naik sambil
+ * satu doa sudah tampil di bawah amplop yang masih tertutup; doa itu menghilang saat surat dibuka. Tanpa gerakan: amplopnya langsung terbuka.
  * Supaya ringan di HP, yang dianimasikan hanya transform dan opacity: tanpa filter, clip-path, atau z-index di dalam keyframe gerak.
  */
 .surat-belajar { position: fixed; inset: 0; z-index: 900; max-width: 36rem; margin-inline: auto; overflow: hidden; background: var(--color-secondary) var(--serat); color: var(--color-secondary-content); text-align: center; }
 .surat-belajar.usai { opacity: 0; pointer-events: none; transition: opacity .3s; }
-.surat-belajar :is(.muka, .doa) { position: absolute; inset: 0; overflow-y: auto; display: grid; padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom)); }
-.surat-belajar .muka { align-content: center; justify-items: center; gap: .5rem; }
-.surat-belajar .doa { color: var(--color-base-content); animation: surat-kertas .5s .9s cubic-bezier(.4, 0, .2, 1) both; will-change: transform, opacity; }
-.surat-belajar .isi-doa { margin: auto; width: 100%; display: grid; gap: 1rem; animation: surat-muncul .4s 1.4s both; }
+.surat-belajar .muka { position: absolute; inset: 0; overflow-y: auto; display: grid; align-content: safe center; justify-items: center; gap: .5rem; padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom)); }
+.surat-belajar.terbuka { cursor: pointer; }
+.bawah-surat { display: grid; width: 100%; }
+.bawah-surat > * { grid-area: 1 / 1; display: grid; align-content: start; justify-items: center; gap: .5rem; }
+.surat-belajar .sebelum > .btn-primary { justify-self: stretch; }
+.terbuka .sebelum { visibility: hidden; }
+/* Doanya di secarik kertas, bukan tulisan cokelat di atas biru. Judulnya memudar karena tertutup surat yang naik. */
+.surat-belajar .doa { padding: 1rem; border-radius: 1.5rem; box-shadow: var(--bayang-kertas); color: var(--color-base-content); }
+.surat-belajar .muka > :is(p, h2) { transition: opacity .3s; }
+.surat-belajar.terbuka .muka > :is(p, h2) { opacity: 0; }
 .amplop-surat { position: relative; width: min(300px, 80vw); height: 200px; margin-block: 1.5rem; perspective: 900px; border-radius: 12px; box-shadow: 0 5px 14px rgb(86 56 40 / .3); }
 .amplop-surat > div { position: absolute; border-radius: 12px; }
 .amplop-surat > .isi { inset: 12px 16px; background: var(--color-base-100) var(--serat); }
@@ -363,8 +370,6 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 @keyframes surat-tutup { to { transform: rotateX(180deg); } }
 @keyframes surat-tutup-belakang { to { z-index: -1; } }
 @keyframes surat-naik { to { transform: translateY(-90px); } }
-@keyframes surat-kertas { from { transform: translateY(-12%) scale(.64, .2); opacity: 0; } 25% { opacity: 1; } }
-@keyframes surat-muncul { from { opacity: 0; transform: translateY(8px); } }
 /* Halaman mushaf sebelum tafsir (BacaQuran.jsx): teks mengalir mengikuti lebar layar, isinya sama dengan halaman mushaf Madinah. */
 .halaman-quran { padding: .75rem 1rem; background: var(--color-base-200); border: 1.5px solid var(--tepi); border-radius: .75rem; outline: 1px solid var(--tepi); outline-offset: -6px; box-shadow: var(--bayang-kertas); }
 .halaman-quran > header { display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; opacity: .8; }
@@ -510,3 +515,7 @@ html:lang(id) .pembuka [lang="en"], html:not(:lang(id)) .pembuka [lang="id"] { d
 .quest-pudar { filter: grayscale(.75) sepia(.25); opacity: .45; }
 .quest-ayat { width: 100%; cursor: pointer; border-radius: .75rem; border: 1.5px solid var(--color-accent); background: #f3dfb0; padding-inline: .5rem; text-align: center; direction: rtl; }
 .quest-ayat.quest-redup { border-style: dashed; background: #fbf3df; }
+/* Tombol Teman (TombolTeman.jsx): labelnya melebar selama halamannya terbuka. */
+.label-teman { display: inline-block; overflow: hidden; white-space: nowrap; max-width: 0; opacity: 0; font-weight: 800; }
+.label-teman.buka { max-width: 7rem; margin-inline-start: .5rem; opacity: 1; }
+.tanda-surat { position: absolute; top: -5px; inset-inline-end: -4px; width: 17px; height: 17px; border-radius: 47% 53% 50% 50%; background: var(--color-error); box-shadow: inset 0 0 0 3px #bf5a4c, inset 0 0 0 5px var(--merah-gelap), 0 2px 4px #4a332766; }

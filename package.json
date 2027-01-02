@@ -15,7 +15,8 @@
     "test:sirah": "node scripts/e2e-sirah.mjs",
     "test:tilawah": "node scripts/e2e-tilawah.mjs",
     "test:tamu": "node scripts/e2e-tamu.mjs",
-    "test:quest": "node scripts/e2e-quest.mjs"
+    "test:quest": "node scripts/e2e-quest.mjs",
+    "test:teman": "node scripts/e2e-teman.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",

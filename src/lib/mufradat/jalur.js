@@ -42,17 +42,36 @@ let _jalur
 const jalur = () => (_jalur ??= jalurBawaan())
 export const cariBagian = (id) => jalur().find((b) => b.id === id) ?? null
 
-/** Bagian aktif: pilihan pengguna bila belum tuntas, selain itu bagian pertama jalur bawaan yang belum tuntas. */
-export function bagianAktif(tuntas, pilihan) {
-  const t = new Set(tuntas)
-  if (pilihan && cariBagian(pilihan) && !t.has(pilihan)) return cariBagian(pilihan)
-  return jalur().find((b) => !t.has(b.id)) ?? null
+/** Surah yang dibaca saat salat selain Al-Fatihah, selama orangnya belum memilih sendiri. */
+export const SALAT_BAWAAN = [112, 103, 108, 113, 114]
+const MAKS_SALAT = 40
+/** Daftar surah salat yang sah (tanpa Al-Fatihah dan tanpa kembar), atau null bila isinya bukan daftar surah. */
+export function bersihSalat(x) {
+  if (!Array.isArray(x) || x.length > MAKS_SALAT || !x.every((n) => Number.isInteger(n) && n >= 1 && n <= 114)) return null
+  return [...new Set(x)].filter((n) => n !== AL_FATIHAH.surah)
+}
+/** Surah salat menurut ringkasan progres. */
+export const surahSalat = (r) => r?.salat ?? SALAT_BAWAAN
+/** Bagian-bagian satu surah, urut ayat (surah panjang terbagi menurut juz). */
+export const bagianSurah = (s) => jalur().filter((b) => b.surah === s).sort((a, b) => a.dari - b.dari)
+/** Jalur satu orang: Al-Fatihah, surah salatnya, lalu sisa jalur bawaan. */
+function jalurOrang(salat) {
+  const dulu = [AL_FATIHAH, ...salat.flatMap(bagianSurah)]
+  const ada = new Set(dulu.map((b) => b.id))
+  return [...dulu, ...jalur().filter((b) => !ada.has(b.id))]
 }
 
-/** Bagian berikutnya sesudah `id` di jalur bawaan yang belum tuntas. */
-export function bagianSesudah(id, tuntas) {
+/** Bagian aktif: pilihan pengguna bila belum tuntas, selain itu bagian pertama di jalurnya yang belum tuntas. */
+export function bagianAktif(tuntas, pilihan, salat = []) {
   const t = new Set(tuntas)
-  const j = jalur()
+  if (pilihan && cariBagian(pilihan) && !t.has(pilihan)) return cariBagian(pilihan)
+  return jalurOrang(salat).find((b) => !t.has(b.id)) ?? null
+}
+
+/** Bagian berikutnya sesudah `id` di jalurnya yang belum tuntas. */
+export function bagianSesudah(id, tuntas, salat = []) {
+  const t = new Set(tuntas)
+  const j = jalurOrang(salat)
   const i = j.findIndex((b) => b.id === id)
   return j.slice(i + 1).find((b) => !t.has(b.id)) ?? null
 }

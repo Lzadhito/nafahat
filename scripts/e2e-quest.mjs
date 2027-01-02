@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Uji alur dua quest ("Memahami surah salatku" dan "Sehari bersama sirah") di Chromium headless melawan `wrangler dev` lokal.
+// Uji alur dua quest (pesan surah di "Salatku" dan "Sehari bersama sirah") di Chromium headless melawan `wrangler dev` lokal.
 // Pemakaian: pnpm build && node scripts/e2e-quest.mjs [--gambar folder]
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -18,7 +18,7 @@ const surah = (s) => JSON.parse(readFileSync(`public/tilawah/${s}.json`, 'utf8')
 
 rmSync('.wrangler/state', { recursive: true, force: true })
 wr('d1', 'migrations', 'apply', 'nafahat-utama', '--local')
-wr('d1', 'execute', 'nafahat-utama', '--local', '--command', `INSERT INTO orang (id, nama) VALUES ('dito', 'Dito'); INSERT INTO tautan (sha256, orang_id) VALUES ('${createHash('sha256').update('tautan-dito').digest('hex')}', 'dito')`)
+wr('d1', 'execute', 'nafahat-utama', '--local', '--command', `INSERT INTO orang (id, nama) VALUES ('dito', 'Dito'); INSERT INTO tautan (sha256, orang_id) VALUES ('${createHash('sha256').update('tautan-dito').digest('hex')}', 'dito'); INSERT INTO teman_profil (orang_id, tahu) VALUES ('dito', 1)`)
 const ALAMAT = 'http://localhost:8787'
 const server = spawn('pnpm', ['wrangler', 'dev', '--port', '8787', '--local'], { stdio: 'ignore', env, detached: true })
 const browser = await chromium.launch()
@@ -87,28 +87,31 @@ try {
     await tombol('Bawa ayat ini').click()
     await p.locator(`[data-surah="${s}"][data-paham]`).waitFor()
   }
+  // Data kata tidak ada di uji ini (tanpa kunci Quran Foundation): Salatku tetap menampilkan ayat, arti, dan pesannya.
+  const buka = async (s) => { const b = p.locator(`[data-buka="${s}"]`); await b.waitFor(); if (await b.getAttribute('aria-expanded') === 'false') await b.click() }
   await p.goto(`${ALAMAT}/#/tilawah/salat`)
   await p.locator('[data-surah]').first().waitFor()
   catat(await p.locator('[data-surah]').count() === 6 && await p.locator('[data-surah][data-paham]').count() === 0, 'enam surah tampil')
   await foto('tafsir-1')
-  for (const s of [103, 1]) { await p.locator(`[data-pahami="${s}"]`).click(); await jawabSurah(s) }
+  for (const s of [103, 1]) { await buka(s); await p.locator(`[data-pahami="${s}"]`).click(); await jawabSurah(s) }
   catat(true, 'dua surah dipahami, jawaban salah diulang')
-  await p.locator('[data-surah="103"] .quest-ayat').first().click()
-  await p.getByRole('dialog').waitFor()
-  await foto('tafsir-5')
-  await p.getByRole('dialog').getByRole('button', { name: 'Tutup' }).click()
+  await buka(103)
+  await p.locator('[data-surah="103"]').getByRole('button', { name: 'Arti ayat 1' }).click()
+  await p.locator('[data-arti] p[lang=id]').waitFor()
+  await lebar('Salatku'); await foto('tafsir-5')
   await p.locator('[data-bekal]').click()
   await p.locator('[data-rakaat="1-114"]').click()
   await foto('tafsir-6')
   await p.locator('[data-lanjut]').click()
   catat(await p.locator('[data-bacaan="112"]').count() === 1 && await p.locator('[data-bacaan="114"]').count() === 1, 'bekal salat memuat dua surah pilihan')
   await lebar('bekal salat')
-  await besok(); await p.goto(`${ALAMAT}/#/tilawah/salat`); await p.reload()
+  await besok(); await p.goto(`${ALAMAT}/#/kata/shalat`); await p.reload()
   await p.locator('[data-tanya]').waitFor()
   await foto('tafsir-7')
   await p.locator('[data-tanya] [data-pilih="0"]').click()
   await p.locator('[data-tanya]').getByRole('button', { name: 'Lanjut' }).click()
-  catat(await p.locator('[data-tanya]').count() === 0 && await p.locator('[data-surah="103"] .quest-redup').count() > 0, 'ayat kemarin ditanyakan, surah lama meredup')
+  await buka(103)
+  catat(await p.locator('[data-tanya]').count() === 0 && await p.locator('[data-pahami="103"]').innerText() === 'Segarkan pesan surah ini', 'ayat kemarin ditanyakan, surah lama menawarkan penyegaran')
 
   // Kemajuan ikut akun, dan tidak membuka kisah di peta.
   await tidur(800)

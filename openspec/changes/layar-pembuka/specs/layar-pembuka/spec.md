@@ -3,22 +3,18 @@
 ## ADDED Requirements
 
 ### Requirement: Hadis nafahat saat aplikasi dibuka
-Aplikasi SHALL menampilkan hadis tentang nafahat beserta sumber dan penilaiannya setiap kali dibuka atau dimuat ulang, dalam bahasa yang dipilih.
+Aplikasi SHALL menampilkan hadis tentang nafahat beserta sumber dan penilaiannya, dalam bahasa yang dipilih, hanya saat dibuka dari awal (sekali per sesi peramban).
 
 #### Scenario: Membuka aplikasi
-- **WHEN** orang membuka aplikasi
+- **WHEN** orang membuka aplikasi yang sebelumnya sudah ditutup
 - **THEN** hadisnya tampil dengan kata nafahat tebal, lalu kata itu menjadi ikon dan aplikasinya tampil
 
-#### Scenario: Membuka lagi di tab yang sama
-- **WHEN** halaman dibuka lagi atau dimuat ulang di tab yang sama
-- **THEN** layar pembuka SHALL tampil lagi
+#### Scenario: Dimuat ulang dalam sesi yang sama
+- **WHEN** halaman dimuat ulang, termasuk sesudah bahasa diganti
+- **THEN** layar pembuka MUST NOT tampil
 
 #### Scenario: Kembali dari latar belakang
-- **WHEN** orang kembali ke aplikasi sesudah semenit atau lebih di latar belakang
-- **THEN** layar pembuka SHALL tampil lagi di atas layar terakhirnya, tanpa memuat ulang aplikasi
-
-#### Scenario: Mengganti bahasa
-- **WHEN** aplikasi memuat ulang dirinya sesudah bahasa diganti
+- **WHEN** orang kembali ke aplikasi yang berada di latar belakang, selama apa pun
 - **THEN** layar pembuka MUST NOT tampil
 
 ### Requirement: Tidak menahan orang

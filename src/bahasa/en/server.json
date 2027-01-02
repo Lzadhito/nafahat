@@ -20,5 +20,8 @@
  "Kata tidak ditemukan": "Word not found",
  "Target tidak sah": "Invalid target",
  "Bagian tidak sah": "Invalid part",
- "Surat tidak dikenal": "Unknown letter"
+ "Surat tidak dikenal": "Unknown letter",
+  "Surah tidak sah": "Invalid surah",
+ "Orang ini tidak bisa diikuti.": "You can’t follow this person.",
+ "Kamu sudah mengikuti terlalu banyak orang.": "You are already following too many people."
 }

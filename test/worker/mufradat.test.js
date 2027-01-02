@@ -46,6 +46,18 @@ describe('Data surah', () => {
   })
 })
 
+describe('Surah salat', () => {
+  it('null sebelum memilih; pilihan disimpan per orang; daftar rusak ditolak; perlu masuk', async () => {
+    const simpan = (f, surah) => kirimJson(f, '/api/mufradat/salat', 'PUT', { surah })
+    expect((await saya(korea)).salat).toBeNull()
+    expect((await (await simpan(korea, [1, 112, 67, 112])).json()).salat).toEqual([112, 67])
+    expect((await (await simpan(korea, [])).json()).salat).toEqual([])
+    expect((await saya(budi)).salat).toBeNull()
+    for (const x of [null, [0], ['112']]) expect((await simpan(korea, x)).status).toBe(400)
+    expect((await simpan(tanpa, [112])).status).toBe(401)
+  })
+})
+
 describe('Profil dan progres', () => {
   it('profil kosong lalu disimpan; pilihan harus bagian yang ada', async () => {
     expect((await saya(korea)).profil).toBeNull()

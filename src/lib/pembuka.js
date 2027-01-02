@@ -1,9 +1,8 @@
 // Layar pembuka (markup di index.html): hadis tentang nafahat, lalu kata نفحات terbang dan menjadi ikon aplikasi.
 // Aplikasi dimuat di belakangnya. Ketukan atau tombol apa pun melewati waktu membaca, tetapi animasinya tetap diputar;
-// ketukan kedua langsung menutupnya. Tampil lagi saat orang kembali ke aplikasi yang lama berada di latar belakang.
+// ketukan kedua langsung menutupnya. Hanya saat aplikasi dibuka dari awal (penandanya dipasang index.html).
 const BACA = 10000 // lama hadis tampil sejak benar-benar terlihat: cukup untuk membaca Arab dan artinya
 const MAKS = 8000 // jaringan lambat: sesudah ini aplikasi tampil dengan tanda memuatnya sendiri
-const PERGI = 60000 // kembali sesudah selama ini di latar belakang dihitung sebagai membuka aplikasi lagi
 /** Letak tulisan نفحات di dalam public/ikon.svg: titik tengah dan lebarnya, sebagai bagian dari sisi ikon. */
 const TULISAN = { x: 0.5, y: 0.5, lebar: 0.859 }
 
@@ -16,26 +15,12 @@ const tidur = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)))
 
 /** Mulai layar pembuka. Mengembalikan fungsi yang dipanggil saat aplikasi siap ditampilkan. */
 export function bukaLayar() {
-  const akar = document.documentElement, asli = document.getElementById('pembuka')
-  if (!asli) return () => {}
-  const salinan = asli.cloneNode(true)
+  const layar = document.getElementById('pembuka')
+  if (!layar) return () => {}
   let siap
   const aplikasiSiap = new Promise((r) => { siap = r })
-  if ('pembuka' in akar.dataset) putar(asli, aplikasiSiap)
-  else asli.remove()
-
-  let sejak = null
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') { sejak = Date.now(); return }
-    const lama = sejak === null ? 0 : Date.now() - sejak
-    sejak = null
-    // Dialog yang terbuka menutupi layar pembuka dan menahan ketukannya, jadi jangan ditumpuk.
-    if (lama < PERGI || document.getElementById('pembuka') || document.querySelector('dialog[open]')) return
-    const layar = salinan.cloneNode(true)
-    document.body.prepend(layar)
-    akar.dataset.pembuka = ''
-    putar(layar, aplikasiSiap)
-  })
+  if ('pembuka' in document.documentElement.dataset) putar(layar, aplikasiSiap)
+  else layar.remove()
   return siap
 }
 

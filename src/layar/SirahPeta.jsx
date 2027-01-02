@@ -1,5 +1,4 @@
 import { createSignal, For, onSettled, Show } from 'solid-js'
-import { KartuIstiqamah } from '../komponen/Istiqamah.jsx'
 import { pergi } from '../rute.js'
 import { t } from '../bahasa/index.js'
 import { waktuAdegan } from '../lib/sirah/suasana.js'
@@ -133,7 +132,6 @@ export default function SirahPeta(props) {
               <div class="card bg-secondary p-4"><SirahCukup perjalanan nama={l().judul} lanjut={() => pergi(`/sirah/${l().id}/${terbuka(l().id) + 1}`)} /></div>
             </Show>
           )}</Show>
-          <KartuIstiqamah judul={t('Lanjutkan besok, insya Allah')} isi={t('Istiqamah mencentang hari belajar sirahmu otomatis, bersama kebiasaan harianmu yang lain.')} sinkron />
         </section>
       </Show>
       <div class="sirah-peta" ref={(el) => { peta = el }}>

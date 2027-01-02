@@ -42,6 +42,7 @@
      "Beristirahat saja"
     ],
     "benar": 0,
+    "adegan": 1,
     "jawab": "Begitu tiba waktu shalat, beliau keluar untuk shalat."
    },
    "bawa": "Cinta yang setia tetap mengingat, bahkan kepada teman-temannya.",
@@ -102,6 +103,7 @@
      "Sampai dua bulan"
     ],
     "benar": 2,
+    "adegan": 1,
     "jawab": "Tiga kali bulan sabit terlihat, dan tidak ada api yang dinyalakan."
    },
    "bawa": "Pemimpin umat ini menambal sandalnya sendiri.",
@@ -160,6 +162,7 @@
      "Beliau diam saja"
     ],
     "benar": 1,
+    "adegan": 4,
     "jawab": "“Matahari dan bulan tidak gerhana karena kematian atau kelahiran siapa pun.”"
    },
    "bawa": "Mereka bisa memilih harta, dan mereka memilih beliau.",

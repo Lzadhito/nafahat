@@ -7,7 +7,7 @@ const tes = (benar) => x({ jenis: 'penempatan', pelajaran: null, kata: Array.fro
 
 describe('Progres tanpa akun', () => {
   it('kosong: belum punya profil', () => {
-    expect(ringkasanTamu(TAMU_KOSONG, kini)).toEqual({ hari_ini: '2026-12-29', profil: null, xp_hari_ini: 0, istiqamah: 0, kata: {}, selesai: [], tuntas: [], pahami: {}, penempatan: null })
+    expect(ringkasanTamu(TAMU_KOSONG, kini)).toEqual({ hari_ini: '2026-12-29', profil: null, salat: null, xp_hari_ini: 0, istiqamah: 0, kata: {}, selesai: [], tuntas: [], pahami: {}, penempatan: null })
   })
   it('istiqamah menghitung hari beruntun dan putus bila sehari terlewat', () => {
     const hari = (n) => new Date(kini - n * 86400000).toISOString()

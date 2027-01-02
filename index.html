@@ -25,12 +25,14 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <!-- Layar pembuka: tampil sebelum JS dimuat, setiap kali aplikasi dibuka. Animasi dan penutupannya di src/lib/pembuka.js, sumber hadisnya di README. -->
+    <!-- Layar pembuka: tampil sebelum JS dimuat, hanya saat aplikasi dibuka dari awal (bukan dimuat ulang). Animasi dan penutupannya di src/lib/pembuka.js, sumber hadisnya di README. -->
     <script>
       try {
         document.documentElement.lang = localStorage.getItem('nafahat-bahasa') === 'id' ? 'id' : 'en'
-        if (sessionStorage.getItem('nafahat-lewati-pembuka')) sessionStorage.removeItem('nafahat-lewati-pembuka')
-        else document.documentElement.dataset.pembuka = ''
+        if (!sessionStorage.getItem('nafahat-lewati-pembuka')) {
+          document.documentElement.dataset.pembuka = ''
+          sessionStorage.setItem('nafahat-lewati-pembuka', '1')
+        }
       } catch {}
     </script>
     <div id="pembuka" class="pembuka kertas">
