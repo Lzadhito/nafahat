@@ -87,9 +87,9 @@ function Tersegel(props) {
         <p class="text-base leading-normal">{s.pelajaran.teks}</p>
         <p class="flex flex-wrap gap-x-3 text-xs"><For each={rujukanPelajaran(s.pelajaran)}>{(r) => <a class="link inline-block py-1.5" href={r.u} target="_blank" rel="noreferrer">{r.t}</a>}</For></p>
       </div>
-      <Show when={buka()} fallback={<button type="button" class="btn btn-ghost btn-sm px-1" onClick={tulis}>+ {t('Apa yang ingin kamu amalkan?')}</button>}>
+      <Show when={buka()} fallback={<button type="button" class="btn btn-ghost btn-sm px-1" onClick={tulis}>+ {t('Apa yang sudah kamu pelajari?')}</button>}>
         <label class="block space-y-1 pb-2">
-          <span class="block text-sm font-extrabold">{t('Apa yang ingin kamu amalkan?')}</span>
+          <span class="block text-sm font-extrabold">{t('Apa yang sudah kamu pelajari?')}</span>
           <span class="block text-xs opacity-70">{t('Opsional. Hanya tersimpan di perangkat ini.')}</span>
           <textarea ref={(el) => { kotak = el }} class="textarea w-full scroll-mb-24 text-base" rows="3" maxlength={PANJANG_CATATAN} value={awal} onInput={(e) => simpanCatatan(s.id, e.currentTarget.value)} />
         </label>
