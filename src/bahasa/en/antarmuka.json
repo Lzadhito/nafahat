@@ -608,8 +608,6 @@
  "Blokir dan laporkan": "Block and report",
  "Belajar bareng aku di Nafahat, yuk.": "Come learn with me on Nafahat.",
  "Tautan tersalin ✓": "Link copied ✓",
- "Undang lewat tautan": "Invite with a link",
- "Ke halaman Teman": "Go to Friends",
  "Masih tersegel": "Still sealed",
  "Buka": "Open",
  "Mengikutimu": "Follows you",
@@ -664,12 +662,6 @@
   "Perlihatkan hari belajarku": "Show my study days",
   "Hanya yang saling mengikuti denganku yang melihat.": "Only people I follow back see them.",
   "Lihat siapa yang juga belajar, dan saling berkirim surat.": "See who else is learning, and send each other letters.",
-  "Undangan dari {nama}": "Invitation from {nama}",
-  "Undangan berteman": "Friend invitation",
-  "Ini tautanmu sendiri. Kirimkan ke temanmu.": "This is your own link. Send it to a friend.",
-  "Kalian sudah berteman.": "You are already friends.",
-  "Sekali ketuk, kalian saling mengikuti: bisa melihat hari belajar satu sama lain dan berkirim surat.": "One tap and you follow each other: you can see each other's study days and send letters.",
-  "Berteman": "Add friend",
   "Hari ini": "Today",
   "Kemarin": "Yesterday",
   "Sepekan ini": "Earlier this week",
@@ -677,8 +669,9 @@
   "Belajar kemarin": "Studied yesterday",
   "Belajar hari {hari}": "Studied on {hari}",
   "Tulis": "Write",
-  "Kamu disembunyikan, jadi daftar orang lain juga tidak tampil. Kamu tetap bisa berteman lewat tautan.": "You are hidden, so you don't see the list of people either. You can still add friends with a link.",
   "Ubah di Akun": "Change in Account",
   "Yang juga belajar": "People learning too",
-  "Semua teman": "All friends"
+  "Semua teman": "All friends",
+  "Ajak teman": "Invite friends",
+  "Kamu disembunyikan, jadi daftar orang lain juga tidak tampil.": "You are hidden, so you don't see the list of people either."
 }

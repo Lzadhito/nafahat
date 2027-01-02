@@ -2,7 +2,7 @@
 import { createEffect, createSignal, For, onSettled, Show } from 'solid-js'
 import { api, saya } from '../api.js'
 import { lokal, t } from '../bahasa/index.js'
-import { bagianJalur, pergi } from '../rute.js'
+import { pergi } from '../rute.js'
 import { BARIS_SURAT, DOA_TEMAN, PANJANG_SURAT } from '../lib/teman.js'
 import { teman, ubahTeman } from '../lib/temanData.js'
 import { tambahHari } from '../lib/waktu.js'
@@ -35,12 +35,12 @@ function Yakin(props) {
 }
 
 /** Untuk yang belum masuk. */
-function BelumMasuk(props) {
+function BelumMasuk() {
   return (
     <div class="card bg-base-100"><div class="card-body gap-4 p-5">
-      <h2 class="text-2xl text-primary">{props.judul}</h2>
+      <h2 class="text-2xl text-primary">{t('Belajar bersama teman')}</h2>
       <p>{t('Lihat siapa yang juga belajar, dan saling berkirim surat.')}</p>
-      <button class="btn btn-primary w-full" onClick={() => pergi(props.masuk)}>{t('Masuk untuk berteman')}</button>
+      <button class="btn btn-primary w-full" onClick={() => pergi('/teman/masuk')}>{t('Masuk untuk berteman')}</button>
     </div></div>
   )
 }
@@ -115,44 +115,17 @@ function Orang(props) {
   )
 }
 
-const tautanUndangan = (kode) => `${location.origin}/#/teman/gabung/${kode}`
-function Undang(props) {
+/** Ajak teman: tautan aplikasinya saja. */
+const ALAMAT_APLIKASI = 'https://nafahat.lzadhito.com'
+function Undang() {
   const [disalin, setDisalin] = createSignal(false)
   const bagikan = async () => {
-    const url = tautanUndangan(props.kode)
     try {
-      if (navigator.share) await navigator.share({ text: t('Belajar bareng aku di Nafahat, yuk.'), url })
-      else { await navigator.clipboard.writeText(url); setDisalin(true) }
-    } catch { /* dibatalkan, atau papan klip ditutup: tautannya tetap bisa disalin dari layar */ }
+      if (navigator.share) await navigator.share({ text: t('Belajar bareng aku di Nafahat, yuk.'), url: ALAMAT_APLIKASI })
+      else { await navigator.clipboard.writeText(ALAMAT_APLIKASI); setDisalin(true) }
+    } catch { /* dibatalkan, atau papan klip ditutup */ }
   }
-  return (
-    <div class="space-y-1">
-      <button type="button" class="btn w-full" onClick={bagikan}>{disalin() ? t('Tautan tersalin ✓') : t('Undang lewat tautan')}</button>
-      <p class="break-all text-center text-xs opacity-60 select-all" data-tautan-undangan>{tautanUndangan(props.kode)}</p>
-    </div>
-  )
-}
-
-function Gabung(props) {
-  const [info, setInfo] = createSignal(null)
-  const a = pakaiTindakan()
-  onSettled(() => { a.lakukan(async () => setInfo(await api('/api/teman/undangan', { method: 'POST', body: { kode: props.kode } }))) })
-  const gabung = () => a.lakukan(async () => { await ubahTeman('/gabung', { method: 'POST', body: { kode: props.kode } }); pergi('/teman') })
-  return (
-    <div class="space-y-3">
-      <a.Galat />
-      <Show when={info()}>{(i) => (
-        <div class="card bg-base-100" data-undangan><div class="card-body gap-4 p-5">
-          <h2 class="text-2xl text-primary">{t('Undangan dari {nama}', { nama: i().nama })}</h2>
-          <Show when={!i().sudah && !i().sendiri} fallback={<p class="font-bold">{i().sendiri ? t('Ini tautanmu sendiri. Kirimkan ke temanmu.') : t('Kalian sudah berteman.')}</p>}>
-            <p>{t('Sekali ketuk, kalian saling mengikuti: bisa melihat hari belajar satu sama lain dan berkirim surat.')}</p>
-            <button class="btn btn-primary w-full" disabled={a.sibuk()} onClick={gabung}>{t('Berteman')}</button>
-          </Show>
-        </div></div>
-      )}</Show>
-      <button class="btn btn-ghost w-full" onClick={() => pergi('/teman')}>{t('Ke halaman Teman')}</button>
-    </div>
-  )
+  return <button type="button" class="btn w-full" data-undang onClick={bagikan}>{disalin() ? t('Tautan tersalin ✓') : t('Ajak teman')}</button>
 }
 
 function Utama() {
@@ -214,7 +187,7 @@ function Utama() {
       <Show when={d()} fallback={<Show when={!a.sibuk()} fallback={<div class="p-8 text-center"><span class="loading loading-dots" /></div>}><button class="btn w-full" onClick={() => a.lakukan(muat)}>{t('Coba lagi')}</button></Show>}>
         <Show when={d().profil.cari} fallback={
           <div class="card bg-base-200" data-tersembunyi><div class="card-body gap-2 p-4">
-            <p class="text-sm">{t('Kamu disembunyikan, jadi daftar orang lain juga tidak tampil. Kamu tetap bisa berteman lewat tautan.')}</p>
+            <p class="text-sm">{t('Kamu disembunyikan, jadi daftar orang lain juga tidak tampil.')}</p>
             <button class="btn btn-sm self-start" onClick={() => pergi('/akun')}>{t('Ubah di Akun')}</button>
           </div></div>
         }>
@@ -262,7 +235,7 @@ function Utama() {
             <Kartu bagian="saran" judul={t('Yang juga belajar')}><For each={saran()}>{(x) => <Calon x={x} />}</For></Kartu>
           </Show>
 
-          <Undang kode={d().kode} />
+          <Undang />
 
           <Show when={d().teman.length || d().menunggu.length || d().diblokir.length}>
             <details class="collapse-arrow collapse bg-base-100" data-atur-teman>
@@ -295,12 +268,11 @@ function Utama() {
   )
 }
 
-/** Halaman Teman (tab-like): /teman, /teman/gabung/<kode>. Akhiran /masuk menampilkan layar masuk bila belum masuk. */
+/** Halaman Teman (tab-like): /teman. Akhiran /masuk menampilkan layar masuk bila belum masuk. */
 export default function Teman() {
-  const kode = () => (bagianJalur()[1] === 'gabung' ? bagianJalur()[2] : null)
   return (
-    <Show when={saya()} fallback={<BelumMasuk judul={kode() ? t('Undangan berteman') : t('Belajar bersama teman')} masuk={kode() ? `/teman/gabung/${kode()}/masuk` : '/teman/masuk'} />}>
-      <Show when={kode()} keyed fallback={<Utama />}>{(k) => <Gabung kode={k} />}</Show>
+    <Show when={saya()} fallback={<BelumMasuk />}>
+      <Utama />
     </Show>
   )
 }

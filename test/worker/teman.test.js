@@ -25,22 +25,25 @@ beforeAll(async () => {
 })
 
 describe('Daftar orang', () => {
-  it('belum ada yang tampil sebelum menjawab pemberitahuan, dan yang bersembunyi tidak pernah tampil', async () => {
+  it('semua akun aktif tampil tanpa menjawab apa pun, dan yang bersembunyi tidak pernah tampil', async () => {
     expect(await ambil('umar', '/tanda')).toEqual({ surat: 0, tahu: false })
-    expect((await ambil('umar', '/jelajah')).orang).toEqual([])
-    await ok('umar')
-    expect((await ambil('umar', '/jelajah')).orang).toEqual([])
-    await ok('zaid'); await ok('aisyah')
+    const semua = ids(await ambil('umar', '/jelajah'))
+    for (const id of ORANG.filter((x) => x !== 'umar')) expect(semua).toContain(id)
+    await env.UTAMA.prepare("UPDATE orang SET aktif = 0 WHERE id NOT IN ('aisyah', 'bilal', 'citra', 'dani', 'umar', 'zaid', 'hamza', 'salman')").run()
+    await env.UTAMA.prepare("UPDATE orang SET aktif = 0 WHERE id IN ('bilal', 'citra', 'dani', 'salman')").run()
+    expect((await kirim('umar', '/ikuti/citra', 'PUT')).status).toBe(404) // nonaktif
+    expect((await kirim('umar', '/ikuti/tidakada', 'PUT')).status).toBe(404)
+    await ok('umar'); await ok('zaid')
     await kirim('hamza', '/saya', 'PUT', { cari: false }) // "Sembunyikan aku"
     expect(await ambil('hamza', '/tanda')).toEqual({ surat: 0, tahu: true })
     const r = await ambil('umar', '/jelajah')
-    expect(ids(r)).toEqual(['aisyah', 'zaid'])
+    expect(ids(r)).toContain('aisyah')
+    expect(ids(r)).not.toContain('hamza')
     expect(JSON.stringify(r)).not.toContain('Rahasia')
     expect((await ambil('umar', '/jelajah?q=za')).orang).toEqual([{ id: 'zaid', nama: 'Zaid', lewat: null, diikuti: false, mengikuti: false }])
     expect((await ambil('hamza', '/jelajah')).orang).toEqual([])
     expect((await kirim('umar', '/ikuti/hamza', 'PUT')).status).toBe(404)
     expect((await kirim('hamza', '/ikuti/zaid', 'PUT')).status).toBe(404)
-    expect((await kirim('umar', '/ikuti/citra', 'PUT')).status).toBe(404) // belum menjawab
   })
   it('mengikuti satu arah tidak membuka apa pun; saling mengikuti membuka hari terakhir dan surat', async () => {
     const r = await kirim('umar', '/ikuti/zaid', 'PUT')
@@ -74,26 +77,7 @@ describe('Daftar orang', () => {
     expect((await kirim('zaid', '/ikuti/umar', 'DELETE')).surat).toEqual([])
     await kirim('zaid', '/ikuti/umar', 'PUT')
     expect((await ambil('zaid')).surat).toEqual([])
-  })
-})
-
-describe('Tautan undangan', () => {
-  it('sekali ketuk langsung berteman, juga bagi yang bersembunyi', async () => {
-    const { kode } = await ambil('aisyah')
-    expect(kode).toMatch(/^[A-Z0-9]{12}$/)
-    expect((await ambil('aisyah')).kode).toBe(kode)
-    expect(await kirim('hamza', '/undangan', 'POST', { kode })).toMatchObject({ nama: 'Aisyah', sudah: false, sendiri: false })
-    const r = await kirim('hamza', '/gabung', 'POST', { kode })
-    expect(satu(r, 'aisyah')).toMatchObject({ nama: 'Aisyah', terakhir: hariIni() })
-    expect(satu(await ambil('aisyah'), 'hamza')).toBeTruthy()
-    expect((await ambil('umar', '/jelajah?q=ha')).orang).toEqual([]) // tetap tersembunyi
-    expect((await kirim('aisyah', '/gabung', 'POST', { kode })).status).toBe(400)
-    expect((await kirim('hamza', '/gabung', 'POST', { kode: 'AAAAAAAAAAAA' })).status).toBe(404)
-  })
-  it('yang diblokir tidak bisa memakainya', async () => {
-    const { kode } = await ambil('aisyah')
-    await kirim('aisyah', '/blokir/hamza', 'PUT', { lapor: false })
-    expect((await kirim('hamza', '/gabung', 'POST', { kode })).status).toBe(404)
+    await env.UTAMA.prepare("UPDATE orang SET aktif = 1 WHERE id IN ('bilal', 'citra', 'dani', 'salman')").run()
   })
 })
 
@@ -101,13 +85,15 @@ describe('Blokir dan lapor', () => {
   it('memutus dua arah; tiga pelapor menyembunyikan dari daftar dan dari tautan', async () => {
     const r = await kirim('zaid', '/blokir/umar', 'PUT', { lapor: true })
     expect([r.teman, r.pengikut]).toEqual([[], []])
-    expect(ids(await ambil('umar', '/jelajah'))).toEqual(['aisyah'])
+    const umar = ids(await ambil('umar', '/jelajah'))
+    expect(umar).toContain('aisyah')
+    expect(umar).not.toContain('zaid')
     expect((await kirim('umar', '/ikuti/zaid', 'PUT')).status).toBe(404)
     for (const id of ['hamza', 'salman']) await kirim(id, '/blokir/umar', 'PUT', { lapor: true })
-    await ok('dani')
-    expect(ids(await ambil('dani', '/jelajah'))).toEqual(['aisyah', 'zaid'])
+    const dani = ids(await ambil('dani', '/jelajah'))
+    expect(dani).toContain('zaid')
+    expect(dani).not.toContain('umar')
     expect((await ambil('umar', '/jelajah')).orang).toEqual([])
     expect((await kirim('umar', '/ikuti/dani', 'PUT')).status).toBe(404)
-    expect((await kirim('dani', '/gabung', 'POST', { kode: (await ambil('umar')).kode })).status).toBe(404)
   })
 })

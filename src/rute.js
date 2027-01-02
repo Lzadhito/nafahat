@@ -22,6 +22,8 @@ const ALIAS = [
   [/^\/uji$/, '/akun'],
   // Cari teman menyatu dengan halaman Teman.
   [/^\/teman\/jelajah$/, '/teman'],
+  // Tautan undangan pribadi sudah tidak dipakai.
+  [/^\/teman\/gabung(\/.*)?$/, '/teman'],
   [/^\/kata\/belajar\/murajaah$/, '/kata/belajar/lanjut'],
   // Halaman surah salat di tab Tafsir menyatu dengan Salatku.
   [/^\/tilawah\/salat$/, '/kata/shalat'],
@@ -52,8 +54,8 @@ export const momenJalur = (j) => {
   const x = j.match(/^\/sirah\/sehari\/([^/]+)$/)?.[1]
   return MOMEN.momen.some((m) => m.id === x) ? x : undefined
 }
-/** Halaman Teman: /teman/tulis/<id>, /teman/gabung/<kode>. Akhiran /masuk: minta masuk lalu kembali ke sini. */
-const TEMAN = /^\/teman\/(masuk|tulis\/[\w-]+|gabung\/[A-Z0-9]{12}(\/masuk)?)$/
+/** Halaman Teman: /teman/tulis/<id>. Akhiran /masuk: minta masuk lalu kembali ke sini. */
+const TEMAN = /^\/teman\/(masuk|tulis\/[\w-]+)$/
 export const arahkan = (j) => {
   for (const [re, ke] of ALIAS) if (re.test(j)) return j.replace(re, ke)
   if (/^\/teman\//.test(j)) return TEMAN.test(j) ? j : '/teman'
@@ -126,7 +128,7 @@ export function lembar(j) {
 }
 
 /** Layar yang butuh akun. Selain ini semuanya terbuka tanpa masuk. */
-export const perluMasuk = (j) => j === '/masuk' || j === '/akun' || /^\/teman\/(tulis\/|(gabung\/\w+\/)?masuk$)/.test(j)
+export const perluMasuk = (j) => j === '/masuk' || j === '/akun' || /^\/teman\/(tulis\/|masuk$)/.test(j)
 
 /** Tab bawah: satu per fitur utama, sama untuk semua orang. */
 export const tabUntuk = () => [
